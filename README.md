@@ -2,9 +2,9 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF — platformă modulară pentru testare și rezultate verificabile
 
-ATF Java este un reactor Maven pentru execuție API deterministă, validare semantică, rapoarte Extent și audit în browser. Conține sursa a șase biblioteci reutilizabile, fixture-uri de integrare și teste de guvernanță.
+ATF Java este un framework Java 21/Maven pentru teste API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șase biblioteci reutilizabile, harness-urile lor de verificare și integrările de referință Shop/AutoEx.
 
-`API determinist → validare semantică → raport Extent → audit UI`
+`Execuție → validare → colectare dovezi → publicare → inspecție`
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -19,6 +19,29 @@ Cele 12 module separă contractele reutilizabile, execuția, verdictele, raporta
 | **Reporting & UI audit** | `atf-reporting`, `atf-ui`, `atf-debug-ui` | artifact standalone, browser audit și publicare read-only | cum devine rezultatul observabil și verificabil? |
 | **Composition + consumers** | `atf-reporting-tests`, `atf-test-practice-shop`, `atf-test-auto-ex` | harness-ul verifică reporting-ul în test scope; Shop și AutoEx compun journey-uri de aplicație | cine verifică librăriile și cine le folosește într-un produs? |
 | **Governance** | `atf-tests` | graph-ul reactorului și boundary gates | cine protejează separarea modulelor? |
+
+<a id="technology-stack"></a>
+<a id="tehnologii-folosite"></a>
+<details>
+<summary><strong>Tehnologii folosite — execuție, raportare și verificare</strong></summary>
+
+| Tehnologie | Rol în ATF | Owner sau declarație |
+|---|---|---|
+| Java 21 | Contracte tipizate, transport HTTP și publicare pe loopback | [Core](atf-core/pom.xml), [Debug UI](atf-debug-ui/pom.xml) |
+| Maven | Build-ul reactorului, execuția testelor și împachetare JAR/POM | [POM principal](pom.xml) |
+| JUnit 5 / JUnit Platform | Teste, suite și extensii ATF pentru audit | [Test Kit](atf-test-kit/pom.xml), [guvernanță](atf-tests/pom.xml) |
+| Jackson · JSON/YAML | Configurație și date structurate | [Core](atf-core/pom.xml), [Reporting](atf-reporting/pom.xml) |
+| ExtentReports · Spark | Randarea HTML Extent | [Reporting](atf-reporting/pom.xml) |
+| FreeMarker | Personalizarea șabloanelor Spark | [Reporting](atf-reporting/pom.xml) |
+| Jsoup | Inspecție HTML statică și verificarea contractului raportului | [Reporting](atf-reporting/pom.xml) |
+| HTML / CSS / JavaScript | Vederi, tabele și vizualizatoare de dovezi încorporate în raport | [Resurse Reporting](atf-reporting/src/main/resources/atf/reporting) |
+| Playwright for Java | Acțiuni browser, capturi și verificarea rapoartelor randate | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
+| Markdown / Mermaid | Ghiduri de utilizare, diagrame arhitecturale și legende | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
+| Node.js | Verificarea parității documentației engleză/română | [Comparatorul edițiilor](atf-tests/tools/documentation-editions.mjs) |
+
+Reporting randează dovezile furnizate. Integrarea UI și verificările în browser folosesc Playwright. POM-urile indicate declară versiunile și scope-urile dependențelor.
+
+</details>
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>

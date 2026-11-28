@@ -19,6 +19,7 @@ Documentele descriu framework-ul și ownerii lui, nu un run sau un artifact part
 | Pentru | Citește întâi |
 |---|---|
 | orientare între proiecte | [README-ul proiectului](../README.md), apoi [indexul workspace-urilor](workspaces/README.md) |
+| tehnologii folosite | [tabelul tehnologiilor](../README.md#technology-stack), apoi POM-ul ownerului |
 | contract și owner | [arhitectură](ATF_Architecture.md), POM și README-ul modulului |
 | problemă încă deschisă | [registrul feedback-urilor](feedback/README.md); contractele livrate rămân la owner |
 | Kafka/Podman în J2 | [atlasul WIP](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md); nu este o extensie web a J1 |

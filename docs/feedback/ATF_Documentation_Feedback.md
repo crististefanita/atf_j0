@@ -25,15 +25,11 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 - Închide după ce pasajele selectate au proză naturală, păstrează același contract în ambele ediții și trec guvernanța documentației.
 
 <a id="source-language-english-2026-11-24"></a>
-## SOURCE-LANGUAGE-EN-2026-11-24 — sursă și comentarii în engleză
+<a id="source-language-en-2026-11-24--english-source-and-comments"></a>
+<a id="source-language-en-2026-11-24--sursă-și-comentarii-în-engleză"></a>
+## Contractul limbii sursei
 
-**Stare: Verificat și închis pentru J0 și J1.** J0 deține regula și scannerul comun din Test Kit; J1 consumă binarul selectat și îl aplică inventarului său Java/MJS. Sursa și testele rămân identice între `main` și `main_RO`; se traduce doar proza documentației guvernate.
-
-- Identificatorii, comentariile/docstrings, numele testelor și diagnosticele scrise de dezvoltatori sunt în engleză. Textele UI localizate, fixture-urile/payload-urile intenționat localizate, numele API/protocol, notația de șah și sursa generată rămân date sau contracte externe.
-- J0 deține implementarea canonică; consumerii dețin descoperirea surselor, excepțiile de localizare și includerea în suite. Gate-ul J1 verifică Java și MJS fără o copie proprie de scanner.
-- Fixture-urile pozitive/negative, diagnosticele fișier/linie/construcție, guvernanța limbii documentației și integrarea în suita completă au trecut în build-uri staging.
-
-Adopția rămasă este urmărită separat și nu anulează incrementul J0/J1 verificat.
+[Regula limbii sursei](../README_Atf_CodeBestPractices.md#source-language-rule) definește contractul întreținut și ownership-ul scannerului.
 
 <a id="source-language-adoption-2026-11-24"></a>
 ## SOURCE-LANGUAGE-ADOPTION-2026-11-24 — ceilalți consumatori ATF

@@ -568,6 +568,8 @@ Checklist obligatoriu pentru un modul de test:
 | Layer și surse Java | [AtfTestLayerArchitectureTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | include rădăcinile din POM; nu demonstrează acoperirea funcțională |
 | Limba sursei scrise de dezvoltatori | [SourceLanguageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) și [scannerul Test Kit](../atf-test-kit/src/main/java/atf/testkit/governance/AtfSourceLanguageScanner.java) | identifică diacritice românești și un lexicon controlat în identificatori/comentarii; literalii localizați și rădăcinile generate sunt în afara scope-ului |
 
+<a id="source-language-rule"></a>
+<a id="regula-limbii-sursei"></a>
 ### Regula limbii sursei
 
 Identificatorii Java și JavaScript/MJS scriși de dezvoltatori, comentariile,
@@ -575,6 +577,8 @@ Javadocs/docstrings, numele testelor și mesajele tehnice sunt în engleză. Sur
 și testele rămân identice între `main` și `main_RO`; se traduce doar proza
 documentației guvernate. Textele produsului și fixture-urilor localizate,
 numele API/protocol, notația de șah și codul generat rămân date ori contracte externe.
+
+J0 deține scannerul comun din Test Kit și fixture-urile sale generice. Consumerii declară rădăcinile sursă întreținute, excepțiile de localizare și includerea în suite și verifică local JAR-ul selectat.
 
 Scannerul comun este un guard lexical determinist, cu lexicon românesc revizuit.
 

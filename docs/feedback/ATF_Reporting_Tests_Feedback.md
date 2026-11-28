@@ -309,3 +309,26 @@ testChanges:
 ```
 
 </details>
+
+<a id="report-qualified-release-dossier-2026-11-24"></a>
+## REPORT-QUALIFIED-RELEASE-DOSSIER-2026-11-24 — dovezi de raportare versionate și navigabile
+
+**Stare: Deschis. Prioritate: 86/100** = impact 35 + lacună 26 + lucrabil 17 + datorie documentară 8. **Owner:** J0 deține contractul generic raport/recepție și calificarea producătorului; J1 deține acceptanța consumerului pentru JAR-urile și scenariile exacte pe care le rulează.
+
+| Limită | Stare curentă și lacună rămasă |
+|---|---|
+| Modelul de navigare J4 | Index de release → dosare curente/precedente → index de rapoarte → HTML Extent și recepții de execuție. |
+| Consumerul J1 | Un dosar restrâns leagă dovezile componentelor selectate de identitățile sursei/bibliotecilor și hash-urile rapoartelor. Calificarea suitelor complete Shop/AutoEx și a agregării Shop rămâne deschisă. |
+| Producătorul J0 | Dosarul calificat încă lipsește. Calificarea producătorului cere contractul de recepție Reporting legat de sursă. |
+
+- Definiți și guvernați o excepție restrânsă pentru dovezi persistente înainte de a crea un dosar.
+- Păstrați rulările intermediare, eșuate și exploratorii în TMP.
+- Promovați numai setul de rapoarte selectat printr-o calificare încheiată într-un catalog de nivel superior `release/` versionat, cu indexuri README concise și linkuri relative stabile.
+- Păstrați afirmațiile Android/APK la ownerul J4 și eliminați fișierele separate redundante.
+
+- **Dosar J0:** legați calificarea bibliotecii de rapoarte de commit-ul sursă, coordonatele Maven, identitatea JAR/POM, ID-urile exacte ale suitei/rulării, totalurile reconciliate, limite, linkuri Extent directe și recepții lizibile automat. Păstrați dovada generică Reporting din J0 separată de acceptanța aplicației Shop/AutoEx din J1.
+- **Dosar J1:** legați acceptanța consumerilor de commit-ul J1 și artefactele fizice J0 selectate, inclusiv coordonată/versiune Maven, hash-uri JAR/POM, suite/ID-uri de rulare exacte ale consumerilor, totaluri, limite și linkuri Extent/recepții directe. Nu combinați rulări Maven și IntelliJ, commit-uri diferite sau artefacte fără legătură într-un PASS sintetic.
+- **Navigare:** un singur `release/README.md` rădăcină indică release-ul curent și predecesorul imediat; fiecare dosar are overview și README de rapoarte; indexurile component/E2E indică HTML-ul Extent exact și recepția. README-ul proiectului primește un singur link concis către dovezile de release; strategia generică de testare rămâne independentă de versiune.
+- **Guvernanță:** verificările negative resping linkuri lipsă/defecte, rapoarte ori recepții orfane, nepotriviri sursă/JAR/rulare/hash, totaluri nereconciliate, dovezi duplicate sau înlocuite și pointerul `current` depășit. Documentele `main` în engleză și `main_RO` în română păstrează paritatea structurală și a linkurilor.
+
+Nu promovați rapoartele locale ignorate prin simpla copiere. Calificați mai întâi o rulare nouă și actualizați explicit politica de retenție/documentare, astfel încât dosarul să fie o excepție intenționată de la regula output-ului intermediar exclusiv în TMP.
