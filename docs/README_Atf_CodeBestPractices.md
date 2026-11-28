@@ -532,6 +532,8 @@ Required checklist for a test module:
 | Layer and Java sources | [AtfTestLayerArchitectureTest](../atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java) | includes roots from the POM; does not demonstrate functional coverage |
 | Developer-authored source language | [SourceLanguageGovernanceTest](../atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java) and the [Test Kit scanner](../atf-test-kit/src/main/java/atf/testkit/governance/AtfSourceLanguageScanner.java) | catches Romanian diacritics and a curated set of high-confidence Romanian words in identifiers/comments; localized literals and generated roots are out of scope |
 
+<a id="source-language-rule"></a>
+<a id="regula-limbii-sursei"></a>
 ### Source-language rule
 
 Write developer-authored Java and JavaScript/MJS identifiers, comments,
@@ -540,6 +542,8 @@ maintained source and tests byte-identical between `main` and `main_RO`; only
 governed documentation prose changes language. Localized product strings,
 deliberate fixture/payload values, protocol/API names, chess notation, and
 generated output remain test data or external contracts, not source prose.
+
+J0 owns the shared Test Kit scanner and its generic fixtures. Consumers declare their maintained source roots, localization exceptions and suite enrollment, and verify the selected JAR locally.
 
 The shared scanner is a deterministic lexical guard with a reviewed Romanian lexicon.
 

@@ -308,3 +308,26 @@ testChanges:
 ```
 
 </details>
+
+<a id="report-qualified-release-dossier-2026-11-24"></a>
+## REPORT-QUALIFIED-RELEASE-DOSSIER-2026-11-24 — versioned, navigable report evidence
+
+**Status: Open. Priority: 86/100** = impact 35 + gap 26 + workability 17 + documentation debt 8. **Owner:** J0 owns the generic report/receipt contract and producer qualification; J1 owns consumer acceptance for the exact JARs and scenarios it runs.
+
+| Boundary | Current state and remaining gap |
+|---|---|
+| J4 navigation model | Release index → current/previous dossiers → report index → Extent HTML and execution receipts. |
+| J1 consumer | A narrow dossier binds selected component evidence to source/library identities and report hashes. Full Shop/AutoEx suite qualification and the Shop aggregate remain open. |
+| J0 producer | A qualified dossier is still missing. Producer qualification requires the source-bound Reporting receipt contract. |
+
+- Define and govern a narrow persistent-evidence exception before creating a dossier.
+- Keep intermediate, failed and exploratory runs in TMP.
+- Promote only the report set selected by a completed qualification into a versioned top-level `release/` catalog, with concise README indexes and stable relative links.
+- Keep Android/APK claims with the J4 owner and omit redundant loose files.
+
+- **J0 dossier:** bind report-library qualification to the source commit, Maven coordinates, JAR/POM identity, exact suite/run IDs, reconciled counts, limits, direct Extent links, and machine-readable receipts. Keep J0's generic Reporting proof separate from J1's Shop/AutoEx application acceptance.
+- **J1 dossier:** bind consumer acceptance to the J1 commit and the physical J0 artifacts selected, including Maven coordinate/version, JAR/POM hashes, exact consumer suites/run IDs, counts, limits, and direct Extent/receipt links. Never combine Maven and IntelliJ runs, different commits, or unrelated artifacts into one synthetic PASS.
+- **Navigation:** one root `release/README.md` points to current and immediate predecessor; each dossier has an overview and report README; component/E2E indexes link to the exact Extent HTML and receipt. The project README gets one concise release-evidence link; generic test strategy stays version-neutral.
+- **Governance:** negative checks reject missing/broken links, orphan reports or receipts, source/JAR/run/hash mismatches, unreconciled totals, duplicate or substituted evidence, and a stale `current` pointer. EN `main` and RO `main_RO` documents must retain structural/link parity.
+
+Do not promote existing ignored local reports by copying them. First qualify a fresh run and explicitly update the retention/documentation policy so this dossier is an intentional exception to TMP-only intermediate-output rules.

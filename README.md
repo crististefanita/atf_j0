@@ -2,9 +2,9 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF Java — modular testing and auditable results
 
-ATF Java is a Maven reactor for deterministic API execution, semantic validation, Extent reports and browser auditing. It contains the source of six reusable libraries, integration fixtures and governance tests.
+ATF Java is a Java 21/Maven framework for API and browser testing with auditable Extent/fallback reports. J0 owns six reusable libraries, their verification harnesses and Shop/AutoEx reference integrations.
 
-`Deterministic API → semantic validation → Extent report → UI audit`
+`Execute → validate → collect evidence → publish → inspect`
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -19,6 +19,29 @@ The 12 modules separate reusable contracts, execution, verdicts, reporting, cons
 | **Reporting & UI audit** | `atf-reporting`, `atf-ui`, `atf-debug-ui` | standalone artifacts, browser inspection and read-only serving | How is the result published and inspected? |
 | **Composition + consumers** | `atf-reporting-tests`, `atf-test-practice-shop`, `atf-test-auto-ex` | the harness verifies Reporting in test scope; Shop and AutoEx compose application journeys | Who verifies libraries and integrates them into applications? |
 | **Governance** | `atf-tests` | reactor graph and module boundaries | Who protects module responsibilities? |
+
+<a id="technology-stack"></a>
+<a id="tehnologii-folosite"></a>
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+| Technology | Purpose in ATF | Owner or declaration |
+|---|---|---|
+| Java 21 | Typed contracts, HTTP transport and loopback serving | [Core](atf-core/pom.xml), [Debug UI](atf-debug-ui/pom.xml) |
+| Maven | Reactor builds, test execution and JAR/POM packaging | [Root POM](pom.xml) |
+| JUnit 5 / JUnit Platform | Tests, suites and ATF audit extensions | [Test Kit](atf-test-kit/pom.xml), [governance](atf-tests/pom.xml) |
+| Jackson · JSON/YAML | Configuration and structured data | [Core](atf-core/pom.xml), [Reporting](atf-reporting/pom.xml) |
+| ExtentReports · Spark | Extent HTML rendering | [Reporting](atf-reporting/pom.xml) |
+| FreeMarker | Spark template customization | [Reporting](atf-reporting/pom.xml) |
+| Jsoup | Static HTML inspection and report contract checks | [Reporting](atf-reporting/pom.xml) |
+| HTML / CSS / JavaScript | Embedded report views, tables and evidence viewers | [Reporting assets](atf-reporting/src/main/resources/atf/reporting) |
+| Playwright for Java | Browser actions, screenshots and rendered-report checks | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
+| Markdown / Mermaid | Usage guides, architecture diagrams and legends | [Documentation standard](docs/README_Atf_DocumentationBestPractices.md) |
+| Node.js | English/Romanian documentation parity checks | [Edition comparator](atf-tests/tools/documentation-editions.mjs) |
+
+Reporting renders supplied evidence. UI integration and browser checks use Playwright. The linked POMs declare dependency versions and scopes.
+
+</details>
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>

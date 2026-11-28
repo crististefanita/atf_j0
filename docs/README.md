@@ -19,6 +19,7 @@ The documents describe the framework and its owners, rather than a particular ru
 | For | Read first |
 |---|---|
 | project orientation | [project README](../README.md), then [workspace index](workspaces/README.md) |
+| technology choices | [technology stack](../README.md#technology-stack), then the owning POM |
 | contract and owner | [architecture](ATF_Architecture.md), the POM and module README |
 | still open problem | [feedback registry](feedback/README.md); contracts delivered remain at the owner |
 | Kafka / Podman in J2 | [WIP atlas](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md); is not a web extension of J1 |
