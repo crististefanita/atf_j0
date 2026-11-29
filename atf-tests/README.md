@@ -2,16 +2,13 @@
 <a id="atf-tests--guvernanță-whole-reactor"></a>
 # ATF Tests — guvernanță whole-reactor
 
+`atf-tests` protejează întregul reactor J0: granițe Maven/surse, arhitectură, convenții de test și documentație. Testele aplicațiilor, selectorii, paginile și fluxurile rămân la ownerii lor.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-**Trasee rapide:** [Whole-ATF](#suita-whole-atf-și-reziduul-de-compatibilitate) · [Mentenanță J0/J1](#mentenanța-perechii-j0j1) · [Rădăcini Java](#inventarul-comun-al-surselor-java) · [Controale Git](#guvernanța-schimbării-testelor) · [Gate și limite](#verificare-rapidă)
-
-- `atf-tests` este modulul de control al proiectului ATF;
-- verifică reactorul, boundary-urile Maven/source și gate-urile de arhitectură;
-- nu este owner pentru teste de produs;
-- nu conține locatori, page objects sau flow-uri de aplicație.
+**Trasee rapide:** [Whole-ATF](#suita-whole-atf-și-reziduul-de-compatibilitate) · [Mentenanță J0/J1](#mentenanța-perechii-j0j1) · [Rădăcini Java](#inventarul-comun-al-surselor-java) · [Controale Git](#guvernanța-schimbării-testelor) · [Gate-uri și limite](#verificare-rapidă)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
@@ -25,19 +22,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — ce guvernează atf-tests</strong></summary>
 
-- root POM și graph-ul de module intră în gate-ul whole-reactor;
-- atf-tests verifică limitele, nu implementează flow-uri de aplicație;
-- Practice Shop și reporting composition rămân consumatori separați;
-- `Checks` grupează verificările de arhitectură, scope și siguranță runtime;
-- muchia punctată arată guard-ul aplicat consumatorilor, nu ownership transferat către governance;
-- consumatorii folosesc bibliotecile prin dependințe explicite, iar governance-ul
-  verifică această direcție fără să devină runtime. Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Guard-uri | architecture + runtime guards |
-| Consumeri | consumer modules |
-| Librării ATF | Librării ATF |
+- POM-ul rădăcină și graful modulelor alimentează controalele whole-reactor de arhitectură, scope și siguranță runtime.
+- Protecția punctată verifică granițele consumatorilor fără să preia testele aplicațiilor sau compoziția Reporting.
+- Consumatorii declară dependențe explicite de biblioteci; guvernanța verifică aceste relații.
 
 </details>
 
@@ -70,15 +57,15 @@ Pentru IntelliJ și Maven folosește același [staging cu Git real](../docs/ATF_
 <a id="mentenanța-perechii-j0j1"></a>
 ## Mentenanța perechii J0/J1
 
-`AtfWorkspaceMaintenanceSuite` este entry point-ul combinat: rulează `WholeAtfGovernanceSuiteTest` în J0 și acceptanța read-only a perechii J0/J1. Feedback-ul ownerului rămâne sursa criteriului și a probei comportamentale; această colecție adaugă verificările whole-reactor și de boundary între workspace-uri, fără să marcheze automat feedback-ul ca închis.
+`AtfWorkspaceMaintenanceSuite` combină guvernanța întregului reactor cu acceptanța read-only sursă/binar J0/J1. Feedback-ul ownerului păstrează criteriul comportamental; trecerea controalelor structurale nu îl închide automat.
 
-| Poartă | Ce verifică | Rol în feedback |
+| Poartă | Verifică | Granița acceptanței |
 |---|---|---|
-| `WholeAtfGovernanceSuiteTest` | arhitectură, layere, build și guvernanța tuturor documentelor J0 | protejează regulile structurale; criteriul funcțional cere în continuare proba ownerului |
-| `AtfMaintenanceWorkspacePairGovernanceTest` | ownership sursă/binar, cele șase perechi JAR/POM și catalogul de biblioteci fără referințe la alte workspaces | verifică boundary-ul declarat pentru workspace-urile selectate |
-| `AtfWorkspaceMaintenanceSuite` | ambele porți de mai sus într-o invocare | gate comun înainte de reconciliere; nu înlocuiește testele native ale consumerului la adoptarea unui JAR nou |
+| `WholeAtfGovernanceSuiteTest` | Arhitectură, niveluri, build și toate documentele J0 | Dovada comportamentală rămâne la owner |
+| `AtfMaintenanceWorkspacePairGovernanceTest` | Ownership sursă/binar, șase perechi JAR/POM și catalogul local al bibliotecilor | Verifică numai workspace-urile declarate |
+| `AtfWorkspaceMaintenanceSuite` | Ambele controale de mai sus | Nu înlocuiește acceptanța nativă a consumatorului |
 
-Rădăcinile `ATF_MAINTENANCE_J0` și `ATF_MAINTENANCE_J1` trebuie să indice checkout-uri verificate înainte de rulare. Rădăcinile J0 și J1 sunt obligatorii, explicite și absolute; suita refuză căile lipsă sau relative, nu descoperă proiecte în vecinătate și nu modifică niciun workspace. J1 este citit ca sursă de acceptanță; nu este actualizat de această suită.
+`ATF_MAINTENANCE_J0` și `ATF_MAINTENANCE_J1` trebuie să indice checkout-uri verificate cu rădăcini absolute explicite. Rădăcinile absente/relative sunt refuzate; suita nu descoperă vecini și nu modifică workspace-uri.
 
 ```powershell
 if (-not $env:ATF_MAINTENANCE_J0 -or -not $env:ATF_MAINTENANCE_J1) { throw 'Set both workspace root variables first.' }
@@ -90,7 +77,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
   "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-Pentru depanarea izolată a relației de workspace, `AtfMaintenanceWorkspacePairSuite` rulează numai a doua poartă. La schimbarea unui contract binar, rulează separat și suitele native ale consumerului pentru comportamentul efectiv al aplicației. Fluxul și limitele porților sunt în [protocolul workspace-urilor](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
+`AtfMaintenanceWorkspacePairSuite` selectează numai controlul perechii. Un contract binar modificat necesită suplimentar suitele native ale consumatorului. Vezi [protocolul workspace-ului](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
 
 <a id="government-of-source-or-binary-deployment"></a>
 <a id="guvernanța-deployment-ului-sursă-sau-binar"></a>

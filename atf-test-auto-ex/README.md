@@ -2,10 +2,7 @@
 <a id="atf-automation-exercise--consumer-uiapi-și-e2e"></a>
 # ATF Automation Exercise — consumer UI/API și E2E
 
-`atf-test-auto-ex` verifică Account, Cart și Purchase pe
-[Automation Exercise](https://automationexercise.com/), plus contractele API ale
-aceluiași site. Datele, rutele și regulile business aparțin consumerului;
-browserul și publicarea raportului sunt furnizate de infrastructura ATF.
+`atf-test-auto-ex` verifică Account, Cart, Purchase și contractele API pe [Automation Exercise](https://automationexercise.com/). AutoEx deține datele, rutele și regulile de business; ATF furnizează execuția browser și publicarea rapoartelor.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -40,16 +37,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — scope-ul consumerului</strong></summary>
 
-- `YAML + selecție` fixează configurația și activarea explicită; API doar pentru citire și API cu
-  cont sintetic au selecții distincte.
-- `Consumer AutoEx` deține datele și regulile site-ului; browserul este oferit de
-  UI, iar publicarea este oferită de Reporting.
-- `Journey UI / UI_API` păstrează același business; UI_API adaugă observațiile
-  browserului și precondițiile API declarate explicit de journey.
-- `Contract API live` folosește request factory-ul aplicației și transportul
-  live explicit; `Componente offline` folosește fixture-uri locale.
-- `Raport Extent` este individual ori comun suitei; partajarea raportului nu
-  partajează implicit browserul sau identitatea unui cont.
+- YAML/selecția stabilește configurarea și opt-in-ul; accesul API read-only și cel cu cont sintetic sunt selecții separate.
+- AutoEx deține datele și regulile site-ului; UI deține mecanismele browser, iar Reporting publică dovezile.
+- UI și UI_API au același comportament de business; UI_API adaugă observații browser și precondiții API declarate de parcurs.
+- Contractele API live folosesc fabrica de cereri a aplicației și transport live explicit; componentele offline folosesc fixture-uri locale.
+- Rapoartele pot fi individuale sau deținute de suită; raportul comun nu partajează browserul sau contul.
 
 </details>
 
@@ -81,8 +73,6 @@ testele locale verifică doar comportamentul folosit de scenariile lor.
 <details>
 <summary><strong>Contract, owneri și probe — Boundary-ul AutoEx</strong></summary>
 
-<details>
-<summary><strong>Detalii — boundary-ul autoex</strong></summary>
 
 | Zonă | Conținut specific acestui consumer |
 |---|---|
@@ -207,7 +197,6 @@ se schimbă apelanții runtime sau dacă
 testul de arhitectură nu mai confirmă acest ownership; orice extracție generică
 trebuie demonstrată comportamental în ambii consumatori.
 
-</details>
 
 </details>
 
@@ -218,8 +207,6 @@ trebuie demonstrată comportamental în ambii consumatori.
 <details>
 <summary><strong>Contract, owneri și probe — Contractul testelor AutoEx</strong></summary>
 
-<details>
-<summary><strong>Detalii — contractul testelor autoex</strong></summary>
 
 - `@AtfE2eTest` și `@AtfTestChannel(UI/UI_API)` clasifică testele după
   boundary și canal; varianta UI este selecția uzuală de business.
@@ -383,7 +370,6 @@ Etichetele scurte păstrează următorul sens:
 
 </details>
 
-</details>
 
 </details>
 
@@ -646,7 +632,7 @@ confirmă un pointer și trei GET-uri totale; un timeout reînnoit este respins.
 ## Journey-ul de cumpărare
 
 <details>
-<summary><strong>Detalii — journey-ul de cumpărare</strong></summary>
+<summary><strong>Journey-ul de cumpărare</strong></summary>
 
 Scenariul combină [Test Case 14 — Place Order: Register while Checkout](https://automationexercise.com/test_cases#collapse14)
 cu [Test Case 24 — Download Invoice after purchase](https://automationexercise.com/test_cases#collapse24):
@@ -1086,8 +1072,6 @@ Un selector Surefire de metodă (`Clasă#metodă`) se execută separat de clasel
 <details>
 <summary><strong>Contract, owneri și probe — API direct și limita evidence-ului UI/API</strong></summary>
 
-<details>
-<summary><strong>Detalii — api direct și limita evidence-ului ui/api</strong></summary>
 
 Rutele publice sunt inventariate în [API List](https://automationexercise.com/api_list).
 
@@ -1662,7 +1646,6 @@ pagina UI folosește `/products?search=...`, nu endpoint-ul direct
 `POST /api/searchProduct`. Astfel raportul nu amestecă setup-ul API cu traficul
 cauzal al interacțiunilor browserului.
 
-</details>
 
 </details>
 
@@ -1843,7 +1826,7 @@ flowchart LR
 ## Rulare
 
 <details>
-<summary><strong>Detalii — rulare</strong></summary>
+<summary><strong>Rulare</strong></summary>
 
 Din root-ul reactorului, testele componente offline:
 

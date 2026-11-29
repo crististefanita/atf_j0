@@ -2,23 +2,17 @@
 <a id="atf-test-practice-shop--consumer-uiapi"></a>
 # ATF Test Practice Shop — consumer UI/API
 
+`atf-test-practice-shop` verifică Practice Software Testing prin parcursuri UI/API și probe de componentă controlate. Shop deține configurarea, fixture-urile, paginile, fluxurile, rezultatele așteptate și maparea dovezilor; modulele ATF comune furnizează mecanismele browser, transport și publicare.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-**Ghid local:** [support](src/main/atf/shop/support/README.md).
+**Ghid local:** [suport](src/main/atf/shop/support/README.md).
 
-`ShopApiRunReport` păstrează lifecycle-ul și verdictul business. Sumarul sigur
-al excepției este delegat către
-[Reporting](../atf-reporting/README.md#revenirea-la-comparația-eșuată),
-cu [contractul bibliotecii Reporting](../atf-reporting/README.md) și verificări locale Shop pentru configurație, selecția exchange-ului și adaptorul real.
+**Trasee rapide:** [Parcursul de cumpărare](#purchase-journey) · [Fixture și facturare](#module-configuration) · [Dovada comenzii](#dovada-comenzii-curente) · [Raportul suitei](#raport-partajat--starea-consumerului) · [Componentă sau E2E](#quick-verification)
 
-**Trasee rapide:** [Journey](#traseul-de-achiziție) · [Fixture și billing](#configurația-modulului) · [Dovada order](#dovada-comenzii-curente) · [Raport per suită](#raport-partajat--starea-consumerului) · [Componentă sau E2E](#verificare-rapidă)
-
-`atf-test-practice-shop` este modulul consumer care verifică UI-ul și API-ul
-real al aplicației Practice Software Testing. El deține fixture-ul aplicației,
-configurația, page objects, flow-urile și probele consumer; nu deține
-implementarea generică Playwright, Extent sau JUnit.
+`ShopApiRunReport` deține lifecycle-ul și verdictele de business; [diagnosticul Reporting](../atf-reporting/README.md#revenirea-la-comparația-eșuată) rezumă sigur excepțiile conform [contractului bibliotecii](../atf-reporting/README.md). Probele Shop verifică configurarea, selecția schimburilor și adaptorul real.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -38,28 +32,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — boundary-ul modulului</strong></summary>
 
-- `YAML + fixture` conține valori și profile specifice aplicației;
-- `Shop flow` compune paginile și checkpoint-urile; paginile cunosc rutele și
-  controalele Practice Shop;
-- săgeata punctată reprezintă numai observarea opțională `UI_API`; testele doar UI continuă să
-  trimită traficul normal al aplicației, dar nu publică dovezi API;
-- jurnalul păstrează traficul observat, iar maparea promovează doar
-  schimburile selectate pentru punctele de verificare;
-- `atf-reporting` și `atf-console` rămân ownerii generici ai output-ului; Shop
-  deține mapping-ul și semantica business.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Pages + API | pages + API client |
-| Inspector | network inspector |
-| Journal | Shop network journal |
-| Validation | Shop validation |
-| setează | configurează |
-| observă | UI_API observă |
-| reține | înregistrează |
-| alege | selectează |
-| validează | validează UI |
+- Datele YAML/fixture configurează fluxurile Shop, paginile și clientul API al aplicației; Shop deține rutele, selectorii și validarea UI.
+- Observația punctată reprezintă dovezi `UI_API` opționale. Parcursurile UI-only trimit în continuare trafic de aplicație fără publicare de dovezi API.
+- Inspectorul de rețea alimentează jurnalul Shop; mapperul selectează numai schimburile relevante pentru checkpoint.
+- Reporting și Console dețin output-ul generic; Shop deține sensul de business și maparea dovezilor.
 
 </details>
 
@@ -94,7 +70,7 @@ definește acceptanța; README-ul de aici păstrează numai politica aplicației
 ## Ce deține modulul
 
 <details>
-<summary><strong>Detalii — ce deține modulul</strong></summary>
+<summary><strong>Ce deține modulul</strong></summary>
 
 | Suprafață | Owner în modul | Limită |
 |---|---|---|
@@ -208,7 +184,7 @@ selectate definesc vocabularul comun, iar browserul și regulile Shop rămân lo
 ## Traseul de achiziție
 
 <details>
-<summary><strong>Detalii — traseul de achiziție</strong></summary>
+<summary><strong>Traseul de achiziție</strong></summary>
 
 Journey-ul guest folosește produsul și datele declarate în YAML:
 
@@ -417,7 +393,7 @@ Forma vizuală generică este în
 ## Variantele E2E
 
 <details>
-<summary><strong>Detalii — variantele e2e</strong></summary>
+<summary><strong>Variantele e2e</strong></summary>
 
 `ShopE2eSuite` declară prin `@ConfigurationParameter` scope-ul `suite`,
 ordonarea engine-ului Jupiter prin `ClassOrderer.OrderAnnotation` și dezactivarea
@@ -714,7 +690,7 @@ flowchart LR
 ## Configurația modulului
 
 <details>
-<summary><strong>Detalii — configurația modulului</strong></summary>
+<summary><strong>Configurația modulului</strong></summary>
 
 Sursa canonică este
 [`atf-practice-shop.yaml`](src/test/resources/atf-practice-shop.yaml). Loaderul
@@ -988,7 +964,7 @@ flowchart LR
 ## Cum se verifică modulul
 
 <details>
-<summary><strong>Detalii — cum se verifică modulul</strong></summary>
+<summary><strong>Cum se verifică modulul</strong></summary>
 
 Comenzile de mai jos rulează suitele definite în `src/test`; `-am` construiește
 și modulele ATF de care depinde consumerul.
@@ -1599,7 +1575,7 @@ apoi verifică verdictul, checkpoint-ul, cauza și fiecare captură originală.
 | Coerență | Tests/Fails/Overview păstrează totalurile JUnit și vecinul sănătos fără cauză moștenită |
 
 <details>
-<summary><strong>Detalii — degradări controlate și audit fără aplicație</strong></summary>
+<summary><strong>Degradări controlate și audit fără aplicație</strong></summary>
 
 Controalele negative elimină sau reasociază o singură captură, schimbă un
 verdict, elimină cauza și contaminează vecinul sănătos. Mută numai DOM-ul din

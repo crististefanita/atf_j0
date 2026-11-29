@@ -1,10 +1,6 @@
 # ATF Debug UI
 
-`atf-debug-ui` este un modul de infrastructură pentru investigarea manuală a
-unui HTML deja generat. Nu generează și nu modifică raportul; testele sale
-verifică boundary-ul loopback, traversal-ul, pornirea paralelă și politica de
-memorie, nu un produs UI. Publică numai pe `127.0.0.1` directorul care conține
-artifactul ales și tipărește URL-ul care trebuie deschis în Playwright/TAB MCP.
+`atf-debug-ui` servește read-only directorul unui raport existent pe `127.0.0.1` și afișează URL-ul pentru inspecție Playwright/TAB MCP. Testele native protejează loopback-ul, refuzul traversării, pornirea concurentă și politica de memorie. Inspectorul nu generează rapoarte și nu înlocuiește acceptanța E2E observabilă.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -41,15 +37,9 @@ sequenceDiagram
 <details>
 <summary><strong>Legendă — investigație read-only</strong></summary>
 
-- launcher-ul validează inputul și publică numai loopback;
-- Playwright/TAB MCP observă artifactul, nu îl repară și nu îl rescrie;
-- HTML/CSS/JavaScript-ul aparține artifactului produs de atf-reporting;
-- testul E2E rămâne gate-ul pentru comportamentul observabil, iar debug UI este instrumentul de explorare.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Browser / MCP | Playwright / TAB MCP |
+- Launcherul validează artifactul și rădăcina selectate, apoi servește prin loopback.
+- Browser/MCP înseamnă inspecția Playwright/TAB MCP a HTML/CSS/JavaScript-ului generat; inspecția nu rescrie artifactul.
+- Debug UI susține explorarea; testul E2E al ownerului verifică comportamentul observabil.
 
 </details>
 

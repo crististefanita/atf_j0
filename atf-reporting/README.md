@@ -2,28 +2,19 @@
 <a id="atf-reporting--bibliotecă-autonomă-pentru-artefacte-extent"></a>
 # ATF Reporting — bibliotecă autonomă pentru artefacte Extent
 
-`atf-reporting` transformă modele typed în raportare semantică și artifacte Extent/HTML verificabile. Librăria nu execută API-uri, nu pornește browserul și nu citește mock-uri sau fixture-uri de aplicație.
+`atf-reporting` randează dovezi tipizate și verdicte ale consumatorului ca HTML Extent/fallback auditabil. Deține modelele semantice, resursele și publicarea, independent de execuția API, browser și fixture-uri de aplicație.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-- **Binary adoption:** [minimal consumer](docs/README.md#minimal-binary-consumer) utilizează Fals JAR și dependențele sale declarate în timpul de funcționare, fără Core, Kit sau directoarele sursă ale producătorului.
+**Trasee rapide:** [Adopție JAR](#consumarea-bibliotecii-ca-jar) · [Arbore și ownership](#contractul-raportului) · [Aserțiuni și buget](#proiecția-sigură-a-aserțiunilor) · [Timing](#timing-e2e-la-ownerul-runtime) · [Tabele](#lizibilitatea-dovezilor-în-panouri-înguste) · [Verificare și limite](#verificare-rapidă)
 
-**Trasee rapide:** [Adopție JAR](#consumarea-bibliotecii-ca-jar) · [Arbore și ownership](#contractul-raportului) · [Aserțiuni și buget](#proiecția-sigură-a-aserțiunilor) · [Timing](#timing-e2e-la-ownerul-runtime) · [Tabele](#lizibilitatea-dovezilor-în-panouri-înguste) · [Probe și limite](#verificare-rapidă)
+- **Publicare:** consumatorii furnizează date tipizate, verdicte și politica de output; biblioteca deține contractele, modelele semantice, rendererii, CSS/JavaScript-ul inclus și artifactele finale.
+- **Adopție:** [consumatorul binar minim](docs/README.md#minimal-binary-consumer) folosește JAR-ul fizic și dependențele runtime declarate, fără Core, Kit sau sursele producătorului.
+- **Verificare:** testele native protejează contractele standalone; [Reporting Tests](../atf-reporting-tests/README.md) deține compoziția API/mock și acceptanța browser.
 
-- **producție** — contracte typed, modele semantice, renderer, asset-uri și
-  publication; zero dependențe către module ATF;
-- **teste proprii** — verifică standalone boundary-ul și contracte locale fără
-  mock, Playwright sau fixture-uri de aplicație;
-- **compoziție** — `atf-reporting-tests` este consumatorul canonic pentru
-  API/integration și UI/E2E reporting;
-- **output** — artifact Extent/HTML cu CSS și JavaScript native, fără verdicturi
-  inventate de renderer;
-- **adopție** — consumatorul furnizează inputul typed, statusul, evidence-ul și
-  politica de output prin API-ul public.
-
-Contractele de semantică și display sunt legate din [contracte și feedback](#contracte-și-feedback). Structura harness-ului aparține [Reporting Tests](../atf-reporting-tests/README.md). Pentru consolidare, [atlasul codului](src/main/java/atf/reporting/README.md) selectează contextul pe responsabilitate: intrări, invariante, surse și probe locale.
+[Contracte și feedback](#contracte-și-feedback) direcționează regulile semantice/de afișare; [atlasul de cod](src/main/java/atf/reporting/README.md) mapează intrările, invariantele, sursele și probele.
 
 <a id="consular-use-of-the-library-as-jar"></a>
 <a id="consumarea-bibliotecii-ca-jar"></a>
@@ -131,13 +122,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — boundary-ul standalone</strong></summary>
 
-- `atf-reporting` primește input typed și publică artifactul; nu orchestrează teste;
-- traseul `Contract → Model → Renderer → Artifact` este interiorul bibliotecii;
-- `consumer` este în mod canonic `atf-reporting-tests`, dar poate fi înlocuit de
-  orice aplicație care folosește API-ul public;
-- `atf-reporting-tests` este singurul consumator canonic pentru compoziția ATF;
-- Jackson, ExtentReports, FreeMarker și Jsoup sunt dependențe externe declarate în POM-ul standalone;
-- mock-ul, browserul, JUnit orchestration și fixture-urile nu intră în producția librăriei.
+- `Contract → Model → Renderer → Artifact` este traseul de publicare al bibliotecii; apelanții furnizează date tipizate și verdicte.
+- `atf-reporting-tests` este consumatorul canonic pentru compoziția ATF. Orice aplicație poate folosi API-ul public.
+- Jackson, ExtentReports, FreeMarker și Jsoup sunt dependențe externe declarate în POM-ul standalone.
+- Execuția API/mock, controlul browserului, orchestrarea JUnit și fixture-urile aplicațiilor rămân în afara producției.
+
 </details>
 
 | Suprafață | Responsabilitate | Limită |
@@ -150,24 +139,14 @@ flowchart LR
 <details>
 <summary><strong>Dovadă standalone, adopție și limită de decuplare</strong></summary>
 
-- `atf-reporting/pom.xml` este parentless și nu declară dependențe către module
-  ATF în production;
-- `src/test` poate verifica boundary-ul standalone fără să contamineze JAR-ul;
-- `atf-reporting` publică HTML prin contracte typed, records immutable, porturi,
-  evidence, snapshot și renderer. Namespace-ul `atf.reporting.*` include și implementări publice tehnic; inventarul API-ului susținut extern are [criteriu separat](../docs/feedback/ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership);
-- `ReportModelAdapters` este adaptorul public generic, bazat numai pe reflection, pentru request,
-  execution/retry/provenance, assertions, UI actions și statusuri; decodarea URI este deținută de `ReportQueryParameters`. Aceste API-uri nu conțin reguli de aplicație și nu adaugă dependență compile-time către `atf-core`;
-- `CoreReportPortsAdapter` rămâne exclusiv în test/composition scope și folosește
-  aceiași adaptoare, fără a întreține o a doua mapare;
-- aceste adaptoare pot fi folosite de consumatori în cod de producție numai la
-  boundary-ul de normalizare/interoperabilitate; nu implementează policy și nu devin layer de business: execution decide schimbul HTTP, validation decide verdictul, UI produce acțiunea, iar reporting conservă și publică evidence-ul. Consumatorul păstrează doar contextul propriu — de exemplu, trace-ul și redactarea identității Shop;
-- orice dependență test-scope din afara consumerului canonic este urmărită în
-  [feedback-ul activ](../docs/feedback/README.md), nu duplicată ca TODO aici;
-- POM-ul și runtime-ul nu cer parent-ul reactorului ori artifacte ATF.
-  Guard-ul pornește de la CodeSource-ul propriilor teste și inspectează modulul indiferent de numele directorului ori de working directory;
-- `ReportingLibraryDistributionIntegrationTest` copiază numai modulul într-un
-  TMP nou, rulează package cu testele locale, apoi consumă JAR-ul/POM-ul real din alt proiect Maven. Verifică hash-ul încărcat, tranzitivele runtime și refuzul ambelor renderere când copia JAR-ului pierde o resursă;
-- compoziția completă și oracolele browser rămân în `atf-reporting-tests`.
+- POM-ul fără părinte `atf-reporting/pom.xml` nu necesită parent-ul reactorului sau artifacte ATF la runtime. Contractele native din `src/test` rămân în afara JAR-ului.
+- Contractele tipizate, înregistrările imutabile, porturile și snapshot-urile alimentează rendererul. Clasele publice `atf.reporting.*` includ și implementare; inventarul API susținut are [criteriu separat](../docs/feedback/ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership).
+- `ReportModelAdapters` normalizează prin reflecție cererea, execuția/retry/proveniența, aserțiunile, acțiunile UI și statusurile fără dependență compile de `atf-core`. `ReportQueryParameters` deține decodarea URI.
+- `CoreReportPortsAdapter`, exclusiv de test/compoziție, reutilizează maparea. Consumatorii de producție pot folosi adaptoarele publice la granița de normalizare; execuția, verdictele, acțiunile UI și contextul aplicației rămân la ownerii lor.
+- Urmărește cuplajele de test din afara compoziției canonice în [feedback-ul activ](../docs/feedback/README.md).
+- Controalele native localizează modulul din propriul CodeSource, independent de numele checkout-ului sau directorul de lucru.
+- `ReportingLibraryDistributionIntegrationTest` copiază modulul în TMP nou, îl împachetează cu testele native și consumă JAR/POM-ul efectiv din alt proiect Maven. Verifică hash-ul încărcat, dependențele tranzitive și refuzul ambilor rendereri pentru un JAR fără o resursă.
+- Compoziția completă și oracolele browser rămân în `atf-reporting-tests`.
 
 </details>
 
@@ -257,7 +236,7 @@ flowchart LR
 ## Modelele semantice și proiecția comună
 
 <details>
-<summary><strong>Detalii — modelele semantice și proiecția comună</strong></summary>
+<summary><strong>Modelele semantice și proiecția comună</strong></summary>
 
 Codul păstrează două modele immutable cu responsabilități locale distincte, legate printr-o proiecție comună. Astfel nu este nevoie să forțăm rendererul Extent și fallback-ul să împartă aceeași structură internă:
 
@@ -420,7 +399,7 @@ Regula comună de verificare este în [ghidul de testare](../docs/ATF_Testing_Gu
 ## Contractul raportului
 
 <details>
-<summary><strong>Detalii — contractul raportului</strong></summary>
+<summary><strong>Contractul raportului</strong></summary>
 
 Regulile canonice pentru ierarhia vizibilă, glyph-ul inline, disclosure-uri, viewport, responsive layout și verificarea browser sunt în [Contractul de display și layout](../docs/ATF_Reporting_Display_Contract.md). Secțiunea de mai jos păstrează numai contractul semantic și limitele specifice implementării librăriei.
 
@@ -830,8 +809,6 @@ Testul [`keepsUiAndApiValidationUnderOneGherkinCheckpoint`](../atf-reporting-tes
 
 [Atlasul pachetelor](src/main/java/atf/reporting/README.md) este intrarea pentru o revizie locală; inventarul de mai jos permite apoi găsirea detaliilor concrete.
 
-<details>
-<summary><strong>Detalii — structura producției</strong></summary>
 
 | Boundary | Owner principal | Output verificabil |
 |---|---|---|
@@ -966,15 +943,12 @@ Registrul `ExtentReportRuntimeModule` este singurul composition root pentru runt
 <details>
 <summary><strong>Consumerul de compoziție</strong></summary>
 
-`atf-reporting-tests` este locul în care se leagă reporting-ul de mock, execution, validation, API fixtures, Playwright și ATF Debug. Aceste detalii nu aparțin package-ului `atf-reporting` și sunt documentate separat în [`atf-reporting-tests/README.md`](../atf-reporting-tests/README.md) și în README-ul dedicat testelor Extent ([`ui/tests/extent/README.md`](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md)).
+`atf-reporting-tests` compune Mock, execuție, validare, fixture-uri API, Playwright și ATF Debug. [README-ul](../atf-reporting-tests/README.md) și [ghidul testelor Extent](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md) dețin structura pachetelor, adnotările Test Kit, YAML-ul mock, locatorii, setup-ul, fixture-urile și rădăcinile compoziției.
 
-Reporting-ul expune numai contracte; nu deține structura test-kit-ului, locatori, fixture-uri, setup API sau composition roots. Un test consumer poate folosi contractele reporting fără ca librăria să importe invers codul testului.
-
-Structura package-urilor, adnotările, mock YAML, locatorii Playwright și împărțirea unit/component/integration/E2E sunt detalii ale consumerului și se urmăresc numai în README-ul dedicat, nu se duplică în această librărie.
+Testele consumatorilor pot folosi contractele Reporting fără dependențe inverse ale bibliotecii. Selecția unit/componentă/integrare/E2E rămâne la harness.
 
 </details>
 
-</details>
 
 </details>
 
@@ -983,7 +957,7 @@ Structura package-urilor, adnotările, mock YAML, locatorii Playwright și împ�
 ## Intrări și configurare în bibliotecă
 
 <details>
-<summary><strong>Detalii — intrări și configurare în bibliotecă</strong></summary>
+<summary><strong>Intrări și configurare în bibliotecă</strong></summary>
 
 Producția `atf-reporting` deține numai configurația necesară publicării: `ReportingSettings`, `ExtentReportConfiguration`, contextul de pornire și loaderul YAML. Consumatorul furnizează configurația; reporting-ul validează limitele, output directory, numele fișierului, timestamp policy și politica typed de captură înainte de publication.
 
@@ -1303,7 +1277,7 @@ Gate-ul nativ `mvn -f atf-reporting/pom.xml test` selectează explicit pachetul 
 
 [ReportingStandaloneVerdictComponentTest](src/test/java/atf/reporting/standalone/ReportingStandaloneVerdictComponentTest.java) este proba de componentă nativă pentru lifecycle, status și snapshot, cu JUnit `@Tag("component")`, fără importuri ATF externe sau browser. Proiecția browser este verificată separat în [ReportingVerdictProjectionComponentTest](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/verdict/ReportingVerdictProjectionComponentTest.java).
 
-Selecția reactorului poate omite modulul prin opțiunea documentată `-Dsurefire.failIfNoSpecifiedTests=false`; omiterea unui modul fără testul cerut nu este o execuție a gate-ului nativ.
+În selecția reactorului, `-Dsurefire.failIfNoSpecifiedTests=false` permite omiterea modulelor fără testul selectat; nu califică gate-ul nativ.
 
 ```text
 cod live curent
@@ -1321,15 +1295,13 @@ Checklist-ul de aici este doar harta rapidă. Checklist-ul normativ, cu reguli o
 <details>
 <summary><strong>Checklist browser — responsabilitatea consumerului</strong></summary>
 
-- ✅ `Tests`, `Overview`, `Categories`, `Fails` și deep-link navigation;
-- ✅ disclosure-uri colapsate implicit unde contractul nu cere altceva;
-- ✅ `＋/−` inline, screenshot inline, acțiuni, audit observations și assertions;
-- ✅ `scrollWidth <= clientWidth`, wrapping și computed-style;
-- ✅ zero `<hr>` decorative, console/page errors sau asset-uri rupte;
-- ✅ request/response JSON, status și mock provenance reconciliate când sunt
-  publicate;
-- ✅ verificare prin ATF Debug + Chromium/Playwright MCP, fără browser Windows
-  real și fără oprirea run-urilor active.
+- Verifică `Tests`, `Overview`, `Categories`, `Fails` și linkurile directe.
+- Verifică expandările implicit colapsate, exceptând cerințele explicite ale contractului.
+- Inspectează `＋/−` inline, capturile, acțiunile, observațiile de audit și aserțiunile.
+- Verifică `scrollWidth <= clientWidth`, wrapping-ul și stilurile calculate.
+- Refuză `<hr>` decorative, erori console/page și resurse defecte.
+- Reconciliază JSON-ul request/response publicat, statusul și proveniența mock.
+- Folosește ATF Debug cu Chromium/Playwright MCP; păstrează rulările active și evită browserul Windows nativ.
 
 </details>
 
@@ -1365,7 +1337,7 @@ Facade-urile Java (`AtfFallbackTheme`, `AtfReportOverviewCss`, facades-urile CSS
 ## Consistența statusului transmis de caller
 
 <details>
-<summary><strong>Detalii — consistența statusului transmis de caller</strong></summary>
+<summary><strong>Consistența statusului transmis de caller</strong></summary>
 
 `ReportStatusAggregator.resolve(...)` reconciliază statusul callerului cu rezultatele efective ale rândurilor și scope-urilor copil. Evaluarea business rămâne la consumer; Reporting nu compară din nou expected cu actual.
 
@@ -1463,7 +1435,7 @@ flowchart LR
 ## Proiecția sigură a aserțiunilor
 
 <details>
-<summary><strong>Detalii — proiecția sigură a aserțiunilor</strong></summary>
+<summary><strong>Proiecția sigură a aserțiunilor</strong></summary>
 
 `AssertionAuditReport` publică faze și pași de aserțiuni prin `AtfReportPorts.Session`; nu depinde de JUnit, Test Kit sau Validation. Consumerul îi furnizează identitatea, rândurile evaluate, statusul fazei și diagnosticul.
 

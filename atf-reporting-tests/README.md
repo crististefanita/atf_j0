@@ -2,24 +2,19 @@
 <a id="atf-reporting-tests--compoziție-izolată-pentru-biblioteca-de-raportare"></a>
 # ATF Reporting Tests — compoziție izolată pentru biblioteca de raportare
 
+`atf-reporting-tests` deține regresiile permanente mock, de contract și browser ale bibliotecii Reporting. Verifică compoziția, artifactele randate și consumul JAR-ului fizic; aplicațiile își păstrează testele de business.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-**Diagnostic neutru:** [graf, buget și publicare](#diagnosticul-neutru-al-excepțiilor).
+**Trasee rapide:** [Alege proba](#matricea-de-integrare-și-limitele-verificate) · [Tabele și layout responsive](#probe-de-lizibilitate-a-panoului) · [Scope-uri](#refuz-recuperabil-al-scope-urilor) · [Verificare browser și limite](#verificare-rapidă) · [Diagnostic neutru al excepțiilor](#diagnosticul-neutru-al-excepțiilor)
 
-**Trasee rapide:** [Alege proba](#matricea-de-integrare-și-limitele-verificate) · [Tabele și responsive](#probe-de-lizibilitate-a-panoului) · [Scope-uri](#refuz-recuperabil-al-scope-urilor) · [Browser local și limite](#verificare-rapidă)
+- **Compunere:** Harness-ul compune setup API/mock, rendereri, publicare, inspecție browser read-only și ATF Debug. Testele de business rămân în modulele aplicațiilor, precum `atf-test-practice-shop`; guvernanța întregului reactor rămâne în `atf-tests`.
 
-`atf-reporting-tests` verifică `atf-reporting` ca librărie reutilizabilă:
+- **Acceptanță binară:** Numai `atf-reporting` este distribuit. [Gate-ul binar](#gate-ul-bibliotecii-distribuite) verifică un classpath de consumator fără surse ale producătorului sau alte module ATF; `target/classes` singur nu este dovadă de consum JAR independent.
 
-- acoperă setup API/mock, renderer, publisher, browser read-only și ATF Debug;
-- nu deține testele de business ale unei aplicații;
-- testele business aparțin modulului consumer, precum `atf-test-practice-shop`;
-- `atf-tests` rămâne dedicat guvernanței whole-ATF.
-
-Pentru extragere, artefactul candidat este `atf-reporting`; acest modul rămâne suport intern de verificare. Compilarea și rularea pe `target/classes` nu demonstrează singure consumarea JAR-ului publicat. [Gate-ul distribuției](#gate-ul-bibliotecii-distribuite) folosește și un consumer fără surse sau module ATF în classpath.
-
-Schimbarea testelor, suportului sau resurselor din acest modul cere un control tehnic `testChanges` eligibil; [guvernanța whole-ATF](../atf-tests/README.md#guvernanța-schimbării-testelor) verifică diferența Git și probele negative ale regulii.
+- **Guvernanța modificărilor:** Modificările testelor, suportului sau resurselor necesită un control `testChanges` eligibil. [Guvernanța whole-ATF](../atf-tests/README.md#guvernanța-schimbării-testelor) verifică delta Git și fixture-urile negative ale politicii.
 
 <a id="permanent-regression-of-each-reporting-defect"></a>
 <a id="regresia-permanentă-a-fiecărui-defect-reporting"></a>
@@ -46,14 +41,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — test păstrat la producător și binar verificat la consum</strong></summary>
 
-- Regresia aparține `atf-reporting-tests`: mock-urile, contractele și probele
-  browser rămân întreținute împreună cu implementarea producătorului.
-- Testele native ale bibliotecii completează boundary-ul standalone; acceptarea
-  artifactului cere și compoziția externă, inclusiv failure-path-urile afectate.
-- Consumerul binar poate retrage copia harness-ului din reactorul său. Înaintea
-  fiecărei versiuni noi, probele producătorului rulează pe acel JAR într-un consumer TMP.
-- Un test verde pe `target/classes` sau o captură manuală nu înlocuiește gate-ul
-  binar. Logurile și artifactele rulării rămân în TMP; README-ul păstrează contractul.
+- J0 păstrează regresiile mock, de contract și browser lângă producător; testele native ale bibliotecii protejează separat granițele standalone.
+- Consumatorii binari nu necesită surse paralele ale harness-ului. Fiecare candidat rulează probele producătorului pe JAR-ul fizic în TMP propriu, inclusiv cazurile de eșec.
+- `target/classes` sau o captură singură nu demonstrează acceptanța binară. Logurile/artifactele rămân în TMP; acest README definește contractul durabil.
 
 </details>
 
@@ -87,51 +77,45 @@ Testele consumerului păstrează expected independent și controale negative. Un
 <a id="gate-ul-bibliotecii-distribuite"></a>
 ## Gate-ul bibliotecii distribuite
 
-`ReportingLibraryDistributionIntegrationTest` verifică forma efectiv încărcată:
+`ReportingLibraryDistributionIntegrationTest` creează un consumator Maven extern fie din pachetul POM/`src` izolat cu teste native, fie dintr-un JAR furnizat și POM-ul Maven inclus, fără surse vecine ale producătorului.
 
-- din reactor copiază numai POM-ul și `src`, rulează `package` cu testele native,
-  apoi creează un consumer Maven extern;
-- dintr-un JAR citește POM-ul Maven inclus și verifică acel binar într-un consumer
-  extern, fără a căuta sursa în vecinătate.
+- **Identitate și navigare:** Ambele trasee verifică hash-uri, CodeSource și controale negative. Probele JAR verifică toate cele patru destinații Extent și sincronizarea hash/vedere; componentele Chromium verifică schimbările efective ale vederii.
 
-Ambele trasee verifică hash-ul, CodeSource-ul și aceleași controale negative. Consumerul JAR verifică și țintele celor patru taburi Extent și sincronizarea hash-ului cu vederea selectată; componenta Chromium verifică schimbările reale.
+- **Granița sursă/runtime:** `ReportingSourceArchitectureTest` auditează structura Java a producătorului. Probele runtime inspectează clasele/resursele încărcate din reactor sau JAR fizic fără omitere când lipsesc sursele producătorului; fixture-urile localizează rădăcinile prin propriul POM/resurse.
 
-Auditul structurii Java este executat de `ReportingSourceArchitectureTest` în build-ul nativ al producătorului. Probele runtime de aici consumă clase și resurse încărcate, indiferent dacă provin din reactor sau din JAR; nu au skip-uri pentru lipsa sursei. Fixture-urile identifică rădăcina prin propriul POM și resurse.
-
-| Boundary | Oracol și limită |
+| Graniță | Oracol și limită |
 |---|---|
-| sursă fără reactor | [POM-ul producătorului](../atf-reporting/pom.xml) este parentless; guard-ul nativ pornește de la propriul CodeSource și refuză importurile/dependențele ATF și parent-ul prin probe negative |
-| classpath runtime | numai Reporting și tranzitivele Maven; fără Core, Kit, UI, JUnit, Playwright ori clase Reporting din reactor |
-| Extent și fallback | PASS/FAIL/PASS, diferență după 240, valori proiectate în buget și canary absent din artifact |
-| preview implicit | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) declară 240; `ReportingPreviewConfigurationComponentTest` verifică default-ul și override-urile 18/480, cu elipsa inclusă în plafon |
-| resursă runtime lipsă | o copie JAR fără `table-viewport.css` este refuzată separat de ambele renderere; raportul anterior rămâne intact, fără workspace abandonat |
+| Sursă izolată | [POM-ul producătorului](../atf-reporting/pom.xml) nu are părinte; controalele native folosesc propriul CodeSource și resping importuri/dependențe ATF și parent prin controale negative |
+| Classpath runtime | Reporting și dependențele Maven tranzitive declarate; fără Core, Kit, UI, JUnit, Playwright sau clase Reporting din reactor |
+| Extent și fallback | PASS / FAIL / PASS; diferențele după 240 rămân auditabile, valorile plafonate/canary rămân absente |
+| Previzualizare | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) are implicit 240; `ReportingPreviewConfigurationComponentTest` verifică override-uri 18/480, cu elipsa inclusă în limită |
+| Resursă lipsă | Fiecare renderer refuză JAR-ul fără `table-viewport.css`, păstrează raportul anterior și nu lasă workspace abandonat |
 
-Copiile, procesele Maven/Java și logurile rămân în TMP. Testul dovedește consumul acestui artifact; contractele de release și compatibilitatea întregului API public au [criterii distincte](../docs/feedback/ATF_Reporting_Feedback.md).
+Copiile, procesele și logurile rămân în TMP. Consumul artifactului nu califică întregul API public; [criteriile de release](../docs/feedback/ATF_Reporting_Feedback.md) rămân separate.
 
 <a id="portable-receipt-for-evidence-of-publication"></a>
 <a id="receipt-portabil-pentru-dovezile-publicării"></a>
 ### Receipt portabil pentru dovezile publicării
 
-Gate-ul distribuției scrie câte un `.receipt` lângă HTML-ul Extent și fallback, după acceptanța consumerului Maven. Receipt-ul fixează UUID-ul rulării, coordonata Maven, SHA-256 al JAR-ului și al HTML-ului, plus verdictul publicării.
+După acceptanța consumatorului Maven, gate-ul scrie un `.receipt` lângă fiecare HTML Extent/fallback. Fixează UUID-ul rulării, coordonata Maven, SHA-256 pentru JAR/HTML și verdictul publicării.
 
-1. Păstrați HTML-ul și receipt-ul în același director când arhivați sau mutați dovada.
-2. Preluați UUID-ul din `RUN_ID` din logul rulării selectate și identitatea
-   pachetului din intrarea de release. Folosiți aceste așteptări pentru verificare.
-3. Rulați verificatorul cu JDK 21 din rădăcina J0. [Sursa verificatorului](src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java)
+1. Păstrează HTML-ul și receipt-ul împreună la arhivarea sau mutarea dovezilor.
+2. Citește UUID-ul așteptat din `RUN_ID` al logului selectat și identitatea pachetului din intrarea de release.
+3. Rulează [verificatorul](src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java) JDK 21 din J0:
 
 ```powershell
 $verifier = 'atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java'
 java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha256
 ```
 
-| Rezultat | Interpretare |
+| Rezultat | Sens |
 |---|---|
-| `VERIFIED` | Rularea, pachetul și octeții HTML corespund receipt-ului. |
-| `REPORT_MISSING` / `REPORT_UNREADABLE` | HTML-ul adiacent lipsește sau calea nu este un fișier lizibil. |
-| `REPORT_DIGEST_MISMATCH` | HTML-ul adiacent are alți octeți, inclusiv când a fost înlocuit cu un raport omonim. |
-| `WRONG_RUN` / `WRONG_PACKAGE` | Receipt-ul aparține altei rulări sau altei intrări de pachet. |
+| `VERIFIED` | Rularea, pachetul și octeții HTML corespund receipt-ului |
+| `REPORT_MISSING` / `REPORT_UNREADABLE` | HTML-ul alăturat lipsește sau nu poate fi citit |
+| `REPORT_DIGEST_MISMATCH` | Octeții HTML diferă, inclusiv la înlocuirea cu un fișier omonim |
+| `WRONG_RUN` / `WRONG_PACKAGE` | Receipt-ul aparține altei rulări sau altui pachet |
 
-Verificatorul afișează separat verdictul istoric din receipt și întoarce cod zero pentru `VERIFIED`. [Proba permanentă](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
+Verdictul istoric al publicării este afișat separat; numai `VERIFIED` întoarce codul de ieșire zero. [Regresie permanentă](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
 <details>
 <summary><strong>Harta de lectură</strong></summary>
@@ -448,14 +432,12 @@ Matricea publică este completată de `UiFailurePublicationComponentTest`, pentr
 <a id="ordinea-testelor-și-responsabilitatea-protecțiilor"></a>
 ## Ordinea testelor și responsabilitatea protecțiilor
 
-1. `atf-reporting` — unit/component pentru model, renderer, artifact și CSS/JS;
-2. `atf-reporting-tests` — component pentru compoziția controlată mock →
-   reporting, integration pentru boundary-urile dintre module și E2E numai pentru browser/rendering-ul contractului librăriei `atf-reporting`;
-3. `atf-test-practice-shop` — testele consumer pentru journey-ul Practice Shop.
-4. `atf-tests` — boundary și guvernanță whole-reactor, inclusiv verificările
-   globale de documentație, ownership, coeziune și vocabular.
+1. `atf-reporting`: contracte native unit/componentă pentru modele, renderer, artifacte și CSS/JS.
+2. `atf-reporting-tests`: componente controlate Mock → Reporting, integrare între module și E2E numai pentru randarea browser.
+3. `atf-test-practice-shop`: parcursurile consumatorului Practice Shop.
+4. `atf-tests`: granițele întregului reactor, documentație, ownership, coeziune și vocabular.
 
-`src/test/java/atf/reporting/api` rămâne limitat la verificări care au ca subiect compoziția reporting. Nu duplică guard-uri de reactor și nu validează README-urile întregului proiect; acestea sunt executate central prin [`WholeAtfGovernanceSuiteTest`](../atf-tests/README.md#suita-whole-atf-și-reziduul-de-compatibilitate).
+`src/test/java/atf/reporting/api` verifică compoziția Reporting. Controalele reactorului și ale README-urilor proiectului aparțin [`WholeAtfGovernanceSuiteTest`](../atf-tests/README.md#suita-whole-atf-și-reziduul-de-compatibilitate).
 
 <a id="selecting-scenarios-for-api-ratio"></a>
 <a id="selecția-scenariilor-pentru-un-raport-api"></a>
@@ -483,17 +465,11 @@ Aceste proof-uri sunt complementare: manifestul verifică proiecția, resolver-u
 <details>
 <summary><strong>Niveluri de testare și independență</strong></summary>
 
-- **`atf-reporting/src/test`** — boundary standalone al librăriei; verifică
-  compilarea independentă și contractele locale fără ATF, mock sau browser, inclusiv componenta `ReportingStandaloneVerdictComponentTest`; `ReportingVerdictProjectionComponentTest` verifică aici numai proiecția browser, totalurile, disclosure-urile, limita 240 și navigarea în ambele renderere;
-- **`atf-reporting-tests`** — composition root pentru component, integration/API
-  și E2E; leagă reporting-ul de mock, execution, validation, Playwright și ATF Debug;
-- **`atf-test-practice-shop`** — consumer de aplicație; nu este parte din
-  verificarea bibliotecii reporting;
-- **`atf-tests`** — governance pentru reactor; nu deține fixture-uri sau flows;
-- **regula de independență** — testul E2E verifică numai comportamentul care
-  depinde de browser; contractele statice, modelul și asset-urile se verifică la nivelurile mai mici;
-- **regula de boundary** — mock-ul și browserul nu intră în production JAR-ul
-  `atf-reporting`.
+- **Bibliotecă nativă:** `atf-reporting/src/test` verifică compilarea izolată și contractele locale fără module ATF externe, Mock sau browser. `ReportingStandaloneVerdictComponentTest` deține componenta nativă de verdict.
+- **Harness Reporting:** `atf-reporting-tests` compune Mock, execuție, validare, Playwright și ATF Debug la nivel componentă/integrare/E2E. `ReportingVerdictProjectionComponentTest` verifică proiecția browser, totalurile, expandările, limita 240 și navigarea în ambii rendereri.
+- **Aplicație:** `atf-test-practice-shop` verifică Shop, separat de acceptanța bibliotecii.
+- **Guvernanță:** `atf-tests` protejează reactorul fără fixture-uri sau fluxuri de aplicație.
+- **Independență:** E2E verifică comportamentul dependent de browser; nivelurile inferioare verifică modelele, contractele statice și resursele. Codul Mock/browser rămâne în afara JAR-ului Reporting de producție.
 
 </details>
 
@@ -571,7 +547,7 @@ Izolarea profilului per scenariu este un contract generic implementat și testat
 ## Matricea de integrare și limitele verificate
 
 <details>
-<summary><strong>Detalii — matricea de integrare și limitele verificate</strong></summary>
+<summary><strong>Matricea de integrare și limitele verificate</strong></summary>
 
 `NetworkCaptureEvidenceTest` aparține pachetului `atf.ui.tests.extent.component.inspection.network`; cele cinci cazuri rămân selectate de suita componentă. Selectorii sunt deținuți de `ReportNetworkCaptureLocators`, fără excepții noi pentru importuri browser sau selectori în clasa de intenție.
 
@@ -806,8 +782,6 @@ Ancorele de output sunt:
 <details>
 <summary><strong>Contractele detaliate și probele ownerilor — Limitele de responsabilitate ale aplicațiilor consumatoare</strong></summary>
 
-<details>
-<summary><strong>Detalii — limitele de responsabilitate ale aplicațiilor consumatoare</strong></summary>
 
 Se aplică [regula comună de ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură): acest README descrie boundary-ul Reporting, fără să mute testele consumerilor.
 
@@ -979,7 +953,6 @@ Probele neutre nu importă Shop/AutoEx. Auditul PNG și secvențele Playwright a
 
 Suitele Reporting păstrează categoria lor de contracte și artifactele fixture; regula unui HTML agregat per suită business rămâne la adaptoarele Shop/AutoEx.
 
-</details>
 
 </details>
 

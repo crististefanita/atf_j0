@@ -2,7 +2,7 @@
 <a id="atf-core--kernel-neutru-și-porturi"></a>
 # ATF Core — kernel neutru și porturi
 
-`atf-core` oferă contracte HTTP, de configurație și lifecycle neutre pentru ATF Java. Deține mecanisme de execuție reutilizabile; scenariile business concrete și randarea rapoartelor rămân la consumatori.
+`atf-core` oferă contracte neutre HTTP, de configurare și lifecycle. Consumatorii furnizează scenariile de business și randarea rapoartelor; Core deține mecanismele reutilizabile de execuție.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -28,10 +28,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — poziția kernelului</strong></summary>
 
-- săgeata înseamnă „modulul din stânga depinde de modulul din dreapta”;
-- atf-core este ultimul boundary comun din această hartă;
-- atf-core nu depinde de modulele care îl consumă;
-- fixture-urile concrete, browserul, JUnit-ul și rendererul rămân în modulele consumatoare.
+- Săgeata indică o dependență de Core; Core nu depinde de consumatorii săi.
+- Core deține modele și mecanisme neutre. Fixture-urile concrete, execuția browser, integrarea JUnit și randarea rămân la consumatori.
+
 </details>
 
 <details>

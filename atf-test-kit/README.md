@@ -1,8 +1,8 @@
 # ATF Test Kit
 
-`atf-test-kit` oferă clasificare JUnit, lifecycle și comparații neutre, fără renderer, transport sau reguli de business. J0 deține implementarea și testele native; J1–J7 consumă perechea JAR/POM din lib, fără surse Kit paralele.
+`atf-test-kit` oferă clasificare JUnit, lifecycle și comparații neutre. J0 deține codul și testele native; J1–J7 consumă perechea JAR/POM din `lib`.
 
-Produsul folosește Kit în `test`; suportul de test din main cere `compile` justificat, iar Console păstrează `optional compile`. Consumerul deține oracolul și publicarea. [Contractul bibliotecii](../docs/ATF_Test_Kit_Library.md) delimitează migrarea și acceptanțele.
+Consumatorii dețin execuția, oracolele de business și publicarea. Kit se folosește în scope `test`; suportul de test din main necesită `compile` justificat, iar Console păstrează `optional compile`. [Contractul bibliotecii](../docs/ATF_Test_Kit_Library.md) definește distribuirea și acceptanța independentă.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -21,12 +21,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — contractul transversal al testelor</strong></summary>
 
-- modulele declară stratul prin adnotare, iar kit-ul îl verifică;
-- cele patru straturi sunt executable test layers: unit, component, integration și E2E;
-- support este cod auxiliar, nu al cincilea strat executabil;
-- muchia punctată exclude Test Kit din runtime-ul business al consumerilor;
-- adaptorul JUnit Console păstrează excepția `optional compile`, fără propagare
-  tranzitivă implicită; [arhitectura](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) și POM-ul Console documentează această limită.
+- Adnotările declară patru niveluri executabile: unit, componentă, integrare și E2E. Suportul este cod auxiliar.
+- Kit rezolvă declarațiile fără resurse, execuție de business sau randare de rapoarte.
+- Muchia punctată exclude Kit din runtime-ul de business. Adaptorul JUnit Console folosește `optional compile` fără propagare tranzitivă implicită; [arhitectura](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) și POM-ul său definesc excepția.
+
 </details>
 
 | Conține | Nu conține | Gate |

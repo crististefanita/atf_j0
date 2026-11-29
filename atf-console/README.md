@@ -2,38 +2,34 @@
 <a id="atf-console--proiecție-diagnostică"></a>
 # ATF Console — proiecție diagnostică
 
-`atf-console` este implementarea separată și configurabilă YAML a proiecției de consolă pentru evenimentele neutre ATF. Nu produce HTML și nu calculează verdicturi.
+`atf-console` formatează evenimente ATF neutre ca diagnostic configurabil în stdout/stderr. Politicile YAML și JUnit controlează vizibilitatea; apelantul furnizează verdictele, iar publicarea rapoartelor rămâne separată.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-**Trasee rapide:** [Configurație](#configurație-yaml) · [Integrare JUnit](#integrare) · [Copii dinamici](#testare) · [Probă locală](#verificare-rapidă)
+**Trasee rapide:** [Configurare](#configurație-yaml) · [Integrare JUnit](#integrare) · [Copii dinamici](#testare) · [Probă locală](#verificare-rapidă)
 
-Politica declarativă per clasă este implementată prin `@AtfConsoleMessages` din TestKit și aplicată de `AtfConsoleTestExtension` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit descris mai jos; concurența și lifecycle-ul sunt acoperite de o probă JUnit Platform. Contractul API și precedența sunt în [documentația adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md), iar comportamentul specific consolei este descris în acest README.
+`AtfConsoleTestExtension` aplică politica Test Kit `@AtfConsoleMessages` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit; probele JUnit Platform acoperă concurența și lifecycle-ul. [Contractul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md) definește precedența.
 
-| Intrare | Output | Limită |
+| Intrare | Ieșire | Graniță |
 |---|---|---|
-| `AtfConsoleEvent` + `ConsoleSettings` | diagnostic stdout/stderr | nu produce artifact |
-| lifecycle execution | evenimente formatate | nu decide verdictul |
-| YAML `reporting.console` | detalii configurabile | nu schimbă execuția |
-| `@AtfConsoleMessages` | policy per clasă, inclusiv meta/inheritance | nu reactivează consola dezactivată global |
+| `AtfConsoleEvent` + `ConsoleSettings` | Diagnostic stdout/stderr | Fără artifact HTML |
+| Execuție lifecycle | Evenimente | Apelantul furnizează verdictul |
+| YAML `reporting.console` | Detalii configurabile | Execuția rămâne neschimbată |
+| `@AtfConsoleMessages` | Politică de clasă, inclusiv meta/moștenire | Nu reactivează consola dezactivată global |
 
-Publicarea căii raportului este opt-in și independentă de detaliile testului:
+Notificarea căii raportului este opt-in și independentă de detaliile testului:
 
-- `REPORT_PUBLISHED` poartă calea absolută a artifactului Extent confirmat;
-- `AtfConsoleReporter` o afișează numai dacă primește explicit opțiunea de path;
-  constructorii standard și `configuredStdout()` o lasă oprită;
-- `reporting.console.enabled: false` oprește și această linie;
-- `@AtfConsoleMessages` controlează detaliile de test, nu publicarea căii;
-- adnotarea și agregarea pentru raportul partajat sunt implementate; contractul
-  adnotării și al agregării este documentat în [contractul adnotărilor TestKit](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `REPORT_PUBLISHED` poartă calea absolută a artifactului Extent confirmat; `AtfConsoleReporter` o afișează numai cu opt-in explicit pentru cale.
+- Fabricile standard și `configuredStdout()` lasă notificarea căii oprită; `reporting.console.enabled: false` o suprimă.
+- `@AtfConsoleMessages` controlează detaliile, nu notificarea căii. Rapoartele comune agregă politica implementată a ownerilor; vezi [contractul adnotărilor Test Kit](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
-| Simptom | Verifică mai întâi | Limită |
+| Simptom | Verifică întâi | Graniță |
 |---|---|---|
-| nu apar mesaje sau detalii | [politica YAML](#configurație-yaml) și [integrarea](#integrare) | politica mesajelor nu calculează verdictul |
-| HTML-ul există, dar locația nu este anunțată | [notificarea căii](#calea-raportului-publicat) | notificarea este opt-in, separată de generarea HTML |
-| copilul dinamic pierde contextul părintelui | [restaurarea scope-ului](#restaurarea-contextelor-imbricate) | helperul și extensia au probe distincte de formatter |
+| Lipsesc mesajele/detaliile | [YAML](#configurație-yaml), [integrarea](#integrare) | Vizibilitatea nu calculează verdicte |
+| HTML-ul există, dar calea nu este anunțată | [Notificarea căii](#calea-raportului-publicat) | Opt-in separat după publicare |
+| Copilul dinamic pierde contextul părinte | [Restaurarea scope-ului](#restaurarea-contextelor-imbricate) | Helperul și extensia au probe de formatter separate |
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
@@ -52,22 +48,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — proiecția de consolă</strong></summary>
 
-- atf-core definește evenimentul neutru și portul; atf-console îl formatează;
-- compoziția test-scoped transmite câmpurile sursei externe fabricii neutre
-  Core; Console și Reporting nu depind unul de celălalt;
-- extensia JUnit din atf-console consumă opțional declarația neutră din
-  TestKit; dependența nu este propagată pe classpath-ul aplicațiilor;
-- configurația reporting.console controlează numai această proiecție;
-- ieșirea este diagnostică (stdout/stderr), nu artifact HTML și nu verdict;
-- adaptorul traduce contracte, dar nu depinde de ExtentReports și nu deține
-  lifecycle-ul ori randarea HTML. Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Evenimente | core events |
-| YAML | YAML policy |
-| Reporting | evenimente externe |
-| Compoziție | compoziție de test |
+- Core deține `AtfConsoleEvent` și portul său; Console formatează evenimentele conform `reporting.console`.
+- Compoziția de test mapează câmpurile evenimentelor Reporting prin fabrica neutră Core; Console și Reporting nu depind unul de celălalt.
+- Extensia JUnit Console consumă Test Kit prin `optional compile`, fără propagare tranzitivă implicită.
+- Adaptorul deține diagnosticul, fără Extent, lifecycle de raport sau calcularea verdictului.
 
 </details>
 
@@ -196,20 +180,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — notificare la ownerul final</strong></summary>
 
-Componenta conectează sink-ul clasei la sesiunea deținută. Un raport partajat agregă opțiunile tuturor ownerilor; cel puțin un owner activ cere notificarea. `flush()` nu anunță artifactul final. Wrapperul dinamic transportă evenimentul unei resurse deținute explicit, fără să creeze un raport pentru fiecare copil. Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Owneri | Owneri Jupiter |
-| Policy Kit | Politica Kit |
-| Console sink | Sink Console |
-| Publicat | REPORT_PUBLISHED |
-| YAML Console | Console YAML |
-| Cale absolută | Calea absolută în consolă |
-| include | include fiecare owner |
-| publică | publică și verifică fișierul |
-| permite | permite afișarea |
-| o singură dată | o dată per artifact |
+- Ownerii Jupiter declară politica Kit; componenta asociază sincronizarea clasei cu sesiunea deținută.
+- Rapoartele comune agregă opțiunile tuturor ownerilor: cel puțin un owner activ trebuie să solicite notificarea căii.
+- Numai publicarea finală verificată emite `REPORT_PUBLISHED`; `flush()` nu anunță finalizarea. YAML controlează în continuare vizibilitatea.
+- Sink-ul Console afișează calea absolută o dată per artifact. Wrapperele dinamice transmit evenimentul resursei explicite fără raport per copil.
 
 </details>
 

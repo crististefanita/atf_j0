@@ -2,10 +2,7 @@
 <a id="atf-validation--contracte-independente-de-motorul-de-randare"></a>
 # ATF Validation — contracte independente de motorul de randare
 
-`atf-validation` este modulul care transformă un `ApiResponse` și un contract
-de response într-o decizie verificabilă și într-un set de assertions publicabil.
-Este un JAR reutilizabil: nu face HTTP, nu cunoaște Extent și nu construiește
-HTML/CSS.
+`atf-validation` evaluează un `ApiResponse` față de un contract de răspuns și întoarce un verdict tipizat cu aserțiuni publicabile. JAR-ul reutilizabil nu conține executor HTTP sau renderer Extent/HTML/CSS.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -41,22 +38,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — verdict fără renderer</strong></summary>
 
-- `atf-core` oferă modele și porturi neutre;
-- `atf-validation` evaluează contractul și produce decizia typed;
-- `ValidationSink` este singurul seam către publicare;
-- adapterul consumerului mapează evidence-ul spre `atf-reporting`, fără să schimbe verdictul calculat;
-- `atf-reporting` rămâne standalone și nu devine dependent de `atf-validation`.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Core | core models |
-| Teste de modul | teste unitare și componente atf-validation |
-| Verdict typed | typed decision |
-| Sink | validation sink |
-| Adaptor | consumer adapter |
-| publică | publică prin |
-| transmite | trimite către |
+- Core furnizează modelele neutre; Validation evaluează contractul și produce verdictul tipizat. Testele locale unit/componentă oferă fixture-uri deterministe.
+- `ValidationSink` transmite aserțiunile adaptorului consumatorului, care trimite dovezile fără să schimbe verdictul.
+- Reporting deține randarea și rămâne independent de Validation.
 
 </details>
 

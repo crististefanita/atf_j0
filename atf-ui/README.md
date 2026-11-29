@@ -2,10 +2,7 @@
 <a id="atf-ui--browser-context-și-sesiune-playwright"></a>
 # ATF UI — browser, context și sesiune Playwright
 
-`atf-ui` este infrastructura runtime pentru browserul Playwright. Configurează
-browserul, contextul, pagina, timeout-urile, viewport-ul, screenshot-ul și
-recorderul de acțiuni. Nu conține testele UI ale raportului, rendererul HTML,
-publisherul Extent sau page objects de produs.
+`atf-ui` deține sesiunile Playwright browser/context/page, timeout-urile, viewport-ul, capturile și înregistrarea acțiunilor. Consumatorii dețin paginile de produs și verdictele; `atf-reporting` publică HTML/Extent, iar `atf-reporting-tests` deține probele UI ale raportului.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -38,22 +35,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — runtime browser fără reporting</strong></summary>
 
-- configurația descrie browserul și evidence-ul generic;
-- sesiunea compune browser, context și page, apoi înregistrează acțiuni;
-- atf-ui livrează payload-ul către consumer, nu decide verdictul și nu construiește HTML/CSS/Extent;
-- publisherul HTML aparține bibliotecii Reporting selectate; `UiScreenAudit`
-  deține observația generică a ecranului în UI, iar testele locale ale consumerului
-  verifică artifactele publicate de scenariile lor;
-- scenariul concret și verdictul business rămân la consumer.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Teste | consumer tests |
-| Policy | browser policy |
-| Sesiune | Playwright session |
-| Browser | browser / page |
-| Dovezi | action + screenshot |
+- Testele consumatorului selectează politica browser; sesiunea deschide browser/context/page și înregistrează dovezi neutre de acțiune și captură.
+- `UiScreenAudit` deține observația generică a ecranului. Consumatorii adaptează dovezile și păstrează ownership-ul scenariului și verdictului de business.
+- Biblioteca Reporting selectată deține publicarea HTML/CSS/Extent; testele consumatorului verifică integrarea.
 
 </details>
 

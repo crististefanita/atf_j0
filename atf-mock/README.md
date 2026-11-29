@@ -1,20 +1,17 @@
 # ATF Mock Transport
 
-`atf-mock` este transportul API determinist pentru compoziții de test offline. Înlocuiește portul `ApiTransport` fără DNS, TLS, socket sau server local și produce un `ApiResponse` reproductibil pentru fiecare request configurat.
+`atf-mock` implementează `ApiTransport` pentru teste de componentă offline deterministe. Cererile configurate produc valori `ApiResponse` reproductibile fără DNS, TLS, socket-uri sau server local.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-**Trasee rapide:** [Catalog YAML](#configurația-yaml) · [Matching](#potrivirea-și-prioritatea-rutelor) · [Probă offline](#verificare-rapidă)
+**Trasee rapide:** [Catalog YAML](#configurația-yaml) · [Potrivire](#potrivirea-și-prioritatea-rutelor) · [Test offline](#verificare-rapidă)
 
-- **Input**: catalog de rute din `atf-mock.yaml` sau configurație built-in;
-- **Matching**: metodă, path, profil de autentificare, query, headere și body;
-- **Output**: status, headere, body, durată și URL păstrat pentru evidence;
-- **Responsabil**: modulul de mock deține transportul fake și vocabularul rutelor;
-- **Boundary**: `atf-reporting` nu este dependency de producție;
-- **Domeniu**: acceptance, component și integration tests offline;
-- **Live HTTP**: se activează separat prin `HttpClientTransport`, explicit.
+- **Intrare:** `atf-mock.yaml` sau valori implicite; potrivirea acoperă metoda, calea, profilul de autentificare, query-ul, headerele și body-ul.
+- **Ieșire:** status, headere, body, durată și URL reproductibile pentru dovezi.
+- **Owner:** Mock deține transportul fals și rutele pentru teste offline de acceptanță/componentă/integrare, fără dependență de producție de Reporting.
+- **HTTP live:** selectează explicit `HttpClientTransport` separat.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -29,20 +26,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — cum se produce răspunsul fake</strong></summary>
 
-- `Source` furnizează doar date de test, nu configurație de producție;
-- `Loader` validează schema și construiește modele imutabile;
-- `Catalog` decide ruta câștigătoare sau fallback-ul;
-- `AtfMockTransport` implementează portul neutru din `atf-core`;
-- `ApiResponse` păstrează forma observabilă a schimbului fără trafic HTTP;
-- orice publisher, auditor sau renderer este responsabilitatea consumerului.
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| YAML / defaults | YAML catalog sau defaults |
-| Loader | typed loader |
-| Catalog | catalogul rutelor |
-| ApiResponse | deterministic ApiResponse |
+- YAML sau valorile implicite furnizează datele de test; loaderul tipizat validează schema și creează modele imutabile.
+- Catalogul de rute selectează potrivirea sau fallback-ul. `AtfMockTransport` implementează `ApiTransport` din Core și întoarce un `ApiResponse` determinist fără trafic.
+- Consumatorul deține adaptarea dovezilor, auditul și publicarea.
 
 </details>
 
@@ -63,16 +49,15 @@ Pornește cu `AtfMockTransport.defaults()` pentru o probă offline ori cu `fromC
 <a id="contractul-modulului"></a>
 ## Contractul modulului
 
-| Întrebare | Răspuns contractual |
+| Aspect | Contract |
 |---|---|
-| Ce înlocuiește? | portul `ApiTransport` pentru execuții offline |
-| Ce execută? | matching determinist și construirea unui `ApiResponse` |
-| Ce nu execută? | DNS, TLS, socket, server, retry real sau browser |
-| Ce deține? | schema `atf-mock`, rutele fake, fallback-ul și fixture-urile proprii |
-| Ce consumă? | `atf-core` și Jackson YAML în producție |
-| Cine îl folosește? | composition roots și testele consumatoare, prin injecție explicită |
+| Port înlocuit | `ApiTransport` pentru execuție offline injectată explicit |
+| Comportament | Potrivire deterministă și construire `ApiResponse` |
+| Execuție exclusă | DNS, TLS, socket-uri, server, retry real și browser |
+| Date deținute | Schema `atf-mock`, rute false, fallback și fixture-uri native |
+| Dependențe runtime | `atf-core` și Jackson YAML |
 
-**Regula de boundary:** `atf-mock` nu importă `atf-reporting`, `atf-ui`, JUnit sau fixture-uri ale unei aplicații. Reporting-ul poate consuma datele produse de transport, dar nu devine o responsabilitate a acestui modul.
+Rădăcinile de compoziție injectează transportul. Mock nu importă `atf-reporting`, `atf-ui`, JUnit sau fixture-uri de aplicație; consumatorii adaptează dovezile schimbului pentru publicare.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
