@@ -2,10 +2,7 @@
 <a id="atf-ui--browser-context-și-sesiune-playwright"></a>
 # ATF UI — Browser, Context, and Playwright Session
 
-`atf-ui` is the runtime infrastructure for the Playwright browser. It configures
-the browser, context, page, timeouts, viewport, screenshots, and action recorder.
-It does not contain report UI tests, the HTML renderer, the Extent publisher, or
-product page objects.
+`atf-ui` owns Playwright browser/context/page sessions, timeouts, viewport, screenshots and action recording. Consumers own product pages and verdicts; `atf-reporting` publishes HTML/Extent, and `atf-reporting-tests` owns report UI probes.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -38,22 +35,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — browser runtime without reporting</strong></summary>
 
-- configuration describes the browser and generic evidence;
-- the session composes browser, context, and page, then records actions;
-- atf-ui delivers payloads to the consumer; it does not decide verdicts or build HTML/CSS/Extent;
-- the HTML publisher belongs to the selected Reporting library; `UiScreenAudit`
-  owns generic screen observation in UI, while local consumer tests verify the
-  artifacts their scenarios publish;
-- the concrete scenario and business verdict stay with the consumer.
-Short labels carry the following meanings:
-
-| In the diagram | Full meaning |
-|---|---|
-| Tests | consumer tests |
-| Policy | browser policy |
-| Session | Playwright session |
-| Browser | browser / page |
-| Evidence | action + screenshot |
+- Consumer tests select browser policy; the session opens browser/context/page and records neutral action and screenshot evidence.
+- `UiScreenAudit` owns generic screen observation. Consumers adapt evidence and retain scenario and business verdict ownership.
+- The selected Reporting library owns HTML/CSS/Extent publication; consumer tests verify their integration.
 
 </details>
 

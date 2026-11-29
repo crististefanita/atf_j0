@@ -2,16 +2,13 @@
 <a id="atf-tests--guvernanță-whole-reactor"></a>
 # ATF Tests — Whole-Reactor Governance
 
+`atf-tests` protects the complete J0 reactor: Maven/source boundaries, architecture, test conventions and documentation. Application tests, selectors, pages and flows remain with their owners.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-**Quick trails:** [Whole-ATF](#suita-whole-atf-și-reziduul-de-compatibilitate) · [Maintenance J0 / J1](#mentenanța-perechii-j0j1) · [Java roots](#inventarul-comun-al-surselor-java) · [Git controls](#guvernanța-schimbării-testelor) · [Gates and limits](#verificare-rapidă)
-
-- `atf-tests` is ATF's project-control module;
-- it verifies the reactor, Maven/source boundaries, and architecture gates;
-- it does not own product tests;
-- it contains no locators, page objects, or application flows.
+**Quick trails:** [Whole-ATF](#suita-whole-atf-și-reziduul-de-compatibilitate) · [Maintenance J0/J1](#mentenanța-perechii-j0j1) · [Java roots](#inventarul-comun-al-surselor-java) · [Git controls](#guvernanța-schimbării-testelor) · [Gates and limits](#verificare-rapidă)
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
@@ -25,19 +22,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — what atf-tests governs</strong></summary>
 
-- the root POM and module graph are included in the whole-reactor gate;
-- atf-tests verifies boundaries; it does not implement application flows;
-- Practical Shop and reporting composition remain separate consumers;
-- `Checks` groups architecture, scope, and runtime-safety checks;
-- the dotted edge shows a guard applied to consumers, not ownership transferred to governance;
-- consumers use libraries through explicit dependencies, and governance verifies
-  The short labels shall keep the following meaning:
-
-| In the scheme | Full meaning |
-|---|---|
-| Guards | architecture + runtime guards |
-| Consumers | consumer modules |
-| ATF libraries | ATF libraries |
+- The root POM and module graph feed whole-reactor architecture, scope and runtime-safety guards.
+- Dotted protection checks consumer boundaries without taking ownership of application tests or Reporting composition.
+- Consumers declare explicit library dependencies; governance checks those relationships.
 
 </details>
 
@@ -70,15 +57,15 @@ For IntelliJ and Maven, use the same [staging with real Git](../docs/ATF_Build_A
 <a id="mentenanța-perechii-j0j1"></a>
 ## Maintenance of the J0 / J1 pair
 
-`AtfWorkspaceMaintenanceSuite` is the center point combined: `WholeAtfGovernanceSuiteTest` runs in J0 and the read-only acceptance of the J0 / J1 pair. The host feedback remains the source of the criterion and behavioral sample; this collection adds the whole-reactor and boundary checks between workspaces without automatically marking the feedback as closed.
+`AtfWorkspaceMaintenanceSuite` combines whole-reactor governance with read-only J0/J1 source/binary acceptance. Owner feedback retains the behavioral criterion; passing structural gates does not close it automatically.
 
-| Gate | What it checks | Role in feedback |
+| Gate | Checks | Acceptance boundary |
 |---|---|---|
-| `WholeAtfGovernanceSuiteTest` | architecture, layers, building and governance of all J0 documents | protect structural rules; functional criterion continues to require the owner's sample |
-| `AtfMaintenanceWorkspacePairGovernanceTest` | Source / binary ownership, the six JAR / POM pairs and library catalogue without references to other workspaces | check the declared boundary for selected workspaces |
-| `AtfWorkspaceMaintenanceSuite` | both gates above in an argument | common gate before reconciliation; does not replace native consumer tests when adopting a new JAR |
+| `WholeAtfGovernanceSuiteTest` | Architecture, layers, build and all J0 documents | Behavioral proof stays with the owner |
+| `AtfMaintenanceWorkspacePairGovernanceTest` | Source/binary ownership, six JAR/POM pairs and local library catalog | Checks only the declared workspaces |
+| `AtfWorkspaceMaintenanceSuite` | Both gates above | Does not replace native consumer acceptance |
 
-`ATF_MAINTENANCE_J0` and `ATF_MAINTENANCE_J1` roots must indicate verified pre-rolling checkouts. J0 and J1 roots are mandatory, explicit and absolute; the suite refuses missing or relative paths, discovers no projects in the vicinity and changes any workspace. J1 is read as an acceptance source; it is not updated by this suite.
+`ATF_MAINTENANCE_J0` and `ATF_MAINTENANCE_J1` must identify verified checkouts with explicit absolute roots. Missing/relative roots are rejected; the suite neither discovers neighbors nor modifies workspaces.
 
 ```powershell
 if (-not $env:ATF_MAINTENANCE_J0 -or -not $env:ATF_MAINTENANCE_J1) { throw 'Set both workspace root variables first.' }
@@ -90,7 +77,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
   "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-`AtfMaintenanceWorkspacePairSuite` only runs the second gate for the isolated repair of the workspace relationship. When changing a binary contract, it also runs the consumer's native suites for the actual behavior of the application. The flow and limits of the gates are in [workspace protocol](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
+`AtfMaintenanceWorkspacePairSuite` selects only the pair gate. A changed binary contract additionally requires the consumer's native suites. See the [workspace protocol](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
 
 <a id="government-of-source-or-binary-deployment"></a>
 <a id="guvernanța-deployment-ului-sursă-sau-binar"></a>

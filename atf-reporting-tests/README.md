@@ -2,24 +2,19 @@
 <a id="atf-reporting-tests--compoziție-izolată-pentru-biblioteca-de-raportare"></a>
 # ATF Reporting Tests - isolated composition for the reporting library
 
+`atf-reporting-tests` owns permanent mock, contract and browser regressions for the Reporting library. It verifies composition, rendered artifacts and physical JAR consumption; applications retain their business tests.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-**Neutral Diagnosis:** [graph, budget and publication](#diagnosticul-neutru-al-excepțiilor).
+**Quick links:** [Choose a probe](#matricea-de-integrare-și-limitele-verificate) · [Tables and responsive layout](#probe-de-lizibilitate-a-panoului) · [Scopes](#refuz-recuperabil-al-scope-urilor) · [Browser verification and limits](#verificare-rapidă) · [Neutral exception diagnosis](#diagnosticul-neutru-al-excepțiilor)
 
-**Quick links:** [Choose a probe](#matricea-de-integrare-și-limitele-verificate) · [Tables and responsive layout](#probe-de-lizibilitate-a-panoului) · [Scopes](#refuz-recuperabil-al-scope-urilor) · [Browser verification and limits](#verificare-rapidă)
+- **Compose:** The harness composes API/mock setup, renderers, publication, read-only browser inspection and ATF Debug. Business tests stay in application modules such as `atf-test-practice-shop`; whole-reactor governance stays in `atf-tests`.
 
-`atf-reporting-tests` checks `atf-reporting` as a reusable library:
+- **Binary acceptance:** Only `atf-reporting` is distributed. The [binary gate](#gate-ul-bibliotecii-distribuite) verifies a consumer classpath without producer sources or other ATF modules; `target/classes` alone is not independent JAR evidence.
 
-- covers API / mock setup, renderer, publisher, read-only browser and ATF Debug;
-- does not have the business tests of an application;
-- business tests belong to the consumer module, such as `atf-test-practice-shop`;
-- `atf-tests` remains dedicated to the governance of the whole- ATF.
-
-`atf-reporting` is the distributable artifact; this module is internal verification support. Compilation against `target/classes` does not prove independent JAR consumption. The [distribution gate](#gate-ul-bibliotecii-distribuite) uses a consumer classpath without producer sources or ATF modules.
-
-Changes to tests, support or resources require an eligible `testChanges` control; [whole-ATF governance](../atf-tests/README.md#guvernanța-schimbării-testelor) checks the Git delta and negative policy fixtures.
+- **Govern changes:** Changes to tests, support or resources require an eligible `testChanges` control. [Whole-ATF governance](../atf-tests/README.md#guvernanța-schimbării-testelor) checks the Git delta and negative policy fixtures.
 
 <a id="permanent-regression-of-each-reporting-defect"></a>
 <a id="regresia-permanentă-a-fiecărui-defect-reporting"></a>
@@ -46,14 +41,9 @@ flowchart LR
 <details>
 <summary><strong>Legend - test kept at manufacturer and binary checked at consumption</strong></summary>
 
-- `atf-reporting-tests` owns mock, contract and browser regressions, maintained
-  alongside the producer implementation.
-- Native library tests protect standalone boundaries; artifact acceptance
-  additionally requires external composition and failure-path probes.
-- Binary consumers can remove parallel harness source from their reactors;
-  each new version runs the producer probes against that physical JAR in owned TMP.
-- Passing `target/classes` tests or retaining a screenshot does not replace
-  the binary gate. Logs and artifacts stay in TMP; this README owns the durable contract.
+- J0 retains producer-side mock, contract and browser regressions; native library tests separately protect standalone boundaries.
+- Binary consumers need no parallel harness source. Each candidate runs the producer probes against its physical JAR in owned TMP, including failure paths.
+- `target/classes` or a screenshot alone does not prove binary acceptance. Logs/artifacts remain in TMP; this README defines the durable contract.
 
 </details>
 
@@ -87,51 +77,45 @@ Consumer tests keep independent and negative controls. A HTML containing the tex
 <a id="gate-ul-bibliotecii-distribuite"></a>
 ## Distributed-library gate
 
-`ReportingLibraryDistributionIntegrationTest` checks the actual loaded form:
+`ReportingLibraryDistributionIntegrationTest` creates an external Maven consumer from either an isolated POM/`src` package with native tests or a supplied JAR and its embedded Maven POM, without neighboring producer sources.
 
-- POM and `src` only copy from the reactor, running `package` with native tests,
-  then create an external Maven consumer;
-- from a JAR read POM Maven included and check that binary in a consumer
-  external, without searching the source in the vicinity.
+- **Identity and navigation:** Both routes verify hashes, CodeSource and negative controls. JAR probes check all four Extent navigation targets and hash/view synchronization; Chromium components verify actual view changes.
 
-Both routes check hashes, CodeSource and the same negative controls. JAR consumption also checks the targets of the four Extent tables and the timing of the hash with the selected view; Chromium component checks the real changes.
-
-`ReportingSourceArchitectureTest` audits Java structure in the producer’s native build. Runtime probes here inspect loaded classes/resources from either the reactor or physical JAR, without skipping when producer sources are absent; fixtures locate roots through their own POM and resources.
+- **Source/runtime boundary:** `ReportingSourceArchitectureTest` audits producer Java structure. Runtime probes inspect loaded classes/resources from reactor source or physical JAR without skipping when producer sources are absent; fixtures locate roots through their own POM/resources.
 
 | Boundary | Oracle and limit |
 |---|---|
-| reactor-free source | [POM manufacturer](../atf-reporting/pom.xml) is parentless; native guard starts from its own CodeSource and refuses imports / dependencies ATF and parent through negative evidence |
-| classpath runtime | Reporting only and Maven transistors; without Core, Kit, UI, JUnit, Playwright or Reporting classes in the reactor |
-| Extent and fallback | PASS / FAIL / PASS, difference after 240, budgeted and canary values absent from the artifact |
-| preview implicit | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) declares 240; `ReportingPreviewConfigurationComponentTest` checks the default and overrides 18/480 with the ellipse included in the ceiling |
-| missing runtime resource | a copy of JAR without `table-viewport.css` is refused separately from both renderers; the previous report remains intact without abandoned workspace |
+| Isolated source | [Producer POM](../atf-reporting/pom.xml) is parentless; native guards use their CodeSource and reject ATF imports/dependencies and parents through negative controls |
+| Runtime classpath | Reporting and declared Maven transitives; no Core, Kit, UI, JUnit, Playwright or reactor Reporting classes |
+| Extent and fallback | PASS / FAIL / PASS; differences beyond 240 remain auditable, budgeted/canary values stay absent |
+| Preview | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) defaults to 240; `ReportingPreviewConfigurationComponentTest` checks 18/480 overrides, with ellipsis inside the limit |
+| Missing resource | Each renderer rejects a JAR without `table-viewport.css`, preserving the previous report and leaving no abandoned workspace |
 
-Copies, Maven / Java processes and lobes remain in TMP. The test proves the consumption of this artifact; the release contracts and the compatibility of the entire API public have [separate criteria](../docs/feedback/ATF_Reporting_Feedback.md).
+Copies, processes and logs remain in TMP. Artifact consumption does not qualify the entire public API; [release criteria](../docs/feedback/ATF_Reporting_Feedback.md) remain separate.
 
 <a id="portable-receipt-for-evidence-of-publication"></a>
 <a id="receipt-portabil-pentru-dovezile-publicării"></a>
 ### Portable publication evidence receipt
 
-After Maven consumer acceptance, the distribution gate writes a `.receipt` beside each HTML Extent and fallback report. The receipt pins the run's UUID-, the Maven coordinate, the SHA-256 of the JAR and HTML, and the publication verdict.
+After Maven consumer acceptance, the gate writes a `.receipt` beside each Extent/fallback HTML. It pins the run UUID, Maven coordinate, JAR/HTML SHA-256 and publication verdict.
 
-1. Keep HTML and the Receipt in the same directory when you file or move proof.
-2. Take UUID- from `RUN_ID` from the selected running log and identity
-   package from the release entry. Use these expectations for verification.
-3. Run JDK 21 controller from J0 root. [Source of verifier](src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java)
+1. Keep HTML and receipt together when archiving or moving evidence.
+2. Read the expected UUID from the selected log's `RUN_ID` and package identity from the release entry.
+3. Run the JDK 21 [verifier](src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java) from J0:
 
 ```powershell
 $verifier = 'atf-reporting-tests/src/test/java/atf/reporting/distribution/ReportEvidenceReceipt.java'
 java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha256
 ```
 
-| Result | Interpretation |
+| Result | Meaning |
 |---|---|
-| `VERIFIED` | The running, package and octets of HTML correspond to the Receipt. |
-| `REPORT_MISSING` / `REPORT_UNREADABLE` | HTML adjacent missing or path is not a legible file. |
-| `REPORT_DIGEST_MISMATCH` | HTML adjacent has other bytes, including when replaced by a homonymous ratio. |
-| `WRONG_RUN` / `WRONG_PACKAGE` | The Receipt belongs to another rolling or another package input. |
+| `VERIFIED` | Run, package and HTML bytes match the receipt |
+| `REPORT_MISSING` / `REPORT_UNREADABLE` | Adjacent HTML is missing or unreadable |
+| `REPORT_DIGEST_MISMATCH` | HTML bytes differ, including a same-name replacement |
+| `WRONG_RUN` / `WRONG_PACKAGE` | Receipt belongs to another run or package |
 
-The verifier shall separately display the historical verdict in the Receipt and return the zero code for `VERIFIED`. [Permanent sample](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
+The historical publication verdict is displayed separately; only `VERIFIED` returns exit code zero. [Permanent regression](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
 <details>
 <summary><strong>Reading map</strong></summary>
@@ -440,14 +424,12 @@ Semantic snapshots and Extent/fallback probes verify rendering separately; fault
 <a id="ordinea-testelor-și-responsabilitatea-protecțiilor"></a>
 ## Order of tests and responsibility of protection
 
-1. `atf-reporting` - unit / component for model, renderer, artifact and CSS / JS;
-2. `atf-reporting-tests` - component for the controlled mock composition →
-   reporting, integration for the Boundary Boundary between modules and E2E only for the browser / contract renderings of `atf-reporting` library;
-3. `atf-test-practice-shop` - consumer tests for the Shop practice tour.
-4. `atf-tests` - Boundary and Whole-Reactor Governance, including Checks
-   Global documentation, ownership, cohesion and vocabulary.
+1. `atf-reporting`: native unit/component contracts for models, renderer, artifacts and CSS/JS.
+2. `atf-reporting-tests`: controlled Mock → Reporting components, cross-module integration and browser-only rendering E2E.
+3. `atf-test-practice-shop`: Practice Shop consumer journeys.
+4. `atf-tests`: whole-reactor boundaries, documentation, ownership, cohesion and vocabulary.
 
-`src/test/java/atf/reporting/api` remains limited to checks that have as their subject the reforming composition. Do not duplicate reactor guards and do not validate README to the entire project; they are centrally executed by [`WholeAtfGovernanceSuiteTest`](../atf-tests/README.md#suita-whole-atf-și-reziduul-de-compatibilitate).
+`src/test/java/atf/reporting/api` verifies Reporting composition. Reactor and project-wide README guards belong to [`WholeAtfGovernanceSuiteTest`](../atf-tests/README.md#suita-whole-atf-și-reziduul-de-compatibilitate).
 
 <a id="selecting-scenarios-for-api-ratio"></a>
 <a id="selecția-scenariilor-pentru-un-raport-api"></a>
@@ -475,17 +457,11 @@ These probes complement each other: the manifest checks projection, the resolver
 <details>
 <summary><strong>Test levels and independence</strong></summary>
 
-- **`atf-reporting/src/test`** - boundary standalone of the library; check
-  independent compilation and local contracts without ATF, mock or browser, including the `ReportingStandaloneVerdictComponentTest` component; `ReportingVerdictProjectionComponentTest` verifies here only the browser projection, totals, disclosures, 240 limit and navigation in both renderings;
-- **`atf-reporting-tests`** - composition root for component, integration / API
-  E2E; links the reporting to mock, execution, validation, Playwright and ATF Debug;
-- **`atf-test-practice-shop`** - application consumer; not part of
-  checking the reporting library;
-- **`atf-tests`** - Government for reactor; does not have fixtures or flows;
-- **Rule of independence** - E2E test only checks behaviour
-  depends on the browser; static contracts, model and assets are checked at lower levels;
-- **Boundary rule** - mock and browser do not enter JAR production
-  `atf-reporting`.
+- **Native library:** `atf-reporting/src/test` verifies isolated compilation and local contracts without external ATF modules, Mock or browser. `ReportingStandaloneVerdictComponentTest` owns the native verdict component.
+- **Reporting harness:** `atf-reporting-tests` composes Mock, execution, validation, Playwright and ATF Debug at component/integration/E2E levels. `ReportingVerdictProjectionComponentTest` verifies browser projection, totals, disclosures, the 240 limit and navigation in both renderers.
+- **Application:** `atf-test-practice-shop` verifies Shop, separately from library acceptance.
+- **Governance:** `atf-tests` protects the reactor without application fixtures or flows.
+- **Independence:** E2E checks browser-dependent behavior; lower layers check models, static contracts and assets. Mock/browser code stays outside the production Reporting JAR.
 
 </details>
 
@@ -555,7 +531,7 @@ Per-scenario profile isolation is implemented and tested as a generic contract. 
 ## Integration matrix and verified limits
 
 <details>
-<summary><strong>Details - integration matrix and verified limits</strong></summary>
+<summary><strong>Integration matrix and verified limits</strong></summary>
 
 `NetworkCaptureEvidenceTest` belongs to the `atf.ui.tests.extent.component.inspection.network` package; the five cases remain selected by the component suite. The selectors are held by `ReportNetworkCaptureLocators`, without new exceptions for browser imports or selectors in the intent class.
 
@@ -763,8 +739,6 @@ The output anchors are:
 <details>
 <summary><strong>Detailed owner contracts — consumer application responsibilities</strong></summary>
 
-<details>
-<summary><strong>Details — consumer application responsibilities</strong></summary>
 
 [common rule of ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies: this README describes the Reporting boundary without moving the consumer tests.
 
@@ -924,7 +898,6 @@ Neutral probes import neither Shop nor AutoEx; PNG audit and Playwright sequence
 
 Reporting Suites retain their contract category and fixture artifacts; the rule of an aggregated HTML per suite business remains with Shop / AutoEx adapters.
 
-</details>
 
 </details>
 

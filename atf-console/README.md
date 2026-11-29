@@ -2,8 +2,7 @@
 <a id="atf-console--proiecție-diagnostică"></a>
 # ATF Console — diagnostic projection
 
-`atf-console` provides a separate, YAML-configurable console projection of neutral
-ATF events. It produces diagnostic output and does not calculate verdicts or HTML.
+`atf-console` formats neutral ATF events as configurable stdout/stderr diagnostics. YAML and JUnit policies control visibility; the caller supplies verdicts and report publication remains separate.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -11,30 +10,26 @@ ATF events. It produces diagnostic output and does not calculate verdicts or HTM
 
 **Quick links:** [Configuration](#configurație-yaml) · [JUnit integration](#integrare) · [Dynamic children](#testare) · [Local sample](#verificare-rapidă)
 
-`@AtfConsoleMessages` in TestKit declares the class policy, applied by `AtfConsoleTestExtension` over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper below; a JUnit Platform probe covers concurrency and lifecycle. The [annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) owns API precedence, while this README owns Console behavior.
+`AtfConsoleTestExtension` applies Test Kit's `@AtfConsoleMessages` policy over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper; JUnit Platform probes cover concurrency and lifecycle. The [annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) defines precedence.
 
 | Input | Output | Boundary |
 |---|---|---|
-| `AtfConsoleEvent` + `ConsoleSettings` | diagnostic stdout/stderr | does not produce artifact |
-| lifecycle execution | events | not to decide the verdict |
-| YAML `reporting.console` | configurable details | does not change execution |
-| `@AtfConsoleMessages` | policy per class, including meta / inheritance | does not reactivate the global deactivated console |
+| `AtfConsoleEvent` + `ConsoleSettings` | Diagnostic stdout/stderr | No HTML artifact |
+| Lifecycle execution | Events | Caller supplies the verdict |
+| YAML `reporting.console` | Configurable details | Execution unchanged |
+| `@AtfConsoleMessages` | Class policy, including meta/inheritance | Cannot reactivate a globally disabled console |
 
-The publication of the report path is eighty-in and independent of the test details:
+Report-path notification is opt-in and independent of test details:
 
-- `REPORT_PUBLISHED` bears the absolute path of the confirmed Extent artifact;
-- `AtfConsoleReporter` only displays it if it receives the option of path explicitly;
-  standard manufacturers and `configuredStdout()` leave it off;
-- `reporting.console.enabled: false` also stops this line;
-- `@AtfConsoleMessages` controls test details, not path publication;
-- annotation and aggregation for shared report are implemented;
-  annotation and aggregation is documented in [contract of annotations TestKit](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `REPORT_PUBLISHED` carries the confirmed Extent artifact's absolute path; `AtfConsoleReporter` displays it only with explicit path opt-in.
+- Standard factories and `configuredStdout()` leave path notification off; `reporting.console.enabled: false` suppresses it.
+- `@AtfConsoleMessages` controls details, not path notification. Shared reports aggregate the implemented owner policy; see the [Test Kit annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
-| Simptom | Check it out first. | Boundary |
+| Symptom | Check first | Boundary |
 |---|---|---|
-| no messages or details | [YAML policy](#configurație-yaml) and [integration](#integrare) | message policy does not calculate the verdict |
-| HTML exists, but the location is not announced | [notification of the path](#calea-raportului-publicat) | notification is 8-in, separate from generation HTML |
-| dynamic child loses parent context | [restoration of the scope](#restaurarea-contextelor-imbricate) | Helper and extension have distinct formatter samples |
+| Missing messages/details | [YAML](#configurație-yaml), [integration](#integrare) | Visibility does not calculate verdicts |
+| HTML exists but no path is announced | [Path notification](#calea-raportului-publicat) | Separate opt-in after publication |
+| Dynamic child loses parent context | [Scope restoration](#restaurarea-contextelor-imbricate) | Helper and extension have separate formatter probes |
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
@@ -53,22 +48,10 @@ flowchart LR
 <details>
 <summary><strong>Legend - Console projection</strong></summary>
 
-- atf-core defines the neutral event and port; atf-console forms it;
-- test-scoped composition transmits fields of external source to the neutral factory
-  Core; Console and Reporting do not depend on each other;
-- JUnit extension of atf-console optionally consumes the neutral declaration of
-  TestKit; dependency is not propagated on the application rankings;
-- the reporting.consoles configuration controls only this projection;
-- the output is diagnostic (stdout / stderr), not artifact HTML and not verdict;
-- Adapter translates contracts but does not depend on ExtentReports and does not hold
-  Lifecyclem or HTML rendering. Short labels keep the following meaning:
-
-| In the scheme | Full meaning |
-|---|---|
-| Events | core events |
-| YAML | YAML policy |
-| Reporting | external events |
-| Composition | test composition |
+- Core owns `AtfConsoleEvent` and its port; Console formats events according to `reporting.console`.
+- Test composition maps external Reporting event fields through Core's neutral factory; Console and Reporting do not depend on each other.
+- Console's JUnit extension consumes Test Kit through `optional compile`, without default transitive propagation.
+- The adapter owns diagnostics, without Extent, report lifecycle or verdict calculation.
 
 </details>
 
@@ -197,20 +180,10 @@ flowchart LR
 <details>
 <summary><strong>Legend - notification to the final owner</strong></summary>
 
-The component connects the class synchronization to the session held. A shared report aggregate the options of all the hosts; at least one active owner requests notification. `flush()` does not announce the final artifact. Dynamic rapper carries the event of an explicit resource without creating a report for each child. Short labels keep the following meaning:
-
-| In the scheme | Full meaning |
-|---|---|
-| Owneri | Owneri Jupiter |
-| Policy Kit | Kit policy |
-| Console sink | Sink Console |
-| Published | REPORT_PUBLISHED |
-| YAML Console | Console YAML |
-| Absolute | Absolute path in console |
-| includes | include each owner |
-| publishes | publish and check the file |
-| permits | allows display |
-| once only | once per artifact |
+- Jupiter owners declare Kit policy; the component associates class synchronization with the owned session.
+- Shared reports aggregate all owners' options: at least one active owner must request path notification.
+- Only verified final publication emits `REPORT_PUBLISHED`; `flush()` does not announce completion. YAML still controls visibility.
+- The Console sink prints the absolute path once per artifact. Dynamic wrappers forward the explicit resource's event without creating a report per child.
 
 </details>
 

@@ -2,9 +2,7 @@
 <a id="atf-validation--contracte-independente-de-motorul-de-randare"></a>
 # ATF Validation — contracts independent of the rendering engine
 
-`atf-validation` turns an `ApiResponse` and response contract into a verifiable
-decision and a publishable set of assertions. It is a reusable JAR: it does not
-make HTTP calls, know about Extent, or build HTML/CSS.
+`atf-validation` evaluates an `ApiResponse` against a response contract and returns a typed verdict with publishable assertions. The reusable JAR has no HTTP executor or Extent/HTML/CSS renderer.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -40,22 +38,9 @@ flowchart LR
 <details>
 <summary><strong>Legend — verdict without a renderer</strong></summary>
 
-- `atf-core` provides neutral models and ports;
-- `atf-validation` evaluates the contract and produces the typed decision;
-- `ValidationSink` is the only seam to publication;
-- the consumer adapter maps evidence to `atf-reporting` without changing the calculated verdict;
-- `atf-reporting` remains standalone and does not become dependent on `atf-validation`.
-Short labels carry the following meanings:
-
-| In the diagram | Full meaning |
-|---|---|
-| Core | core models |
-| Module tests | atf-validation unit and component tests |
-| Verdict typed | typed decision |
-| Sink | validation sink |
-| Adaptor | consumer adapter |
-| publishes | publishes through |
-| passes through | sends to |
+- Core supplies neutral models; Validation evaluates the contract and produces a typed verdict. Local unit/component tests supply deterministic fixtures.
+- `ValidationSink` carries assertions to the consumer adapter, which forwards evidence without changing the verdict.
+- Reporting owns rendering and remains independent of Validation.
 
 </details>
 

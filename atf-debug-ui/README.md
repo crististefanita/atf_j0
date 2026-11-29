@@ -1,11 +1,6 @@
 # ATF Debug UI
 
-`atf-debug-ui` is an infrastructure module for manually inspecting an
-already-generated HTML report. It does not generate or modify the report; its
-tests verify the loopback boundary, path traversal protection, parallel startup,
-and memory policy rather than a UI product. It serves only the directory
-containing the selected artifact on `127.0.0.1` and prints the URL to open in
-Playwright/TAB MCP.
+`atf-debug-ui` serves an existing report's directory read-only on `127.0.0.1` and prints its URL for Playwright/TAB MCP inspection. Native tests protect loopback, traversal rejection, concurrent startup and memory policy. The inspector neither generates reports nor replaces observable E2E acceptance.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -42,16 +37,9 @@ sequenceDiagram
 <details>
 <summary><strong>Legend — read-only inspection</strong></summary>
 
-- the launcher validates the input and serves only over loopback;
-- Playwright/TAB MCP inspects the artifact; it does not repair or rewrite it;
-- HTML/CSS/JavaScript belongs to the artifact produced by atf-reporting;
-- the E2E test remains the gate for observable behavior, while Debug UI is an
-  exploration tool.
-The short labels have the following meanings:
-
-| In the diagram | Full meaning |
-|---|---|
-| Browser / MCP | Playwright / TAB MCP |
+- The launcher validates the selected artifact and root, then serves over loopback.
+- Browser/MCP means Playwright/TAB MCP inspection of generated HTML/CSS/JavaScript; inspection does not rewrite the artifact.
+- Debug UI supports exploration; the owning E2E test verifies observable behavior.
 
 </details>
 

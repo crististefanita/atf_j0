@@ -1,8 +1,6 @@
 # ATF Mock Transport
 
-`atf-mock` provides deterministic API transport for offline component tests. It
-replaces the `ApiTransport` port without DNS, TLS, sockets or a local server, and
-produces a reproducible `ApiResponse` for each configured request.
+`atf-mock` implements `ApiTransport` for deterministic offline component tests. Configured requests produce reproducible `ApiResponse` values without DNS, TLS, sockets or a local server.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -10,13 +8,10 @@ produces a reproducible `ApiResponse` for each configured request.
 
 **Quick links:** [Catalog YAML](#configurația-yaml) · [Matching](#potrivirea-și-prioritatea-rutelor) · [Offline test](#verificare-rapidă)
 
-- **Input**: `atf-mock.yaml` route catalogue or built-in configuration;
-- **Matching**: method, path, authentication profile, query, heads and body;
-- **Output**: status, heads, body, duration and URL kept for evidence;
-- **Responsible**: mock module holds fake transport and route vocabulary;
-- **Boundary**: `atf-reporting` is not dependent on production;
-- **Domain**: acceptance, component and integration tests offline;
-- **Live HTTP**: is activated separately by `HttpClientTransport`, explicitly.
+- **Input:** `atf-mock.yaml` or defaults; matching covers method, path, authentication profile, query, headers and body.
+- **Output:** reproducible status, headers, body, duration and URL for evidence.
+- **Owner:** Mock owns fake transport and routes for offline acceptance/component/integration tests, without a production dependency on Reporting.
+- **Live HTTP:** explicitly selects the separate `HttpClientTransport`.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -31,20 +26,9 @@ flowchart LR
 <details>
 <summary><strong>Legend - how to produce the fake response</strong></summary>
 
-- `Source` provides only test data, not production configuration;
-- `Loader` validates the scheme and builds immutable models;
-- `Catalog` decides the winning route or fallback;
-- `AtfMockTransport` implements the neutral port of `atf-core`;
-- `ApiResponse` shall maintain the observable form of HTTP traffic-free exchange;
-- the consumer owns each publisher, auditor and renderer.
-The short labels shall be kept as follows:
-
-| In the scheme | Full meaning |
-|---|---|
-| YAML / defaults | YAML catalogue or default |
-| Loader | typed loader |
-| Catalog | route catalog |
-| ApiResponse | deterministic ApiResponse |
+- YAML or defaults supply test data; the typed loader validates the schema and creates immutable models.
+- The route catalog selects a match or fallback. `AtfMockTransport` implements Core's `ApiTransport` and returns a deterministic `ApiResponse` without traffic.
+- The consumer owns evidence adaptation, auditing and publication.
 
 </details>
 
@@ -65,16 +49,15 @@ Start with `AtfMockTransport.defaults()` for an offline sample or `fromConfigura
 <a id="contractul-modulului"></a>
 ## Module contract
 
-| Question | Contractual response |
+| Concern | Contract |
 |---|---|
-| What's the replacement? | `ApiTransport` port for offline executions |
-| What's he doing? | Masking determinist and building a `ApiResponse` |
-| What's not running? | DNS, TLS, socket, server, real retry or browser |
-| What's he holding? | `atf-mock` scheme, fake routes, fallback and their own fixtures |
-| What's he eating? | `atf-core` and Jackson YAML in production |
-| Who uses it? | composition roots and consumer tests by explicit injection |
+| Replaced port | `ApiTransport` for explicitly injected offline execution |
+| Behavior | Deterministic matching and `ApiResponse` construction |
+| Excluded execution | DNS, TLS, sockets, server, real retry and browser |
+| Owned data | `atf-mock` schema, fake routes, fallback and native fixtures |
+| Runtime dependencies | `atf-core` and Jackson YAML |
 
-**Boundary rule:** `atf-mock` does not import `atf-reporting`, `atf-ui`, JUnit or fixtures of an application. Reporting can consume transport data, but does not become a responsibility of this module.
+Composition roots inject the transport. Mock imports neither `atf-reporting`, `atf-ui`, JUnit nor application fixtures; consumers adapt exchange evidence for publication.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%

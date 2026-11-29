@@ -2,24 +2,17 @@
 <a id="atf-test-practice-shop--consumer-uiapi"></a>
 # ATF Test Practice Shop — UI/API Consumer
 
+`atf-test-practice-shop` verifies Practice Software Testing through UI/API journeys and controlled component probes. Shop owns configuration, fixtures, pages, flows, expected results and evidence mapping; shared ATF modules supply browser, transport and publication mechanics.
+
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
 **Local guide:** [support](src/main/atf/shop/support/README.md).
 
-`ShopApiRunReport` owns the lifecycle and business verdict. Safe exception
-summarization is delegated to
-[Reporting](../atf-reporting/README.md#revenirea-la-comparația-eșuată),
-with [Reporting library contract](../atf-reporting/README.md).
-Shop proofs continue to verify configuration, exchange selection, and the real adapter.
-
 **Quick links:** [Purchase journey](#purchase-journey) · [Fixture and billing](#module-configuration) · [Order proof](#current-order-proof) · [Suite report](#shared-report--consumer-state) · [Component or E2E](#quick-verification)
 
-`atf-test-practice-shop` is the consumer module that verifies the real UI and
-API of Practice Software Testing. It owns the application fixture,
-configuration, page objects, flows, and consumer proofs; it does not own the
-generic Playwright, Extent, or JUnit implementations.
+`ShopApiRunReport` owns lifecycle and business verdicts; [Reporting diagnostics](../atf-reporting/README.md#revenirea-la-comparația-eșuată) safely summarizes exceptions under the [library contract](../atf-reporting/README.md). Shop probes verify configuration, exchange selection and the real adapter.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -39,28 +32,10 @@ flowchart LR
 <details>
 <summary><strong>Legend — module boundary</strong></summary>
 
-- `YAML + fixture` contains application-specific values and profiles;
-- `Shop flow` composes pages and checkpoints; pages know Practice Shop routes
-  and controls;
-- the dotted arrow is optional `UI_API` observation only; UI-only continues to
-  send normal application traffic but does not publish API evidence;
-- the journal retains observed traffic, and the mapper promotes only the
-  exchanges selected for checkpoints;
-- `atf-reporting` and `atf-console` remain the generic output owners; Shop owns
-  the mapping and business semantics.
-Short labels carry the following meanings:
-
-| In the diagram | Full meaning |
-|---|---|
-| Pages + API | pages + API client |
-| Inspector | network inspector |
-| Journal | Shop network journal |
-| Validation | Shop validation |
-| configure | configures |
-| observes | UI_API observes |
-| records | records |
-| selects | selects |
-| validates | validates UI |
+- YAML/fixture inputs configure Shop flows, pages and the application API client; Shop owns routes, selectors and UI validation.
+- Dotted observation is optional `UI_API` evidence. UI-only journeys still send application traffic without publishing API evidence.
+- The network inspector feeds the Shop journal; the mapper selects only checkpoint-relevant exchanges.
+- Reporting and Console own generic output; Shop owns business meaning and evidence mapping.
 
 </details>
 
@@ -95,7 +70,7 @@ defines acceptance; this README retains only application policy.
 ## Module ownership
 
 <details>
-<summary><strong>Details — module ownership</strong></summary>
+<summary><strong>Module ownership</strong></summary>
 
 | Surface | Module owner | Boundary |
 |---|---|---|
@@ -208,7 +183,7 @@ remain local.
 ## Purchase journey
 
 <details>
-<summary><strong>Details — purchase journey</strong></summary>
+<summary><strong>Purchase journey</strong></summary>
 
 The guest journey uses the product and data declared in YAML:
 
@@ -424,7 +399,7 @@ The generic visual form is in the
 ## E2E variants
 
 <details>
-<summary><strong>Details — E2E variants</strong></summary>
+<summary><strong>E2E variants</strong></summary>
 
 `ShopE2eSuite` declares `suite` scope through `@ConfigurationParameter`,
 Jupiter engine ordering through `ClassOrderer.OrderAnnotation`, and disabled
@@ -723,7 +698,7 @@ flowchart LR
 ## Module configuration
 
 <details>
-<summary><strong>Details — module configuration</strong></summary>
+<summary><strong>Module configuration</strong></summary>
 
 The canonical source is
 [`atf-practice-shop.yaml`](src/test/resources/atf-practice-shop.yaml). The loader
@@ -1001,7 +976,7 @@ flowchart LR
 ## Quick verification
 
 <details>
-<summary><strong>Details — quick verification</strong></summary>
+<summary><strong>Quick verification</strong></summary>
 
 The commands below run the suites defined in `src/test`; `-am` also builds the
 ATF modules on which the consumer depends.
@@ -1624,7 +1599,7 @@ HTML, then checks the verdict, checkpoint, cause, and each original capture.
 | Consistency | Tests/Fails/Overview retain JUnit totals and the healthy neighbor without an inherited cause |
 
 <details>
-<summary><strong>Details — controlled degradations and audit without the application</strong></summary>
+<summary><strong>Controlled degradations and audit without the application</strong></summary>
 
 Negative controls remove or reassign one capture, change a verdict, remove the
 cause, and contaminate the healthy neighbor. They mutate only the DOM in the

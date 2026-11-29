@@ -2,30 +2,19 @@
 <a id="atf-reporting--bibliotecă-autonomă-pentru-artefacte-extent"></a>
 # ATF Reporting — independent Extent artifact library
 
-`atf-reporting` turns typed models into semantic reporting and verifiable
-Extent/HTML artifacts. The library does not execute APIs, start a browser or
-read application mocks and fixtures.
+`atf-reporting` renders typed evidence and consumer verdicts as auditable Extent/fallback HTML. It owns semantic models, assets and publication, independently of API execution, browsers and application fixtures.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-- **Binary adoption:** the [minimal consumer](docs/README.md#minimal-binary-consumer) runs against the physical JAR and its declared runtime dependencies, without Core, Kit or producer source directories.
+**Quick links:** [JAR adoption](#consumarea-bibliotecii-ca-jar) · [Tree and ownership](#contractul-raportului) · [Assertions and budget](#proiecția-sigură-a-aserțiunilor) · [Timing](#timing-e2e-la-ownerul-runtime) · [Tables](#lizibilitatea-dovezilor-în-panouri-înguste) · [Verification and limits](#verificare-rapidă)
 
-**Quick links:** [JAR adoption](#consumarea-bibliotecii-ca-jar) · [Tree and ownership](#contractul-raportului) · [Assertions and budget](#proiecția-sigură-a-aserțiunilor) · [Timing](#timing-e2e-la-ownerul-runtime) · [Tables](#lizibilitatea-dovezilor-în-panouri-înguste) · [Prohibitions and limits](#verificare-rapidă)
+- **Publish:** consumers provide typed input, verdicts and output policy; the library owns contracts, semantic models, renderers, bundled CSS/JavaScript and final artifacts.
+- **Adopt:** the [minimal binary consumer](docs/README.md#minimal-binary-consumer) uses the physical JAR and declared runtime dependencies, without Core, Kit or producer sources.
+- **Verify:** native tests protect standalone contracts; [Reporting Tests](../atf-reporting-tests/README.md) owns API/mock composition and browser acceptance.
 
-- **production** — typed contracts, semantic models, renderers, assets and
-  publication, without dependencies on other ATF modules;
-- **tests** — standalone boundaries and native contracts, without mock
-  transport, Playwright or application fixtures;
-- **composition** - `atf-reporting-tests` is the canonical consumer for
-  API / integration and UI / E2E reporting;
-- **output** — Extent/HTML with bundled CSS and JavaScript, preserving
-  consumer verdicts rather than inventing them;
-- **adoption** — the consumer supplies typed input, status, evidence and
-  output policy through the public API.
-
-[Contracts and feedback](#contracte-și-feedback) routes semantic and display rules to their owners. [Reporting Tests](../atf-reporting-tests/README.md) owns the harness; the [code atlas](src/main/java/atf/reporting/README.md) maps inputs, invariants, native sources and probes by responsibility.
+[Contracts and feedback](#contracte-și-feedback) routes semantic/display rules; the [code atlas](src/main/java/atf/reporting/README.md) maps inputs, invariants, sources and probes.
 
 <a id="consular-use-of-the-library-as-jar"></a>
 <a id="consumarea-bibliotecii-ca-jar"></a>
@@ -134,13 +123,11 @@ flowchart LR
 <details>
 <summary><strong>Legend - the standalone boundary</strong></summary>
 
-- `atf-reporting` receives input typed and publishes the artifact; does not orchestrate tests;
-- `Contract → Model → Renderer → Artifact` route is inside the library;
-- `consumer` is canonically `atf-reporting-tests`, but can be replaced by
-  any application using API publicly;
-- `atf-reporting-tests` is the only canonical consumer for the composition ATF;
-- Jackson, ExtentReports, FreeMarker and Jsoup are external dependencies declared in POM standalone;
-- mock behavior, browser, JUnit orchestration and fixtures do not enter the library's production.
+- `Contract → Model → Renderer → Artifact` is the library's publication path; callers supply typed data and verdicts.
+- `atf-reporting-tests` is the canonical ATF composition consumer. Any application can use the public API.
+- Jackson, ExtentReports, FreeMarker and Jsoup are external dependencies declared in the standalone POM.
+- API/mock execution, browser control, JUnit orchestration and application fixtures remain outside production.
+
 </details>
 
 | Surface | Responsibility | Boundary |
@@ -153,23 +140,14 @@ flowchart LR
 <details>
 <summary><strong>Standalone proof, adoption and cut-off limit</strong></summary>
 
-- `atf-reporting/pom.xml` is parentless and does not declare dependence on modules
-  ATF in production;
-- `src/test` can check the standalone boundary without contaminating JAR;
-- `atf-reporting` publishes HTML by typed contracts, immutable records, ports,
-  records, snapshot and renderer. `atf.reporting.*` Namespace also includes technical public implementation; the external supported API inventory has [separate criterion](../docs/feedback/ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership);
-- `ReportModelAdapters` is the generic public adapter based solely on reflection for the request,
-  execution / retry / provenance, assertions, UI actions and statuses; URI decoding is owned by `ReportQueryParameters`. These API do not contain application rules and do not add compile-time dependence to `atf-core`;
-- `CoreReportPortsAdapter` remains exclusively in test / composition scope and uses
-  the same adapters, without maintaining a second map;
-- These adapters can be used by consumers in production code only at
-  normalisation / interoperability boundary; does not implement policy and become a business layer: execution decides HTTP exchange, validation decides verdict, UI produces action, reporting preserves and publishes the evidence. The consumer keeps only its own context - for example, the tracer and the identity of Shop;
-- Track test-scope dependencies outside canonical composition in [active feedback](../docs/feedback/README.md), without duplicating TODOs here.
-- POM and runtime do not require parent of reactor or artifact ATF.
-  The guard starts from CodeSourceX of its own tests and inspections the modules liaison of the name of the director or working director;
-- `ReportingLibraryDistributionIntegrationTest` copies only module in one
-  TMP new, runs the pack with local tests, then consumes JAR / POM real from another Maven project. Check the loaded hash, runtime transistors and refusal of both renderers when the JAR copy loses a resource;
-- the complete composition and browser oracles remain in `atf-reporting-tests`.
+- The parentless `atf-reporting/pom.xml` needs no reactor parent or ATF runtime artifact. Native `src/test` contracts remain outside the JAR.
+- Typed contracts, immutable records, ports and snapshots feed the renderer. Public `atf.reporting.*` classes also include implementation; the supported API inventory has a [separate criterion](../docs/feedback/ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership).
+- `ReportModelAdapters` uses reflection to normalize request, execution/retry/provenance, assertions, UI actions and statuses without a compile dependency on `atf-core`. `ReportQueryParameters` owns URI decoding.
+- Test/composition-only `CoreReportPortsAdapter` reuses that mapping. Production consumers may use public adapters at their normalization boundary; execution, verdicts, UI actions and application context remain with their owners.
+- Track test-scope couplings outside canonical composition in [active feedback](../docs/feedback/README.md).
+- Native guards locate the module from their own CodeSource, independently of checkout name or working directory.
+- `ReportingLibraryDistributionIntegrationTest` copies the module to fresh TMP, packages it with native tests and consumes the actual JAR/POM from another Maven project. It checks the loaded hash, transitives and both renderers' rejection of a resource-stripped JAR.
+- Full composition and browser oracles remain in `atf-reporting-tests`.
 
 </details>
 
@@ -257,7 +235,7 @@ flowchart LR
 ## Semantic models and common projection
 
 <details>
-<summary><strong>Details - semantic models and common projection</strong></summary>
+<summary><strong>Semantic models and common projection</strong></summary>
 
 The code keeps two models of immutable with distinct local responsibilities linked to a common projection. Thus, there is no need to force the Extent renderer and the fallback to share the same internal structure:
 
@@ -413,7 +391,7 @@ The common rule of verification is in [test guide](../docs/ATF_Testing_Guide.md#
 ## Report contract
 
 <details>
-<summary><strong>Details - report contract</strong></summary>
+<summary><strong>Report contract</strong></summary>
 
 The [display and layout contract](../docs/ATF_Reporting_Display_Contract.md) owns visible hierarchy, inline glyphs, disclosures, viewport behavior, responsive layout and browser verification. This section owns semantic behavior and implementation-specific library boundaries.
 
@@ -760,8 +738,6 @@ The Thracian contract shall be read as follows:
 
 [Package Atlas](src/main/java/atf/reporting/README.md) is the entry for local revision; the inventory below then allows to find concrete details.
 
-<details>
-<summary><strong>Details - production structure</strong></summary>
 
 | Boundary | Primary owner | Verifiable output |
 |---|---|---|
@@ -772,7 +748,7 @@ The Thracian contract shall be read as follows:
 | input/config | `api`, `configuration`, `evidence` | request / response / evidence typed and policy of output |
 
 <details>
-<summary><strong>Details - internal map and split CSS / JavaScript</strong></summary>
+<summary><strong>Internal map and split CSS / JavaScript</strong></summary>
 
 ```text
 atf.reporting
@@ -802,7 +778,7 @@ Disclosure geometry is shared by Extent/fallback: ordinary API/UI summaries use 
 </details>
 
 <details>
-<summary><strong>Details - runtime Overview, Scenarios, Categories and Fails</strong></summary>
+<summary><strong>Runtime Overview, Scenarios, Categories and Fails</strong></summary>
 
 Fallback navigation and Extent boot use native `fallback-navigation.js` and `runtime-boot.js`; `HtmlReportNavigationScript` and `ExtentReportRuntimeBehaviour` remain typed publication facades. Extent JavaScript modules are injected into the boot placeholder without Java reconstructing executable functions or expressions.
 
@@ -827,7 +803,7 @@ Component contracts and fresh standard/responsive browser verification protect C
 </details>
 
 <details>
-<summary><strong>Details - function ownership and duration</strong></summary>
+<summary><strong>Function ownership and duration</strong></summary>
 
 Further migration is incremental and requires an equivalent component contract, live reconciliation and a fresh report; do not mechanically convert every Java constant into a token if that would hide the contract or complicate debugging.
 
@@ -859,7 +835,7 @@ Navigation also owns native `extent-navigation-performance.js`, composed through
 </details>
 
 <details>
-<summary><strong>Details - composition root and component contracts</strong></summary>
+<summary><strong>Composition root and component contracts</strong></summary>
 
 The `ExtentReportRuntimeModule` registry is the single composition root of the injected runtime. It maps each controller to one `HtmlReportScriptModule` and publishes it in `CORE → TESTS → OVERVIEW → EVIDENCE → NAVIGATION → DURATION → FAILURES → FAILURE_CAUSE` semantic order. `ExtentReportRuntimeBehaviour` orchestrates boot/ready and iterates the registry instead of repeating the class list. `Duration`, `Evidence`, `Overview`, `Navigation`, `Tests` and failure projection can therefore be tested independently; integration checks composition and ordering.
 
@@ -892,15 +868,12 @@ The `ExtentReportRuntimeModule` registry is the single composition root of the i
 <details>
 <summary><strong>Composition consumption</strong></summary>
 
-`atf-reporting-tests` composes reporting with mock transport, execution, validation, API fixtures, Playwright and ATF Debug. These details stay outside the `atf-reporting` package and are documented in [`atf-reporting-tests/README.md`](../atf-reporting-tests/README.md) and the Extent test README ([`ui/tests/extent/README.md`](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md)).
+`atf-reporting-tests` composes Mock, execution, validation, API fixtures, Playwright and ATF Debug. Its [README](../atf-reporting-tests/README.md) and [Extent test guide](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md) own package layout, Test Kit annotations, mock YAML, locators, setup, fixtures and composition roots.
 
-Reporting only shows contracts; it does not have the structure of the test- kit, locators, fixtures, API setup or composition roots. A consumer test can use the contracts reporting without the library importing the test code backwards.
-
-The structure of the packages, annotations, mock YAML, Playwright locators and the unitary / component / integration / E2E division are consumer details and are only followed in dedicated README, do not duplicate in this library.
+Consumer tests may use Reporting contracts without reverse library dependencies. Unit/component/integration/E2E selection remains with the harness.
 
 </details>
 
-</details>
 
 </details>
 
@@ -909,7 +882,7 @@ The structure of the packages, annotations, mock YAML, Playwright locators and t
 ## Input and configuration in the library
 
 <details>
-<summary><strong>Details - entries and configuration in the library</strong></summary>
+<summary><strong>Entries and configuration in the library</strong></summary>
 
 Production `atf-reporting` owns only publication configuration: `ReportingSettings`, `ExtentReportConfiguration`, startup context and YAML loader. The consumer supplies configuration; Reporting validates limits, output directory, filename, timestamp policy and typed capture policy before publication.
 
@@ -1198,7 +1171,7 @@ The native `mvn -f atf-reporting/pom.xml test` gate explicitly selects `atf.repo
 
 [ReportingStandaloneVerdictComponentTest](src/test/java/atf/reporting/standalone/ReportingStandaloneVerdictComponentTest.java) is the native component sample for lifecycle, status and snapshot, with JUnit `@Tag("component")`, without external ATF imports or browser. The browser projection is checked separately in [ReportingVerdictProjectionComponentTest](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/verdict/ReportingVerdictProjectionComponentTest.java).
 
-The selection of the reactor may omit the module by the documented `-Dsurefire.failIfNoSpecifiedTests=false` option; omitting a module without the required test is not a native cooking.
+In a reactor selection, `-Dsurefire.failIfNoSpecifiedTests=false` permits modules without the selected test to be skipped; it does not qualify the native gate.
 
 ```text
 cod live curent
@@ -1216,15 +1189,13 @@ The checklist here is just a quick map. The regulatory checklist, with mandatory
 <details>
 <summary><strong>Checklist browser - consumer responsibility</strong></summary>
 
-- ✅ `Tests`, `Overview`, `Categories`, `Fails` and deep-link navigation;
-- • Disputes that are collapsed by default where the contract does not require otherwise;
-- ✅ inline `＋/−`, inline screenshot, actions, audit observations and assertions;
-- ✅ `scrollWidth <= clientWidth`, wrapping and computed style;
-- ✅ no decorative `<hr>`, console/page errors or broken assets;
-- ✅ request/response JSON, status and mock provenance reconciled when they are
-  published;
-- ATF Debug + Chromium / Playwright MCP without Windows browser
-  actual and without stopping active runes.
+- Verify `Tests`, `Overview`, `Categories`, `Fails` and deep links.
+- Check default-collapsed disclosures unless the contract specifies otherwise.
+- Inspect inline `＋/−`, screenshots, actions, audit observations and assertions.
+- Check `scrollWidth <= clientWidth`, wrapping and computed styles.
+- Reject decorative `<hr>`, console/page errors and broken assets.
+- Reconcile published request/response JSON, status and mock provenance.
+- Use ATF Debug with Chromium/Playwright MCP; preserve active runs and avoid the native Windows browser.
 
 </details>
 
@@ -1241,7 +1212,7 @@ The checklist here is just a quick map. The regulatory checklist, with mandatory
 README maintains validated contracts, limits and test criteria; the condition of the gaping remains in [feedback registry](../docs/feedback/README.md). A rule enters here only after it is confirmed by the code and live tests; until then there is auditable feedback, not stable documentation.
 
 <details>
-<summary><strong>Details — native browser assets and Java governance</strong></summary>
+<summary><strong>Native browser assets and Java governance</strong></summary>
 
 The CSS- and JavaScript shipped in HTML remain in `src/main/resources`, in small files grouped by responsibility (`theme`, `overview`, `evidence`, `navigation`, `filters`, `runtime-core`, `duration`). Overview separately uses `overview-layout.css`, `overview-tag-audit.css`, `overview-category-tables.css` and `overview-category-status.css`; scenarios use `theme-scenario.css`, with no duplicated CSS rule in the Java facade. `ReportAsset` is the single asset vocabulary; `ReportAssetManifest.production()` is the validated, ordered publication-boundary inventory. The manifest rejects duplicate assets/paths/owners, resources outside the reporting namespace, incompatible extensions and missing assets. `ReportAssetLoader` reads the classpath resource. `ReportAssetComposer` resolves Java tokens, including finite colors, and produces the final body while retaining typed asset identity. Runtime facades retain explicit composition order. The same boundary serves nine `duration-*.js` assets and three `runtime-core-*.js` assets; JavaScript fragments retain semantic ownership and Java facades retain only composition order.
 
@@ -1260,7 +1231,7 @@ Java facades (`AtfFallbackTheme`, `AtfReportOverviewCss`, theme/evidence CSS fac
 ## Consistency of the status transmitted by the caller
 
 <details>
-<summary><strong>Details - consistency of the status transmitted by the caller</strong></summary>
+<summary><strong>Consistency of the status transmitted by the caller</strong></summary>
 
 `ReportStatusAggregator.resolve(...)` reconciles caller status with actual child-row and scope results. The consumer retains business evaluation; Reporting does not compare expected and actual again.
 
@@ -1343,7 +1314,7 @@ flowchart LR
 ## Safe projection of assertions
 
 <details>
-<summary><strong>Details - safe projection of assertions</strong></summary>
+<summary><strong>Safe projection of assertions</strong></summary>
 
 `AssertionAuditReport` publishes assertion phases and steps through `AtfReportPorts.Session`, without JUnit, Test Kit or Validation dependencies. The consumer supplies identity, evaluated rows, phase status and diagnostics.
 

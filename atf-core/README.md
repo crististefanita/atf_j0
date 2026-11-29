@@ -2,7 +2,7 @@
 <a id="atf-core--kernel-neutru-și-porturi"></a>
 # ATF Core - neutral kernel and ports
 
-`atf-core` provides neutral HTTP, configuration and lifecycle contracts for ATF Java. It owns reusable execution mechanics; concrete business scenarios and report rendering remain with consumers.
+`atf-core` provides neutral HTTP, configuration and lifecycle contracts. Consumers supply business scenarios and report rendering; Core owns reusable execution mechanics.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -28,10 +28,9 @@ flowchart LR
 <details>
 <summary><strong>Legend - position of the kernel</strong></summary>
 
-- the arrow means "the module on the left depends on the module on the right ';
-- atf-core is the last common boundary in this map;
-- atf-core does not depend on the modules that consume it;
-- Concrete fixtures, browser, JUnit and renderer remain in the consuming modules.
+- The arrow denotes a dependency on Core; Core does not depend on its consumers.
+- Core owns neutral models and mechanics. Concrete fixtures, browser execution, JUnit integration and rendering stay with consumers.
+
 </details>
 
 <details>

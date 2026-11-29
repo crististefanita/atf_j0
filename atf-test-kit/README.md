@@ -1,8 +1,8 @@
 # ATF Test Kit
 
-`atf-test-kit` provides neutral JUnit classification, lifecycle and comparisons, without a renderer, transport or business rules. J0 owns implementation and native tests; J1–J7 consume the JAR/POM pair in lib without parallel Kit source.
+`atf-test-kit` supplies neutral JUnit classification, lifecycle and comparisons. J0 owns its code and native tests; J1–J7 consume the JAR/POM pair in `lib`.
 
-Production projects use Kit in `test` scope; main-scope support in a test module requires justified `compile`, and Console retains `optional compile`. The consumer owns its oracle and publication; the [library contract](../docs/ATF_Test_Kit_Library.md) defines distribution and independent acceptance.
+Consumers own execution, business oracles and publication. Use Kit in `test` scope; main-scope test support requires justified `compile`, and Console retains `optional compile`. The [library contract](../docs/ATF_Test_Kit_Library.md) defines distribution and independent acceptance.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -21,12 +21,10 @@ flowchart LR
 <details>
 <summary><strong>Legend - transversal contract of tests</strong></summary>
 
-- the modules declare the layer by annotation, and the kit checks it;
-- the four layers are executable test layers: unit, component, integration and E2E;
-- support is an auxiliary code, not the fifth executable layer;
-- the dotted edge keeps Test Kit outside the consumer’s business runtime;
-- The JUnit Console adapter retains `optional compile`, without default
-  transitive propagation; [architecture](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) and the Console POM own this exception.
+- Annotations declare four executable layers: unit, component, integration and E2E. Support is auxiliary code.
+- Kit resolves declarations without creating resources, executing business logic or rendering reports.
+- The dotted edge excludes Kit from business runtime. Console's JUnit adapter uses `optional compile` without default transitive propagation; [architecture](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) and its POM define the exception.
+
 </details>
 
 | Contains | Not containing | Gate |
