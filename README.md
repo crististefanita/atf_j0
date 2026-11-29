@@ -37,7 +37,7 @@ Reactorul cu 12 module separă execuția, verdictele, publicarea și verificarea
 | HTML / CSS / JavaScript | Vederi, tabele și vizualizatoare de dovezi în raport | [Resurse Reporting](atf-reporting/src/main/resources/atf/reporting) |
 | Playwright for Java | Acțiuni browser, capturi și verificarea rapoartelor randate | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
 | Markdown / Mermaid | Ghiduri, diagrame de arhitectură și legende | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
-| Node.js | Paritatea documentației engleze/române | [Comparatorul edițiilor](atf-tests/tools/documentation-editions.mjs) |
+| Node.js | Verificarea edițiilor documentației și teste de regresie | [Comparator](atf-tests/tools/documentation-editions.mjs), [teste](atf-tests/tools/documentation-editions.test.mjs) |
 
 Reporting randează dovezile primite; integrarea UI și verificările browser folosesc Playwright. POM-urile indicate declară versiunile și scope-urile dependențelor.
 
@@ -95,7 +95,7 @@ flowchart LR
 <a id="harta-modulelor"></a>
 ## Harta modulelor
 
-Același reactor are două perspective: consum și verificare. Include șapte module comune de platformă, Reporting, doi consumatori aplicație, harness-ul Reporting și guvernanța. Diagramele arată rolurile; [arhitectura](docs/ATF_Architecture.md) și POM-urile definesc dependențele.
+Vederea de consum arată compunerea aplicațiilor; vederea de verificare separă infrastructura de teste Reporting de guvernanța reactorului. Săgețile descriu aceste roluri; [arhitectura](docs/ATF_Architecture.md) și POM-urile definesc dependențele.
 
 <a id="consumption"></a>
 <a id="consum"></a>
@@ -140,14 +140,14 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilități, granițe și verificare</strong></summary>
 
-`atf-reporting-tests` verifică Reporting și consumă modulele comune numai în scope `test`. `atf-tests` protejează toate cele 12 module. Tabelul indică responsabilitatea, granița și nivelurile de verificare ale fiecărui owner.
+`atf-reporting-tests` verifică Reporting și consumă modulele comune numai în scope `test`. `atf-tests` protejează toate cele 12 module. Tabelul indică responsabilitatea, granița și nivelurile reprezentative de verificare ale fiecărui owner.
 
-| Modul | Deține | Graniță | Verificări |
+| Modul | Deține | Graniță | Verificări reprezentative |
 |---|---|---|---|
 | `atf-test-kit` | Adnotări, rezolvitori neutri și guards | Consumatorul deține execuția și fixture-urile de business | Unit / arhitectură |
 | `atf-core` | Modele cerere/răspuns, lifecycle, transport și porturi | Fără HTML, Extent sau servicii de business | Unit |
 | `atf-mock` | Transport fals și catalog determinist de rute | Fără HTTP live sau verdicte de business | Componentă |
-| `atf-validation` | Contracte de răspuns, verdicte și dovezi | Fără transport sau HTML | Unit |
+| `atf-validation` | Contracte de răspuns, verdicte și dovezi | Fără transport sau HTML | Unit / componentă |
 | `atf-console` | Diagnostic și formatare | Fără UI de raport sau transport | Unit |
 | `atf-reporting` | Document semantic, renderer, resurse și artifact | Independent de runtime-ul ATF, Mock și modulele browser | Unit / componentă standalone |
 | `atf-ui` | Sesiuni Playwright și politici browser | Consumatorul deține page objects de produs | Componentă |

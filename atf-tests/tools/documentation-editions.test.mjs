@@ -317,8 +317,9 @@ const committedLinkRejections = [
 ];
 
 for (const example of committedLinkRejections) {
-  test('commit inspection rejects ' + example.name, t => {
+  test('working-tree comparison and commit inspection reject ' + example.name, t => {
     const {root, git, write, commit} = documentationRepository(t);
+    const {english, romanian} = pair(t);
     write('config/atf-governance-policy.json', '{"schemaVersion":1,"documentationLanguage":"ro"}\n');
     write('README.md', '# ATF\n\n[Owner](' + example.romanian + ')\n');
     const romanianCommit = commit('Create Romanian link fixture');
@@ -327,8 +328,13 @@ for (const example of committedLinkRejections) {
     write('README.md', '# ATF\n\n[Owner](' + example.english + ')\n');
     const englishCommit = commit('Create English link fixture');
     const inspected = inspectDocumentationEditions(root, englishCommit, romanianCommit);
+    writeFileSync(join(english, 'README.md'), '# ATF\n\n[Owner](' + example.english + ')\n');
+    writeFileSync(join(romanian, 'README.md'), '# ATF\n\n[Owner](' + example.romanian + ')\n');
+    const compared = compareDocumentationEditions(english, romanian);
     assert.ok(inspected.problems.some(problem => problem.startsWith(example.expected)),
       JSON.stringify(inspected.problems));
+    assert.deepEqual(compared.problems, inspected.problems,
+      'working-tree and committed reviews must enforce the same language and target policy');
   });
 }
 
