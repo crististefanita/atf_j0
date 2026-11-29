@@ -2,7 +2,7 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF — platformă modulară pentru testare și rezultate verificabile
 
-ATF Java este un framework Java 21/Maven pentru teste API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șase biblioteci reutilizabile, harness-urile lor de verificare și integrările de referință Shop/AutoEx.
+ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șase biblioteci reutilizabile, testele lor și integrările de referință Shop/AutoEx.
 
 `Execuție → validare → colectare dovezi → publicare → inspecție`
 
@@ -10,38 +10,50 @@ ATF Java este un framework Java 21/Maven pentru teste API și browser, cu rapoar
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Cele 12 module separă contractele reutilizabile, execuția, verdictele, raportarea, integrarea consumerilor și guvernanța:
+Reactorul cu 12 module separă execuția, verdictele, publicarea și verificarea:
 
-| Zonă | Module live | Responsabilitate | Întrebarea cititorului |
-|---|---|---|---|
-| **Contract & foundation** | `atf-test-kit`, `atf-core` | adnotări de test, resolvere neutre, lifecycle, transport ports | ce poate fi reutilizat fără reporting sau business? |
-| **Execution & verdict** | `atf-mock`, `atf-validation`, `atf-console` | schimb determinist, verdict semantic și diagnostic | cum devine un test reproductibil și explicabil? |
-| **Reporting & UI audit** | `atf-reporting`, `atf-ui`, `atf-debug-ui` | artifact standalone, browser audit și publicare read-only | cum devine rezultatul observabil și verificabil? |
-| **Composition + consumers** | `atf-reporting-tests`, `atf-test-practice-shop`, `atf-test-auto-ex` | harness-ul verifică reporting-ul în test scope; Shop și AutoEx compun journey-uri de aplicație | cine verifică librăriile și cine le folosește într-un produs? |
-| **Governance** | `atf-tests` | graph-ul reactorului și boundary gates | cine protejează separarea modulelor? |
+| Arie | Module | Responsabilitate |
+|---|---|---|
+| Fundație | `atf-test-kit`, `atf-core` | Declarații de test, modele neutre, lifecycle și porturi de transport |
+| Execuție și verdict | `atf-mock`, `atf-validation`, `atf-console` | Schimburi deterministe, verificări semantice și diagnostic |
+| Rapoarte și suport browser | `atf-reporting`, `atf-ui`, `atf-debug-ui` | Artifacte HTML, acțiuni browser și inspecție read-only |
+| Integrări de referință | `atf-reporting-tests`, `atf-test-practice-shop`, `atf-test-auto-ex` | Verificarea Reporting și parcursuri deținute de aplicații |
+| Guvernanță | `atf-tests` | Graful reactorului, granițele surselor și documentația |
 
 <a id="technology-stack"></a>
 <a id="tehnologii-folosite"></a>
 <details>
-<summary><strong>Tehnologii folosite — execuție, raportare și verificare</strong></summary>
+<summary><strong>Tehnologii — runtime, raportare și verificare</strong></summary>
 
 | Tehnologie | Rol în ATF | Owner sau declarație |
 |---|---|---|
-| Java 21 | Contracte tipizate, transport HTTP și publicare pe loopback | [Core](atf-core/pom.xml), [Debug UI](atf-debug-ui/pom.xml) |
-| Maven | Build-ul reactorului, execuția testelor și împachetare JAR/POM | [POM principal](pom.xml) |
-| JUnit 5 / JUnit Platform | Teste, suite și extensii ATF pentru audit | [Test Kit](atf-test-kit/pom.xml), [guvernanță](atf-tests/pom.xml) |
-| Jackson · JSON/YAML | Configurație și date structurate | [Core](atf-core/pom.xml), [Reporting](atf-reporting/pom.xml) |
+| Java 21 | Contracte tipizate, transport HTTP și servire loopback | [Core](atf-core/pom.xml), [Debug UI](atf-debug-ui/pom.xml) |
+| Maven | Build reactor, teste și împachetare JAR/POM | [POM rădăcină](pom.xml) |
+| JUnit 5 / JUnit Platform | Teste, suite și extensii de audit | [Test Kit](atf-test-kit/pom.xml), [guvernanță](atf-tests/pom.xml) |
+| Jackson · JSON/YAML | Configurare și date structurate | [Core](atf-core/pom.xml), [Reporting](atf-reporting/pom.xml) |
 | ExtentReports · Spark | Randarea HTML Extent | [Reporting](atf-reporting/pom.xml) |
 | FreeMarker | Personalizarea șabloanelor Spark | [Reporting](atf-reporting/pom.xml) |
-| Jsoup | Inspecție HTML statică și verificarea contractului raportului | [Reporting](atf-reporting/pom.xml) |
-| HTML / CSS / JavaScript | Vederi, tabele și vizualizatoare de dovezi încorporate în raport | [Resurse Reporting](atf-reporting/src/main/resources/atf/reporting) |
+| Jsoup | Inspecție HTML statică și contracte de raport | [Reporting](atf-reporting/pom.xml) |
+| HTML / CSS / JavaScript | Vederi, tabele și vizualizatoare de dovezi în raport | [Resurse Reporting](atf-reporting/src/main/resources/atf/reporting) |
 | Playwright for Java | Acțiuni browser, capturi și verificarea rapoartelor randate | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
-| Markdown / Mermaid | Ghiduri de utilizare, diagrame arhitecturale și legende | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
-| Node.js | Verificarea parității documentației engleză/română | [Comparatorul edițiilor](atf-tests/tools/documentation-editions.mjs) |
+| Markdown / Mermaid | Ghiduri, diagrame de arhitectură și legende | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
+| Node.js | Paritatea documentației engleze/române | [Comparatorul edițiilor](atf-tests/tools/documentation-editions.mjs) |
 
-Reporting randează dovezile furnizate. Integrarea UI și verificările în browser folosesc Playwright. POM-urile indicate declară versiunile și scope-urile dependențelor.
+Reporting randează dovezile primite; integrarea UI și verificările browser folosesc Playwright. POM-urile indicate declară versiunile și scope-urile dependențelor.
 
 </details>
+
+<a id="verify"></a>
+<a id="verificare"></a>
+## Verificare
+
+Cu JDK 21 și Maven, pregătește un checkout TMP propriu conform [protocolului de execuție sigură](docs/ATF_Build_And_Execution_Safety.md). Începe cu guvernanța reactorului, apoi selectează testele modulului relevant:
+
+```powershell
+mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
+```
+
+Guvernanța verifică regulile proiectului; execuția aplicației și acceptanța raportului randat necesită propriile teste.
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
@@ -50,20 +62,19 @@ Reporting randează dovezile furnizate. Integrarea UI și verificările în brow
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Consumers[Consumers]
-    Contract[Test contract]
-    Runtime["Runtime"]
-    Verdict["Verdict"]
-    Reporting["Reporting"]
-    Artifact["Extent"]
-    Audit[Browser audit]
-    Governance[Governance]
-
+    Consumers[Consumatori]
+    Contract[Contract test]
+    Runtime[Runtime]
+    Verdict[Verdict]
+    Reporting[Reporting]
+    Artifact[Artifact HTML]
+    Audit[Audit browser]
+    Governance[Guvernanță]
     Consumers -->|declară| Contract
     Contract -->|configurează| Runtime
-    Runtime -->|alimentează| Reporting
-    Runtime -->|produce| Verdict
-    Verdict -->|alimentează| Reporting
+    Runtime -->|furnizează| Reporting
+    Runtime -->|alimentează| Verdict
+    Verdict -->|furnizează| Reporting
     Reporting -->|publică| Artifact
     Artifact -->|expune| Audit
     Governance -. protejează .-> Contract
@@ -71,49 +82,12 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — flux, ownership și limite</strong></summary>
+<summary><strong>Legendă — execuție, dovezi și inspecție</strong></summary>
 
-**Fluxul**
-
-- **Consumers** furnizează intenția, configurația și fixture-urile;
-- **Contract** fixează layer-ul testului și boundary-ul reutilizabil;
-- **Runtime** execută schimbul generic și, când este necesar, transportul fake;
-- **Verdict** evaluează răspunsul și produce diagnostic/evidence;
-- **Reporting** publică artifactul Extent standalone;
-- **Artifact** este rezultatul HTML/CSS/JavaScript inspectabil;
-- **Audit** verifică DOM-ul, tab-urile, filtrele și randarea în browser;
-- **Governance** protejează direcția dependențelor fără să intre în producție.
-
-Diagrama răspunde rapid la întrebarea „ce face ATF și unde se oprește fiecare modul?”. Detaliile de implementare, contractele claselor și pașii de rulare continuă în documentele ownerilor de mai jos.
-
-**Ownership și verificare**
-
-Tabelul de mai jos explică responsabilitatea fiecărui boundary și nivelul de verificare asociat. Nu este o a doua hartă de navigare; este partea operațională a aceleiași legende.
-
-| Boundary | Responsabil | Rol | Verificare |
-|---|---|---|---|
-| test contract | `atf-test-kit` | adnotări nivel/canal/output/setup/docs și guard transversal | architecture/unit |
-| kernel | `atf-core` | modele neutre, lifecycle, transport și porturi | unit |
-| transport determinist | `atf-mock` | rute și răspunsuri fake configurabile | component |
-| verdict | `atf-validation` | contracte response, evaluare și evidence | unit |
-| diagnostic | `atf-console` | proiecție de consolă și formatter | unit |
-| reporting library | `atf-reporting` | renderer Extent, HTML, CSS/JS și artifact | standalone unit/component |
-| browser runtime | `atf-ui` | sesiune Playwright și politici generice | component |
-| debug inspector | `atf-debug-ui` | servește read-only un HTML pe loopback | component |
-| reporting test harness | `atf-reporting-tests` | component/API mock → publisher și UI/E2E pentru librăria reporting | component/integration/E2E |
-| aplicații consumatoare | `atf-test-practice-shop`, `atf-test-auto-ex` | config, locatori, pages și journey-uri independente | component/E2E |
-| whole-ATF governance | `atf-tests` | module graph și boundary-uri ale reactorului | component/architecture |
-Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Runtime | Generic runtime |
-| Verdict | Verdict + diagnostics |
-| Reporting | Standalone reporting |
-| Extent | Extent artifact |
-| expune | expune pentru |
-| protejează | architecture gates |
-| protejează | dependency gates |
+- **Consumatori și contract:** testul declară intenția, configurarea, fixture-urile și nivelul.
+- **Runtime și verdict:** transportul întoarce observații; validarea compusă de consumator produce verdicte și diagnostic.
+- **Reporting și artifact:** dovezile primite devin HTML/CSS/JavaScript inspectabil în Extent sau fallback.
+- **Audit și guvernanță:** testele browser verifică DOM, tabele, filtre și randare; controalele de arhitectură protejează granițele dependențelor.
 
 </details>
 
@@ -121,7 +95,7 @@ Etichetele scurte păstrează următorul sens:
 <a id="harta-modulelor"></a>
 ## Harta modulelor
 
-Două perspective ale aceluiași reactor: consumatorii și apoi verificarea cu guvernanța. Inventarul cuprinde toate cele 12 module: șapte de platformă, librăria reporting, doi consumatori, testele reporting și guvernanța.
+Același reactor are două perspective: consum și verificare. Include șapte module comune de platformă, Reporting, doi consumatori aplicație, harness-ul Reporting și guvernanța. Diagramele arată rolurile; [arhitectura](docs/ATF_Architecture.md) și POM-urile definesc dependențele.
 
 <a id="consumption"></a>
 <a id="consum"></a>
@@ -131,21 +105,18 @@ Două perspective ale aceluiași reactor: consumatorii și apoi verificarea cu g
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Consumers[Shop + AutoEx]
-    Reporting[reporting]
-    Platform[platformă comună]
-
+    Reporting[Reporting]
+    Platform[Platformă comună]
     Consumers -->|consumă| Reporting
     Consumers -.->|reutilizează| Platform
 ```
 
 <details>
-<summary><strong>Legendă — consumatori și module partajate</strong></summary>
+<summary><strong>Legendă — consumatori și module comune</strong></summary>
 
-- `Consumers` reunește `atf-test-practice-shop` și `atf-test-auto-ex`; fiecare
-  păstrează configurația, selectorii și journey-ul propriu;
-- `Reporting` este `atf-reporting`, librăria partajată folosită de consumatori;
-- `Platform` reprezintă celelalte șapte module reutilizabile, enumerate în
-  tabel; săgețile diferențiază reporting-ul de contractele comune.
+- **Consumatori:** Shop și AutoEx își păstrează configurarea, selectorii, rezultatele așteptate și parcursurile.
+- **Reporting:** biblioteca comună `atf-reporting` publică dovezile furnizate de ei.
+- **Platformă:** celelalte șapte module comune oferă contracte și mecanisme reutilizabile.
 
 </details>
 
@@ -156,179 +127,143 @@ flowchart LR
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    ReportingTests[teste reporting]
-    Governance[guvernanță]
-    Reporting[reporting]
-    Platform[platformă comună]
-    Reactor[întreg reactorul]
-
+    ReportingTests[Teste Reporting]
+    Governance[Guvernanță]
+    Reporting[Reporting]
+    Platform[Platformă comună]
+    Reactor[Reactor]
     ReportingTests -->|verifică| Reporting
     ReportingTests -.->|testează| Platform
     Governance -.->|protejează| Reactor
 ```
 
 <details>
-<summary><strong>Legendă — verificare și boundary-uri</strong></summary>
+<summary><strong>Legendă — responsabilități, granițe și verificare</strong></summary>
 
-- `ReportingTests` este `atf-reporting-tests`: verifică `atf-reporting` și
-  folosește celelalte module partajate numai în `test` scope;
-- `Governance` este `atf-tests`; `întreg reactorul` înseamnă toate cele 12 module,
-  nu doar librăriile comune;
-- săgețile sunt drepte pentru a păstra etichetele lizibile; detaliile și
-  ownership-ul fiecărui modul sunt în tabel și în README-ul modulului.
+`atf-reporting-tests` verifică Reporting și consumă modulele comune numai în scope `test`. `atf-tests` protejează toate cele 12 module. Tabelul indică responsabilitatea, granița și nivelurile de verificare ale fiecărui owner.
 
-| Grup | Modul | Deține | Nu deține |
+| Modul | Deține | Graniță | Verificări |
 |---|---|---|---|
-| platform | `atf-test-kit` | adnotări, resolvere neutre și guard-uri | runtime sau fixture-uri de business |
-| platform | `atf-core` | request/response, lifecycle, transport și porturi | HTML, Extent și servicii business |
-| platform | `atf-mock` | fake transport și catalog determinist | HTTP live sau verdicturi |
-| platform | `atf-validation` | response contracts, verdict și evidence | transport sau HTML |
-| platform | `atf-console` | diagnostic output | reporting UI sau transport |
-| reporting library | `atf-reporting` | renderer, document semantic și artifact | module ATF, mock sau browser |
-| platform | `atf-ui` | sesiune Playwright și politici browser | page objects de produs |
-| platform | `atf-debug-ui` | publicare read-only pentru investigație | generare sau modificare de HTML |
-| test harness | `atf-reporting-tests` | testele librăriei reporting și fixture-urile lor, în `test` scope | testarea unei aplicații reale sau runtime de producție |
-| consumerul | `atf-test-practice-shop` | testele aplicației Practice Shop | guvernanță whole-ATF |
-| consumerul | `atf-test-auto-ex` | testele UI E2E pentru Automation Exercise | testele Practice Shop |
-| governance | `atf-tests` | graph-ul reactorului și boundary gates | YAML, pages, flows sau purchase E2E |
+| `atf-test-kit` | Adnotări, rezolvitori neutri și guards | Consumatorul deține execuția și fixture-urile de business | Unit / arhitectură |
+| `atf-core` | Modele cerere/răspuns, lifecycle, transport și porturi | Fără HTML, Extent sau servicii de business | Unit |
+| `atf-mock` | Transport fals și catalog determinist de rute | Fără HTTP live sau verdicte de business | Componentă |
+| `atf-validation` | Contracte de răspuns, verdicte și dovezi | Fără transport sau HTML | Unit |
+| `atf-console` | Diagnostic și formatare | Fără UI de raport sau transport | Unit |
+| `atf-reporting` | Document semantic, renderer, resurse și artifact | Independent de runtime-ul ATF, Mock și modulele browser | Unit / componentă standalone |
+| `atf-ui` | Sesiuni Playwright și politici browser | Consumatorul deține page objects de produs | Componentă |
+| `atf-debug-ui` | Servirea read-only a HTML-ului generat | Nu generează și nu modifică rapoarte | Componentă |
+| `atf-reporting-tests` | Compoziție Reporting, fixture-uri și verificări de randare | Harness de test, nu runtime de producție sau aplicație live | Componentă / integrare / E2E |
+| `atf-test-practice-shop` | Configurare, pagini și parcursuri Practice Shop | Scope-ul aplicației | Componentă / E2E |
+| `atf-test-auto-ex` | Configurare, pagini și parcursuri Automation Exercise | Independent de Shop | Componentă / E2E |
+| `atf-tests` | Graful reactorului și controalele de graniță | Fără YAML de aplicație, pagini sau fluxuri de cumpărare | Componentă / arhitectură |
 
 </details>
-
-Detaliile despre dependențele Maven sunt în [`docs/ATF_Architecture.md`](docs/ATF_Architecture.md). Harta de mai sus nu înlocuiește POM-ul; ea explică ownership-ul și direcția de citire.
 
 <a id="test-layer-map"></a>
 <a id="harta-straturilor-de-test"></a>
 ## Harta straturilor de test
 
-Stratul este ales explicit prin adnotarea din `atf-test-kit`, nu dedus din numele folderului. Aceeași regulă se aplică testelor API, UI și reporting:
+Adnotarea Test Kit declară nivelul; numele folderului nu îl stabilește. Nivelul, canalul și politica dovezilor sunt alegeri separate pentru testele API, UI și Reporting.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Question["Întrebare"]
-    Layer["Adnotare"]
-    Scope["Boundary"]
-    Proof["Dovadă"]
-
-    Question -->|clarifică| Layer
-    Layer -->|delimitează| Scope
+    Question[Întrebare]
+    Layer[Adnotare]
+    Scope[Graniță]
+    Proof[Dovadă]
+    Question -->|selectează| Layer
+    Layer -->|declară| Scope
     Scope -->|produce| Proof
 ```
 
 <details>
-<summary><strong>Legendă — cum alegem stratul</strong></summary>
+<summary><strong>Legendă — alegerea nivelului minim suficient</strong></summary>
 
-- alegem cel mai mic strat care poate demonstra contractul;
-- promovăm la component/integration/e2e doar când boundary-ul verificat o cere;
-- `support` furnizează input, locatori, fixture-uri sau helpers, dar nu produce
-  un verdict independent;
-- același raport poate avea teste unitare pentru markup/CSS/JS, teste component
-  pentru contracte și teste E2E pentru comportamentul observabil în browser. Etichetele scurte păstrează următorul sens:
+Întrebarea testului determină adnotarea și granița controlată; dovezile trebuie să demonstreze contractul respectiv. Suportul oferă date, locatori, fixture-uri, fluxuri și helpers de aserțiuni fără un verdict de test independent.
 
-| În schemă | Sens complet |
-|---|---|
-| Întrebare | întrebarea testului |
-| Adnotare | adnotare din atf-test-kit |
-| Boundary | boundary și input controlat |
-| Dovadă | evidence și verdict |
+| Nivel | Adnotare | Graniță controlată | Dovadă necesară |
+|---|---|---|---|
+| Unit | `@AtfUnitTest` | Regulă pură, model, markup, CSS/JS sau resursă | Comportament determinist fără graniță externă |
+| Componentă | `@AtfComponentTest` | Renderer, loader, auditor, locator sau fixture | Contractul componentei și dovezile rezultate |
+| Integrare | `@AtfIntegrationTest` | Module care colaborează și transport/mock | Compoziția și artifactul rezultat |
+| E2E | `@AtfE2eTest` | Flux observabil complet; auditul raportului folosește browser | Rezultatul parcursului sau DOM, taburi, filtre și expandări randate |
+| Suport | — | Date și helpers reutilizabili | Contribuie la teste; nu este un nivel executabil |
+
+Același raport poate avea verificări unitare de resurse, contracte de componentă și verificări E2E în browser. Acoperirea E2E completează combinațiile interne unit/componentă.
 
 </details>
-
-| Strat | Adnotare | Boundary verificat | Verdictul trebuie să demonstreze |
-|---|---|---|---|
-| unit | `@AtfUnitTest` | regulă, model, markup, CSS/JS sau asset pur | comportament determinist, fără boundary extern |
-| component | `@AtfComponentTest` | renderer, loader, auditor, locator sau fixture controlat | contractul componentei și evidence-ul produs |
-| integration | `@AtfIntegrationTest` | două sau mai multe module reale + transport/mock | integrarea și artifactul rezultat |
-| e2e | `@AtfE2eTest` | artifact publicat + browser/Playwright | DOM, tabs, filtre, disclosure și randare observabilă |
-| support | — | fixture-uri, locatori, loaders, flows și assertion helpers | nu are verdict independent și nu devine test implicit |
-
-Compoziția plug-and-play urmează aceeași axă: un test declară stratul și scope-ul, suportul îi furnizează inputul, iar modulul verificat rămâne ownerul contractului. Testele E2E validează fluxul observabil; nu înlocuiesc testele unitare/componentă pentru fiecare combinație internă.
 
 <a id="model-of-evolution-and-verification"></a>
 <a id="model-de-evoluție-și-verificare"></a>
 ## Model de evoluție și verificare
 
-ATF-ul se dezvoltă prin întărirea unei platforme existente, nu prin adăugarea unui test izolat și a unei abstracții paralele. Fiecare schimbare trebuie să poată fi urmărită de la contractul observat până la dovada produsă:
+Întărește ownerul existent și păstrează o cale reproductibilă de la cerință la dovadă.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Need[Cerință]
-    Inspect["Cod live"]
-    Layer[Strat minim]
-    Change["Schimbare"]
-    Verify["Dovadă"]
-    Harden["Contract"]
-
-    Need -->|clarifică| Inspect
-    Inspect -->|alege| Layer
+    Inspect[Cod live]
+    Layer[Nivel minim]
+    Change[Modificare]
+    Verify[Dovadă]
+    Harden[Contract]
+    Need -->|ghidează| Inspect
+    Inspect -->|selectează| Layer
     Layer -->|delimitează| Change
     Change -->|produce| Verify
-    Verify -->|gap real| Change
+    Verify -->|arată gap| Change
     Verify -->|confirmă| Harden
 ```
 
 <details>
-<summary><strong>Legendă — disciplină de evoluție</strong></summary>
+<summary><strong>Legendă — de la inspecția live la contract stabil</strong></summary>
 
-- **inspectare live**: citim implementarea, POM-ul, testele și contractul
-  documentat înainte să presupunem că un TODO mai este activ;
-- **stratul minim**: alegem unit/component/integration/e2e în funcție de
-  boundary-ul demonstrat, nu în funcție de cât de vizibil este testul;
-- **schimbare minimă**: modificăm ownerul responsabil și nu duplicăm
-  vocabulary, configuration, fixture-uri sau renderer logic în consumer;
-- **verificare**: rulăm testul cel mai îngust care poate dovedi schimbarea,
-  apoi verificăm artifactul dacă rezultatul este HTML/UI;
-- **hardening**: promovăm soluția în contract reutilizabil doar după ce
-  dovada rămâne stabilă și poate fi reluată fără contextul run-ului inițial.
+- **Cod live:** inspectează implementarea, POM-urile, testele și documentația înainte să consideri un ToDo activ.
+- **Nivel și modificare minime:** modifică ownerul responsabil; reutilizează vocabularul, configurarea, fixture-urile și logica rendererului.
+- **Dovadă:** rulează testul minim suficient și inspectează HTML/UI când este produs. Un gap real revine la owner.
+- **Contract:** promovează comportamentul stabil și reproductibil după dovezi suficiente.
 
-Un test nou este util chiar și când nu adaugă funcționalitate de business: poate demonstra o limită reală a reporting-ului, a unui boundary sau a unei proiecții UI. În acest caz, testul devine dovadă pentru întărirea ATF-ului, nu un motiv pentru a păstra o clasă duplicată. Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Cod live | Inspectare live |
-| Schimbare | Schimbare locală |
-| Dovadă | Test + evidence |
-| Contract | Contract stabil |
-| confirmă | dovadă suficientă |
+O regresie poate întări o graniță sau proiecția raportului fără funcționalitate nouă de business; fixture-ul rămâne la owner.
 
 </details>
 
 <a id="api-executive-sequence--report--audit"></a>
 <a id="secvența-executivă-api--raport--audit"></a>
-## Secvența executivă API → raport → audit
+## Execuție API → raport → audit
+
+Această compoziție controlată folosește Mock; parcursurile live își selectează transportul. Consumatorul compune execuția, validarea și publicarea.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px","actorFontSize":"15px","messageFontSize":"12px","noteFontSize":"12px"},"themeCSS":".actor { font-size: 15px !important; } .messageText, .labelText, .loopText, .noteText { font-size: 12px !important; }","sequence":{"actorFontSize":15,"messageFontSize":12,"noteFontSize":12,"width":120,"height":42,"actorMargin":40,"messageMargin":24,"mirrorActors":false,"wrap":true,"wrapPadding":6}}}%%
 sequenceDiagram
-    participant T as consumer test
+    participant T as Test consumator
     participant C as atf-core
     participant M as atf-mock
     participant V as atf-validation
     participant R as atf-reporting
-    participant B as browser audit
-
-    T->>C: setup typed + request intent
-    C->>M: deterministic exchange
-    M-->>C: response + provenance
-    C->>V: response contract
-    V-->>T: verdict + evidence
-    T->>R: publică snapshot-ul semantic
-    R-->>T: API/UI artifact
-    T->>B: inspectează DOM real, taburile și disclosure-urile
-    B-->>T: verified report + screenshot evidence
+    participant B as Audit browser
+    T->>C: Cerere tipizată + setup
+    C->>M: Schimb determinist
+    M-->>C: Răspuns + proveniență
+    C-->>T: Rezultat execuție
+    T->>V: Răspuns + așteptări
+    V-->>T: Verdict + dovezi
+    T->>R: Publică snapshot semantic
+    R-->>T: HTML Extent/fallback
+    T->>B: Inspectează DOM, tabele și expandări
+    B-->>T: Verdict randare + capturi
 ```
 
 <details>
-<summary><strong>Legendă — secvența API → raport → audit</strong></summary>
+<summary><strong>Legendă — execuție API, raport și audit</strong></summary>
 
-- consumerul compune setup-ul typed și intenția request-ului;
-- `atf-core` execută contractul generic prin transportul ales;
-- `atf-validation` transformă răspunsul în verdict și evidence;
-- `atf-reporting` publică snapshot-ul semantic ca artifact API/UI;
-- browserul verifică DOM-ul, tab-urile, disclosure-urile și evidence-ul vizibil;
-- body-ul, header-ele, secțiunile, screenshot-urile, CSS-ul și tab-urile sunt
-  definite în [ATF_Reporting_Contract.md](docs/ATF_Reporting_Contract.md) și validate de consumerul reporting, nu duplicate aici.
+- Testul furnizează setup tipizat, intenția cererii și rezultatele așteptate.
+- Core execută transportul selectat; Mock întoarce un răspuns determinist și proveniența.
+- Validation întoarce verdict și dovezi consumatorului; Core nu îl invocă.
+- Reporting randează snapshot-ul semantic primit. Acceptanța browser verifică DOM-ul, tabelele, filtrele, expandările și capturile rezultate.
+- Body-uri, headere, secțiuni, capturi, CSS și tabele urmează [contractul Reporting](docs/ATF_Reporting_Contract.md); harness-ul Reporting le verifică randarea.
 
 </details>
 
@@ -336,60 +271,38 @@ sequenceDiagram
 <a id="coerență-și-modificări-guvernate"></a>
 ## Coerență și modificări guvernate
 
-Schimbările ATF urmează o decizie controlată, nu o editare izolată. README-urile ownerilor, testele și gate-urile rămân contracte stabile; feedback-ul se actualizează dinamic când apar dovezi, se închid ToDo-uri sau se schimbă gap-ul.
+README-urile ownerilor și controalele de guvernanță definesc contractele stabile. Feedback-ul urmărește lacunele rămase și se schimbă odată cu dovezile live.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-28px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":24}}}%%
 flowchart LR
-    Request["Cerință"]
-    Baseline["Baseline"]
-    Owner["Responsabil"]
-    Gate["Gate"]
-    Evidence["Dovadă"]
-    Review["Review"]
-    Sync["Documentație"]
-    Feedback["Feedback"]
-
+    Request[Cerință]
+    Baseline[Baseline]
+    Owner[Owner]
+    Gate[Control]
+    Evidence[Dovadă]
+    Review[Revizie]
+    Sync[Documentație]
+    Feedback[Feedback]
     Request -->|definește| Baseline
     Baseline -->|identifică| Owner
     Owner -->|selectează| Gate
-    Gate -->|declanșează| Evidence
-    Evidence -->|confirmă| Review
+    Gate -->|produce| Evidence
+    Evidence -->|informează| Review
     Review -->|promovează| Sync
-    Gate -. drift / failure .-> Feedback
+    Gate -. drift / eșec .-> Feedback
     Feedback -->|redeschide| Owner
 ```
 
 <details>
-<summary><strong>Legendă — ce protejează procesul</strong></summary>
+<summary><strong>Legendă — modificări controlate și reconciliere</strong></summary>
 
-- **Cerința explicită** stabilește ce este autorizat; nu deducem o
-  refactorizare majoră dintr-un failure local și nu schimbăm un gate doar ca să obținem verde;
-- **baseline-ul live** se citește înainte de editare: codul, POM-ul, testele,
-  README-urile și feedback-ul curent au prioritate față de o copie veche sau un raport generat;
-- **ownerul și boundary-ul** decid unde intră soluția: `atf-tests` apără
-  reactorul, `atf-test-kit` clasifică layerele, iar modulele își păstrează contractele locale;
-- **gate-ul existent** nu este material de refactorizare incidentală. Orice
-  schimbare a unui README normativ sau a unui test-gate existent cere cerință explicită, aprobare explicită, motiv documentat și dovadă nouă pentru contractul schimbat;
-- **feedback-ul activ** este registrul dinamic al lucrului: poate fi actualizat,
-  restrâns, reorganizat sau închis când codul și testele confirmă progresul; nu devine însă contract permanent doar pentru că a fost notat acolo;
-- **failure-ul** este semnal de analiză: se repară ownerul sau implementarea,
-  nu se șterge, relaxează ori se maschează assertion-ul ca să dispară problema;
-- **review-ul și sincronizarea** închid incrementul numai după testul relevant,
-  artifactul nou când există UI/reporting și actualizarea selectivă a README-ului ownerului și a feedback-ului.
+- **Cerință și baseline:** stabilește scope-ul autorizat din codul live, POM-uri, teste, README-uri și feedback.
+- **Owner și control:** păstrează granițele modulelor. Modificarea unui document normativ sau a unui test de guvernanță existent necesită cerință explicită, aprobare, motiv și dovezi noi.
+- **Eșec și feedback:** investighează lacuna; păstrează aserțiunile intacte. Actualizează, restrânge sau închide feedback-ul numai când codul și testele justifică asta; regulile stabile aparțin documentației ownerului.
+- **Revizie și documentație:** verifică modificarea, inspectează noile dovezi HTML/UI când este cazul, apoi reconciliază documentația ownerului și feedback-ul înaintea promovării selective.
 
-Detaliile despre staging, procese active, promovare și anti-undo sunt în [`ATF_Build_And_Execution_Safety.md`](docs/ATF_Build_And_Execution_Safety.md), nu se repetă în overview. Etichetele scurte păstrează următorul sens:
-
-| În schemă | Sens complet |
-|---|---|
-| Cerință | Cerință explicită |
-| Baseline | Baseline live |
-| Responsabil | Owner + boundary |
-| Gate | Gate existent |
-| Dovadă | Test + evidence |
-| Review | Review + aprobare |
-| Documentație | README + feedback |
-| Feedback | Feedback activ |
+[Protocolul de execuție](docs/ATF_Build_And_Execution_Safety.md) deține staging-ul, protejarea proceselor active și verificările de drift.
 
 </details>
 
@@ -397,27 +310,25 @@ Detaliile despre staging, procese active, promovare și anti-undo sunt în [`ATF
 <a id="aprofundare-pe-module-și-contracte"></a>
 ## Aprofundare pe module și contracte
 
-Overview-ul fixează fluxul și ownership-ul; documentele de mai jos păstrează detaliile locale. Cititorul poate intra direct în ownerul care îl interesează, fără să parcurgă aceeași explicație în root și în fiecare modul; indexul documentației este în [`docs/README.md`](docs/README.md).
+Folosește README-ul ownerului pentru API și detalii de execuție; [indexul documentației](docs/README.md) direcționează subiectele transversale.
 
 <details>
-<summary><strong>Deschide harta README-urilor de modul</strong></summary>
+<summary><strong>Ghiduri de module — alege contractul</strong></summary>
 
-| Zonă | Document owner | Întrebarea la care răspunde |
+| Arie | Document owner | Întrebarea cititorului |
 |---|---|---|
-| contract transversal | [TestKit](atf-test-kit/README.md), [adnotări implementate](docs/ATF_Test_Infrastructure_Annotations.md) | cum declarăm nivelul, canalul, output-ul și setup-ul unui test? |
-| kernel reutilizabil | [`atf-core/README.md`](atf-core/README.md) | ce modele, lifecycle și porturi sunt neutre? |
-| transport determinist | [`atf-mock/README.md`](atf-mock/README.md) | cum obținem schimburi API reproducibile? |
-| verdict semantic | [`atf-validation/README.md`](atf-validation/README.md) | cum se transformă un response într-un verdict? |
-| diagnostic | [`atf-console/README.md`](atf-console/README.md) | cum ajung evenimentele neutre în consolă? |
-| reporting standalone | [`atf-reporting/README.md`](atf-reporting/README.md) | cum se construiește artifactul fără module ATF? |
-| browser runtime | [`atf-ui/README.md`](atf-ui/README.md) · [convenții pentru locatori](atf-ui/README.md#convenții-pentru-locatori-ui) | cum sunt controlate browserul și convențiile generice pentru locatori, fără logică de produs? |
-| inspector read-only | [`atf-debug-ui/README.md`](atf-debug-ui/README.md) | cum investigăm un HTML deja generat? |
-| reporting test harness | [`atf-reporting-tests/README.md`](atf-reporting-tests/README.md) | cum sunt verificate compoziția API/mock și randarea UI a reportingului? |
-| consumer aplicație | [`atf-test-practice-shop/README.md`](atf-test-practice-shop/README.md) | cum folosește o aplicație reală infrastructura ATF? |
-| consumer Automation Exercise | [`atf-test-auto-ex/README.md`](atf-test-auto-ex/README.md) | cum se compun UI E2E-uri separate folosind adnotările Test Kit? |
-| guvernanță reactor | [`atf-tests/README.md`](atf-tests/README.md) | cine apără modulele și direcția dependențelor? |
-
-Contractele transversale, regulile de documentație și protocolul de execuție sunt în lista de referințe normative de mai jos; nu se duplică în această hartă.
+| Declarații de test | [Test Kit](atf-test-kit/README.md), [adnotări](docs/ATF_Test_Infrastructure_Annotations.md) | Cum declarăm nivelul, canalul, output-ul și setup-ul? |
+| Fundație | [Core](atf-core/README.md) | Ce modele, lifecycle și porturi sunt neutre? |
+| Transport determinist | [Mock](atf-mock/README.md) | Cum reproducem schimburile API? |
+| Verdict semantic | [Validation](atf-validation/README.md) | Cum verificăm un răspuns? |
+| Diagnostic | [Console](atf-console/README.md) | Cum formatăm evenimentele neutre? |
+| Rapoarte standalone | [Reporting](atf-reporting/README.md) | Cum publicăm HTML fără alte module ATF? |
+| Runtime browser | [UI](atf-ui/README.md), [locatori](atf-ui/README.md#convenții-pentru-locatori-ui) | Cum controlăm sesiunile și selectorii fără logică de produs? |
+| Inspecție read-only | [Debug UI](atf-debug-ui/README.md) | Cum inspectăm un raport HTML existent? |
+| Harness Reporting | [Reporting Tests](atf-reporting-tests/README.md) | Cum verificăm compoziția API/mock și randarea browser? |
+| Consumator Shop | [Practice Shop](atf-test-practice-shop/README.md) | Cum compune o aplicație infrastructura ATF? |
+| Consumator AutoEx | [Automation Exercise](atf-test-auto-ex/README.md) | Cum compunem parcursuri UI E2E cu Test Kit? |
+| Guvernanța reactorului | [Guvernanță](atf-tests/README.md) | Ce protejează granițele modulelor și dependențelor? |
 
 </details>
 
@@ -425,37 +336,37 @@ Contractele transversale, regulile de documentație și protocolul de execuție 
 <a id="referințe-normative"></a>
 ## Referințe normative
 
-| Subiect | Document |
+| Subiect | Owner |
 |---|---|
-| arhitectură, module și dependențe | [`docs/ATF_Architecture.md`](docs/ATF_Architecture.md) |
-| reporting, evidence și randare | [`docs/ATF_Reporting_Contract.md`](docs/ATF_Reporting_Contract.md) · [`docs/ATF_Reporting_Display_Contract.md`](docs/ATF_Reporting_Display_Contract.md) |
-| build, staging și verificare MCP | [`docs/ATF_Build_And_Execution_Safety.md`](docs/ATF_Build_And_Execution_Safety.md) |
-| reguli OOP, naming și layers | [`docs/README_Atf_BestPractices.md`](docs/README_Atf_BestPractices.md) |
-| scrierea README-urilor și diagramelor | [`docs/README_Atf_DocumentationBestPractices.md`](docs/README_Atf_DocumentationBestPractices.md) |
-| feedback activ, reconciliere live și criterii de închidere | [`docs/feedback/README.md`](docs/feedback/README.md) |
+| Arhitectură și dependențe | [Arhitectură](docs/ATF_Architecture.md) |
+| Raportare, dovezi și randare | [Contract Reporting](docs/ATF_Reporting_Contract.md), [contract de afișare](docs/ATF_Reporting_Display_Contract.md) |
+| Build, staging și inspecție MCP | [Execuție sigură](docs/ATF_Build_And_Execution_Safety.md) |
+| OOP, nume și niveluri de test | [Bune practici](docs/README_Atf_BestPractices.md) |
+| README-uri și diagrame | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
+| Lacune active și criterii de închidere | [Feedback](docs/feedback/README.md) |
 
-Root README-ul descrie sistemul de sus în jos. Nu păstrează lifecycle-ul intern, schema completă YAML, class contracts, CSS sau jurnalul unui run; acestea aparțin ownerului și sunt protejate de testele lui.
+Lifecycle-ul intern, schemele YAML complete, contractele claselor, CSS-ul și dovezile rulărilor rămân la ownerii lor.
 
 <a id="core-as-library---owner-and-deployment"></a>
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-Sursa Core și testele native rămân în acest reactor cu 12 module. [Contractul bibliotecii](docs/ATF_Core_Consumer.md) separă ownership-ul sursei și publicarea de acceptanța independentă a consumerilor.
+Sursele Core și testele native rămân în J0. [Contractul consumatorilor](docs/ATF_Core_Consumer.md) separă publicarea de acceptanța independentă a fiecărui consumator.
 
 <a id="reporting-library-and-audit-contracts"></a>
 <a id="biblioteca-reporting-și-contractele-de-audit"></a>
 ## Biblioteca Reporting și contractele de audit
 
-Acest proiect deține sursa Reporting și regresiile permanente mock, de contract și de browser. Contractele de mai jos descriu ownership-ul dovezilor și comportamentul artifactului.
+J0 deține sursele Reporting și regresiile permanente mock, de contract și browser.
 
-| Subiect | Current owner contract |
+| Subiect | Contract owner |
 |---|---|
-| neutral ACTION/OBSERVE, failures and assertion ownership | [Reporting API](atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
-| complete PNG, redacted inline evidence and preview 240 | [Inline audit](docs/ATF_Inline_Audit_Contract.md) |
-| navigare incrementală, readiness la rece și deadline-uri originale | [Navigation](docs/ATF_Large_Report_Navigation.md) |
-| nota curentă de verificare lângă pachetul producătorului | [Reținerea probelor](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
+| ACTION/OBSERVE neutre, eșecuri și aserțiuni | [API Reporting](atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
+| PNG-uri complete, dovezi inline redactate și previzualizări de 240 de caractere | [Audit inline](docs/ATF_Inline_Audit_Contract.md) |
+| Navigare incrementală, readiness la rece și termenele originale | [Navigare](docs/ATF_Large_Report_Navigation.md) |
+| Ultima notă de verificare lângă pachetul producătorului | [Păstrarea dovezilor](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
-Acceptanța publicării/randării bibliotecii este separată de o execuție business, device, broker sau ASR acustică nouă. Notele de release nu se stochează în documentația proiectului sau `lib` al consumerului.
+Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozitiv, broker sau ASR acustic. Notele de release rămân lângă pachet, în afara documentației proiectului și a folderului `lib` din consumatori.
 
 <a id="atf-java--executive-overview"></a>
 <a id="atf-java--prezentare-executivă"></a>
@@ -463,4 +374,4 @@ Acceptanța publicării/randării bibliotecii este separată de o execuție busi
 <a id="legături-între-workspace-uri"></a>
 ## Legături între workspace-uri
 
-[Indexul workspace-urilor](docs/workspaces/README.md) trimite producătorii și consumerii bibliotecilor la propria documentație; [mentenanța bibliotecilor](lib/README.md) descrie limita comună de publicare.
+[Indexul workspace-urilor](docs/workspaces/README.md) direcționează producătorii și consumatorii către documentația lor; [mentenanța bibliotecilor](lib/README.md) definește publicarea și ownership-ul feedback-ului.
