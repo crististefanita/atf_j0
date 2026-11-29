@@ -487,6 +487,10 @@ Branch `main` contains English documentation; `main_RO` contains its Romanian co
 
 The comparator checks the full Markdown inventory, structure, destinations of links and joint implementation. The revised inventories are fixed on Git commits in config / documentation-editions.json; the identity of the current artifacts remains in library-provenance.json.
 
+- Directory comparison and commit inspection apply the same structure and destination rules.
+- Links to the maintained editions of `atf_j1`, `whist` and `chess` select `main` in English and `main_RO` in Romanian.
+- Host, repository and document-path differences remain errors.
+
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <main-worktree> <main_RO-worktree>
 node atf-tests/tools/documentation-editions.mjs inspect <repository> <English-ref> <Romanian-ref>

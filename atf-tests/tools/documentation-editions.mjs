@@ -230,6 +230,21 @@ function sameNonMarkdownTree(englishRoot, romanianRoot, problems) {
   }
 }
 
+function compareMarkdownContracts(path, english, romanian, problems) {
+  if (!isDeepStrictEqual(english.structure, romanian.structure)) {
+    problems.push('Markdown structure differs: ' + path);
+  }
+  const englishDestinations = english.destinations
+    .map(destination => languageAwareDestination(destination, 'en', path, problems));
+  const romanianDestinations = romanian.destinations
+    .map(destination => languageAwareDestination(destination, 'ro', path, problems));
+  if (!isDeepStrictEqual(englishDestinations, romanianDestinations)) {
+    problems.push('Link destinations differ: ' + path
+      + '\n  en: ' + JSON.stringify(englishDestinations)
+      + '\n  ro: ' + JSON.stringify(romanianDestinations));
+  }
+}
+
 export function compareDocumentationEditions(englishRoot, romanianRoot) {
   const problems = [];
   const enPolicy = readPolicy(englishRoot);
@@ -247,12 +262,7 @@ export function compareDocumentationEditions(englishRoot, romanianRoot) {
     }
     const en = markdownContract(path, utf8.decode(readFileSync(join(englishRoot, path))));
     const ro = markdownContract(path, utf8.decode(readFileSync(join(romanianRoot, path))));
-    if (!isDeepStrictEqual(en.structure, ro.structure)) problems.push(`Markdown structure differs: ${path}`);
-    const enDestinations = en.destinations.map(destination => languageAwareDestination(destination, 'en', path, problems));
-    const roDestinations = ro.destinations.map(destination => languageAwareDestination(destination, 'ro', path, problems));
-    if (!isDeepStrictEqual(enDestinations, roDestinations)) {
-      problems.push(`Link destinations differ: ${path}\n  en: ${JSON.stringify(enDestinations)}\n  ro: ${JSON.stringify(roDestinations)}`);
-    }
+    compareMarkdownContracts(path, en, ro, problems);
   }
 
   sameNonMarkdownTree(englishRoot, romanianRoot, problems);
@@ -340,8 +350,7 @@ export function inspectDocumentationEditions(project, englishRef, romanianRef) {
     }
     const en = markdownContract(path, utf8.decode(englishFiles.get(path)));
     const ro = markdownContract(path, utf8.decode(romanianFiles.get(path)));
-    if (!isDeepStrictEqual(en.structure, ro.structure)) problems.push(`Markdown structure differs: ${path}`);
-    if (!isDeepStrictEqual(en.destinations, ro.destinations)) problems.push(`Link destinations differ: ${path}`);
+    compareMarkdownContracts(path, en, ro, problems);
   }
 
   const review = {...createReview(englishFiles, romanianFiles), schemaVersion: 2, romanianCommit};
