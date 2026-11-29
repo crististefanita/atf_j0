@@ -37,7 +37,7 @@ The 12-module reactor separates execution, verdicts, publication and verificatio
 | HTML / CSS / JavaScript | Embedded report views, tables and evidence viewers | [Reporting assets](atf-reporting/src/main/resources/atf/reporting) |
 | Playwright for Java | Browser actions, screenshots and rendered-report checks | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
 | Markdown / Mermaid | Guides, architecture diagrams and legends | [Documentation standard](docs/README_Atf_DocumentationBestPractices.md) |
-| Node.js | English/Romanian documentation parity | [Edition comparator](atf-tests/tools/documentation-editions.mjs) |
+| Node.js | Documentation edition checks and regression tests | [Comparator](atf-tests/tools/documentation-editions.mjs), [tests](atf-tests/tools/documentation-editions.test.mjs) |
 
 Reporting renders supplied evidence; UI integration and browser checks use Playwright. The linked POMs declare dependency versions and scopes.
 
@@ -95,7 +95,7 @@ flowchart LR
 <a id="harta-modulelor"></a>
 ## Module map
 
-The same reactor has two views: consumption and verification. It contains seven shared platform modules, Reporting, two application consumers, the Reporting harness and governance. These diagrams show roles; [architecture](docs/ATF_Architecture.md) and POMs define dependencies.
+The consumption view shows application composition; the verification view separates the Reporting harness from reactor governance. Arrows describe these roles; [architecture](docs/ATF_Architecture.md) and POMs define dependencies.
 
 <a id="consumption"></a>
 <a id="consum"></a>
@@ -140,14 +140,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — ownership, boundaries and verification</strong></summary>
 
-`atf-reporting-tests` verifies Reporting and consumes shared modules only in `test` scope. `atf-tests` protects all 12 modules. The table identifies each owner's responsibility, boundary and verification layers.
+`atf-reporting-tests` verifies Reporting and consumes shared modules only in `test` scope. `atf-tests` protects all 12 modules. The table identifies each owner's responsibility, boundary and representative verification layers.
 
-| Module | Owns | Boundary | Checks |
+| Module | Owns | Boundary | Representative checks |
 |---|---|---|---|
 | `atf-test-kit` | Annotations, neutral resolvers and guards | Consumer owns execution and business fixtures | Unit / architecture |
 | `atf-core` | Request/response models, lifecycle, transport and ports | No HTML, Extent or business services | Unit |
 | `atf-mock` | Fake transport and deterministic route catalog | No live HTTP or business verdicts | Component |
-| `atf-validation` | Response contracts, verdicts and evidence | No transport or HTML | Unit |
+| `atf-validation` | Response contracts, verdicts and evidence | No transport or HTML | Unit / component |
 | `atf-console` | Diagnostic output and formatting | No report UI or transport | Unit |
 | `atf-reporting` | Semantic document, renderer, assets and artifact | Independent of ATF runtime, Mock and browser modules | Standalone unit / component |
 | `atf-ui` | Playwright sessions and browser policies | Consumer owns product page objects | Component |
