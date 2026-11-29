@@ -533,6 +533,10 @@ Ramura `main` conține documentația în engleză; `main_RO` conține ediția ro
 
 Comparatorul verifică inventarul Markdown complet, structura, destinațiile linkurilor și implementarea comună. Inventarele revizuite sunt fixate pe commit-uri Git în config/documentation-editions.json; identitatea artefactelor curente rămâne în library-provenance.json.
 
+- Comparatorul pe directoare și inspectorul pe commituri aplică aceleași reguli de structură și destinație.
+- Linkurile către edițiile întreținute ale `atf_j1`, `whist` și `chess` selectează `main` în engleză și `main_RO` în română.
+- Diferențele de host, repository și cale a documentului rămân erori.
+
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <main-worktree> <main_RO-worktree>
 node atf-tests/tools/documentation-editions.mjs inspect <repository> <English-ref> <Romanian-ref>

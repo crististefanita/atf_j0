@@ -58,6 +58,39 @@ function pair(t) {
   return {english, romanian};
 }
 
+function documentationRepository(t) {
+  const root = mkdtempSync(join(os.tmpdir(), 'atf-documentation-review-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], {
+    encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']
+  }).trim();
+  const write = (path, content) => {
+    const absolute = join(root, path);
+    mkdirSync(join(absolute, '..'), {recursive: true});
+    writeFileSync(absolute, content);
+  };
+  const commit = message => {
+    git('add', '--all');
+    git('-c', 'user.name=Documentation Test', '-c', 'user.email=docs@example.invalid',
+      '-c', 'commit.gpgSign=false', 'commit', '-m', message);
+    return git('rev-parse', 'HEAD');
+  };
+
+  git('init', '--initial-branch=main_RO');
+  git('remote', 'add', 'origin', root);
+  return {root, git, write, commit};
+}
+
+const consumerLinkDocuments = ['docs/feedback/README.md', 'docs/workspaces/README.md',
+  'lib/README.DebugUi.md', 'lib/README.md'];
+
+function writeConsumerLinks(write, branch) {
+  const links = ['atf_j1', 'whist', 'chess'].map(repository =>
+    '[' + repository + '](https://github.com/crististefanita/' + repository
+      + '/blob/' + branch + '/lib/README.md)').join(' · ');
+  for (const path of consumerLinkDocuments) write(path, '# ATF\n\n' + links + '\n');
+}
+
 test('accepts parallel editions with translated labels and matching Markdown structure', t => {
   const roots = pair(t);
   const result = compareDocumentationEditions(roots.english, roots.romanian);
@@ -238,38 +271,84 @@ test('requires English and Romanian branch policy values', t => {
   assert.ok(result.problems.includes('Romanian edition must declare documentationLanguage=ro.'));
 });
 
-test('pins a reviewed Romanian commit and detects later English documentation drift', t => {
-  const root = mkdtempSync(join(os.tmpdir(), 'atf-documentation-review-'));
-  t.after(() => rmSync(root, {recursive: true, force: true}));
-  const git = (...args) => execFileSync('git', ['-C', root, ...args], {
-    encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']
-  }).trim();
-  const write = (path, content) => {
-    const absolute = join(root, path);
-    mkdirSync(join(absolute, '..'), {recursive: true});
-    writeFileSync(absolute, content);
-  };
-  const commit = message => {
-    git('add', '--all');
-    git('-c', 'user.name=Documentation Test', '-c', 'user.email=docs@example.invalid',
-      '-c', 'commit.gpgSign=false', 'commit', '-m', message);
-    return git('rev-parse', 'HEAD');
-  };
+const committedLinkRejections = [
+  {
+    name: 'Romanian links selecting main in both editions',
+    english: 'https://github.com/crististefanita/whist/blob/main/lib/README.md',
+    romanian: 'https://github.com/crististefanita/whist/blob/main/lib/README.md',
+    expected: 'ro edition links to the wrong language branch'
+  },
+  {
+    name: 'English links selecting main_RO in both editions',
+    english: 'https://github.com/crististefanita/whist/blob/main_RO/lib/README.md',
+    romanian: 'https://github.com/crististefanita/whist/blob/main_RO/lib/README.md',
+    expected: 'en edition links to the wrong language branch'
+  },
+  {
+    name: 'a changed document path',
+    english: 'https://github.com/crististefanita/whist/blob/main/lib/README.md',
+    romanian: 'https://github.com/crististefanita/whist/blob/main_RO/docs/README.md',
+    expected: 'Link destinations differ: README.md'
+  },
+  {
+    name: 'a changed repository',
+    english: 'https://github.com/crististefanita/whist/blob/main/lib/README.md',
+    romanian: 'https://github.com/crististefanita/chess/blob/main_RO/lib/README.md',
+    expected: 'Link destinations differ: README.md'
+  },
+  {
+    name: 'a changed host',
+    english: 'https://github.com/crististefanita/whist/blob/main/lib/README.md',
+    romanian: 'https://github.example/crististefanita/whist/blob/main_RO/lib/README.md',
+    expected: 'Link destinations differ: README.md'
+  },
+  {
+    name: 'language aliases outside the maintained repository policy',
+    english: 'https://github.com/crististefanita/atf_j2/blob/main/lib/README.md',
+    romanian: 'https://github.com/crististefanita/atf_j2/blob/main_RO/lib/README.md',
+    expected: 'Link destinations differ: README.md'
+  },
+  {
+    name: 'language aliases for another GitHub owner',
+    english: 'https://github.com/another-owner/whist/blob/main/lib/README.md',
+    romanian: 'https://github.com/another-owner/whist/blob/main_RO/lib/README.md',
+    expected: 'Link destinations differ: README.md'
+  }
+];
 
-  git('init', '--initial-branch=main_RO');
+for (const example of committedLinkRejections) {
+  test('commit inspection rejects ' + example.name, t => {
+    const {root, git, write, commit} = documentationRepository(t);
+    write('config/atf-governance-policy.json', '{"schemaVersion":1,"documentationLanguage":"ro"}\n');
+    write('README.md', '# ATF\n\n[Owner](' + example.romanian + ')\n');
+    const romanianCommit = commit('Create Romanian link fixture');
+    git('switch', '-c', 'main');
+    write('config/atf-governance-policy.json', '{"schemaVersion":1,"documentationLanguage":"en"}\n');
+    write('README.md', '# ATF\n\n[Owner](' + example.english + ')\n');
+    const englishCommit = commit('Create English link fixture');
+    const inspected = inspectDocumentationEditions(root, englishCommit, romanianCommit);
+    assert.ok(inspected.problems.some(problem => problem.startsWith(example.expected)),
+      JSON.stringify(inspected.problems));
+  });
+}
+
+test('pins a reviewed Romanian commit and detects later English documentation drift', t => {
+  const {root, git, write, commit} = documentationRepository(t);
+
   write('config/atf-governance-policy.json', '{"schemaVersion":1,"documentationLanguage":"ro"}\n');
   write('README.md', '# ATF\n\n## Pe scurt\n\n[Ghid](docs/guide.md)\n');
   write('docs/guide.md', '# Ghid\n\n- Contract verificabil\n');
+  writeConsumerLinks(write, 'main_RO');
   const romanianCommit = commit('Create Romanian edition');
-  git('remote', 'add', 'origin', root);
   git('switch', '-c', 'main');
   write('config/atf-governance-policy.json', '{"schemaVersion":1,"documentationLanguage":"en"}\n');
   write('README.md', '# ATF\n\n## At a glance\n\n[Guide](docs/guide.md)\n');
   write('docs/guide.md', '# Guide\n\n- Verifiable contract\n');
+  writeConsumerLinks(write, 'main');
   const englishCommit = commit('Create English edition');
   const reviewed = inspectDocumentationEditions(root, englishCommit, romanianCommit);
   assert.deepEqual(reviewed.problems, []);
-  assert.equal(reviewed.review.documents, 2);
+  assert.equal(reviewed.review.documents, 6);
 
   write('config/documentation-editions.json', JSON.stringify(reviewed.review, null, 2) + '\n');
   const pinnedEnglishCommit = commit('Record the paired documentation review');
@@ -287,6 +366,13 @@ test('pins a reviewed Romanian commit and detects later English documentation dr
     'a later English edit cannot rewrite the reviewed commit pair');
 
   git('switch', 'main_RO');
+  writeConsumerLinks(write, 'main');
+  commit('Select the wrong language branch in published links');
+  assert.ok(verifyReviewedDocumentation(root, pinnedEnglishCommit).problems
+    .some(problem => problem.startsWith('ro edition links to the wrong language branch')));
+  writeConsumerLinks(write, 'main_RO');
+  commit('Restore the reviewed Romanian link targets');
+  assert.deepEqual(verifyReviewedDocumentation(root, pinnedEnglishCommit).problems, []);
   write('docs/guide.md', '# Ghid\n\n- Contract românesc revizuit\n');
   commit('Update Romanian documentation without a new review');
   git('switch', 'main');
