@@ -1,5 +1,7 @@
 package atf.console;
 
+import atf.core.config.source.AtfConfigurationFiles;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -12,7 +14,7 @@ import java.util.Objects;
 
 /** Loads only reporting.console and never parses or owns the Extent configuration. */
 public final class AtfConsoleConfigurationLoader {
-    public static final List<String> DEFAULT_CONFIG_NAMES = List.of("atf.yaml", "atf.yml");
+    public static final List<String> DEFAULT_CONFIG_NAMES = AtfConfigurationFiles.DEFAULT_NAMES;
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
 
     private AtfConsoleConfigurationLoader() { }
@@ -50,17 +52,7 @@ public final class AtfConsoleConfigurationLoader {
     }
 
     public static Path discover(Path startDirectory) {
-        Path current = Objects.requireNonNull(startDirectory, "startDirectory")
-                .toAbsolutePath().normalize();
-        if (!Files.isDirectory(current)) current = current.getParent();
-        while (current != null) {
-            for (String name : DEFAULT_CONFIG_NAMES) {
-                Path candidate = current.resolve(name);
-                if (Files.isRegularFile(candidate)) return candidate;
-            }
-            current = current.getParent();
-        }
-        return null;
+        return AtfConfigurationFiles.discover(startDirectory, DEFAULT_CONFIG_NAMES);
     }
 
     private static boolean bool(JsonNode parent, String name, boolean defaultValue, String key) {

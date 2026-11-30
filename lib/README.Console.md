@@ -48,6 +48,8 @@ The path requires opt-in, an enabled console, and an event with a confirmed arti
 
 Console depends on Core; Kit is optional for JUnit integration. The projection is diagnostic: the comparison and verdict belong to the test.
 
+Automatic configuration discovery also checks `config/atf.yaml` and `config/atf.yml` before moving to the next ancestor. A root file at the same level and explicit configuration paths retain priority.
+
 ---
 
 Console source and native tests are maintained in this project's library module; [maintenance and feedback](README.md#mentenanță-și-feedback) routes shared findings.

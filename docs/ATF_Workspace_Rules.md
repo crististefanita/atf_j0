@@ -2,6 +2,12 @@
 <a id="regulile-workspace-ului-atf"></a>
 # ATF workspace rules
 
+Paths below are relative to the checkout root. Follow the [synchronization protocol](ATF_Workspace_Synchronization.md), [safe execution](ATF_Build_And_Execution_Safety.md) and [code standards](README_Atf_CodeBestPractices.md).
+
+<a id="at-a-glance"></a>
+<a id="pe-scurt"></a>
+## At a glance
+
 - Use the sibling workspace `atf_j0` (`../atf_j0`) as the current Core/Reporting/Console/Mock/Debug UI
   source and test reference.
   `demo2` is historical; do not edit or synchronize it for new work.
@@ -16,7 +22,7 @@
 - J2 keeps its existing Git and messaging scope. Its explicit Eventuate profile includes Setup and excludes Shop, AutoEx, UI and Debug UI; do not restore those modules or Playwright in J2.
 - Keep Core and Debug UI implementation/native tests only in J0. Binary consumers
   retain the JAR/POM pairs selected by their local catalogs directly in `lib`,
-  with one root provenance file. Do not copy Reporting source or its harness
+  with one `lib/library-provenance.json` catalog. Do not copy Reporting source or its harness
   into the live binary consumers.
 - Reconcile common code and consumer adapters selectively in both directions.
   Preserve local work, reactor POMs, configurations and independent Git bases.

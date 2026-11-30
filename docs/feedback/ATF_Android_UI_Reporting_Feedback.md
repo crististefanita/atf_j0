@@ -10,7 +10,7 @@ The registry follows the neutral evidence of Reporting library and their accepta
 <a id="decizie-și-boundary"></a>
 ## Decision and boundary
 
-J0 owns neutral publication and permanent source/JAR tests. J1 coordinates consumer handoffs; J4 owns ADB, full-display capture and application oracles. The [current library provenance](https://github.com/crististefanita/atf_j1/blob/HEAD/library-provenance.json) is separate from frozen J10/J13 witnesses and from a new device execution.
+J0 owns neutral publication and permanent source/JAR tests. J1 coordinates consumer handoffs; J4 owns ADB, full-display capture and application oracles. The [current library provenance](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/library-provenance.json) is separate from frozen J10/J13 witnesses and from a new device execution.
 
 | Current residual | Owner and closure boundary |
 |---|---|

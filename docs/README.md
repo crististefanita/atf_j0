@@ -16,6 +16,8 @@ The documents describe the framework and its owners, rather than a particular ru
 <a id="pe-scurt"></a>
 ## At a glance
 
+[Workspace rules](ATF_Workspace_Rules.md) define source ownership, feedback and isolated execution.
+
 | For | Read first |
 |---|---|
 | project orientation | [project README](../README.md), then [workspace index](workspaces/README.md) |

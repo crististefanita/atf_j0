@@ -71,6 +71,8 @@ The short labels shall be kept as follows:
 <a id="rezolvarea-sigură-a-configurației"></a>
 ## Safe configuration resolution
 
+J0 keeps its shared YAML in `config/atf.yaml`. Its explicit `outputDirectoryBase: project` keeps reports in project `artifacts/reports`; other YAML files retain configuration-relative output by default.
+
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":6,"diagramPadding":20}}}%%
 flowchart LR
@@ -82,14 +84,14 @@ flowchart LR
 <details>
 <summary><strong>Legend — configuration captured at the composition root</strong></summary>
 
-Reporting configuration is captured once at the composition root. A relative YAML path resolves against the captured `startDirectory`, while `reporting.extent.outputDirectory` resolves against the YAML directory. Paths that escape that directory through `..` are rejected before publication. This prevents two IntelliJ runs with different roots from accidentally sharing an output because `user.dir` changed or a relative path is ambiguous.
+Reporting configuration is captured once at the composition root. A relative YAML path resolves against the captured `startDirectory`. Output resolves against the YAML directory by default; explicit `outputDirectoryBase: project` selects the project above `config`. Paths escaping the selected base through `..` are rejected before publication.
 
 The short labels shall be kept as follows:
 
 | In the diagram | Full meaning |
 |---|---|
 | YAML | atf.yaml · captured once |
-| Path bases | startDirectory + YAML directory |
+| Path bases | startDirectory + selected output base |
 | Validation | validate boundaries · reject `..` escape |
 
 </details>
@@ -194,7 +196,7 @@ robocopy $source $stage /E /XD '.git' 'target' 'artifacts' 'spark' 'bin' 'obj' /
 mvn -o -f "$stage\pom.xml" test
 ```
 
-Java is maintained in an external checkout setting, e.g. `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Sources resynchronise before the build; `target` reports and dumping remain out of sync. Reporting tests accept `-Datf.test.reportDirectory=<stage>\artifacts\reports` and the configured report uses `-Datf.report.config=<stage>\atf.yaml`; thus the report to be verified is deterministic. under `<stage>\artifacts\reports`, regardless of the IDE / Maven directory's working.
+Java is maintained in an external checkout setting, e.g. `${ATF_STAGING_ROOT}/Atf-java-feedback-<id>`. Sources resynchronise before the build; `target` reports and dumping remain out of sync. Reporting tests accept `-Datf.test.reportDirectory=<stage>\artifacts\reports` and the configured report uses `-Datf.report.config=<stage>\config\atf.yaml`; thus the report to be verified is deterministic. under `<stage>\artifacts\reports`, regardless of the IDE / Maven directory's working.
 
 </details>
 
@@ -379,4 +381,3 @@ A static HTML check is useful, but it does not replace clicking in TAB MCP for c
 - interactive verification was performed in TAB MCP when required;
 - synchronization back contains only approved sources/documents;
 - no files were deleted and no foreign checkouts were modified.
-

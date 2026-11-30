@@ -15,7 +15,8 @@ import java.util.Objects;
 /**
  * Resolves the report output without relying on IntelliJ's current working directory.
  * An explicit system property or environment variable wins; otherwise the loader
- * searches from the working directory upwards for {@code atf.yaml}/{@code atf.yml}.
+ * searches upward for {@code atf.yaml}/{@code atf.yml}, checking each directory
+ * before its {@code config} child. Explicit paths retain priority.
  */
 public final class AtfReportConfigurationLoader {
     public static final String CONFIG_PROPERTY = "atf.report.config";
@@ -65,7 +66,7 @@ public final class AtfReportConfigurationLoader {
             JsonNode reporting = section(root, "reporting", "reporting");
             JsonNode extent = section(reporting, "extent", "reporting.extent");
             keys(reporting, java.util.Set.of("assertionMaxDisplayCharacters", "bodyMaxDisplayCharacters", "extent", "console"), "reporting");
-            keys(extent, java.util.Set.of("enabled", "outputDirectory", "fileName", "timestampEnabled", "timestampPattern",
+            keys(extent, java.util.Set.of("enabled", "outputDirectory", "outputDirectoryBase", "fileName", "timestampEnabled", "timestampPattern",
                     "timestampZone", "screenshotPolicy"), "reporting.extent");
             int assertionLimit = integer(reporting, "assertionMaxDisplayCharacters",
                     ReportingSettings.DEFAULT_ASSERTION_MAX_DISPLAY_CHARACTERS);
@@ -84,6 +85,8 @@ public final class AtfReportConfigurationLoader {
             Path baseDirectory = absoluteConfig.getParent() == null
                     ? Path.of(".").toAbsolutePath().normalize()
                     : absoluteConfig.getParent();
+            baseDirectory = ReportOutputDirectoryBase.parse(
+                    text(extent, "outputDirectoryBase", "configuration")).resolve(baseDirectory);
             Path directory = Path.of(outputDirectory);
             if (!directory.isAbsolute()) {
                 directory = baseDirectory.resolve(directory);
@@ -91,7 +94,7 @@ public final class AtfReportConfigurationLoader {
             directory = directory.toAbsolutePath().normalize();
             if (!directory.startsWith(baseDirectory)) {
                 throw new IllegalStateException(
-                        "ATF report outputDirectory escapes the configuration directory: " + outputDirectory);
+                        "ATF report outputDirectory escapes the selected base directory: " + outputDirectory);
             }
             return new ExtentReportConfiguration(directory, fileName, timestampEnabled,
                     timestampPattern, timestampZone, reportingSettings, enabled, screenshotPolicy);
@@ -107,10 +110,10 @@ public final class AtfReportConfigurationLoader {
             current = current.getParent();
         }
         while (current != null) {
-            for (String name : DEFAULT_CONFIG_NAMES) {
-                Path candidate = current.resolve(name);
-                if (Files.isRegularFile(candidate)) {
-                    return candidate;
+            for (Path directory : List.of(current, current.resolve("config"))) {
+                for (String name : DEFAULT_CONFIG_NAMES) {
+                    Path candidate = directory.resolve(name);
+                    if (Files.isRegularFile(candidate)) return candidate;
                 }
             }
             current = current.getParent();

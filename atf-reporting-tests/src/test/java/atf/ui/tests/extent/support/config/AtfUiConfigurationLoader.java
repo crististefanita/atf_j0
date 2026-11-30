@@ -1,5 +1,7 @@
 package atf.ui.tests.extent.support.config;
 
+import atf.core.config.source.AtfConfigurationFiles;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -8,7 +10,7 @@ import java.util.Optional;
 
 /** Loads only the {@code ui} section and keeps discovery deterministic. */
 public final class AtfUiConfigurationLoader {
-    public static final List<String> DEFAULT_CONFIG_NAMES = List.of("atf.yaml", "atf.yml");
+    public static final List<String> DEFAULT_CONFIG_NAMES = AtfConfigurationFiles.DEFAULT_NAMES;
 
     private AtfUiConfigurationLoader() { }
 
@@ -37,16 +39,7 @@ public final class AtfUiConfigurationLoader {
     }
 
     public static Path discover(Path start) {
-        Path current = Objects.requireNonNull(start, "start").toAbsolutePath().normalize();
-        if (!Files.isDirectory(current)) current = current.getParent();
-        while (current != null) {
-            for (String name : DEFAULT_CONFIG_NAMES) {
-                Path candidate = current.resolve(name);
-                if (Files.isRegularFile(candidate)) return candidate;
-            }
-            current = current.getParent();
-        }
-        return null;
+        return AtfConfigurationFiles.discover(start, DEFAULT_CONFIG_NAMES);
     }
 
 }

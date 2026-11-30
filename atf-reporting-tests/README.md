@@ -1149,3 +1149,10 @@ External, headed and branded browsers retain SDK-based closure.
 The audit session uses the same resource owner and keeps UI configuration for view, timeouts, actions and network monitoring.
 
 Logs, phase markers, thread dumps and HTML remain in owned TMP. Successful worker transport does not replace the 240 preview, PNG evidence or original test oracles.
+
+<a id="configuration-layout"></a>
+## Configuration layout regression
+
+`ConfigurationLayoutIntegrationTest` starts from a nested module directory and checks Core/API/module/Console, Test Kit and Reporting discovery. It verifies values and project-relative output, then publishes configuration assertions through Extent and fallback. Native tests protect legacy precedence, explicit overrides, YAML-relative defaults and path containment.
+
+UI contracts retain their dedicated resource and project-root output through `ReportingTestResources`.

@@ -494,3 +494,10 @@ A successful result without comparisons publishes the structural `Audited assert
   JUnit case remains owned by the assertion border.
 
 Unicode regression is in [AssertionProjectionTest](src/test/java/atf/testkit/assertions/AssertionProjectionTest.java).
+
+<a id="configuration-layout"></a>
+## Configuration layout
+
+Discovery checks the nearest directory and its `config` child before walking upward; a root file wins at the same level. Explicit JVM/environment paths retain priority.
+
+Legacy paths stay YAML-relative; `testKit.baseDirectory: project` opts into the parent of `config` for source/resource roots. Escaping that base remains invalid.

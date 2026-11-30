@@ -1859,3 +1859,17 @@ Fallback projects request-owned and validation-owned UI failures in rendered ACT
 - Legacy public constants and contract check keys remain compatible; published headings use neutral wording.
 
 Permanent source and physical-JAR contracts belong to Reporting Tests. Android dispatch, hierarchy extraction and independent application oracles remain in J4.
+
+<a id="configuration-layout"></a>
+## Configuration location and output base
+
+Automatic discovery tries `atf.yaml`, `atf.yml`, then `config/atf.yaml`, `config/atf.yml` at each ancestor. Explicit property/environment configuration still wins.
+
+`reporting.extent.outputDirectoryBase` defaults to `configuration`, preserving YAML-relative paths. Set `project` only for YAML directly inside `config`: output is then bounded by that directory's parent, consistently for explicit and discovered input. Traversal outside the selected base is rejected.
+
+```yaml
+reporting:
+  extent:
+    outputDirectoryBase: project
+    outputDirectory: artifacts/reports
+```

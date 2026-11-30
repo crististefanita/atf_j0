@@ -4,7 +4,6 @@ import atf.core.config.ApiBootstrapConfiguration;
 import atf.core.config.ApiSettings;
 import atf.core.config.ApiTransportMode;
 import atf.core.config.ApiTransportPolicy;
-import atf.core.files.AtfPathLocator;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -31,7 +30,7 @@ public final class ApiBootstrapConfigurationLoader {
     public static final String CONFIG_PROPERTY = "atf.api.config";
     public static final String LIVE_OPT_IN_PROPERTY = "atf.api.live.optIn";
     public static final String LIVE_OPT_IN_ENVIRONMENT = "ATF_API_LIVE_OPT_IN";
-    public static final List<String> DEFAULT_CONFIG_NAMES = List.of("atf.yaml", "atf.yml");
+    public static final List<String> DEFAULT_CONFIG_NAMES = AtfConfigurationFiles.DEFAULT_NAMES;
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
 
     private ApiBootstrapConfigurationLoader() {
@@ -73,7 +72,7 @@ public final class ApiBootstrapConfigurationLoader {
     }
 
     public static Path discover(Path startDirectory) {
-        return AtfPathLocator.firstRegularFileUpwards(startDirectory, DEFAULT_CONFIG_NAMES);
+        return AtfConfigurationFiles.discover(startDirectory, DEFAULT_CONFIG_NAMES);
     }
 
     private static ApiBootstrapConfiguration defaults() {

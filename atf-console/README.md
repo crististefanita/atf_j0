@@ -257,3 +257,8 @@ The command selects the sample called and builds the dependencies; does not decl
 J0 keeps this implementation and its complete native test catalog. J1–J6 use the same published JAR and parentless POM directly in lib, with no shadow source module.
 
 [Platform library consumption](../docs/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
+
+<a id="configuration-layout"></a>
+## Configuration file discovery
+
+Console uses Core's `AtfConfigurationFiles`: root YAML before `config` at each ancestor, with the nearest scope winning. `atf.report.config` and `ATF_REPORT_CONFIG` still override discovery; a missing explicit file fails instead of falling back to defaults.

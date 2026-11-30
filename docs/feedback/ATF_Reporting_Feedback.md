@@ -147,7 +147,7 @@ JAR inspected contains the production classes and all CSS / JS resources in the 
 - The Timestamp Adapter reads an internal Spark template. Compatibility
   Extent must be followed; the mackerel refuses to express the changed vendor.
 
-The library inventory verifies JAR / POM distributed, hash and provenance; the executable guide probes the binary consumer.Evidence of the current package, indicated in [provenance of consumption](https://github.com/crististefanita/atf_j1/blob/HEAD/library-provenance.json), records two clean buildings with the same JAR / POM. It remains the automatic operator maintained at the owner and the explicit compatibility policy and metadata.
+The library inventory verifies JAR / POM distributed, hash and provenance; the executable guide probes the binary consumer.Evidence of the current package, indicated in [provenance of consumption](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/library-provenance.json), records two clean buildings with the same JAR / POM. It remains the automatic operator maintained at the owner and the explicit compatibility policy and metadata.
 
 **Same increment:**
 

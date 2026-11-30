@@ -10,6 +10,10 @@ ATF Java is a Java 21/Maven framework for API and browser testing with auditable
 <a id="pe-scurt"></a>
 ## At a glance
 
+[Workspace rules](docs/ATF_Workspace_Rules.md) define source ownership, feedback and isolated execution.
+
+Shared configuration lives in [config/atf.yaml](config/atf.yaml); direct IntelliJ runs discover it from the reactor or module directory.
+
 The 12-module reactor separates execution, verdicts, publication and verification:
 
 | Area | Modules | Responsibility |

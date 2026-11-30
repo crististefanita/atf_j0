@@ -4810,3 +4810,32 @@ testChanges:
 ```
 
 </details>
+
+<a id="configuration-layout-test-control"></a>
+<details>
+<summary><strong>Verified control — configuration layout and direct IDE execution</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONFIG-LAYOUT-20261130
+    status: VERIFIED
+    base: 99138a20102776984edcfde99676c898c107e877
+    expires: 2026-12-07
+    reason: "Support config-folder discovery and an explicit project output anchor while preserving root-file precedence, explicit overrides, containment and direct IDE execution."
+    proof: >-
+      mvn -pl atf-reporting-tests,atf-tests -am test
+      "-Dtest=AtfTestKitConfigurationLoaderTest,AtfUiConfigurationLoaderTest,AtfConfigurationFilesTest,AtfConsoleConfigurationLoaderTest,ReportConfigurationLayoutTest,AtfReportConfigurationLoaderTest,ConfigurationLayoutIntegrationTest,WholeAtfGovernanceSuiteTest"
+      "-Datf.governance.testChanges.baseRef=99138a20102776984edcfde99676c898c107e877"
+      "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-test-kit/src/test/java/atf/testkit/config/AtfTestKitConfigurationLoaderTest.java
+      - atf-core/src/test/java/atf/core/config/source/AtfConfigurationFilesTest.java
+      - atf-console/src/test/java/atf/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/configuration/ReportConfigurationLayoutTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/AtfReportConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ConfigurationLayoutIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoader.java
+```
+
+</details>

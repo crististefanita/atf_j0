@@ -56,7 +56,7 @@ public final class AtfTestKitConfigurationLoader {
             if (!section.isObject()) {
                 throw new IllegalStateException("testKit must be an object: " + config);
             }
-            Path base = config.getParent() == null ? Path.of(".").toAbsolutePath().normalize() : config.getParent();
+            Path base = baseDirectory(config, section);
             return new AtfTestKitConfiguration(config, base,
                     relativePaths(section, SOURCE_ROOTS, Path.of("src", "test", "java")),
                     relativePaths(section, RESOURCE_ROOTS, Path.of("src", "test", "resources")),
@@ -71,13 +71,29 @@ public final class AtfTestKitConfigurationLoader {
                 .toAbsolutePath().normalize();
         if (!Files.isDirectory(current)) current = current.getParent();
         while (current != null) {
-            for (String name : DEFAULT_CONFIG_NAMES) {
-                Path candidate = current.resolve(name);
-                if (Files.isRegularFile(candidate)) return candidate;
+            for (Path directory : List.of(current, current.resolve("config"))) {
+                for (String name : DEFAULT_CONFIG_NAMES) {
+                    Path candidate = directory.resolve(name);
+                    if (Files.isRegularFile(candidate)) return candidate;
+                }
             }
             current = current.getParent();
         }
         return null;
+    }
+
+    private static Path baseDirectory(Path config, JsonNode section) {
+        Path directory = config.getParent();
+        JsonNode base = section.path("baseDirectory");
+        if (base.isMissingNode() || base.isTextual() && base.asText().equals("configuration")) return directory;
+        if (!base.isTextual() || !base.asText().equals("project")) {
+            throw new IllegalStateException("testKit.baseDirectory must be configuration or project");
+        }
+        Path project = directory.getParent();
+        if (project == null || !directory.equals(project.resolve("config"))) {
+            throw new IllegalStateException("testKit.baseDirectory project requires a YAML file inside config");
+        }
+        return project;
     }
 
     private static List<Path> relativePaths(JsonNode section, String name, Path fallback) {

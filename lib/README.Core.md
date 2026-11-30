@@ -47,6 +47,8 @@ var total = body.path("total").decimalValue();
 - Keep the original model for comparison; apply redaction and preview limits when publishing diagnostics.
 - Core exposes neutral ports; [Console](README.Console.md), [Mock](README.Mock.md), and [Reporting](README.Reporting.md) have distinct roles.
 
+`ApiBootstrapConfigurationLoader` and `AtfModuleConfigurationLoader` discover `atf.yaml/yml` in the nearest directory or its `config` child, then walk upward. A root file wins at the same level; explicit paths retain priority.
+
 ---
 
 Core source and native tests are maintained in this project's library module; [maintenance and feedback](README.md#mentenanță-și-feedback) routes shared findings.

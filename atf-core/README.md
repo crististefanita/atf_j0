@@ -561,3 +561,8 @@ Core natives and generic regressions Reporting remain only in J0. Temporary Harn
 [Isolation of the deadline](src/test/java/atf/core/http/transport/UrlConnectionDeadlineIsolationTest.java) checks in a JVM separate progress with a single virtual locked carrier.
 
 [Console projection](src/test/java/atf/core/http/ApiExecutorConsoleRedactionTest.java) checks the absence of canary in each channel, keeping demand / original responses. [JSON Stringings Policy](src/test/java/atf/core/security/json/JsonPublicStringRedactionTest.java) covers enabled / disabled and literal masks; the redaction is not universal detection of secrets.
+
+<a id="configuration-layout"></a>
+## Configuration file discovery
+
+`AtfConfigurationFiles` supplies the shared Core/API/module/Console discovery policy: at each directory, try `atf.yaml`, `atf.yml`, then `config/atf.yaml`, `config/atf.yml`, before moving to its parent. The nearest scope wins; explicit configuration properties retain precedence. This supports direct IntelliJ execution from a module without a working-directory override.

@@ -1,5 +1,8 @@
 modules: [api, reporting, ui]
 
+testKit:
+  baseDirectory: project
+
 api:
   # Typed API bootstrap. Acceptance is explicit, offline and deterministic;
   # live requires -Datf.api.live.optIn=true (or ATF_API_LIVE_OPT_IN=true).
@@ -29,7 +32,8 @@ reporting:
     # Direct JUnit resource tests may open the same configured report session.
     # Set to false to keep UsersApiTests/PostsApiTests console-only.
     enabled: true
-    # Relative paths are resolved from this file, not IntelliJ's working directory.
+    # Project output is anchored above config; never depends on IntelliJ working directory.
+    outputDirectoryBase: project
     outputDirectory: artifacts/reports
     fileName: api-atf-extent-report.html
     # Produces api-atf-extent-report_yyyy-MM-dd_HH-mm-ss-SSS.html.

@@ -72,6 +72,8 @@ public static void publish(AssertionAuditRun run, String actual) {
 
 HTTP duration comes from `ReportResponse.duration()`; `detail(...)` preserves the caller's text without turning it into a transport measurement.
 
+`AtfReportConfigurationLoader` also discovers `config/atf.yaml/yml` at each ancestor. Output stays YAML-relative by default; `reporting.extent.outputDirectoryBase: project` selects the parent of `config`, preserving project artifact paths without allowing escape.
+
 ---
 
 J0: [code, tests and feedback](README.md#mentenanță-și-feedback).
