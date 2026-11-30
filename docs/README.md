@@ -16,6 +16,8 @@ Documentele descriu framework-ul și ownerii lui, nu un run sau un artifact part
 <a id="pe-scurt"></a>
 ## Pe scurt
 
+[Regulile workspace-ului](ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
+
 | Pentru | Citește întâi |
 |---|---|
 | orientare între proiecte | [README-ul proiectului](../README.md), apoi [indexul workspace-urilor](workspaces/README.md) |

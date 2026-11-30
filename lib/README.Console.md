@@ -48,6 +48,8 @@ Calea cere opt-in, consolă activă și eveniment cu artifact confirmat; `detail
 
 Console depinde de Core; Kit este opțional pentru legătura JUnit. Proiecția rămâne diagnostică: comparația și verdictul aparțin testului.
 
+Descoperirea automată verifică și `config/atf.yaml` și `config/atf.yml` înainte de următorul strămoș. Fișierul din rădăcină de la același nivel și căile explicite de configurare își păstrează prioritatea.
+
 ---
 
 Sursele și testele native Console sunt întreținute în modulul bibliotecii din acest proiect; [mentenanța și feedback-ul](README.md#mentenanță-și-feedback) direcționează constatările comune.

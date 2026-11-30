@@ -4810,3 +4810,32 @@ testChanges:
 ```
 
 </details>
+
+<a id="configuration-layout-test-control"></a>
+<details>
+<summary><strong>Control verificat — amplasarea configurației și rulare directă din IDE</strong></summary>
+
+```yaml
+testChanges:
+  - id: CONFIG-LAYOUT-20261130
+    status: VERIFIED
+    base: fa0a7549d128b1698a8493dfcbf4bd73c6430a42
+    expires: 2026-12-07
+    reason: "Susține descoperirea în config și baza explicită de output a proiectului, păstrând precedența fișierului din rădăcină, override-urile, izolarea căilor și execuția directă din IDE."
+    proof: >-
+      mvn -pl atf-reporting-tests,atf-tests -am test
+      "-Dtest=AtfTestKitConfigurationLoaderTest,AtfUiConfigurationLoaderTest,AtfConfigurationFilesTest,AtfConsoleConfigurationLoaderTest,ReportConfigurationLayoutTest,AtfReportConfigurationLoaderTest,ConfigurationLayoutIntegrationTest,WholeAtfGovernanceSuiteTest"
+      "-Datf.governance.testChanges.baseRef=fa0a7549d128b1698a8493dfcbf4bd73c6430a42"
+      "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-test-kit/src/test/java/atf/testkit/config/AtfTestKitConfigurationLoaderTest.java
+      - atf-core/src/test/java/atf/core/config/source/AtfConfigurationFilesTest.java
+      - atf-console/src/test/java/atf/console/AtfConsoleConfigurationLoaderTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/configuration/ReportConfigurationLayoutTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/AtfReportConfigurationLoaderTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/configuration/ConfigurationLayoutIntegrationTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/config/AtfUiConfigurationLoader.java
+```
+
+</details>

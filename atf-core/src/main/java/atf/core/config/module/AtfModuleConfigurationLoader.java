@@ -1,6 +1,7 @@
 package atf.core.config.module;
 
-import atf.core.files.AtfPathLocator;
+import atf.core.config.source.AtfConfigurationFiles;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -16,7 +17,7 @@ import java.util.Objects;
 public final class AtfModuleConfigurationLoader {
     public static final String CONFIG_PROPERTY = "atf.config";
     public static final String CONFIG_ENVIRONMENT_VARIABLE = "ATF_CONFIG";
-    public static final List<String> DEFAULT_CONFIG_NAMES = List.of("atf.yaml", "atf.yml");
+    public static final List<String> DEFAULT_CONFIG_NAMES = AtfConfigurationFiles.DEFAULT_NAMES;
 
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
 
@@ -62,7 +63,7 @@ public final class AtfModuleConfigurationLoader {
     }
 
     public static Path discover(Path start) {
-        return AtfPathLocator.firstRegularFileUpwards(start, DEFAULT_CONFIG_NAMES);
+        return AtfConfigurationFiles.discover(start, DEFAULT_CONFIG_NAMES);
     }
 
     private static Path resolve(Path start, String value) {

@@ -101,4 +101,18 @@ class AtfConsoleConfigurationLoaderTest {
             Files.deleteIfExists(config);
         }
     }
+
+    @Test
+    void discoversConfigFolderFromNestedIdeStart(@TempDir Path project) throws Exception {
+        Path config = Files.createDirectories(project.resolve("config")).resolve("atf.yml");
+        Files.writeString(config, "reporting:\n  console:\n    detailsEnabled: false\n");
+        Path start = Files.createDirectories(project.resolve("module/src/test"));
+        assertEquals(config, AtfConsoleConfigurationLoader.discover(start));
+        var loaded = AtfConsoleConfigurationLoader.load(new AtfConsoleConfigurationContext(start, null, null));
+        assertEquals(config, loaded.source().orElseThrow());
+        assertFalse(loaded.settings().detailsEnabled());
+        Path legacy = Files.writeString(project.resolve("atf.yaml"), "reporting:\n  console:\n    enabled: false\n");
+        assertEquals(legacy, AtfConsoleConfigurationLoader.discover(start));
+    }
+
 }

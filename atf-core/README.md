@@ -564,3 +564,8 @@ Nativele Core și regresiile generice Reporting rămân numai în J0. Harness-ur
 [Izolarea deadline-ului](src/test/java/atf/core/http/transport/UrlConnectionDeadlineIsolationTest.java) verifică într-un JVM separat progresul cu un singur carrier virtual blocat.
 
 [Proiecția console](src/test/java/atf/core/http/ApiExecutorConsoleRedactionTest.java) verifică absența canary-ului în fiecare canal, păstrând request/response originale. [Politica string-urilor JSON](src/test/java/atf/core/security/json/JsonPublicStringRedactionTest.java) acoperă enabled/disabled și măști literale; redactarea nu este detecție universală de secrete.
+
+<a id="configuration-layout"></a>
+## Descoperirea fișierului de configurare
+
+`AtfConfigurationFiles` oferă politica comună Core/API/module/Console: la fiecare director caută `atf.yaml`, `atf.yml`, apoi `config/atf.yaml`, `config/atf.yml`, înainte de a trece la părinte. Scope-ul cel mai apropiat câștigă; proprietățile explicite de configurare își păstrează precedența. Execuția directă din IntelliJ poate porni din modul fără override pentru directorul de lucru.

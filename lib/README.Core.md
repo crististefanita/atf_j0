@@ -47,6 +47,8 @@ var total = body.path("total").decimalValue();
 - Păstrați modelul original pentru comparație; redactarea și preview-ul se aplică la publicarea diagnosticului.
 - Core expune porturi neutre; [Console](README.Console.md), [Mock](README.Mock.md) și [Reporting](README.Reporting.md) au roluri distincte.
 
+`ApiBootstrapConfigurationLoader` și `AtfModuleConfigurationLoader` descoperă `atf.yaml/yml` în directorul cel mai apropiat sau în subdirectorul său `config`, apoi urcă. Fișierul din rădăcină are prioritate la același nivel; căile explicite își păstrează prioritatea.
+
 ---
 
 Sursele și testele native Core sunt întreținute în modulul bibliotecii din acest proiect; [mentenanța și feedback-ul](README.md#mentenanță-și-feedback) direcționează constatările comune.

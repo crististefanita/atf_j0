@@ -147,7 +147,7 @@ JAR-ul inspectat conține clasele de producție și toate resursele CSS/JS din m
 - Adaptorul timestamp citește un template intern Spark. Compatibilitatea
   Extent trebuie urmărită; macro-ul refuză expresia vendorului schimbată.
 
-Inventarul bibliotecilor verifică JAR/POM-ul distribuit, hash-ul și proveniența; ghidul executabil probează consumerul binar. Dovada pachetului curent, indicată în [proveniența de consum](https://github.com/crististefanita/atf_j1/blob/HEAD/library-provenance.json), consemnează două build-uri curate cu JAR/POM identice. Rămân operatorul automat menținut la owner și politica explicită de compatibilitate și metadate.
+Inventarul bibliotecilor verifică JAR/POM-ul distribuit, hash-ul și proveniența; ghidul executabil probează consumerul binar. Dovada pachetului curent, indicată în [proveniența de consum](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/library-provenance.json), consemnează două build-uri curate cu JAR/POM identice. Rămân operatorul automat menținut la owner și politica explicită de compatibilitate și metadate.
 
 **Același increment:**
 

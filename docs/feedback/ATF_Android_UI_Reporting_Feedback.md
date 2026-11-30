@@ -10,7 +10,7 @@ Registrul urmărește probele neutre ale bibliotecii Reporting și acceptanța l
 <a id="decizie-și-boundary"></a>
 ## Decizie și boundary
 
-J0 deține publicarea neutră și testele permanente sursă/JAR. J1 coordonează consumerii; J4 deține ADB, captura integrală a display-ului și oracolele aplicației. [proveniența curentă a bibliotecii](https://github.com/crististefanita/atf_j1/blob/HEAD/library-provenance.json) este separat de martorii J10/J13 înghețați și de o nouă execuție pe dispozitiv.
+J0 deține publicarea neutră și testele permanente sursă/JAR. J1 coordonează consumerii; J4 deține ADB, captura integrală a display-ului și oracolele aplicației. [proveniența curentă a bibliotecii](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/library-provenance.json) este separat de martorii J10/J13 înghețați și de o nouă execuție pe dispozitiv.
 
 | Current residual | Owner și limita închiderii |
 |---|---|

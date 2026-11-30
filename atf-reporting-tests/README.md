@@ -1205,3 +1205,10 @@ Browserele externe, headed și branded păstrează închiderea SDK.
 Sesiunea de audit folosește același owner de resurse și păstrează configurația UI pentru viewport, timeout-uri, acțiuni și monitorizarea rețelei.
 
 Logurile, markerii de fază, stack-urile și HTML-urile rămân în TMP. Preview-ul 240, PNG-urile și oracolele originale nu sunt înlocuite de succesul transportului workerului.
+
+<a id="configuration-layout"></a>
+## Regresia amplasării configurației
+
+`ConfigurationLayoutIntegrationTest` pornește dintr-un director de modul imbricat și verifică descoperirea Core/API/module/Console, Test Kit și Reporting. Verifică valorile și output-ul relativ la proiect, apoi publică aserțiuni despre configurație prin Extent și fallback. Testele native protejează precedența existentă, override-urile explicite, căile relative la YAML și containment-ul.
+
+Contractele UI păstrează resursa dedicată și output-ul la rădăcina proiectului prin `ReportingTestResources`.

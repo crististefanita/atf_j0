@@ -264,4 +264,29 @@ class AtfReportConfigurationLoaderTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new ExtentReportConfiguration(Path.of("target"), "nested/report.html"));
     }
+
+    @Test
+    void discoversConfigFolderAndKeepsModuleLocalRootPrecedence(
+            @org.junit.jupiter.api.io.TempDir Path root) throws Exception {
+        Path config = Files.createDirectories(root.resolve("config")).resolve("atf.yml");
+        Files.writeString(config, "reporting:\n  extent:\n    outputDirectoryBase: project\n    outputDirectory: reports\n");
+        Path module = Files.createDirectories(root.resolve("module/src/test"));
+        assertEquals(config, AtfReportConfigurationLoader.discover(module));
+        assertEquals(root.resolve("reports"), AtfReportConfigurationLoader.load(
+                new AtfReportConfigurationContext(module, null, null)).outputDirectory());
+        Path legacy = Files.writeString(root.resolve("module/atf.yaml"), "reporting: {}\n");
+        assertEquals(legacy, AtfReportConfigurationLoader.discover(module));
+    }
+
+    @Test
+    void explicitConfigurationStillWinsOverDiscoveredProjectConfiguration(
+            @org.junit.jupiter.api.io.TempDir Path root) throws Exception {
+        Path config = Files.createDirectories(root.resolve("config")).resolve("atf.yaml");
+        Files.writeString(config, "reporting:\n  extent:\n    outputDirectoryBase: project\n    outputDirectory: reports\n");
+        Path explicit = Files.writeString(root.resolve("custom.yaml"), "reporting:\n  extent:\n    outputDirectory: explicit\n");
+        var loaded = AtfReportConfigurationLoader.load(
+                new AtfReportConfigurationContext(root, explicit.toString(), config.toString()));
+        assertEquals(root.resolve("explicit"), loaded.outputDirectory());
+    }
+
 }

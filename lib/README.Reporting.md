@@ -72,6 +72,8 @@ public static void publish(AssertionAuditRun run, String actual) {
 
 Durata HTTP provine din `ReportResponse.duration()`; `detail(...)` păstrează textul callerului, fără să îl transforme într-o măsurătoare de transport.
 
+`AtfReportConfigurationLoader` descoperă și `config/atf.yaml/yml` la fiecare strămoș. Output-ul rămâne relativ la YAML implicit; `reporting.extent.outputDirectoryBase: project` selectează părintele lui `config`, păstrând căile artifactelor proiectului fără a permite ieșirea din bază.
+
 ---
 
 J0: [cod, teste și feedback](README.md#mentenanță-și-feedback).

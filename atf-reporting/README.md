@@ -2013,3 +2013,17 @@ Fallback proiectează eșecurile UI ale request-ului și validării în ordinea 
 - Constantele publice legacy și cheile verificărilor rămân compatibile; titlurile publicate folosesc formulări neutre.
 
 Contractele permanente sursă și pe JAR fizic aparțin Reporting Tests. Expedierea Android, extragerea ierarhiei și oracolele aplicației rămân în J4.
+
+<a id="configuration-layout"></a>
+## Amplasarea configurației și baza output-ului
+
+Descoperirea automată caută `atf.yaml`, `atf.yml`, apoi `config/atf.yaml`, `config/atf.yml` la fiecare nivel. Configurarea explicită prin proprietate/mediu își păstrează prioritatea.
+
+`reporting.extent.outputDirectoryBase` are implicit `configuration`, păstrând căile relative la YAML. Setează `project` numai pentru YAML aflat direct în `config`: output-ul este limitat atunci de părintele acelui director, identic pentru sursa explicită sau descoperită. Ieșirea din baza selectată este refuzată.
+
+```yaml
+reporting:
+  extent:
+    outputDirectoryBase: project
+    outputDirectory: artifacts/reports
+```

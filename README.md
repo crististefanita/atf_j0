@@ -10,6 +10,10 @@ ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapo
 <a id="pe-scurt"></a>
 ## Pe scurt
 
+[Regulile workspace-ului](docs/ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
+
+Configurația comună este în [config/atf.yaml](config/atf.yaml); rulările directe din IntelliJ o descoperă din directorul reactorului sau al modulului.
+
 Reactorul cu 12 module separă execuția, verdictele, publicarea și verificarea:
 
 | Arie | Module | Responsabilitate |

@@ -257,3 +257,8 @@ Comanda selectează proba numită și construiește dependențele; nu declară t
 J0 păstrează implementarea și catalogul complet de teste native. J1–J6 folosesc același JAR publicat și POM fără părinte direct în lib, fără modul sursă paralel.
 
 [Consumul bibliotecilor platformei](../docs/ATF_Platform_Libraries.md) definește fixarea versiunii Core, puntea Kit opțională Console, bootstrap-ul Maven/IntelliJ și acceptanța JAR fizică. Dovezile pachetului rămân lângă artefactul producătorului în TMP propriu.
+
+<a id="configuration-layout"></a>
+## Descoperirea fișierului de configurare
+
+Console folosește `AtfConfigurationFiles` din Core: YAML-ul din rădăcină înaintea folderului `config` la fiecare nivel, cu prioritate pentru scope-ul apropiat. `atf.report.config` și `ATF_REPORT_CONFIG` suprascriu în continuare descoperirea; un fișier explicit lipsă produce eșec, fără fallback la valori implicite.

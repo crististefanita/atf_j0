@@ -494,3 +494,10 @@ Probele permanente `TestBodyAssertionRequirementTest` și `TestBodyAssertionRequ
   cauza JUnit rămâne deținută de granița aserțiunii.
 
 Regresia Unicode este în [AssertionProjectionTest](src/test/java/atf/testkit/assertions/AssertionProjectionTest.java).
+
+<a id="configuration-layout"></a>
+## Amplasarea configurației
+
+Descoperirea verifică directorul cel mai apropiat și subdirectorul său `config` înainte de a urca; fișierul din rădăcină are prioritate la același nivel. Căile JVM/mediu explicite își păstrează prioritatea.
+
+Căile existente rămân relative la YAML; `testKit.baseDirectory: project` selectează părintele lui `config` pentru surse/resurse. Ieșirea din această bază rămâne invalidă.

@@ -2,6 +2,12 @@
 <a id="regulile-workspace-ului-atf"></a>
 # Regulile workspace-ului ATF
 
+Căile de mai jos sunt relative la rădăcina checkout-ului. Urmează [protocolul de sincronizare](ATF_Workspace_Synchronization.md), [execuția sigură](ATF_Build_And_Execution_Safety.md) și [standardele de cod](README_Atf_CodeBestPractices.md).
+
+<a id="at-a-glance"></a>
+<a id="pe-scurt"></a>
+## Pe scurt
+
 - Folosește workspace-ul frate `atf_j0` (`../atf_j0`) ca referință curentă
   pentru sursele și testele Core/Reporting/Console/Mock/Debug UI.
   `demo2` este istoric; nu îl edita sau sincroniza pentru lucrări noi.
@@ -16,7 +22,7 @@
 - J2 își păstrează domeniul Git și de mesagerie. Profilul Eventuate explicit include Setup și exclude Shop, AutoEx, UI și Debug UI; nu restaura aceste module sau Playwright în J2.
 - Păstrează implementarea și testele native Core și Debug UI numai în J0. Consumerii binari
   păstrează perechile JAR/POM selectate în cataloagele locale direct în `lib`,
-  cu o singură proveniență la rădăcină. Nu copia sursa Reporting sau harness-ul ei
+  cu un singur catalog `lib/library-provenance.json`. Nu copia sursa Reporting sau harness-ul ei
   în consumerii binari live.
 - Reconciliază selectiv codul comun și adaptoarele consumerilor în ambele direcții.
   Păstrează lucrul local, POM-urile reactorului, configurațiile și bazele Git independente.
