@@ -331,3 +331,13 @@ testChanges:
 - **Governance:** negative checks reject missing/broken links, orphan reports or receipts, source/JAR/run/hash mismatches, unreconciled totals, duplicate or substituted evidence, and a stale `current` pointer. EN `main` and RO `main_RO` documents must retain structural/link parity.
 
 Do not promote existing ignored local reports by copying them. First qualify a fresh run and explicitly update the retention/documentation policy so this dossier is an intentional exception to TMP-only intermediate-output rules.
+
+<a id="report-browser-sdk-handshake"></a>
+## REPORT-BROWSER-SDK-HANDSHAKE — cold setup qualification
+
+**Priority: 85/100** = impact 34 + gap 25 + feasibility 18 + documentation 8. **Owner:** Reporting Tests; production Reporting remains independent of the browser SDK.
+
+- The isolated worker reached its unchanged 30-second SETUP deadline inside `Playwright.create()` → `Connection.Root.initialize`, before Chromium creation. The driver bundle was prepared; the same failure remained without concurrent Maven builds.
+- Static source/JAR profiles and independent Chromium rendering qualify different boundaries. They cannot turn the failed SDK worker into a green canonical browser gate.
+- Diagnose the initial driver handshake using the retained worker stack and owned-process inventory. Keep [phase budgets](../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), original causes and cleanup of only owned processes.
+- Close only after cold source and physical-JAR workers initialize, navigate and expand audited assertions within the existing 30/60/5-second budgets, without retries or raised limits.

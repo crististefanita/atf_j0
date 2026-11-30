@@ -92,6 +92,6 @@ Project entry points are collected in the [workspace index](../docs/workspaces/R
 
 ## Consumer guides
 
-[J1 · Shop / AutoEx](https://github.com/crististefanita/atf_j1/blob/main/lib/README.md) · [J2 · Kafka / messaging](https://github.com/crististefanita/atf_j2/blob/HEAD/lib/README.md) · [J3 · audio](https://github.com/crististefanita/atf_j3/blob/main/lib/README.md) · [J4 · Whist](https://github.com/crististefanita/whist/blob/main/lib/README.md) · [J5 · Rentz](https://github.com/crististefanita/rentz/blob/main/lib/README.md) · [J6 · Hold’em](https://github.com/crististefanita/atf_j6/blob/main/lib/README.md) · [J7 · Chess](https://github.com/crististefanita/chess/blob/main/lib/README.md)
+[J1 · Shop / AutoEx](https://github.com/crististefanita/atf_j1/blob/main/lib/README.md) · [J2 · Kafka / messaging](https://github.com/crististefanita/atf_j2/blob/HEAD/lib/README.md) · [J3 · audio](https://github.com/crististefanita/atf_j3/blob/main/lib/README.md) · [J4 · Whist](https://github.com/crististefanita/whist/blob/main/lib/README.md) · [J5 · Rentz](https://github.com/crististefanita/rentz/blob/main/lib/README.md) · [J6 · Hold’em](https://github.com/crististefanita/atf_j6/blob/main/lib/README.md) · [J7 · Chess](https://github.com/crististefanita/chess/blob/main/lib/README.md) · [J8 · TestNG](https://github.com/crististefanita/atf_j8/blob/HEAD/lib/README.md)
 
 Each guide describes its project’s library integration; versions, provenance and acceptance remain local.

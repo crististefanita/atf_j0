@@ -22,6 +22,7 @@
 | J5 | 2 | Rentz WIP and independent acceptance of libraries |
 | J6 | 5 | Hold'em WIP; adoption only in the holder-app test scope without producing or harness |
 | J7 | 1 | Chess Lab. Maven Reactor qualifies the engine, reports and pairs of lib via atf-tests. |
+| J8 | 8 | TestNG with local Playwright/Selenium adapters; J0 Reporting is the only adopted ATF library. |
 
 <a id="debug-ui-ownership-and-acceptance"></a>
 ## Debug UI ownership and acceptance

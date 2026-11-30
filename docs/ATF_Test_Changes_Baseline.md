@@ -4839,3 +4839,24 @@ testChanges:
 ```
 
 </details>
+
+<a id="j8-documentation-route-control"></a>
+<details>
+<summary><strong>Verified control — J8 library documentation routes</strong></summary>
+
+```yaml
+testChanges:
+  - id: J8-LIBRARY-ROUTES-20261130
+    status: VERIFIED
+    base: e24dc8470867687f326bd154a8972831609f9db8
+    expires: 2026-12-07
+    reason: "Extend owned route validation to the reporting-only J8 consumer with permanent positive, missing-target and checkout-link probes."
+    proof: >-
+      mvn -pl atf-tests -am test "-Dtest=WholeAtfGovernanceSuiteTest"
+      "-Datf.governance.testChanges.baseRef=e24dc8470867687f326bd154a8972831609f9db8" "-Dsurefire.failIfNoSpecifiedTests=false"
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/DocumentationLinkGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/WorkspaceDocumentationLinks.java
+```
+
+</details>

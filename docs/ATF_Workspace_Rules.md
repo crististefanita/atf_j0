@@ -16,7 +16,7 @@ Paths below are relative to the checkout root. Follow the [synchronization proto
 - Keep Reporting implementation/native tests in `atf_j0/atf-reporting` and
   permanent mock, contract and browser regressions in `atf_j0/atf-reporting-tests`.
 - After a library change in J0, assess each affected initialized consumer in
-  `atf_j1`–`atf_j7`; deliver and validate them separately. Inspect each
+  `atf_j1`–`atf_j8`; deliver and validate them separately. Inspect each
   project's current scope before promotion; one consumer's result never implies
   another's acceptance.
 - J2 keeps its existing Git and messaging scope. Its explicit Eventuate profile includes Setup and excludes Shop, AutoEx, UI and Debug UI; do not restore those modules or Playwright in J2.

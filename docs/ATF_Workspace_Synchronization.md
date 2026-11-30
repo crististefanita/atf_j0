@@ -21,6 +21,7 @@
 | `atf_j5` | Rentz Lab with a local engine and Maven suite | Five JAR/POM pairs in `lib`; J5 owns engine and Android application qualification |
 | `atf_j6` | Hold’em Lab with engine, AI, arena and Android application | Maven bootstrap from `lib`; J6 owns offline evaluation and APK qualification |
 | `atf_j7` | Chess Lab, consumer of the five libraries | Maven bootstrap from JAR/POM pairs in `lib`; independent engine, report and APK qualification |
+| `atf_j8` | TestNG UI framework with local `com.atf` adapters | 8 local modules; standalone Reporting JAR/POM only, with independent acceptance |
 | `demo2` | historical source workspace | is no longer an active maintenance destination or sync |
 
 J1 may have shared changes in progress. J0 reference ownership does not authorize overwriting them: reconciliation compares each owner’s base, delta and probe.
@@ -40,6 +41,7 @@ flowchart LR
     Candidate -->|deliver| J5["J5 WIP<br/>consumer Rentz"]
     Candidate -->|deliver| J6["J6 WIP<br/>consumer Hold’em"]
     Candidate -->|deliver| J7["J7<br/>consumer Chess Lab"]
+    Candidate -->|Reporting| J8["J8<br/>Reporting only"]
 ```
 
 <details>

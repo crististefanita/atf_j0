@@ -18,7 +18,7 @@ public final class WorkspaceDocumentationLinks {
     private static final Pattern LINK = Pattern.compile("\\]\\(([^)]+)\\)");
     private static final Map<String, String> REPOSITORIES = Map.of(
             "atf_j0", "atf_j0", "atf_j1", "atf_j1", "atf_j2", "atf_j2", "atf_j3", "atf_j3",
-            "whist", "atf_j4", "rentz", "atf_j5", "atf_j6", "atf_j6", "chess", "atf_j7");
+            "whist", "atf_j4", "rentz", "atf_j5", "atf_j6", "atf_j6", "chess", "atf_j7", "atf_j8", "atf_j8");
     private static final Set<String> REFS = Set.of("HEAD", "main", "main_RO", "master");
 
     private WorkspaceDocumentationLinks() { }
@@ -31,7 +31,7 @@ public final class WorkspaceDocumentationLinks {
             while (matcher.find()) {
                 String destination = matcher.group(1).trim().replaceFirst("^<", "").replaceFirst(">$", "");
                 try {
-                    if (destination.matches("^(?:\\.\\./)+atf_j[0-7]/.*")) {
+                    if (destination.matches("^(?:\\.\\./)+atf_j[0-8]/.*")) {
                         reject(source, root, index + 1, destination, "DOC-WORKSPACE-LINK",
                                 "a sibling checkout path is not a portable GitHub route", violations);
                     } else if (destination.startsWith("https://github.com/crististefanita/")) {
@@ -52,7 +52,7 @@ public final class WorkspaceDocumentationLinks {
         if (parts.size() < 2) return;
         String repository = REPOSITORIES.get(parts.get(1));
         if (repository == null) {
-            if (parts.get(1).matches("atf_j[0-7]")) reject(source, root, line, destination,
+            if (parts.get(1).matches("atf_j[0-8]")) reject(source, root, line, destination,
                     "DOC-WORKSPACE-REPOSITORY", "workspace identity is not its published repository name", violations);
             return;
         }

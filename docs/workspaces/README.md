@@ -16,6 +16,7 @@ J0 owns the source of Core, Reporting, Console, Mock, Test Kit and Debug UI. Thi
 | J5 | 2 modules; Rentz Lab and offline tests | [Project documentation](https://github.com/crististefanita/rentz/blob/main/README.md) |
 | J6 | 5 modules; Hold’em Lab | [Project documentation](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
 | J7 | 1 Maven module; Chess Lab and ATF library consumption | [Project documentation](https://github.com/crististefanita/chess/blob/main/README.md) |
+| J8 | 8 local modules; TestNG UI adapters consuming only the standalone Reporting pair | [Project documentation](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
 
 ## Ownership and limits
 
