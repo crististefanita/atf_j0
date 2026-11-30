@@ -92,6 +92,6 @@ Punctele de intrare ale proiectelor sunt reunite în [indexul workspace-urilor](
 
 ## Ghidurile consumerilor
 
-[J1 · Shop / AutoEx](https://github.com/crististefanita/atf_j1/blob/main_RO/lib/README.md) · [J2](https://github.com/crististefanita/atf_j2/blob/HEAD/lib/README.md) · [J3](https://github.com/crististefanita/atf_j3/blob/main/lib/README.md) · [J4 · Whist](https://github.com/crististefanita/whist/blob/main_RO/lib/README.md) · [J5 · Rentz](https://github.com/crististefanita/rentz/blob/main/lib/README.md) · [J6 · Hold’em](https://github.com/crististefanita/atf_j6/blob/main/lib/README.md) · [J7 · Chess](https://github.com/crististefanita/chess/blob/main_RO/lib/README.md)
+[J1 · Shop / AutoEx](https://github.com/crististefanita/atf_j1/blob/main_RO/lib/README.md) · [J2](https://github.com/crististefanita/atf_j2/blob/HEAD/lib/README.md) · [J3](https://github.com/crististefanita/atf_j3/blob/main/lib/README.md) · [J4 · Whist](https://github.com/crististefanita/whist/blob/main_RO/lib/README.md) · [J5 · Rentz](https://github.com/crististefanita/rentz/blob/main/lib/README.md) · [J6 · Hold’em](https://github.com/crististefanita/atf_j6/blob/main/lib/README.md) · [J7 · Chess](https://github.com/crististefanita/chess/blob/main_RO/lib/README.md) · [J8 · TestNG](https://github.com/crististefanita/atf_j8/blob/HEAD/lib/README.md)
 
 Fiecare ghid descrie integrarea bibliotecilor în propriul proiect; versiunile, proveniența și acceptanța rămân locale.

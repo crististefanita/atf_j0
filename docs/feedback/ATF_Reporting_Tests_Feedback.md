@@ -332,3 +332,13 @@ testChanges:
 - **Guvernanță:** verificările negative resping linkuri lipsă/defecte, rapoarte ori recepții orfane, nepotriviri sursă/JAR/rulare/hash, totaluri nereconciliate, dovezi duplicate sau înlocuite și pointerul `current` depășit. Documentele `main` în engleză și `main_RO` în română păstrează paritatea structurală și a linkurilor.
 
 Nu promovați rapoartele locale ignorate prin simpla copiere. Calificați mai întâi o rulare nouă și actualizați explicit politica de retenție/documentare, astfel încât dosarul să fie o excepție intenționată de la regula output-ului intermediar exclusiv în TMP.
+
+<a id="report-browser-sdk-handshake"></a>
+## REPORT-BROWSER-SDK-HANDSHAKE — calificarea pornirii reci
+
+**Prioritate: 85/100** = impact 34 + lacună 25 + fezabilitate 18 + documentație 8. **Owner:** Reporting Tests; biblioteca Reporting de producție rămâne independentă de SDK-ul browserului.
+
+- Workerul izolat a atins limita existentă de 30 s pentru SETUP în `Playwright.create()` → `Connection.Root.initialize`, înaintea creării Chromium. Pachetul driverului era pregătit; aceeași eroare a rămas fără build-uri Maven concurente.
+- Profilele statice sursă/JAR și randarea Chromium independentă califică limite diferite. Ele nu transformă workerul SDK eșuat într-o poartă canonică verde.
+- Diagnostichează handshake-ul inițial folosind stack-ul workerului și inventarul proceselor proprii. Păstrează [bugetele fazelor](../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), cauzele originale și cleanup-ul limitat la procesele proprii.
+- Închide numai după ce workerii reci pe sursă și JAR fizic inițializează, navighează și expandează aserțiunile auditate în limitele existente de 30/60/5 s, fără retry sau praguri mărite.

@@ -22,6 +22,7 @@
 | J5 | 2 | Rentz WIP și acceptanță independentă a bibliotecilor |
 | J6 | 5 | Hold’em WIP; adoptare doar în scope-ul de test al holdem-app, fără surse producătoare sau harness |
 | J7 | 1 | Chess Lab. Reactorul Maven califică motorul, rapoartele și perechile din lib prin atf-tests. |
+| J8 | 8 | TestNG cu adaptoare locale Playwright/Selenium; Reporting J0 este singura bibliotecă ATF adoptată. |
 
 <a id="debug-ui-ownership-and-acceptance"></a>
 ## Ownership și acceptanța Debug UI

@@ -79,4 +79,21 @@ public class DocumentationLinkGovernanceTest {
         assertEquals(List.of("DOC-WORKSPACE-LINK", "DOC-WORKSPACE-TARGET", "DOC-WORKSPACE-REPOSITORY",
                 "DOC-WORKSPACE-ROUTE"), violations.stream().map(DocumentationGovernanceSupport.Violation::code).toList());
     }
+
+    @Test
+    void reportingOnlyJ8RoutesKeepOfflineTargetAndCheckoutGuards(@TempDir Path workspace) throws Exception {
+        Path root = Files.createDirectories(workspace.resolve("atf_j0"));
+        Path target = Files.createDirectories(workspace.resolve("atf_j8")).resolve("README.md");
+        Files.writeString(target, "# Reporting consumer\n\n## Configuration\n");
+        var findings = new ArrayList<DocumentationGovernanceSupport.Violation>();
+        String route = "[J8](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md#configuration)";
+        WorkspaceDocumentationLinks.validate(root.resolve("README.md"), root, List.of(route), findings);
+        assertTrue(findings.isEmpty(), findings::toString);
+        WorkspaceDocumentationLinks.validate(root.resolve("README.md"), root, List.of("[local](../atf_j8/README.md)"), findings);
+        assertEquals("DOC-WORKSPACE-LINK", findings.getFirst().code());
+        findings.clear();
+        Files.delete(target);
+        WorkspaceDocumentationLinks.validate(root.resolve("README.md"), root, List.of(route), findings);
+        assertEquals("DOC-WORKSPACE-TARGET", findings.getFirst().code());
+    }
 }

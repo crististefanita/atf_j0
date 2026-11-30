@@ -16,6 +16,7 @@ J0 deține sursa Core, Reporting, Console, Mock, Test Kit și Debug UI. Acest in
 | J5 | 2 module; Rentz Lab și teste offline | [Documentația proiectului](https://github.com/crististefanita/rentz/blob/main/README.md) |
 | J6 | 5 module; Hold’em Lab | [Documentația proiectului](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
 | J7 | 1 modul Maven; Chess Lab și consumul bibliotecilor ATF | [Documentația proiectului](https://github.com/crististefanita/chess/blob/main_RO/README.md) |
+| J8 | 8 module locale; adaptoare UI TestNG care consumă doar perechea standalone Reporting | [Documentația proiectului](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
 
 ## Ownership și limite
 

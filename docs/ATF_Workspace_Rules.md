@@ -16,7 +16,7 @@ Căile de mai jos sunt relative la rădăcina checkout-ului. Urmează [protocolu
 - Păstrează implementarea/testele native Reporting în `atf_j0/atf-reporting` și
   regresiile permanente cu mock, contract și browser în `atf_j0/atf-reporting-tests`.
 - După o schimbare de bibliotecă în J0, evaluează fiecare consumer inițializat
-  afectat din `atf_j1`–`atf_j7`; livrează și validează separat. Inspectează
+  afectat din `atf_j1`–`atf_j8`; livrează și validează separat. Inspectează
   domeniul actual al fiecărui proiect înaintea promovării; rezultatul unui
   consumer nu implică acceptanța altuia.
 - J2 își păstrează domeniul Git și de mesagerie. Profilul Eventuate explicit include Setup și exclude Shop, AutoEx, UI și Debug UI; nu restaura aceste module sau Playwright în J2.

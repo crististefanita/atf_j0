@@ -21,6 +21,7 @@
 | `atf_j5` | Rentz Lab, cu motor local și suită Maven | cinci perechi JAR/POM în `lib`. Calificarea motorului și a aplicației Android aparține J5. |
 | `atf_j6` | Hold’em Lab, cu motor, AI, arenă și aplicație Android | bootstrap Maven din `lib`. Evaluarea offline și calificarea APK-ului aparțin J6. |
 | `atf_j7` | Chess Lab, consumator al celor cinci biblioteci | bootstrap Maven din perechile JAR/POM din `lib` și calificare proprie a motorului, a rapoartelor și a APK-ului |
+| `atf_j8` | framework UI TestNG cu adaptoare locale `com.atf` | 8 module locale; doar perechea JAR/POM standalone Reporting, cu acceptanță proprie |
 | `demo2` | historical source workspace | nu mai este destinație activă de mentenanță sau sync |
 
 J1 poate avea schimbări comune în lucru. Referința J0 nu autorizează suprascrierea lor: reconcilierea compară baza, diferența și proba fiecărui owner.
@@ -40,6 +41,7 @@ flowchart LR
     Candidate -->|livrează| J5["J5 WIP<br/>consumer Rentz"]
     Candidate -->|livrează| J6["J6 WIP<br/>consumer Hold’em"]
     Candidate -->|livrează| J7["J7<br/>consumer Chess Lab"]
+    Candidate -->|Reporting| J8["J8<br/>Reporting only"]
 ```
 
 <details>
