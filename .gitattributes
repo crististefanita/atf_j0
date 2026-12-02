@@ -1,2 +1,4 @@
 # Published POM bytes are part of the verified library pair.
 /lib/*.pom -text whitespace=-blank-at-eof,cr-at-eol
+
+release/** -linguist-detectable
