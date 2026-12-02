@@ -6,6 +6,7 @@ import java.util.List;
 public final class AtfModuleIds {
     public static final String TEST_KIT = "atf-test-kit";
     public static final String CORE = "atf-core";
+    public static final String GOVERNANCE_KIT = "atf-governance-kit";
     public static final String MOCK = "atf-mock";
     public static final String VALIDATION = "atf-validation";
     public static final String CONSOLE = "atf-console";
@@ -19,7 +20,7 @@ public final class AtfModuleIds {
 
     /** Every Maven module in the ATF reactor, in the root POM order. */
     public static final List<String> REACTOR_MODULES = List.of(
-            TEST_KIT, CORE, MOCK, VALIDATION, CONSOLE, REPORTING, UI, DEBUG_UI, PRACTICE_SHOP,
+            TEST_KIT, CORE, GOVERNANCE_KIT, MOCK, VALIDATION, CONSOLE, REPORTING, UI, DEBUG_UI, PRACTICE_SHOP,
             AUTOMATION_EXERCISE, TESTS,
             REPORTING_TESTS);
 
@@ -29,7 +30,7 @@ public final class AtfModuleIds {
 
     /** Modules whose production/test source boundaries are governed by the whole-ATF guard. */
     public static final List<String> SOURCE_GOVERNED_MODULES = List.of(
-            CORE, MOCK, VALIDATION, CONSOLE, REPORTING, UI, DEBUG_UI, PRACTICE_SHOP,
+            CORE, GOVERNANCE_KIT, MOCK, VALIDATION, CONSOLE, REPORTING, UI, DEBUG_UI, PRACTICE_SHOP,
             AUTOMATION_EXERCISE, TESTS);
 
     private AtfModuleIds() {

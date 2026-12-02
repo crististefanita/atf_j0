@@ -155,7 +155,7 @@ public class AtfSourceReadabilityGovernanceTest {
 
     private static List<String> duplicateImports(Path project) throws Exception {
         var violations = new ArrayList<String>();
-        for (Path file : AtfJavaSourceInventory.allSources(project)) inspectDuplicateImports(file, project, violations);
+        for (Path file : AtfJavaSourceInventory.requireAllSources(project)) inspectDuplicateImports(file, project, violations);
         return violations;
     }
 

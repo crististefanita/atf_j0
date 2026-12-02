@@ -10,8 +10,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
 
 /** Consumer acceptance inspects the declared physical library; it never reconstructs its source. */
@@ -153,8 +151,8 @@ public record PlatformLibrarySurface(Path root, String artifact) {
 
     public static void assertFlatLayout(Path root) throws Exception {
         var expected = new java.util.HashSet<String>();
-        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md"));
-        for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "debug-ui")) {
+        expected.addAll(List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "README.Governance.md"));
+        for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "debug-ui", "governance-kit")) {
             String version = version(root, artifact);
             if (!version.isBlank()) for (String extension : List.of("jar", "pom")) expected.add("atf-" + artifact + "-" + version + "." + extension);
         }
@@ -166,7 +164,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
     }
 
     public static String version(Path root, String artifact) throws Exception {
-        String property = artifact.equals("test-kit") ? "testkit" : artifact.equals("debug-ui") ? "debugui" : artifact;
+        String property = artifact.equals("test-kit") ? "testkit" : artifact.equals("debug-ui") ? "debugui" : artifact.equals("governance-kit") ? "governancekit" : artifact;
         String value = text(xml(Files.readString(root.resolve("pom.xml"))), "atf." + property + ".version");
         require(value.isBlank() || value.matches("[A-Za-z0-9][A-Za-z0-9._-]*"), "LIB-UNSAFE-VERSION");
         return value;
@@ -177,11 +175,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
     private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
     private static Element xml(String source) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
+        return atf.governance.maven.MavenProject.parseDocument(source).getDocumentElement();
     }
     private static String text(Element parent, String tag) {
         var elements = parent.getElementsByTagName(tag);

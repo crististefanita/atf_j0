@@ -3,6 +3,7 @@ package atf.api.tests.governance;
 import atf.api.tests.governance.distribution.ReportingHarnessOwnership;
 
 import atf.core.config.module.AtfModuleIds;
+import atf.governance.jvm.JavaSourceFacts;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
 import atf.api.tests.governance.distribution.ReportingGovernanceSurface;
 import atf.api.tests.governance.distribution.core.CoreGovernanceSurface;
@@ -69,7 +70,7 @@ public class ArchitectureModuleBoundaryTest {
         Path root = locateProjectRoot();
         var deployment = GovernanceDeployment.read(root);
         assertEquals(deployment.reportingSource() ? AtfModuleIds.REACTOR_MODULES : AtfModuleIds.REACTOR_MODULES.stream()
-                        .filter(module -> !module.equals(AtfModuleIds.REPORTING))
+                        .filter(module -> !List.of(AtfModuleIds.REPORTING, AtfModuleIds.GOVERNANCE_KIT).contains(module))
                         .filter(module -> deployment.coreSource() || !module.equals(AtfModuleIds.CORE))
                         .filter(module -> !List.of(AtfModuleIds.CONSOLE, AtfModuleIds.MOCK, AtfModuleIds.TEST_KIT).contains(module) || deployment.sourceModules().contains(module))
                         .filter(module -> !List.of(AtfModuleIds.PRACTICE_SHOP, AtfModuleIds.AUTOMATION_EXERCISE).contains(module) || deployment.sourceModules().contains(module))
@@ -165,9 +166,6 @@ public class ArchitectureModuleBoundaryTest {
     void processStreamOutputBelongsOnlyToTheConsoleModule() throws Exception {
         Path root = locateProjectRoot();
         var violations = new ArrayList<String>();
-        String stdoutToken = "System." + "out";
-        String stderrToken = "System." + "err";
-        String stackTraceToken = "print" + "StackTrace";
         for (String module : AtfModuleIds.SOURCE_GOVERNED_MODULES) {
             if (module.equals(AtfModuleIds.CONSOLE)) continue;
             for (Path sourceRoot : List.of(
@@ -177,10 +175,9 @@ public class ArchitectureModuleBoundaryTest {
                 try (var files = Files.walk(sourceRoot)) {
                     files.filter(path -> path.toString().endsWith(".java")).forEach(path -> {
                         try {
-                            String source = Files.readString(path);
-                            if (source.contains(stdoutToken)) violations.add(path + " owns direct stdout output");
-                            if (source.contains(stderrToken)) violations.add(path + " owns direct stderr output");
-                            if (source.contains(stackTraceToken)) violations.add(path + " leaks a direct stack trace");
+                            for (String finding : processStreamFindings(Files.readString(path))) {
+                                violations.add(path + " " + finding);
+                            }
                         } catch (Exception error) {
                             violations.add("cannot read " + path + ": " + error.getMessage());
                         }
@@ -190,6 +187,38 @@ public class ArchitectureModuleBoundaryTest {
         }
         assertTrue(violations.isEmpty(), () ->
                 "Only atf-console may own process stream output: " + violations);
+    }
+
+    @Test
+    void processStreamOwnershipUsesSyntaxInsteadOfLiteralExamples() {
+        String examples = "class Example { String literal = \"System.out System.err printStackTrace\"; "
+                + "String block = \"\"\"\nSystem.out.println(1);\n\"\"\"; "
+                + "/* System.err.println(1); */ void read() {} }";
+        assertEquals(List.of(), processStreamFindings(examples), "Literal and commented examples are not process output");
+        String invalid = "class Example { void read(Throwable failure) { System /* split */ . out.println(1); "
+                + "java.lang.System.err.println(1); failure.printStackTrace(); } }";
+        assertEquals(List.of("owns direct stdout output", "owns direct stderr output", "leaks a direct stack trace"),
+                processStreamFindings(invalid), "Real process references must retain the console-only boundary");
+        String methodReference = "class Example { void read() { java.util.function.Consumer<Throwable> action = "
+                + "Throwable::printStackTrace; } }";
+        assertEquals(List.of("leaks a direct stack trace"), processStreamFindings(methodReference),
+                "Method-reference syntax must not bypass the existing stack-trace policy");
+        assertEquals(List.of(), processStreamFindings(methodReference.replace("Throwable::printStackTrace", "failure -> {}")),
+                "The repaired method-reference fixture must pass the same shared masking");
+        assertEquals(List.of(), processStreamFindings("class Example { void read() {} }"),
+                "The repaired source must pass the same shared syntax analysis");
+    }
+
+    private static List<String> processStreamFindings(String source) {
+        var facts = JavaSourceFacts.parse(source);
+        var references = facts.references();
+        var findings = new ArrayList<String>();
+        if (references.stream().anyMatch(reference -> List.of("System.out", "java.lang.System.out").contains(reference.name())))
+            findings.add("owns direct stdout output");
+        if (references.stream().anyMatch(reference -> List.of("System.err", "java.lang.System.err").contains(reference.name())))
+            findings.add("owns direct stderr output");
+        if (facts.codeOnly().contains("print" + "StackTrace")) findings.add("leaks a direct stack trace");
+        return List.copyOf(findings);
     }
 
     @Test

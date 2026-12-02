@@ -8,7 +8,7 @@ ATF Java este împărțit în module cu responsabilități distincte. Direcția 
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Reactorul păstrează exact cele 12 module existente. Extinderile se implementează în pachetele și contractele ownerilor actuali, păstrând direcția dependențelor.
+Reactorul păstrează exact cele 13 module existente. Extinderile se implementează în pachetele și contractele ownerilor actuali, păstrând direcția dependențelor.
 
 | Boundary | Responsabil | Contract stabil | Gate executabil |
 |---|---|---|---|

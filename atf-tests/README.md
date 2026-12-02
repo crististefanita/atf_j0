@@ -85,7 +85,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
 
 | Deployment | Module live | Cu harness Reporting în TMP |
 |---|---:|---:|
-| sursă canonică | 12 | inclus |
+| sursă canonică | 13 | inclus |
 | trasee binare, implicite | 10 | 11 |
 | binar foundation, explicit | 8 | 9 |
 
@@ -95,14 +95,14 @@ Un modul declarat lipsă este eroare; profilele nu sunt deduse din directoare.
 
 | Regulă | Reporting sursă | Reporting binar |
 |---|---|---|
-| reactor | catalogul canonic de 12 module, cu POM-uri existente | 10 module, versiune explicită și JAR/POM direct în `lib`; gate-ul extern poate adăuga explicit Reporting Tests în TMP, cu 11 module. Sursa shadow și harness-ul nedeclarat sunt refuzate. |
+| reactor | catalogul canonic de 13 module, cu POM-uri existente | 10 module, versiune explicită și JAR/POM direct în `lib`; gate-ul extern poate adăuga explicit Reporting Tests în TMP, cu 11 module. Sursa shadow și harness-ul nedeclarat sunt refuzate. |
 | documentație | README Reporting | atlas JAR și ghidul consumerului; aceleași controale de structură/link/proză |
 | ownership | fișierul Java exact și interdicțiile de package | clasa exactă din JAR și absența duplicatelor interzise |
 | independență | importuri sursă și POM standalone | POM fără parent/dependențe ATF și referințe de bytecode prin JDK `jdeps` |
 | identitate | modul sursă local | versiune, JAR/POM, proveniență unică, POM embedded și hash-ul CodeSource-ului |
 | test layer | sursele native și adnotările lor | catalog native inclus în proveniență; fără a-l prezenta drept execuție locală a sursei |
 
-Modul șters, coordonată absentă/greșită, artifact alterat și dependență ascunsă au controale negative. Mutantul factual funcționează pentru 8/9/10/11/12 module; asta nu autorizează un reactor cu module eliminate din catalog.
+Modul șters, coordonată absentă/greșită, artifact alterat și dependență ascunsă au controale negative. Mutantul factual funcționează pentru 8/9/10/11/12/13 module; asta nu autorizează un reactor cu module eliminate din catalog.
 
 Controlul Git folosește baza reală de review a fiecărui proiect. Sincronizarea surselor comune nu copiază `.git`, POM-ul reactorului, JAR-ul sau controale cu baza celuilalt proiect; eligibilitatea se verifică distinct.
 
@@ -434,3 +434,23 @@ Pragul general de coeziune rămâne opt. Inventarul exact pentru model admite op
 `DocumentationLifecycleGovernanceTest`, selectat de `WholeAtfGovernanceSuiteTest`, protejează [regula promovării feedback-ului](../docs/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): contractele reutilizabile rămân la owner; dovezile livrării și intrările închise din backlog nu intră în documentația întreținută. Controalele negative acoperă proza pe mai multe linii, tabelele, marcajele bilingve de stare și checklist-urile încheiate; exemplele literale în blocuri de cod, criteriile active și baseline-ul executabil al controalelor rămân valide.
 
 Linkurile documentare GitHub deținute sunt verificate și față de checkout-urile sursă adiacente prin `WorkspaceDocumentationLinks`: numele publicate ale repository-urilor, căile și fragmentele Markdown. Acest guard offline nu certifică accesibilitatea remote sau o rulare de teste a consumerului.
+
+## Motor comun și politică locală
+
+Wrapper-ele existente folosesc `atf-governance-kit` pentru stil, densitate,
+structură, diagrame, ancore și linkuri. Inventarul, limba, regulile factuale și
+selecția JUnit rămân explicite la consumer.
+
+| Responsabilitate | Contract |
+|---|---|
+| algoritmi și mesaje comune | [librăria de guvernanță](../docs/ATF_Governance_Library.md) |
+| extensii locale și remedii | [politica wrapper-elor](src/test/java/atf/api/tests/governance/library/README.md) |
+| identitatea publicației | [ghidul JAR/POM](../lib/README.Governance.md) |
+
+`GovernanceLibraryAdoptionTest` execută regula importată și verifică originea
+clasei încărcate. `ProjectSourceScopeGovernanceTest` dovedește prin selecția
+JUnit nativă că rădăcinile necunoscute și intrările obligatorii goale nu trec.
+
+Producătorul comun păstrează o suprafață JUnit independentă cu două clase native,
+protejată de `AtfTestLayerArchitectureTest`. Singura dependență runtime este
+Core fixat explicit; Jupiter rămâne exclusiv în verificare.

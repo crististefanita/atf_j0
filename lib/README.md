@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit și Debug UI: cod, API, teste, împachetare și feedback. Codul rămâne în modulele sursă ale acestui proiect; consumerii ATF reutilizează perechile JAR/POM verificate.
+J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit: cod, API, teste, împachetare și feedback. Codul rămâne în modulele sursă ale acestui proiect; consumerii ATF reutilizează perechile JAR/POM verificate.
 
 <a id="usage-guidelines"></a>
 <a id="ghiduri-de-utilizare"></a>
@@ -15,6 +15,7 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit și Debug UI: c
 | Bibliotecă | Ce oferă | Folosiți-o pentru |
 |---|---|---|
 | [Core](README.Core.md) | HTTP, configurație, JSON, redactare și lifecycle | Mecanisme comune și adaptoare neutre. |
+| [Governance Kit](README.Governance.md) | Algoritmi de documentație și surse | Profile și wrapper-e locale. |
 | [Reporting](README.Reporting.md) | Extent/fallback, aserțiuni și dovezi UI/API | Rapoarte auditabile din observațiile consumerului. |
 | [Console](README.Console.md) | Evenimente și diagnostic configurabil | Urmărirea execuției în Maven și IntelliJ. |
 | [Mock](README.Mock.md) | Transport HTTP determinist | Componente și contracte offline, cu catalog propriu. |
@@ -32,6 +33,7 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit și Debug UI: c
 | Consolă | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
 | Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
 | Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/ATF_Common_Test_Support_Feedback.md) |
+| Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Index feedback](../docs/feedback/README.md#biblioteci-comune) |
 
 [Registrul J0](../docs/feedback/README.md#biblioteci-comune) este punctul de intrare pentru toate proiectele. Regresiile generice de compoziție și randare Reporting rămân în [atf-reporting-tests](../atf-reporting-tests/README.md); celelalte teste native stau lângă implementarea bibliotecii. J1 este primul consumer binar Debug UI; J2–J7 își păstrează cataloagele locale existente până la o livrare revizuită separat și acceptanță locală.

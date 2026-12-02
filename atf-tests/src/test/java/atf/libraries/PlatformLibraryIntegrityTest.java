@@ -65,7 +65,7 @@ class PlatformLibraryIntegrityTest {
         Files.writeString(root.resolve("pom.xml"), "<project><properties><atf.core.version>fixture</atf.core.version><atf."
                 + property(artifact) + ".version>fixture</atf." + property(artifact) + ".version></properties></project>");
         try (var files = Files.list(root.resolve("lib"))) { for (Path file : files.toList()) Files.delete(file); }
-        for (String guide : List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md"))
+        for (String guide : List.of("README.md", "README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "README.Governance.md"))
             Files.writeString(root.resolve("lib").resolve(guide), "# Library usage\n");
         for (String extension : List.of("jar", "pom")) Files.writeString(root.resolve("lib/atf-core-fixture." + extension), "fixture");
         String pom = "<project><groupId>atf.api</groupId><artifactId>atf-" + artifact
@@ -98,5 +98,5 @@ class PlatformLibraryIntegrityTest {
         library.put("producerInputsSha256", java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
                 .digest(library.path("producerInputs").toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))));
     }
-    private static String property(String artifact) { return artifact.equals("test-kit") ? "testkit" : artifact.equals("debug-ui") ? "debugui" : artifact; }
+    private static String property(String artifact) { return artifact.equals("test-kit") ? "testkit" : artifact.equals("debug-ui") ? "debugui" : artifact.equals("governance-kit") ? "governancekit" : artifact; }
 }

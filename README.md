@@ -2,7 +2,7 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF — platformă modulară pentru testare și rezultate verificabile
 
-ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șase biblioteci reutilizabile, testele lor și integrările de referință Shop/AutoEx.
+ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șapte biblioteci reutilizabile, testele lor și integrările de referință Shop/AutoEx.
 
 `Execuție → validare → colectare dovezi → publicare → inspecție`
 
@@ -14,7 +14,7 @@ ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapo
 
 Configurația comună este în [config/atf.yaml](config/atf.yaml); rulările directe din IntelliJ o descoperă din directorul reactorului sau al modulului.
 
-Reactorul cu 12 module separă execuția, verdictele, publicarea și verificarea:
+Reactorul cu 13 module separă execuția, verdictele, publicarea și verificarea:
 
 | Arie | Module | Responsabilitate |
 |---|---|---|
@@ -54,6 +54,7 @@ Reporting randează dovezile primite; integrarea UI și verificările browser fo
 Cu JDK 21 și Maven, pregătește un checkout TMP propriu conform [protocolului de execuție sigură](docs/ATF_Build_And_Execution_Safety.md). Începe cu guvernanța reactorului, apoi selectează testele modulului relevant:
 
 ```powershell
+mvn -B -ntp -N validate
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
 
@@ -144,12 +145,13 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilități, granițe și verificare</strong></summary>
 
-`atf-reporting-tests` verifică Reporting și consumă modulele comune numai în scope `test`. `atf-tests` protejează toate cele 12 module. Tabelul indică responsabilitatea, granița și nivelurile reprezentative de verificare ale fiecărui owner.
+`atf-reporting-tests` verifică Reporting și consumă modulele comune numai în scope `test`. `atf-tests` protejează toate cele 13 module. Tabelul indică responsabilitatea, granița și nivelurile reprezentative de verificare ale fiecărui owner.
 
 | Modul | Deține | Graniță | Verificări reprezentative |
 |---|---|---|---|
 | `atf-test-kit` | Adnotări, rezolvitori neutri și guards | Consumatorul deține execuția și fixture-urile de business | Unit / arhitectură |
 | `atf-core` | Modele cerere/răspuns, lifecycle, transport și porturi | Fără HTML, Extent sau servicii de business | Unit |
+| `atf-governance-kit` | Algoritmi portabili de documentație și surse | Politica produsului și wrapper-ele rămân locale | Unit / componentă binară |
 | `atf-mock` | Transport fals și catalog determinist de rute | Fără HTTP live sau verdicte de business | Componentă |
 | `atf-validation` | Contracte de răspuns, verdicte și dovezi | Fără transport sau HTML | Unit / componentă |
 | `atf-console` | Diagnostic și formatare | Fără UI de raport sau transport | Unit |
@@ -371,6 +373,10 @@ J0 deține sursele Reporting și regresiile permanente mock, de contract și bro
 | Ultima notă de verificare lângă pachetul producătorului | [Păstrarea dovezilor](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
 Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozitiv, broker sau ASR acustic. Notele de release rămân lângă pachet, în afara documentației proiectului și a folderului `lib` din consumatori.
+
+## Guvernanță reutilizabilă
+
+[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
 
 <a id="atf-java--executive-overview"></a>
 <a id="atf-java--prezentare-executivă"></a>

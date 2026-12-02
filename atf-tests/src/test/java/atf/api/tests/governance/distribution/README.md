@@ -16,14 +16,17 @@ Catalogul este declarat prin Maven; un modul ori POM lipsă rămâne refuzat.
 
 | Profil | Module live | Harness explicit în TMP |
 |---|---:|---:|
-| sursă Core/Reporting | 12 | inclus |
+| sursă Core/Reporting/Governance Kit | 13 | inclus |
 | trasee cu Core binar | 9 | 10 |
 | foundation cu Core sursă (fixture) | 8 | 9 |
 | Eventuate cu Core binar, fără UI | 7 | 8 |
 
 `atf.consumer.profile=foundation` exclude Shop/AutoEx; absența directoarelor nu selectează profilul, iar harness-ul nedeclarat nu este acceptat.
 
-Distribuția binară citește JAR-ul și POM-ul direct din `lib`, cu aceeași verificare de proveniență, POM inclus și CodeSource. O copie imbricată nu substituie artifactul cerut la calea declarată. `lib` are numai JAR-ul și POM-ul; hash-urile și catalogul probelor native sunt în `library-provenance.json`, la rădăcină.
+- Citiți perechea fizică JAR/POM din calea declarată în `lib/`; o copie imbricată nu o poate înlocui.
+- `lib/` conține perechile plate, ghidurile nominale și `library-provenance.json`.
+- Verificați separat hash-urile, POM-ul inclus, dependențele bytecode și identitatea CodeSource încărcată.
+- Calificarea producătorului nu reprezintă execuția testelor consumatorului.
 
 | Intrare | Responsabilitate | Probă |
 |---|---|---|
@@ -98,3 +101,7 @@ O schimbare de packaging actualizează catalogul, dovada și ambele deployment-u
 `atf.core.version` selectează explicit Core extern; simpla dispariție a directorului nu poate micșora catalogul. Consumerii refuză orice director Core shadow, inclusiv fără POM, și orice fișier suplimentar în lib.
 
 J0 verifică în continuare stilul și implementarea sursei Core. J1–J6 verifică POM-ul și clasele publicate, dependențele bytecode și hash-ul CodeSource; [Core contract](../../../../../../../../../docs/ATF_Core_Consumer.md) separă aceste probe.
+
+## Governance Kit — integrare și limite
+
+Producătorul sursă are 13 module. Profilele binare exclud sursele Governance Kit și declară explicit `atf.governancekit.version`; lipsa unui director nu poate selecta un profil mai mic. [Contractul bibliotecii](../../../../../../../../../docs/ATF_Governance_Library.md) descrie distribuirea, wrapper-ele native și dovezile distincte.

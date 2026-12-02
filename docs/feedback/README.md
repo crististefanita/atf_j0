@@ -7,7 +7,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit și Debug UI, inclusiv regresiile generice Reporting. [Atlasul](../ATF_Context_Atlas.md) indică ownerii contractelor livrate, iar [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) urmărește cerințele comune din afara bibliotecilor și scenariile AutoEx/Shop.
+Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv regresiile generice Reporting. [Atlasul](../ATF_Context_Atlas.md) indică ownerii contractelor livrate, iar [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) urmărește cerințele comune din afara bibliotecilor și scenariile AutoEx/Shop.
 
 [Workspace-urile](../ATF_Workspace_Synchronization.md) separă J0 sursă, J1 consumer web și J2 WIP pentru Kafka/mesagerie cu Setup în Podman. Un rezultat sau o prioritate nu se transferă automat între ele.
 
@@ -15,7 +15,7 @@ Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit și D
 <a id="biblioteci-comune"></a>
 ## Biblioteci comune
 
-J0 deține codul, contractele publice, testele native, împachetarea și feedback-ul Core, Reporting, Console, Mock, Test Kit și Debug UI, inclusiv constatările venite din consumerii ATF. [Ghidul de mentenanță](../../lib/README.md) definește o singură cerință per problemă și acceptanțe distincte la consumeri.
+J0 deține codul, contractele publice, testele native, împachetarea și feedback-ul Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv constatările venite din consumerii ATF. [Ghidul de mentenanță](../../lib/README.md) definește o singură cerință per problemă și acceptanțe distincte la consumeri.
 
 | Bibliotecă / probă | Backlog canonic |
 |---|---|
@@ -24,6 +24,7 @@ J0 deține codul, contractele publice, testele native, împachetarea și feedbac
 | Regresii generice Reporting | [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
 | Console și Mock | [Console / Mock](ATF_Console_Mock_Feedback.md) |
 | Test Kit | [Test Kit](ATF_Common_Test_Support_Feedback.md) |
+| Governance Kit | [Governance Kit](ATF_Governance_Library_Feedback.md) |
 | Debug UI | [Contractul Debug UI și ownership-ul feedback-ului](../ATF_Platform_Libraries.md#debug-ui-ownership-and-acceptance) |
 
 <a id="maintenance-governance"></a>

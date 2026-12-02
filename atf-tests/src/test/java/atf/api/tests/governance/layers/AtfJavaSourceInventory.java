@@ -2,8 +2,6 @@ package atf.api.tests.governance.layers;
 
 import org.w3c.dom.Element;
 
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -35,6 +33,16 @@ public final class AtfJavaSourceInventory {
         return result.stream().sorted().toList();
     }
 
+    /** Whole-project gates must inspect authored Java rather than accept an empty inventory. */
+    public static List<Path> requireAllSources(Path project) throws Exception {
+        List<Path> result = allSources(project);
+        if (result.isEmpty()) {
+            throw new IOException("SOURCE-INVENTORY-EMPTY: no Java sources under declared Maven roots in "
+                    + project.toAbsolutePath().normalize());
+        }
+        return result;
+    }
+
     private static List<Path> sources(Path project, String element, String defaultDirectory) throws Exception {
         Path root = project.toAbsolutePath().normalize();
         Set<Path> sourceRoots = new LinkedHashSet<>();
@@ -64,12 +72,7 @@ public final class AtfJavaSourceInventory {
     }
 
     private static String configuredDirectory(Path pom, String name, String defaultDirectory) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        Element project = factory.newDocumentBuilder().parse(pom.toFile()).getDocumentElement();
+        Element project = atf.governance.maven.MavenProject.read(pom).document().getDocumentElement();
         Element build = child(project, "build");
         Element configured = build == null ? null : child(build, name);
         if (configured == null) return defaultDirectory;

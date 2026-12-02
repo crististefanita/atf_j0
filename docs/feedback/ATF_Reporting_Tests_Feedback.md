@@ -122,7 +122,7 @@ J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu
 ## Current regression boundaries
 
 - SQL-STEPS-116, matricea de mutații per dovadă și geometria RESULT au criterii de închidere distincte.
-- [Test Kit](ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. [Coordonarea J1](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Common_Test_Support_Feedback.md) păstrează integrarea în consumeri.
+- [Test Kit](ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. [Coordonarea J1](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/README.TestKit.md) păstrează integrarea în consumeri.
 - [Capturarea aserțiunilor UI lungi](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) rămâne separat de contractele ACTION/OBSERVE și TEXT literal deja livrate.
 
 Probele permanente pentru inspector, timing, PNG, navigare și pornirea la rece sunt documentate la [ownerul testelor](../../atf-reporting-tests/README.md), în [contractul de audit](../ATF_Inline_Audit_Contract.md#acceptanță-permanentă) și în [contractul de navigare](../ATF_Large_Report_Navigation.md#permanent-verification).
