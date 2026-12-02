@@ -14,6 +14,7 @@
     <modules>
         <module>atf-test-kit</module>
         <module>atf-core</module>
+        <module>atf-governance-kit</module>
         <module>atf-mock</module>
         <module>atf-validation</module>
         <module>atf-console</module>
@@ -27,6 +28,8 @@
     </modules>
 
     <properties>
+        <atf.governance.core.version>1.0.0-c5</atf.governance.core.version>
+        <atf.governancekit.version>1.0.0-g1</atf.governancekit.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>
@@ -36,6 +39,7 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId><version>${atf.governancekit.version}</version></dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
@@ -55,6 +59,12 @@
 
     <build>
         <plugins>
+            <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-install-plugin</artifactId><version>3.2.0</version><inherited>false</inherited><executions><execution><id>bootstrap-governance-core-library</id><phase>validate</phase><goals><goal>install-file</goal></goals><configuration>
+                            <file>${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.governance.core.version}.jar</file>
+                            <pomFile>${maven.multiModuleProjectDirectory}/lib/atf-core-${atf.governance.core.version}.pom</pomFile>
+                            <generatePom>false</generatePom>
+                        </configuration></execution></executions></plugin>
+        
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

@@ -5,6 +5,7 @@ import atf.api.tests.governance.changes.GitTestChangesTest;
 import atf.api.tests.governance.console.ConsoleDefaultsGovernanceTest;
 import atf.api.tests.governance.maintenance.AtfMaintenanceProcessDocumentationGovernanceTest;
 import atf.api.tests.governance.source.SourceLanguageGovernanceTest;
+import atf.api.tests.governance.source.ProjectSourceScopeGovernanceTest;
 
 import atf.testkit.AtfIntegrationTest;
 import atf.api.tests.governance.distribution.GovernanceDeploymentTest;
@@ -30,6 +31,7 @@ import org.junit.platform.suite.api.Suite;
 @AtfIntegrationTest
 @Suite
 @SelectClasses({
+        atf.api.tests.governance.library.GovernanceLibraryAdoptionTest.class,
         atf.api.tests.governance.distribution.core.CoreGovernanceSurfaceTest.class,
         GovernanceDeploymentTest.class,
         ReportingGovernanceSurfaceTest.class,
@@ -43,6 +45,7 @@ import org.junit.platform.suite.api.Suite;
         AtfPackageCohesionGovernanceTest.class,
         AtfSourceReadabilityGovernanceTest.class,
         SourceLanguageGovernanceTest.class,
+        ProjectSourceScopeGovernanceTest.class,
         ConstantsOwnershipGovernanceTest.class,
         DynamicPathDocumentationArchitectureTest.class,
         DocumentationDiagramGovernanceTest.class,

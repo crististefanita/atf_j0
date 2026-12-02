@@ -86,6 +86,39 @@ public class GovernanceDeploymentTest {
 
     private void prepare(boolean reportingSource) throws Exception { DeploymentFixture.prepare(root, reportingSource); }
 
+    @Test void binaryGovernanceRequiresItsCoordinateAndRejectsParallelSource() throws Exception {
+        prepare(false);
+        Path pom = root.resolve("pom.xml");
+        String original = Files.readString(pom);
+        for (String value : List.of("", "../outside")) {
+            Files.writeString(pom, original.replace("<atf.governancekit.version>fixture</atf.governancekit.version>",
+                    value.isEmpty() ? "" : "<atf.governancekit.version>" + value + "</atf.governancekit.version>"));
+            assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root))
+                    .getMessage().startsWith("GOV-GOVERNANCE-VERSION:"));
+        }
+        Files.writeString(pom, original);
+        assertEquals(List.of("lib/README.Governance.md"),
+                GovernanceDeployment.read(root).documentationTargets("atf-governance-kit/README.md"));
+        Files.createDirectory(root.resolve("atf-governance-kit"));
+        assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root))
+                .getMessage().startsWith("GOV-GOVERNANCE-SHADOW:"));
+        Files.delete(root.resolve("atf-governance-kit"));
+        GovernanceDeployment.read(root);
+    }
+
+    @Test void sourceGovernanceCannotDisappearFromTheCanonicalReactor() throws Exception {
+        prepare(true);
+        Path pom = root.resolve("pom.xml");
+        String original = Files.readString(pom);
+        assertEquals(List.of("atf-governance-kit/README.md"),
+                GovernanceDeployment.read(root).documentationTargets("atf-governance-kit/README.md"));
+        Files.writeString(pom, original.replace("<module>atf-governance-kit</module>", ""));
+        assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root))
+                .getMessage().startsWith("GOV-REACTOR:"));
+        Files.writeString(pom, original);
+        GovernanceDeployment.read(root);
+    }
+
     @Test void binaryConsumerAndExternalHarnessKeepExplicitCatalogs() throws Exception {
         prepare(false);
         assertEquals(11, GovernanceDeployment.read(root).sourceModules().size());

@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 maintains Core, Reporting, Console, Mock, Test Kit and Debug UI: implementation, APIs, tests, packaging and feedback. Source code stays in this project; consumers use verified JAR/POM pairs.
+J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit: implementation, APIs, tests, packaging and feedback. Source code stays in this project; consumers use verified JAR/POM pairs.
 
 <a id="usage-guidelines"></a>
 <a id="ghiduri-de-utilizare"></a>
@@ -15,6 +15,7 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit and Debug UI: implementati
 | Library | Capability | Use |
 |---|---|---|
 | [Core](README.Core.md) | HTTP, configuration, JSON, redaction and lifecycle | Common mechanisms and neutral adapters. |
+| [Governance Kit](README.Governance.md) | Documentation and source algorithms | Local profiles and wrappers. |
 | [Reporting](README.Reporting.md) | Extent/fallback, assertions and UI/API evidence | Auditable reports from consumer observations. |
 | [Console](README.Console.md) | Configurable events and diagnostics | Run diagnostics in Maven and IntelliJ. |
 | [Mock](README.Mock.md) | Deterministic HTTP transport | Offline components and contracts with a local catalog. |
@@ -32,6 +33,7 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit and Debug UI: implementati
 | Console | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
 | Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
 | Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/ATF_Common_Test_Support_Feedback.md) |
+| Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Feedback index](../docs/feedback/README.md#biblioteci-comune) |
 
 The [library feedback index](../docs/feedback/README.md#biblioteci-comune) routes shared findings. Generic Reporting composition and rendering regressions belong to [atf-reporting-tests](../atf-reporting-tests/README.md); other native tests stay beside their library implementation. J1 is the first binary Debug UI consumer; J2–J7 retain their existing local library catalogs until a separately reviewed delivery and local acceptance.

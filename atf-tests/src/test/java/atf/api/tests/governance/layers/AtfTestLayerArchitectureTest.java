@@ -41,7 +41,7 @@ public class AtfTestLayerArchitectureTest {
     private static final Pattern TYPE_DECLARATION = Pattern.compile(
             "(?m)^\\s*(?:(?:public|protected|private|static|final|abstract|sealed|non-sealed)\\s+)*"
                     + "(?:class|interface|enum|record|@interface)\\s+\\w+");
-    private static final String STANDALONE_REPORTING_LAYER = "standalone-independent";
+    private static final String STANDALONE_LIBRARY_LAYER = "standalone-independent";
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
@@ -101,7 +101,7 @@ public class AtfTestLayerArchitectureTest {
         Map<String, String> annotations = annotationSources(projectRoot);
         for (Path file : testSources(projectRoot)) {
             String source = Files.readString(file);
-            if (isStandaloneReportingTest(file, projectRoot)) continue;
+            if (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot)) continue;
             if (!isConcreteExecutable(source)) continue;
 
             List<String> declared = declaredLayers(source, annotations);
@@ -161,6 +161,60 @@ public class AtfTestLayerArchitectureTest {
     }
 
     @Test
+    void wholeReactorRetainsTheSharedGovernanceAdoptionProof() {
+        atf.api.tests.governance.library.GovernanceLibraryAdoptionTest.assertNativeWholeSuiteCoverage();
+    }
+
+    @Test
+    void standaloneGovernanceUsesAFormalIndependentPolicy() throws Exception {
+        Path root = locateProjectRoot();
+        assertTrue(atf.api.tests.governance.distribution.GovernanceDeployment.read(root)
+                .sourceModules().contains("atf-governance-kit"), "The producer must be explicitly declared");
+        assertGovernanceProducerPom(root);
+        List<Path> nativeSources = testSources(root).stream()
+                .filter(file -> file.startsWith(root.resolve("atf-governance-kit/src/test"))).toList();
+        assertEquals(Set.of("GovernanceKitTest.java", "BinaryConsumerTest.java"), nativeSources.stream()
+                .map(file -> file.getFileName().toString()).collect(java.util.stream.Collectors.toSet()),
+                "Independent producer qualification remains an explicit finite inventory");
+        for (Path file : nativeSources) {
+            assertTrue(isStandaloneGovernanceTest(file, root), "Native producer source has an undeclared package: " + file);
+            String source = Files.readString(file);
+            assertFalse(LAYER_ANNOTATIONS.stream().anyMatch(source::contains),
+                    "Independent producer tests must not impersonate a reactor layer: " + file);
+            assertTrue(source.contains("org.junit.jupiter.api.Test"), "Native producer tests must execute through Jupiter");
+            assertFalse(source.lines().anyMatch(line -> line.matches(
+                            "\\s*import\\s+(?:atf\\.(?:testkit|api|reporting|validation|ui)|com\\.microsoft\\.playwright|org\\.testng)\\..*")),
+                    "Independent governance tests must not acquire consumer or browser dependencies: " + file);
+        }
+    }
+
+    private static void assertGovernanceProducerPom(Path root) throws Exception {
+        var pom = atf.api.tests.governance.distribution.GovernanceDeployment.xml(
+                Files.readString(root.resolve("atf-governance-kit/pom.xml")));
+        assertEquals(null, atf.api.tests.governance.distribution.GovernanceDeployment.child(pom, "parent"),
+                "The common producer must build independently of the reactor");
+        var dependencies = atf.api.tests.governance.distribution.GovernanceDeployment.children(
+                atf.api.tests.governance.distribution.GovernanceDeployment.child(pom, "dependencies"), "dependency");
+        assertEquals(Set.of("atf-core", "junit-jupiter"), dependencies.stream()
+                .map(item -> atf.api.tests.governance.distribution.GovernanceDeployment.text(item, "artifactId"))
+                .collect(java.util.stream.Collectors.toSet()), "Only pinned lexical Core and test-scoped Jupiter are approved");
+        assertEquals(2, dependencies.size(), "Duplicate producer dependencies must not hide a changed boundary");
+        for (var dependency : dependencies) {
+            String artifact = atf.api.tests.governance.distribution.GovernanceDeployment.text(dependency, "artifactId");
+            String scope = atf.api.tests.governance.distribution.GovernanceDeployment.text(dependency, "scope");
+            String group = atf.api.tests.governance.distribution.GovernanceDeployment.text(dependency, "groupId");
+            String version = atf.api.tests.governance.distribution.GovernanceDeployment.text(dependency, "version");
+            assertEquals(artifact.equals("junit-jupiter") ? "org.junit.jupiter" : "atf.api", group);
+            assertTrue(version.matches("[A-Za-z0-9][A-Za-z0-9._-]*"), "Declare a literal standalone dependency version");
+            if (artifact.equals("atf-core")) assertEquals(
+                    atf.governance.maven.MavenProject.read(root.resolve("pom.xml")).properties().get("atf.governance.core.version"),
+                    version, "Producer lexical dependency must match the bootstrapped pin");
+            assertEquals(artifact.equals("junit-jupiter") ? "test" : "", scope,
+                    "Jupiter is native verification only; the lexical dependency is explicit");
+        }
+    }
+
+    @Test
     void moduleLayerMatrixIsDerivedFromDeclaredAnnotations() throws Exception {
         Path projectRoot = locateProjectRoot();
         Map<String, String> annotations = annotationSources(projectRoot);
@@ -170,8 +224,8 @@ public class AtfTestLayerArchitectureTest {
             if (!isConcreteExecutable(source)) continue;
             String relative = projectRoot.relativize(file).toString().replace('\\', '/');
             String module = relative.substring(0, relative.indexOf('/'));
-            List<String> declared = isStandaloneReportingTest(file, projectRoot)
-                    ? List.of(STANDALONE_REPORTING_LAYER)
+            List<String> declared = (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot))
+                    ? List.of(STANDALONE_LIBRARY_LAYER)
                     : declaredLayers(source, annotations);
             assertEquals(1, declared.size(),
                     () -> "Executable test must declare exactly one layer: " + file);
@@ -181,12 +235,14 @@ public class AtfTestLayerArchitectureTest {
 
         assertFalse(matrix.isEmpty(), "the live reactor must expose an executable test matrix");
         var reporting = ReportingGovernanceSurface.read(projectRoot);
-        if (reporting.source()) assertEquals(Set.of(STANDALONE_REPORTING_LAYER), matrix.get("atf-reporting"),
+        if (reporting.source()) assertEquals(Set.of(STANDALONE_LIBRARY_LAYER), matrix.get("atf-reporting"),
                 () -> "atf-reporting must be represented as an independent test surface: " + matrix);
         else {
             reporting.assertBinaryLayout();
             assertFalse(matrix.containsKey("atf-reporting"), "A binary dependency cannot masquerade as a local test source");
         }
+        assertEquals(Set.of(STANDALONE_LIBRARY_LAYER), matrix.get("atf-governance-kit"),
+                "The independent producer must appear in the native layer matrix");
         assertTrue(matrix.values().stream().allMatch(layers -> !layers.isEmpty()),
                 () -> "matrix contains an empty module layer: " + matrix);
     }
@@ -320,6 +376,12 @@ public class AtfTestLayerArchitectureTest {
     private static boolean isStandaloneReportingTest(Path file, Path projectRoot) {
         String relative = projectRoot.relativize(file).toString().replace('\\', '/');
         return relative.startsWith("atf-reporting/src/test/java/atf/reporting/standalone/");
+    }
+
+    private static boolean isStandaloneGovernanceTest(Path file, Path projectRoot) {
+        String relative = projectRoot.relativize(file).toString().replace('\\', '/');
+        return Set.of("atf-governance-kit/src/test/java/atf/governance/GovernanceKitTest.java",
+                "atf-governance-kit/src/test/java/atf/governance/BinaryConsumerTest.java").contains(relative);
     }
 
     private static Path locateProjectRoot() {

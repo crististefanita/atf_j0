@@ -85,7 +85,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
 
 | Deployment | Module live | With the harness Reporting in TMP |
 |---|---:|---:|
-| canonical source | 12 | included |
+| canonical source | 13 | included |
 | binary journeys, default | 10 | 11 |
 | binary foundation, explicit | 8 | 9 |
 
@@ -95,14 +95,14 @@ A declared missing module is error; profiles are not deducted from the directory
 
 | Rule | Reporting source | Reporting binary |
 |---|---|---|
-| reactor | canonical catalogue of 12 modules with existing POM | 10 modules, explicit version and JAR / POM directly into `lib`; external gear can explicitly add Reporting Tests to TMP, with 11 modules. Source shadow and unreported harness are denied. |
+| reactor | canonical catalogue of 13 modules with existing POM | 10 modules, explicit version and JAR / POM directly into `lib`; external gear can explicitly add Reporting Tests to TMP, with 11 modules. Source shadow and unreported harness are denied. |
 | documentation | README Reporting | atlas JAR and consumer guide; same structure / link / prose controls |
 | ownership | Java file exactly and the bans of the pack | exact JAR class and absence of prohibited duplicates |
 | independence | Source imports and POM standalone | POM without parent / dependencies ATF and bytecodes references via JDK `jdeps` |
 | identity | local source module | version, JAR/POM, one provenance record, embedded POM and the CodeSource hash |
 | test layer | native sources and their annotations | native catalogue included in the provenance; without it as local source execution |
 
-The deleted, uncoordinated, undetected / misguided, altered artifact and hidden dependency module have negative controls. The factual mutant works for 8/9/10/11/12 modules; this does not authorise a reactor with modules removed from the catalogue.
+The deleted, uncoordinated, undetected / misguided, altered artifact and hidden dependency module have negative controls. The factual mutant works for 8/9/10/11/12/13 modules; this does not authorise a reactor with modules removed from the catalogue.
 
 Git control uses the actual review base of each project. Synchronization of common sources does not copy `.git`, POM reactor, JAR or controls with the basis of the other project; eligibility is checked separately.
 
@@ -425,3 +425,23 @@ The general cohesion limit remains eight. The exact inventory for the model allo
 `DocumentationLifecycleGovernanceTest`, selected by `WholeAtfGovernanceSuiteTest`, protects the [feedback promotion rule](../docs/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): reusable contracts remain at their owner; delivery receipts and completed backlog entries do not enter maintained docs. Negative controls cover wrapped prose, tables, bilingual status markers and closed checklists; literal fenced examples, active criteria and the executable change-control baseline remain valid.
 
 Owned GitHub document links are also checked against adjacent source checkouts by `WorkspaceDocumentationLinks`: published repository names, paths and Markdown fragments. This offline guard does not certify remote reachability or a consumer test run.
+
+## Common engine and local policy
+
+Existing wrappers use `atf-governance-kit` for style, density, structure,
+diagrams, anchors and links. Inventory, language, factual rules and JUnit
+selection remain explicit consumer responsibilities.
+
+| Responsibility | Contract |
+|---|---|
+| shared algorithms and diagnostics | [governance library](../docs/ATF_Governance_Library.md) |
+| local extensions and repair hints | [wrapper policy](src/test/java/atf/api/tests/governance/library/README.md) |
+| publication identity | [JAR/POM guide](../lib/README.Governance.md) |
+
+`GovernanceLibraryAdoptionTest` executes the imported rule and checks loaded
+class origin. `ProjectSourceScopeGovernanceTest` proves through native JUnit
+selection that unknown roots and empty mandatory inputs cannot pass.
+
+The common producer retains a two-class independent native JUnit surface,
+protected by `AtfTestLayerArchitectureTest`. Its only runtime dependency is the
+explicit Core pin; Jupiter stays in verification.

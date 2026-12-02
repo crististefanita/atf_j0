@@ -7,7 +7,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-The J0 registry tracks Core, Reporting, Console, Mock, Test Kit and Debug UI gaps, including generic Reporting regressions. The [atlas](../ATF_Context_Atlas.md) routes delivered contracts to their owners; the [J1 registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) owns shared requirements outside the libraries and AutoEx/Shop scenarios.
+The J0 registry tracks Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit gaps, including generic Reporting regressions. The [atlas](../ATF_Context_Atlas.md) routes delivered contracts to their owners; the [J1 registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) owns shared requirements outside the libraries and AutoEx/Shop scenarios.
 
 [Workspaces](../ATF_Workspace_Synchronization.md) separates J0 source, J1 web consumer and J2 WIP for Kafka / Setup messaging in Podman. A result or priority shall not be transferred automatically to each other.
 
@@ -15,7 +15,7 @@ The J0 registry tracks Core, Reporting, Console, Mock, Test Kit and Debug UI gap
 <a id="biblioteci-comune"></a>
 ## Common libraries
 
-J0 owns Core, Reporting, Console, Mock, Test Kit and Debug UI implementation, public contracts, native tests, packaging and feedback, including findings from ATF consumers. The [maintenance guide](../../lib/README.md) defines one requirement per defect and independent consumer acceptance.
+J0 owns Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit implementation, public contracts, native tests, packaging and feedback, including findings from ATF consumers. The [maintenance guide](../../lib/README.md) defines one requirement per defect and independent consumer acceptance.
 
 | Library / evidence | Canonical backlog |
 |---|---|
@@ -24,6 +24,7 @@ J0 owns Core, Reporting, Console, Mock, Test Kit and Debug UI implementation, pu
 | Reporting generic regressions | [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
 | Console and Mock | [Console / Mock](ATF_Console_Mock_Feedback.md) |
 | Test Kit | [Test Kit](ATF_Common_Test_Support_Feedback.md) |
+| Governance Kit | [Governance Kit](ATF_Governance_Library_Feedback.md) |
 | Debug UI | [Debug UI contract and feedback ownership](../ATF_Platform_Libraries.md#debug-ui-ownership-and-acceptance) |
 
 <a id="maintenance-governance"></a>

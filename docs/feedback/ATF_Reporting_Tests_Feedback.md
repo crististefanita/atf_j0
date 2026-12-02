@@ -121,7 +121,7 @@ J2 then adopts the new candidate and extends its own 18 report matrix SQL with q
 ## Current regression boundaries
 
 - SQL-STEPS-116, the mutation matrix per proof and the geometry RESULT have distinct closing criteria.
-- [Test Kit](ATF_Common_Test_Support_Feedback.md) holds the capture and projection of comparisons. [Coordonarea J1](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Common_Test_Support_Feedback.md) maintains the integration into the consumers.
+- [Test Kit](ATF_Common_Test_Support_Feedback.md) holds the capture and projection of comparisons. [Coordonarea J1](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/README.TestKit.md) maintains the integration into the consumers.
 - [Long UI assertion capture](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) remains separate from the delivered ACTION/OBSERVE and literal TEXT contracts.
 
 The permanent samples for inspector, timing, PNG, navigation and cold start are documented in [test owner](../../atf-reporting-tests/README.md), [audit contract](../ATF_Inline_Audit_Contract.md#acceptanță-permanentă) and [navigation contract](../ATF_Large_Report_Navigation.md#permanent-verification).

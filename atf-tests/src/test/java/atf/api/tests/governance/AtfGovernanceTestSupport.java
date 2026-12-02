@@ -58,18 +58,24 @@ public final class AtfGovernanceTestSupport {
     }
 
     public static Path locateProjectRoot() {
-        Path current = Path.of(System.getProperty("user.dir", "."))
-                .toAbsolutePath().normalize();
-        while (current != null) {
+        return locateProjectRoot(Path.of(System.getProperty("user.dir", ".")));
+    }
+
+    /** Resolves a real project ancestor; an unknown working directory is never a review scope. */
+    public static Path locateProjectRoot(Path start) {
+        Path origin = start.toAbsolutePath().normalize();
+        if (!Files.isDirectory(origin)) {
+            throw new IllegalStateException("GOV-ROOT: working directory is missing or is not a directory: " + origin);
+        }
+        for (Path current = origin; current != null; current = current.getParent()) {
             if (Files.isDirectory(current.resolve(AtfModuleIds.TESTS))
                     && Files.isDirectory(current.resolve(AtfModuleIds.VALIDATION))
                     && Files.isRegularFile(current.resolve("pom.xml"))) {
                 return current;
             }
-            current = current.getParent();
         }
-        return Path.of(System.getProperty("user.dir", "."))
-                .toAbsolutePath().normalize();
+        throw new IllegalStateException("GOV-ROOT: no project ancestor for " + origin
+                + "; require pom.xml, " + AtfModuleIds.TESTS + " and " + AtfModuleIds.VALIDATION);
     }
 
     static Path moduleSource(Path root, String module, boolean tests) {

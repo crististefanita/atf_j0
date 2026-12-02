@@ -51,7 +51,7 @@ public class DocumentedBuildContractTest {
         assertFalse(DocumentedBuildContracts.inspect(root,
                 DocumentedBuildContracts.MODULES.matcher(source).replaceFirst("The reactor declares")).isEmpty());
     }
-    @ParameterizedTest @ValueSource(ints={8, 9, 10, 11, 12})
+    @ParameterizedTest @ValueSource(ints={8, 9, 10, 11, 12, 13})
     void moduleCountMutantIsIndependentOfTheDeploymentSize(int count, @TempDir Path root) throws Exception {
         String modules = java.util.stream.IntStream.range(0, count).mapToObj(n -> "<module>" + (n == 0 ? "atf-test-practice-shop" : n == 1 ? "atf-test-auto-ex" : "module-" + n) + "</module>").collect(java.util.stream.Collectors.joining());
         Files.writeString(root.resolve("pom.xml"), "<project><modules>" + modules + "</modules></project>");

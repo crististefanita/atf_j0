@@ -8,7 +8,7 @@ ATF Java is divided into modules with distinct responsibilities. The direction o
 <a id="pe-scurt"></a>
 ## At a glance
 
-The reactor retains exactly 12 existing modules. Expansions are implemented in the packages and contracts of current owners, maintaining the direction of the dependencies.
+The reactor retains exactly 13 existing modules. Expansions are implemented in the packages and contracts of current owners, maintaining the direction of the dependencies.
 
 | Boundary | Owner | Stable contract | Executable Gate |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF Java — modular testing and auditable results
 
-ATF Java is a Java 21/Maven framework for API and browser testing with auditable Extent/fallback reports. J0 owns six reusable libraries, their tests and Shop/AutoEx reference integrations.
+ATF Java is a Java 21/Maven framework for API and browser testing with auditable Extent/fallback reports. J0 owns seven reusable libraries, their tests and Shop/AutoEx reference integrations.
 
 `Execute → validate → collect evidence → publish → inspect`
 
@@ -14,7 +14,7 @@ ATF Java is a Java 21/Maven framework for API and browser testing with auditable
 
 Shared configuration lives in [config/atf.yaml](config/atf.yaml); direct IntelliJ runs discover it from the reactor or module directory.
 
-The 12-module reactor separates execution, verdicts, publication and verification:
+The 13-module reactor separates execution, verdicts, publication and verification:
 
 | Area | Modules | Responsibility |
 |---|---|---|
@@ -22,7 +22,7 @@ The 12-module reactor separates execution, verdicts, publication and verificatio
 | Execution and verdict | `atf-mock`, `atf-validation`, `atf-console` | Deterministic exchanges, semantic checks and diagnostics |
 | Reports and browser support | `atf-reporting`, `atf-ui`, `atf-debug-ui` | HTML artifacts, browser actions and read-only inspection |
 | Reference integrations | `atf-reporting-tests`, `atf-test-practice-shop`, `atf-test-auto-ex` | Reporting verification and application-owned journeys |
-| Governance | `atf-tests` | Reactor graph, source boundaries and documentation |
+| Governance | `atf-governance-kit`, `atf-tests` | Reusable algorithms, local reactor contracts and documentation |
 
 <a id="technology-stack"></a>
 <a id="tehnologii-folosite"></a>
@@ -54,6 +54,7 @@ Reporting renders supplied evidence; UI integration and browser checks use Playw
 With JDK 21 and Maven, prepare an owned TMP checkout using the [safe execution protocol](docs/ATF_Build_And_Execution_Safety.md). Start with reactor governance, then select the relevant module tests:
 
 ```powershell
+mvn -B -ntp -N validate
 mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
 ```
 
@@ -144,12 +145,13 @@ flowchart LR
 <details>
 <summary><strong>Legend — ownership, boundaries and verification</strong></summary>
 
-`atf-reporting-tests` verifies Reporting and consumes shared modules only in `test` scope. `atf-tests` protects all 12 modules. The table identifies each owner's responsibility, boundary and representative verification layers.
+`atf-reporting-tests` verifies Reporting and consumes shared modules only in `test` scope. `atf-tests` protects all 13 modules. The table identifies each owner's responsibility, boundary and representative verification layers.
 
 | Module | Owns | Boundary | Representative checks |
 |---|---|---|---|
 | `atf-test-kit` | Annotations, neutral resolvers and guards | Consumer owns execution and business fixtures | Unit / architecture |
 | `atf-core` | Request/response models, lifecycle, transport and ports | No HTML, Extent or business services | Unit |
+| `atf-governance-kit` | Portable documentation and source algorithms | Product policy and wrappers remain local | Unit / binary component |
 | `atf-mock` | Fake transport and deterministic route catalog | No live HTTP or business verdicts | Component |
 | `atf-validation` | Response contracts, verdicts and evidence | No transport or HTML | Unit / component |
 | `atf-console` | Diagnostic output and formatting | No report UI or transport | Unit |
@@ -371,6 +373,10 @@ J0 owns Reporting source and permanent mock, contract and browser regressions.
 | Latest verification note beside its producer package | [Evidence retention](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
 Library acceptance does not establish a new business, device, broker or acoustic ASR execution. Release notes stay beside the package, outside project documentation and consumer `lib`.
+
+## Reusable governance
+
+The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
 
 <a id="atf-java--executive-overview"></a>
 <a id="atf-java--prezentare-executivă"></a>

@@ -3,8 +3,6 @@ package atf.api.tests.governance.distribution;
 import atf.core.config.module.AtfModuleIds;
 import atf.core.files.AtfJavaSourceReferences;
 import org.w3c.dom.Element;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -18,6 +16,11 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
         Element pom = xml(Files.readString(root.resolve("pom.xml")));
         List<String> actual = children(child(pom, "modules"), "module").stream().map(Element::getTextContent).map(String::strip).toList();
         boolean source = actual.contains(AtfModuleIds.REPORTING);
+        String governanceVersion = text(child(pom, "properties"), "atf.governancekit.version");
+        if (!source && !governanceVersion.matches("[A-Za-z0-9][A-Za-z0-9._-]*"))
+            throw new IllegalStateException("GOV-GOVERNANCE-VERSION: declare the published governance-kit coordinate");
+        if (!source && Files.exists(root.resolve(AtfModuleIds.GOVERNANCE_KIT)))
+            throw new IllegalStateException("GOV-GOVERNANCE-SHADOW: remove parallel governance implementation source");
         String coreVersion = text(child(pom, "properties"), "atf.core.version");
         boolean binaryCore = !coreVersion.isBlank();
         if (binaryCore && (source || !coreVersion.matches("[A-Za-z0-9][A-Za-z0-9._-]*")))
@@ -42,7 +45,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
             throw new IllegalStateException("GOV-DEBUGUI-SHADOW: source in binary deployment");
         boolean foundation = List.of("foundation", "eventuate").contains(profile);
         List<String> binaryGate = AtfModuleIds.REACTOR_MODULES.stream()
-                .filter(module -> source || !module.equals(AtfModuleIds.REPORTING))
+                .filter(module -> source || !List.of(AtfModuleIds.REPORTING, AtfModuleIds.GOVERNANCE_KIT).contains(module))
                 .filter(module -> !binaryCore || !module.equals(AtfModuleIds.CORE))
                 .filter(module -> !binaryKit || !module.equals(AtfModuleIds.TEST_KIT))
                 .filter(module -> !binaryDebugUi || !module.equals(AtfModuleIds.DEBUG_UI))
@@ -83,6 +86,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
     }
 
     public List<String> documentationTargets(String configured) {
+        if (!sourceModules.contains(AtfModuleIds.GOVERNANCE_KIT) && configured.equals("atf-governance-kit/README.md")) return List.of("lib/README.Governance.md");
         for (String artifact : List.of("console", "mock"))
             if (!sourceModules.contains("atf-" + artifact) && configured.equals("atf-" + artifact + "/README.md"))
                 return List.of("docs/ATF_Platform_Libraries.md");
@@ -126,11 +130,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
     }
 
     public static Element xml(String source) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, ""); factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-        return factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))).getDocumentElement();
+        return atf.governance.maven.MavenProject.parseDocument(source).getDocumentElement();
     }
     public static List<Element> children(Element parent, String name) {
         var result = new ArrayList<Element>();

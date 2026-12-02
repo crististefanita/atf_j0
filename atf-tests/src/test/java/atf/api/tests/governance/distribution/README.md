@@ -1,29 +1,32 @@
 <a id="atf-government---source-or-binary-deployment"></a>
 <a id="guvernanță-atf--deployment-sursă-sau-binar"></a>
-# ATF government - source or binary deployment
+# ATF governance — source and binary deployments
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-This package adapts the inspected area, keeping the rules and selection of the suite. The manufacturer checks Core / Reporting sources; the consumers checks the published and loaded library, without fictional sources or tests disabled.
+Governance inspects an explicitly declared source or binary deployment. Producers verify implementation sources; consumers verify published artifacts and loaded classes while retaining native rules and fixtures.
 
 <a id="catalogue-declared"></a>
 <a id="catalogul-declarat"></a>
-## Catalogue declared
+## Declared deployment catalog
 
-The catalogue is declared via Maven; a missing POM module times remains denied.
+Maven declares the exact module catalog. Missing or extra modules and missing POM files are errors.
 
-| Profile | Module live | Explicit Harness in TMP |
+| Profile | Source modules | Explicit temporary harness |
 |---|---:|---:|
-| Core / Reporting source | 12 | included |
+| Core / Reporting / Governance Kit source | 13 | included |
 | Journeys with Core binary | 9 | 10 |
 | Core source foundation | 8 | 9 |
 | Eventuate with Core in binary without UI | 7 | 8 |
 
-`atf.consumer.profile=foundation` excludes Shop / AutoEx; the absence of directors does not select the profile and the unreported harness is not accepted.
+`atf.consumer.profile=foundation` excludes Shop / AutoEx; missing directories do not select the profile and the unreported harness is not accepted.
 
-Binary distribution reads JAR and POM directly from `lib`, with the same background check, POM included and CodeSource. A copy not imprinted substitutes for the required artifact on the declared path. `lib` has only JAR and POM; hashes and catalogue Native samples are in `library-provenance.json`, at the root.
+- Read the physical JAR/POM pair from its declared `lib/` path; a nested copy cannot replace it.
+- `lib/` contains flat pairs, named usage guides and `library-provenance.json`.
+- Verify hashes, embedded POM, bytecode dependencies and loaded CodeSource identity separately.
+- Producer qualification does not count as consumer test execution.
 
 | Input | Responsibility | Test |
 |---|---|---|
@@ -34,13 +37,13 @@ Binary distribution reads JAR and POM directly from `lib`, with the same backgro
 
 <a id="elaboration-of-the-surface"></a>
 <a id="alegerea-suprafeței"></a>
-## Elaboration of the surface
+## Selecting the inspection scope
 
 - A declared harness keeps all the sources audits and files required.
 - An external harness requires the absence of the module and its namespaces from all
   local sources; examples in the literal are not confused with Java statements.
 - Negative evidence refuses the declared missing fixture, source of shadow and copies in
-  Core / AutoEx. Reporting contracts are performed separately on JAR in TMP.
+  Core or AutoEx. Reporting contracts are performed separately on JAR in TMP.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
@@ -80,7 +83,7 @@ flowchart LR
   The sample hides a Core reference in a JAR fixture and requires her detection.
 - The native catalogue included in the provenance is a statement verified by hash, not the execution of tests
   Java in consumer. Source audit and native regressions remain with the manufacturer.
-- Documentary mutant changes only the number declared; 10/11/12 fixtures
+- A documentation mutant changes only the declared module count; explicit source and consumer fixtures
   keep POM and check the Kit scope and the duplicate / missing claims separately.
 - `jdeps` is part of the JDK- necessary for verification; its absence is denied,
   No fallback to a weaker textual control.
@@ -89,12 +92,16 @@ flowchart LR
 <a id="întreținere"></a>
 ## Maintenance
 
-A change of packaging updates the catalogue, proof and both deployments in the same increment. Withdrawal Reporting Tests requires separate decision and acceptance; it is not activated by lack of a directory or by this adaptation.
+A packaging change updates the catalog, proof and both deployment modes together. Retiring a native harness requires an explicit decision and acceptance; deleting its directory does not authorize retirement.
 
 <a id="core-source-or-binary"></a>
 <a id="core-sursă-sau-binar"></a>
 ## Core source or binary
 
-`atf.core.version` explicit selects external Core; the simple disappearance of the director cannot narrow the catalogue. Consumers refuse any Core Shadow directory, including without POM, and any additional file in lib.
+`atf.core.version` explicitly selects external Core; a missing directory cannot narrow the catalog. Consumers reject parallel Core sources, including directories without a POM, and unexpected files in `lib/`.
 
 J0 continues checking the style and implementation of Core source. J1–J6 inspect POM and published classes, bytecode dependencies and the CodeSource hash; [Core contract](../../../../../../../../../docs/ATF_Core_Consumer.md) separates those checks.
+
+## Governance Kit — integration and limits
+
+The source producer has 13 modules. Binary profiles exclude Governance Kit sources and explicitly declare `atf.governancekit.version`; a missing directory cannot select a smaller profile. The [library contract](../../../../../../../../../docs/ATF_Governance_Library.md) describes distribution, native wrappers and distinct evidence.
