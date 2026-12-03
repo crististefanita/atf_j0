@@ -67,7 +67,8 @@ Nu introduceți funcționalitate doar pentru a atinge o notă; prioritizați cor
 <a id="cerințe-transferate-în-j1"></a>
 ## Cerințe transferate în J1
 
-[Registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) deține guvernanța comună, designul AI și coordonarea consumerilor. Test Kit și Debug UI au owner în J0; J1 este primul consumer Debug UI, fără surse paralele. ID-urile și probele sunt păstrate; transferul nu închide implementarea.
+- [Indexul proiectelor](../workspaces/README.md) indică J0 drept responsabil pentru Governance Kit, Test Kit și Debug UI. J1–J7 consumă Test Kit ca JAR, iar J1 este primul consumator Debug UI.
+- [Registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) urmărește designul AI, coordonarea consumatorilor și acceptanța în proiect. La transfer se păstrează identificatorul și dovezile până la îndeplinirea criteriului.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
