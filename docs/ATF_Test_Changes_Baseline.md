@@ -4994,3 +4994,33 @@ testChanges:
 ```
 
 </details>
+
+<a id="gov-007-native-quality"></a>
+## GOV-007 — Native code and test quality
+
+- The g6 producer passed 137 native cases and seven publication controls. An independent build from the Romanian edition reproduced the JAR. The comparison with g3 retained 1,315 signatures across 207 class entries.
+- The selected J0 wrappers recorded 244 passing tests with zero skips. Consumer integration has its own native receipts. The [reuse map](governance/Shared_Governance_Reuse_Map.md) identifies the policy owner for each report.
+- Qualified J0 source commits — EN `bc80c1f26aba0fe20c000a0bafc4db93ad1ac176` · RO `0f4b1708d26c92c406308c74ae88c2043d67170a`.
+
+<details>
+<summary>Change control for the shared quality tools</summary>
+
+```yaml
+testChanges:
+  - id: GOV-QUALITY-TOOLS-20261203
+    status: VERIFIED
+    base: db44704c0adeaf20f6306db4664486b89b24c84f
+    expires: 2026-12-17
+    reason: Preserve the original native controls while sharing report interpretation, diagram diagnostics and physical pair verification.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/PublishedLibraryPairTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/QualityEvidenceContractsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+```
+
+</details>

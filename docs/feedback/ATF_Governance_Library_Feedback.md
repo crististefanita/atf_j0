@@ -9,25 +9,4 @@ Portable algorithms and their distribution are maintained by the producer. The [
 - **Quality tools.** ATF_AI contributed launcher, source and test identity cases. ATF_AI and Whist use the [PMD and Checkstyle profile](../../atf-governance-kit/toolkit/README.md) with their own coupling packages.
 - **Consumer acceptance.** The project verifies rejected inputs, repairs and original analyzer reports.
 
-<details>
-<summary>Change control for the shared quality tools</summary>
-
-```yaml
-testChanges:
-  - id: GOV-QUALITY-TOOLS-20261203
-    status: ACTIVE
-    base: db44704c0adeaf20f6306db4664486b89b24c84f
-    expires: 2026-12-17
-    reason: Preserve the original native controls while sharing report interpretation, diagram diagnostics and physical pair verification.
-    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
-    paths:
-      - atf-governance-kit/pom.xml
-      - atf-governance-kit/src/test/java/atf/governance/PublishedLibraryPairTest.java
-      - atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java
-      - atf-governance-kit/src/test/java/atf/governance/reports/QualityEvidenceContractsTest.java
-      - atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
-      - pom.xml
-```
-
-</details>
+The [quality tools acceptance](../ATF_Test_Changes_Baseline.md#gov-007-native-quality) records the verified producer and J0 selection.
