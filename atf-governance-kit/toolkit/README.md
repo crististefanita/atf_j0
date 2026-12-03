@@ -43,7 +43,7 @@ flowchart LR
 
 - **Execuție.** Manifestul indică versiunea Node folosită la calificare, 24.22.3, și intervalul acceptat.
 - **Cache.** Încărcătorul extrage arhiva în `target/govtools` folosind versiunea și digestul. Un fișier modificat sau un director străin este respins.
-- **Proveniență.** Revizia `1.0.0-g2-t3` are propriul inventar de surse și propriile teste native Node. Publicația Java are un binar și o înregistrare de proveniență separate.
+- **Proveniență.** Revizia `1.0.0-g2-t4` are propriul inventar de surse și propriile teste native Node. Publicația Java are un binar și o înregistrare de proveniență separate.
 
 <a id="profiles-and-native-checks"></a>
 ## Profiluri și verificări native
