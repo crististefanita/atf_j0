@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g3`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. These version labels do not claim a native pass. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g4`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. These version labels do not claim a native pass. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -31,7 +31,7 @@ flowchart LR
 <summary>References — code and adoption map</summary>
 
 - [Selected dependency and build contract](pom.xml).
-- [Concrete reuse map across five projects](../docs/governance/Shared_Governance_Reuse_Map.md).
+- [Concrete reuse map across the consuming projects](../docs/governance/Shared_Governance_Reuse_Map.md).
 - [Consumer distribution contract](../docs/ATF_Governance_Library.md).
 
 </details>
@@ -51,6 +51,37 @@ flowchart LR
 | Evidence | Canonical files, cohorts, pinned inputs and physical publications | Expected cases, native authority and closure policy |
 
 The [reuse map](../docs/governance/Shared_Governance_Reuse_Map.md) names the actual helper paths, delegates and remaining generic gaps. A different package name does not make an implementation project-specific.
+
+## Code and test quality
+
+ATF_AI supplied the original analyzer reconciliation, method inventory and isolated Maven launcher. A consumer chooses its inputs and acceptance criteria. The kit reads the evidence once and returns the facts needed for that decision.
+
+| Question | Shared API | Consumer supplies |
+|---|---|---|
+| Which source does a finding describe? | `NativeSourceLocations` and `NativeAnalyzerReports` | Frozen module sources, hashes and bytecode enrollment |
+| What did the tool emit? | `NativeAnalyzerDocument` | Treatment of class-only locations, duplicate groups and suppression |
+| Which tests actually ran? | `NativeTestDocument` and `NativeTestReports` | Expected identities, runner properties and accepted outcomes |
+| Which declarations changed? | `ReviewedTestMethods` | Annotation identity, type-level convention and reviewed baseline |
+| How does Maven receive the original paths? | `MavenAuditBootstrap` | Maven installation, owned phase, goals, JVM budget and cache |
+
+- `NativeTestDocument` retains the original suite outcome, including skipped cases and empty suites.
+- `requireIdentities` checks the consumer’s independently selected cases.
+- SpotBugs may identify only the class. A source-bound audit requires a file and its hash.
+
+<details>
+<summary>Example — check an original suite against its selection</summary>
+
+```java
+var suite = NativeTestDocument.read(originalXml);
+suite.requireIdentities(expectedMethods);
+if (!suite.passed()) {
+    throw new IllegalStateException("Review the original failed or skipped cases: " + suite.cases());
+}
+```
+
+</details>
+
+New shared behavior starts with an existing consumer test, a real input, its expected failure and its repair. J0 qualifies the portable mechanism; the consumer reruns its own original entry point. Record cross-project needs in the [library feedback](../docs/feedback/ATF_Governance_Library_Feedback.md).
 
 ## Technology and runtime
 

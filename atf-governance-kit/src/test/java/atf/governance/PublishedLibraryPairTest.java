@@ -19,6 +19,25 @@ class PublishedLibraryPairTest {
         assertCode(PublishedLibrary.Code.LOADED_IDENTITY, () -> PublishedLibrary.verifyPair(root, fixture.pair(),
                 LibraryIdentity.loaded(PublishedLibraryPairTest.class)));
         assertEquals("owner:example:1", PublishedLibrary.verifyPair(root, fixture.pair()).coordinate());
+        var inputs = java.util.List.of(
+                new PublishedLibrary.SourceInput("src/main/java/Example.java", "1".repeat(64)),
+                new PublishedLibrary.SourceInput("src/test/java/ExampleTest.java", "2".repeat(64)));
+        var pair = fixture.pair();
+        var descriptor = new PublishedLibrary.Descriptor(pair.coordinate(), pair.jar(), pair.pom(),
+                pair.jarSha256(), pair.pomSha256(), false, PublishedLibrary.inputDigest(inputs), inputs,
+                new PublishedLibrary.Qualification(1, 0, 0, 0));
+        assertEquals(1, PublishedLibrary.verify(root, descriptor).nativeTests());
+        assertCode(PublishedLibrary.Code.LOADED_IDENTITY, () -> PublishedLibrary.verify(root, descriptor,
+                LibraryIdentity.loaded(PublishedLibraryPairTest.class)));
+        var badInputs = new PublishedLibrary.Descriptor(pair.coordinate(), pair.jar(), pair.pom(),
+                pair.jarSha256(), pair.pomSha256(), false, "0".repeat(64), inputs,
+                new PublishedLibrary.Qualification(1, 0, 0, 0));
+        assertCode(PublishedLibrary.Code.SOURCE_INPUTS, () -> PublishedLibrary.verify(root, badInputs));
+        var failed = new PublishedLibrary.Descriptor(pair.coordinate(), pair.jar(), pair.pom(),
+                pair.jarSha256(), pair.pomSha256(), false, PublishedLibrary.inputDigest(inputs), inputs,
+                new PublishedLibrary.Qualification(1, 1, 0, 0));
+        assertCode(PublishedLibrary.Code.QUALIFICATION, () -> PublishedLibrary.verify(root, failed));
+        assertEquals("owner:example:1", PublishedLibrary.verify(root, descriptor).coordinate());
     }
 
     @Test void alteredJarAndPomBytesHaveDistinctStableCodesAndTheirOriginalsRepairThePair(@TempDir Path root) throws Exception {

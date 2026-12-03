@@ -8,10 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.w3c.dom.Element;
-import static atf.governance.reports.NativeXmlReports.children;
-import static atf.governance.reports.NativeXmlReports.first;
-import static atf.governance.reports.NativeXmlReports.descendants;
 
 /** Native analyzer schema decoding and reconciliation. Source authority is supplied by the consuming audit. */
 public final class NativeAnalyzerReports {
@@ -50,90 +46,51 @@ public final class NativeAnalyzerReports {
     private NativeAnalyzerReports() { }
 
     public static Map<String, Object> read(String tool, Path nativeFile, Profile source) throws Exception {
-        String rootName = Map.of("spotbugs", "BugCollection", "pmd", "pmd", "cpd", "pmd-cpd", "checkstyle", "checkstyle").get(tool);
-        NativeXmlReports.require(rootName != null, "REPORT-PROFILE", "Select a supported native analyzer");
-        Element root = NativeXmlReports.root(nativeFile, rootName);
-        String namespace = Map.of("spotbugs", "", "checkstyle", "", "pmd", "http://pmd.sourceforge.net/report/2.0.0",
-                "cpd", "https://pmd-code.org/schema/cpd-report").get(tool);
-        NativeXmlReports.require(namespace.equals(root.getNamespaceURI() == null ? "" : root.getNamespaceURI()),
-                "REPORT-XML", "Use the reviewed native report namespace for " + tool);
-        String version = root.getAttribute("cpd".equals(tool) ? "pmdVersion" : "version");
-        NativeXmlReports.require(version.matches("[0-9]+(?:\\.[0-9]+)+"), "REPORT-ENGINE", "Retain the native analyzer engine version.");
-        for (String error : List.of("error", "configerror", "fileerror", "Error", "MissingClass")) {
-            if (!"checkstyle".equals(tool) || !"error".equals(error)) {
-                NativeXmlReports.require(nodes(root, error).isEmpty(), "REPORT-PROCESSING", "Resolve native processing diagnostics in " + tool);
-            }
-        }
+        var document = NativeAnalyzerDocument.read(tool, nativeFile);
+        validateCoverage(document, source);
         List<Map<String, Object>> findings = new ArrayList<>();
-        if ("spotbugs".equals(tool)) {
-            Set<String> bytecode = nodes(root, "Jar").stream().map(Element::getTextContent).map(text -> Path.of(text).toAbsolutePath().normalize().toString()).collect(Collectors.toSet());
-            NativeXmlReports.require(bytecode.containsAll(source.bytecodePaths()),
-                    "REPORT-COVERAGE", "Include both production and test bytecode in the native SpotBugs project.");
-            List<Element> errors = nodes(root, "Errors"), summaries = nodes(root, "FindBugsSummary");
-            NativeXmlReports.require(errors.size() == 1 && integer(errors.get(0), "errors") == 0
-                    && integer(errors.get(0), "missingClasses") == 0, "REPORT-PROCESSING", "Require complete SpotBugs class resolution and zero processing errors.");
-            for (Element bug : nodes(root, "BugInstance")) {
-                List<Element> direct = children(bug, "SourceLine");
-                Element type = first(bug, "Class");
-                Element line = direct.stream().filter(item -> "true".equals(item.getAttribute("primary"))).findFirst()
-                        .orElse(direct.isEmpty() ? first(bug, "SourceLine") : direct.get(0));
-                add(findings, source, bug.getAttribute("type"), line.getAttribute("sourcepath"), type.getAttribute("classname"),
-                        line.getAttribute("start"), first(bug, "LongMessage").getTextContent());
-                findings.get(findings.size() - 1).put("locationKind", direct.isEmpty() ? "CLASS_OR_MEMBER_CONTEXT" : "DIRECT_SOURCE_LINE");
-            }
-            NativeXmlReports.require(summaries.size() == 1 && integer(summaries.get(0), "total_bugs") == findings.size(),
-                    "REPORT-XML", "Reconcile SpotBugs summary and individual observations.");
-        } else if ("cpd".equals(tool)) {
-            Set<String> scanned = new LinkedHashSet<>();
-            for (Element file : children(root, "file")) {
-                NativeXmlReports.require(scanned.add(source.resolve( file.getAttribute("path"), "")),
-                        "REPORT-COVERAGE", "Preserve one native inventory entry per input file.");
-            }
-            NativeXmlReports.require(scanned.equals(source.javaSources()), "REPORT-COVERAGE", "Reconcile CPD's input-file inventory with frozen main/test Java inputs.");
-            for (Element duplicate : nodes(root, "duplication")) {
-                List<Map<String, Object>> occurrences = new ArrayList<>();
-                for (Element file : children(duplicate, "file")) {
-                    String relative = source.resolve( file.getAttribute("path"), "");
-                    occurrences.add(row("path", relative, "line", integer(file, "line"), "sourceSha256", source.sourceHashes().get(relative)));
-                }
-                NativeXmlReports.require(occurrences.size() >= 2 && occurrences.stream().map(item -> item.get("path") + ":" + item.get("line")).distinct().count() == occurrences.size()
-                        && integer(duplicate, "tokens") >= source.minimumDuplicateTokens(), "REPORT-XML", "Preserve the reviewed CPD threshold and distinct occurrence pairs.");
-                findings.add(row("rule", "CPD_DUPLICATION", "tokens", integer(duplicate, "tokens"), "occurrences", occurrences));
-            }
-        } else {
-            Set<String> scanned = new LinkedHashSet<>();
-            for (Element file : nodes(root, "file")) {
-                String relative = source.resolve( file.getAttribute("name"), "");
-                NativeXmlReports.require(scanned.add(relative), "REPORT-COVERAGE", "Preserve one native inventory entry per input file.");
-                for (Element finding : children(file, "checkstyle".equals(tool) ? "error" : "violation")) {
-                    add(findings, source, finding.getAttribute("checkstyle".equals(tool) ? "source" : "rule"),
-                            file.getAttribute("name"), "", finding.getAttribute("checkstyle".equals(tool) ? "line" : "beginline"),
-                            "checkstyle".equals(tool) ? finding.getAttribute("message") : finding.getTextContent().strip());
-                }
-            }
-            if ("checkstyle".equals(tool)) {
-                NativeXmlReports.require(scanned.equals(source.javaSources()), "REPORT-COVERAGE", "Reconcile Checkstyle's input-file inventory with frozen main/test Java inputs.");
-            } else {
-                NativeXmlReports.require(!root.getAttribute("timestamp").isBlank(), "REPORT-XML", "Retain the PMD native execution timestamp; an empty root alone cannot qualify a producer.");
-            }
+        for (var item : document.observations()) {
+            NativeXmlReports.require(!item.locationKind().equals("CLASS_ONLY"), "REPORT-XML",
+                    "Keep the native SourceLine observation context for a source-bound finding");
+            String path = source.resolve(item.file(), item.type());
+            var finding = row("rule", item.rule(), "path", path, "line", item.line(), "message", item.message(),
+                    "sourceSet", source.sourceSets().get(path), "sourceSha256", source.sourceHashes().get(path));
+            if (tool.equals("spotbugs")) finding.put("locationKind", item.locationKind());
+            findings.add(finding);
         }
-        return freeze(row("tool", tool, "engineVersion", version, "observations", findings.size(), "findings", findings,
-                "suppressedObservations", "pmd".equals(tool) ? nodes(root, "suppressedviolation").size() : 0));
+        for (var group : document.duplications()) {
+            var occurrences = new ArrayList<Map<String, Object>>();
+            var positions = new LinkedHashSet<NativeAnalyzerDocument.Occurrence>();
+            for (var item : group.occurrences()) {
+                String path = source.resolve(item.file(), "");
+                NativeXmlReports.require(positions.add(new NativeAnalyzerDocument.Occurrence(path, item.line())),
+                        "REPORT-XML", "Keep distinct source locations for each CPD occurrence");
+                occurrences.add(row("path", path, "line", item.line(), "sourceSha256", source.sourceHashes().get(path)));
+            }
+            NativeXmlReports.require(group.tokens() >= source.minimumDuplicateTokens(), "REPORT-XML",
+                    "Preserve the reviewed CPD token threshold");
+            findings.add(row("rule", "CPD_DUPLICATION", "tokens", group.tokens(), "occurrences", occurrences));
+        }
+        return freeze(row("tool", tool, "engineVersion", document.engineVersion(), "observations", findings.size(),
+                "findings", findings, "suppressedObservations", tool.equals("pmd") ? document.suppressedObservations() : 0));
     }
 
-
-    private static void add(List<Map<String, Object>> findings, Profile source, String rule,
-                            String file, String type, String line, String message) throws Exception {
-        String relative = source.resolve( file, type);
-        NativeXmlReports.require(!rule.isBlank() && !message.isBlank(), "REPORT-XML", "Keep native rule IDs and observation messages.");
-        findings.add(row("rule", rule, "path", relative, "line", line, "message", message,
-                "sourceSet", source.sourceSets().get(relative), "sourceSha256", source.sourceHashes().get(relative)));
+    private static void validateCoverage(NativeAnalyzerDocument document, Profile source) throws Exception {
+        if (document.tool().equals("spotbugs")) {
+            Set<String> bytecode = document.bytecodeFiles().stream()
+                    .map(file -> Path.of(file).toAbsolutePath().normalize().toString()).collect(Collectors.toSet());
+            NativeXmlReports.require(bytecode.containsAll(source.bytecodePaths()), "REPORT-COVERAGE",
+                    "Include all enrolled production and test bytecode in the native SpotBugs project");
+            return;
+        }
+        Set<String> scanned = new LinkedHashSet<>();
+        for (String file : document.sourceFiles()) {
+            NativeXmlReports.require(scanned.add(source.resolve(file, "")), "REPORT-COVERAGE",
+                    "Preserve one native inventory entry per input file");
+        }
+        if (!document.tool().equals("pmd")) NativeXmlReports.require(scanned.equals(source.javaSources()),
+                "REPORT-COVERAGE", "Reconcile the native inventory with the frozen source population");
     }
-
-
-    private static List<Element> nodes(Element root, String name) throws Exception { return descendants(root, name); }
-
-    private static int integer(Element root, String attribute) throws Exception { return NativeXmlReports.nonnegativeInteger(root, attribute); }
 
     private static Map<String, Object> row(Object... pairs) {
         var row = new LinkedHashMap<String, Object>();

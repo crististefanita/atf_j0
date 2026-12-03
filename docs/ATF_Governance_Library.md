@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g3` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g6` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -52,7 +52,7 @@ The `atf-governance-kit` module is the producer: shared code in `src/main`, nati
 
 ## Distribution and portability
 
-The [five-project reuse map](governance/Shared_Governance_Reuse_Map.md) identifies the shared APIs, policy owners and mechanisms still maintained locally.
+The [seven-project reuse map](governance/Shared_Governance_Reuse_Map.md) identifies the shared APIs, policy owners and mechanisms still maintained locally.
 
 - Distribute the JAR/POM pair from `lib/` to retain transitive dependencies.
 - Bootstrap from the project root with relative paths.

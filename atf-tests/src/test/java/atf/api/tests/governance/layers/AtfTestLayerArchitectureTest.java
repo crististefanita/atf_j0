@@ -57,6 +57,7 @@ public class AtfTestLayerArchitectureTest {
             "atf-governance-kit/src/test/java/atf/governance/ownership/LegacyImplementationRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/reports/NativeAnalyzerReportsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/reports/QualityEvidenceContractsTest.java",
             "atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java",
             "atf-governance-kit/src/test/java/atf/governance/xml/XmlDocumentsTest.java");
     private static final String STANDALONE_LIBRARY_LAYER = "standalone-independent";

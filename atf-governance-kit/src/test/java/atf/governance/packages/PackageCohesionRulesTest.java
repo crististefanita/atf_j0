@@ -33,6 +33,19 @@ class PackageCohesionRulesTest {
         assertThrows(IllegalArgumentException.class, () -> PackageCohesionRules.check(Map.of(), 0, Map.of()));
     }
 
+    @Test
+    void publishedProducerPackagesRespectTheOwnerBudget() throws Exception {
+        var root = java.nio.file.Path.of("src/main/java").toAbsolutePath().normalize();
+        var inventory = new java.util.TreeMap<String, List<String>>();
+        for (var file : atf.governance.sources.SourceInventory.files(root)) {
+            String owner = root.relativize(file.getParent()).toString();
+            inventory.computeIfAbsent(owner, ignored -> new java.util.ArrayList<>()).add(file.getFileName().toString());
+        }
+        assertFalse(inventory.isEmpty(), "Repair hint: qualify the actual producer source tree.");
+        var findings = PackageCohesionRules.check(inventory, 8, Map.of());
+        assertTrue(findings.isEmpty(), () -> "Repair hint: group new APIs by responsibility before publishing. " + findings);
+    }
+
     private static List<String> files(int count) {
         return IntStream.range(0, count).mapToObj(index -> "Type" + index + ".java").toList();
     }
