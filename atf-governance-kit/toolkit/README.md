@@ -68,10 +68,24 @@ Contextul păstrează API-urile sincrone și izolează profilurile proiectelor c
 <summary>Comenzi — calificarea componentei și împachetare</summary>
 
 ```powershell
-node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs
-node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t3
+node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs toolkit/quality-profile.test.mjs
+node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t4
 ```
 
 Rulează comenzile din modulul producătorului. Directorul de ieșire trebuie să fie nou. Publicarea sigilează separat sursele canonice și dovezile native înaintea distribuirii arhivei, loader-ului și descriptorului.
+
+</details>
+
+## Configurația comună pentru analiza Java
+
+[Profilul de calitate](bundle/tools/quality/rulesets.mjs) reproduce cele opt verificări Checkstyle și cele cinci categorii PMD din ATF_AI și Whist. Fiecare proiect alege pachetul Java pentru `LoosePackageCoupling`. Comanda `check` identifică primul rând diferit în fiecare fișier. `emit` creează un director nou pentru compararea configurațiilor.
+
+<details>
+<summary>Comenzi pentru verificare și generare</summary>
+
+```powershell
+node toolkit/bundle/tools/quality/rulesets.mjs check $configDirectory $couplingPackage
+node toolkit/bundle/tools/quality/rulesets.mjs emit $newDirectory $couplingPackage
+```
 
 </details>
