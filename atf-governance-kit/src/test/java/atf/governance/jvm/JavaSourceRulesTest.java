@@ -1,5 +1,6 @@
 package atf.governance.jvm;
 
+import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -33,6 +34,22 @@ class JavaSourceRulesTest {
                 "sample", List.of("org.junit"));
         assertTrue(repaired.packageMatches());
         assertEquals(List.of(), repaired.forbiddenReferences());
+    }
+
+    @Test
+    void declaredPackageMatchesExactSourceRootRelativeDirectorySegments() {
+        var source = JavaSourceFacts.parse("package sample.ui; class C {}");
+        assertTrue(JavaSourceRules.matchesPackageDirectory(source, Path.of("sample", "ui", "C.java")));
+        assertFalse(JavaSourceRules.matchesPackageDirectory(source, Path.of("sample.ui", "C.java")));
+        assertFalse(JavaSourceRules.matchesPackageDirectory(source, Path.of("Sample", "ui", "C.java")));
+        assertFalse(JavaSourceRules.matchesPackageDirectory(source, Path.of("C.java")));
+        assertThrows(IllegalArgumentException.class,
+                () -> JavaSourceRules.matchesPackageDirectory(source, Path.of("..", "sample", "ui", "C.java")));
+        assertThrows(IllegalArgumentException.class,
+                () -> JavaSourceRules.matchesPackageDirectory(source, Path.of("sample", "..", "C.java")));
+        assertThrows(IllegalArgumentException.class,
+                () -> JavaSourceRules.matchesPackageDirectory(source, Path.of("C.txt")));
+        assertTrue(JavaSourceRules.matchesPackageDirectory(JavaSourceFacts.parse("class C {}"), Path.of("C.java")));
     }
 
     @Test

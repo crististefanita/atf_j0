@@ -4,7 +4,7 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g7` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g8` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -50,14 +50,16 @@ Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste
 - Modulele, release-urile, pragurile și excepțiile aprobate aparțin proiectului. Regulile aplicației și autoritatea dovezilor rămân la consumator.
 - Un wrapper poate adăuga verificări documentate. Nu poate elimina reguli obligatorii, ascunde încălcări sau transforma un inventar gol în succes.
 
-## Proiecția metodelor și rapoartele native
+## Proiecția metodelor și dovezile din sursă
 
 | Intrare admisă | API comun | Decizia consumatorului |
 |---|---|---|
 | Instantaneu sintactic Java | [ReviewedTestMethods.project](../atf-governance-kit/src/main/java/atf/governance/jvm/tests/ReviewedTestMethods.java) furnizează clasele declaratoare, semnăturile, numele scrise și identitățile adnotărilor și liniile sursă | Vocabularul adnotărilor și identitățile scenariilor obligatorii |
 | XML Surefire original | [NativeTestReports.selected](../atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) citește suita o singură dată și păstrează forma contoarelor, domeniul proprietăților și rezultatele cazurilor | Identitățile native așteptate, dovada motorului și rezultatele acceptate |
+| Citare din sursă | [SourceCitations](../atf-governance-kit/src/main/java/atf/governance/evidence/SourceCitations.java) verifică rutele canonice, hash-ul SHA-256 exact și limitele de linii | Vocabularul citărilor și cerințele privind sursele |
+| Registre de cazuri și invocări | [OrderedExecutionEvidence](../atf-governance-kit/src/main/java/atf/governance/evidence/OrderedExecutionEvidence.java) verifică identitățile selectate și ordinea consemnată | Proiecția identităților, selecția obligatorie și politica de durată |
 
-Producătorul califică rezoluția adnotărilor și interpretarea rapoartelor prin probe native reutilizabile. Testele consumatorului verifică binarul încărcat și aplică aceste date la cerințele proiectului.
+Producătorul califică regulile comune prin probe native. Recipisa publicării consemnează identitățile cazurilor din rapoartele originale. Testele consumatorului verifică binarul încărcat și aplică aceste date la cerințele proiectului.
 
 ## Distribuire și portabilitate
 

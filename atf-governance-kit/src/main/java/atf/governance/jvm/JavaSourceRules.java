@@ -1,6 +1,7 @@
 package atf.governance.jvm;
 
 import atf.core.files.AtfJavaSourceReferences;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -61,6 +62,22 @@ public final class JavaSourceRules {
         Objects.requireNonNull(expectedPackage, "expected package");
         return new Observation(facts.packageName(), !facts.packageName().isEmpty() && facts.packageName().equals(expectedPackage),
                 duplicateImports(facts), forbiddenNamespaces(facts, forbidden));
+    }
+
+    /** Compares the declared package to the directories below the caller's admitted source root. */
+    public static boolean matchesPackageDirectory(JavaSourceFacts facts, Path relativeSource) {
+        Objects.requireNonNull(facts, "source facts");
+        Objects.requireNonNull(relativeSource, "source-root-relative path");
+        if (relativeSource.isAbsolute() || relativeSource.getRoot() != null || relativeSource.startsWith("..")
+                || !relativeSource.equals(relativeSource.normalize()) || !relativeSource.getFileName().toString().endsWith(".java"))
+            throw new IllegalArgumentException("GOV-SOURCE-PACKAGE: a normalized Java path below its source root is required");
+        Path directory = relativeSource.getParent();
+        if (directory == null) return facts.packageName().isEmpty();
+        String[] parts = facts.packageName().split("\\.");
+        if (directory.getNameCount() != parts.length) return false;
+        for (int index = 0; index < parts.length; index++)
+            if (!directory.getName(index).toString().equals(parts[index])) return false;
+        return true;
     }
 
     /** Finds explicit qualified calls in source fragments; imports, comments and literal examples are not calls. */

@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g7`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g8`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -131,6 +131,8 @@ node tools/publish.mjs publish ../target/governance/input-seal.json ../target/go
 ```
 
 Păstrează sigiliile și candidatul în afara modulului. Orice modificare de sursă, test, resursă de profil sau resursă runtime cere un sigiliu nou și verificare. O selecție focalizată care permite absența testelor nu poate califica publicarea.
+
+Recipisa publicării enumeră identitățile cazurilor citite din XML-ul Surefire original. Folosește aceste identități și testele sigilate ale producătorului când elimini probele duplicate din proiectul consumator.
 
 </details>
 

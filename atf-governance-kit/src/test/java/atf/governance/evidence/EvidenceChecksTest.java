@@ -68,8 +68,25 @@ class EvidenceChecksTest {
         finally { if (!Files.exists(repository) && Files.exists(relocated)) Files.move(relocated, repository); }
         assertEquals(GitPinnedFiles.Kind.INVALID_BASELINE, GitPinnedFiles.verify(repository, commit, Map.of(), policy).getFirst().kind());
         assertEquals(GitPinnedFiles.Kind.INVALID_BASELINE, GitPinnedFiles.verify(repository, "invalid", Map.of("input.txt", digest), policy).getFirst().kind());
-        assertEquals(GitPinnedFiles.Kind.INVALID_INPUT, GitPinnedFiles.verify(repository, commit, Map.of("../input.txt", digest), policy).getFirst().kind());
+        for (String invalidPath : List.of("../input.txt", "/input.txt", "dir//input.txt", "dir\\input.txt", "input.txt\nextra"))
+            assertEquals(new GitPinnedFiles.Finding(GitPinnedFiles.Kind.INVALID_INPUT, invalidPath),
+                    GitPinnedFiles.verify(repository, commit, Map.of(invalidPath, digest), policy).getFirst());
         assertThrows(IllegalArgumentException.class, () -> new GitPinnedFiles.Policy(GitPinnedFiles.Mode.CURRENT, 1, 1, Duration.ZERO));
+    }
+
+    @Test void equivalentLineEndingsCannotBorrowCommittedEvidenceBytes() throws Exception {
+        Files.writeString(root.resolve(".gitattributes"), "* text=auto eol=lf\n");
+        String name = "provenance.json";
+        String original = "{\n  \"owner\": \"fixture\"\n}\n";
+        Path file = Files.writeString(root.resolve(name), original);
+        String digest = CanonicalFiles.digest(file), commit = commit();
+        var current = policy(GitPinnedFiles.Mode.CURRENT, 1024);
+        assertTrue(GitPinnedFiles.verify(root, commit, Map.of(name, digest), current).isEmpty());
+        Files.writeString(file, original.replace("\n", "\r\n"));
+        assertEquals(List.of(new GitPinnedFiles.Finding(GitPinnedFiles.Kind.DIFFERENT_BYTES, name)),
+                GitPinnedFiles.verify(root, commit, Map.of(name, CanonicalFiles.digest(file)), current));
+        Files.writeString(file, original);
+        assertTrue(GitPinnedFiles.verify(root, commit, Map.of(name, CanonicalFiles.digest(file)), current).isEmpty());
     }
 
     @Test void anExitedLauncherCannotLeaveItsOwnedDescendantHoldingTheRepository() throws Exception {

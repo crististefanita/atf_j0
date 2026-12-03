@@ -119,6 +119,7 @@ Prefix local: `atf-governance/src/main/java/com/atf/governance/`.
 | `TechnologyRules.java` | Prezentare tehnologică și versiuni selectate comune; legăturile tehnologie-responsabil rămân locale |
 | Fațadele `documentation/` | Diagrame, paritate, feedback și identitate profilate; dicționarele și responsabilii ceruți rămân locali |
 | `review/EvidenceFiles.java`, `ExecutionInputs.java` | Fișiere canonice, inventar de arbore și fapte fixate/de cohortă |
+| `review/QualityReview.java`, `SelectionEvidenceRules.java` | Verificări comune pentru citări și registre. J8 furnizează axele de revizie, proiecția identităților și bugetele de durată. |
 | `review/BundleReview.java` | Interpretare XML comună; motorul, metoda, evenimentele și autoritatea dovezilor rămân locale |
 
 Contractul raportului definește comparațiile așteptate și admiterea. Un parser XML, un hash sau o comparație completă de fișiere aparțin în continuare mecanismului comun, nu implementării contractului.

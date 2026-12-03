@@ -38,6 +38,28 @@ class JavaDeclarationSpacingTest {
     }
 
     @Test
+    void adjacentMethodsAndConstructorsRequireARealPhysicalBlankLine() {
+        for (String[] pair : List.of(new String[]{"void first() {}", "void second() {}"},
+                new String[]{"C() {}", "C(int value) {}"}, new String[]{"C() {}", "void second() {}"})) {
+            for (String gap : List.of(" ", "\n", "\r\n"))
+                assertEquals(1, inspect("class C { " + pair[0] + gap + pair[1] + " }", ANY_REAL_BLANK).size());
+            for (String gap : List.of("\n\n", "\r\n\r\n", "\n \t\n"))
+                assertEquals(List.of(), inspect("class C { " + pair[0] + gap + pair[1] + " }", ANY_REAL_BLANK));
+        }
+        String leadingDocumentation = "/** Next method. */\n@Anno({\n\"a\",\n\n\"b\"})\nvoid next() {}";
+        assertEquals(1, inspect("class C { void first() {}\n" + leadingDocumentation + " }", ANY_REAL_BLANK).size());
+        assertEquals(List.of(), inspect("class C { void first() {}\n\n" + leadingDocumentation + " }", ANY_REAL_BLANK));
+    }
+
+    @Test
+    void methodLikeTextBlocksAndNestedBodiesDoNotBecomeAdjacentDeclarations() {
+        String literal = "String example = \"void first() {} void second() {}\";\n";
+        String block = "String script = \"\"\"\nvoid first() {}\n\nvoid second() {}\n\"\"\";\n";
+        assertEquals(List.of(), inspect("class C { " + literal + block + "void only() { Runnable value = () -> {}; } }", ANY_REAL_BLANK));
+        assertEquals(List.of(), inspect("class C { void outer() { class Local { void only() {} } }\n\nvoid next() {} }", ANY_REAL_BLANK));
+    }
+
+    @Test
     void repairOffsetsRetainOriginalUnicodeCommentsAndAllLineEndings() {
         for (String newline : List.of("\n", "\r\n", "\r")) {
             String source = "class C {" + newline + " void first() { String value=\"🧭\"; }" + newline

@@ -51,15 +51,18 @@ public final class CanonicalFiles {
     }
 
     public static String digest(Path file) throws IOException {
-        final MessageDigest digest;
-        try { digest = MessageDigest.getInstance("SHA-256"); }
-        catch (NoSuchAlgorithmException unavailable) { throw new IllegalStateException("GOV-SHA256: JDK digest unavailable", unavailable); }
+        var digest = sha256();
         try (var input = Files.newInputStream(file)) {
             byte[] buffer = new byte[8192];
             int count;
             while ((count = input.read(buffer)) != -1) digest.update(buffer, 0, count);
         }
         return HexFormat.of().formatHex(digest.digest());
+    }
+
+    static MessageDigest sha256() {
+        try { return MessageDigest.getInstance("SHA-256"); }
+        catch (NoSuchAlgorithmException unavailable) { throw new IllegalStateException("GOV-SHA256: JDK digest unavailable", unavailable); }
     }
 
     /** Every declared directory is required; absent and empty owners cannot shrink a new receipt's scope. */

@@ -5041,3 +5041,27 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/jvm/tests/ReviewedMethodProjectionTest.java
       - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
 ```
+
+## Consolidarea guvernanței comune
+
+```yaml
+testChanges:
+  - id: GOV-SHARED-OWNERSHIP-20261204
+    status: VERIFIED
+    base: 78af2a7e7b6e992e5fa26e3cfaf2d838ad3c3141
+    expires: 2026-12-18
+    reason: Califică probele de documentație, Java și dovezi mutate la producător și păstrează testele de integrare în proiect.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/DiagramSupportRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/EditionParityRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/OrderedExecutionEvidenceTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/SourceCitationsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java
+      - pom.xml
+```
