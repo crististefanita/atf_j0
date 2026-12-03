@@ -43,16 +43,20 @@ flowchart LR
 
 - **Execuție.** Manifestul indică versiunea Node folosită la calificare, 24.22.3, și intervalul acceptat.
 - **Cache.** Încărcătorul extrage arhiva în `target/govtools` folosind versiunea și digestul. Un fișier modificat sau un director străin este respins.
-- **Proveniență.** Revizia `1.0.0-g2-t2` are propriul inventar de surse și propriile teste Node. Referința Java `1.0.0-g2` identifică versiunea de la construirea arhivei.
+- **Proveniență.** Revizia `1.0.0-g2-t3` are propriul inventar de surse și propriile teste native Node. Publicația Java are un binar și o înregistrare de proveniență separate.
 
+<a id="profiles-and-native-checks"></a>
 ## Profiluri și verificări native
 
 | Suprafața motorului | Mecanism reutilizabil | Politica proiectului |
 |---|---|---|
 | Randarea documentației | Consistența surselor, resurselor și măsurătorilor | Module, limbi, lățimi desktop și responsabili |
 | Auditul raportului nativ | Parsare XML/HTML, identitatea sursei și responsabilitatea metodelor | Subiecți existenți, responsabilii validărilor și fazele pregătirii |
+| Rezultate native ale testelor | Parsează TAP și Surefire, apoi reconciliază rapoartele cu rezultatele observate | Runnere selectate, căile rapoartelor și verdictele bazate pe dovezi |
 | Înțelegerea proiectului | Legarea surselor și dovezilor, regăsire, diagrame și randare | Fapte revizuite, inventare de cazuri și necunoscute explicite |
 | Colectarea artefactelor | Căi canonice și structura publicației | Ieșiri selectate și dovezi păstrate ale aplicației |
+
+[Cititoarele rezultatelor native](bundle/tools/evidence/native-test-reports.mjs) exportă `readNodeTap` și `readSurefireXml`. Resping planurile ori contoarele contradictorii și păstrează fiecare invocare Surefire, inclusiv numele repetate ale metodelor TestNG. Consumatorii leagă faptele interpretate de propria selecție de teste și de politica lor de dovezi.
 
 Contextul păstrează API-urile sincrone și izolează profilurile proiectelor concurente. Probele de browser păstrează sursa autonomă pentru serializarea funcției originale în inspecția nativă. Trecerea unui fixture de componentă nu este execuție de browser.
 
@@ -64,8 +68,8 @@ Contextul păstrează API-urile sincrone și izolează profilurile proiectelor c
 <summary>Comenzi — calificarea componentei și împachetare</summary>
 
 ```powershell
-node --test toolkit/toolkit.test.mjs
-node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t2
+node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs
+node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t3
 ```
 
 Rulează comenzile din modulul producătorului. Directorul de ieșire trebuie să fie nou. Publicarea sigilează separat sursele canonice și dovezile native înaintea distribuirii arhivei, loader-ului și descriptorului.

@@ -172,3 +172,15 @@ test('publication profiles preserve the strict default and isolate separately ow
     assert.throws(()=>invalid.validateExtentPublication({artifactRoot}),/publication profile/);
   }
 });
+
+test('native test readers load and run from the isolated production tools ZIP',async t=>{
+  const f=fixture(t),packed=packToolkit({version:'1.0.0-g2-t3'}),descriptor=f.install(packed.archive,packed.descriptor);
+  const entry='tools/evidence/native-test-reports.mjs';
+  const tools=await loadToolkit({projectRoot:f.project,descriptor,profile:{}});
+  const readers=await tools.load(entry);
+  assert.equal((await tools.verifyFacade(entry,readers)).status,'ADMITTED');
+  const tap=['TAP version 13','ok 1 - case','1..1','# tests 1','# pass 1','# fail 0',
+    '# cancelled 0','# skipped 0','# todo 0',''].join('\n');
+  assert.equal(readers.readNodeTap(tap).passed,1);
+  assert.equal(readers.readSurefireXml('<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="Suite" name="case"/></testsuite>').passed,1);
+});

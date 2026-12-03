@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {atlasFailure,parseAtlasJson,requireAtlas} from './atlas/publication/atlas-diagnostics.mjs';
+import {readNodeTap,readSurefireXml} from './evidence/native-test-reports.mjs';
 import {validateFlowExecutionBindings} from './atlas/publication/atlas-execution.mjs';
 import {validateAtlasBehavior} from './atlas/analysis/atlas-behavior.mjs';
 import {validateSemanticBaseline,validateSemanticFacets} from './atlas/analysis/atlas-semantics.mjs';
@@ -50,42 +51,30 @@ function records(value, name) {
   return value;
 }
 
-export function surefireSummary(xml) {
-  const visible = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g, '');
-  const opening = /<testsuite\b([^>]*)>/.exec(visible);
-  if (!opening) fail('Surefire XML needs a testsuite root');
-  const attributes = Object.fromEntries([...opening[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(match => [match[1], match[2]]));
-  const result = {};
-  for (const name of ['tests','failures','errors','skipped']) {
-    if (!/^\d+$/.test(attributes[name] || '')) fail('Missing/invalid Surefire counter: ' + name);
-    result[name] = Number(attributes[name]);
-    if (!Number.isSafeInteger(result[name])) fail('Unsafe Surefire counter');
+function atlasNativeSummary(read) {
+  let observed;
+  try { observed = read(); }
+  catch (error) {
+    if (error?.code === 'NATIVE-SUREFIRE' || error?.code === 'NATIVE-TAP') {
+      const message = error.message.slice(error.code.length + 2);
+      requireAtlas(false, 'ATLAS-EVIDENCE', message);
+    }
+    throw error;
   }
-  if (result.failures + result.errors + result.skipped > result.tests) fail('Contradictory Surefire counters');
-  const cases = [...visible.matchAll(/<testcase\b[^>]*?\/>|<testcase\b[^>]*>[\s\S]*?<\/testcase\s*>/g)].map(match => match[0]);
-  if (cases.length !== result.tests || ['failure','error','skipped'].some((tag, index) =>
-    cases.filter(value => new RegExp('<' + tag + '\\b').test(value)).length !== result[['failures','errors','skipped'][index]])) fail('Surefire counters differ from testcase outcomes');
-  result.status = result.failures || result.errors ? 'FAILED' : result.tests && !result.skipped ? 'PASSED' : 'NOT_EXECUTED';
-  return result;
+  const {tests, failures, errors, skipped} = observed;
+  const status = failures || errors ? 'FAILED' : tests && !skipped ? 'PASSED' : 'NOT_EXECUTED';
+  return {tests, failures, errors, skipped, status};
+}
+
+export function surefireSummary(xml) {
+  return atlasNativeSummary(() => readSurefireXml(xml));
 }
 
 export function nodeTestSummary(tap) {
-  const number = name => {
-    const values = [...tap.matchAll(new RegExp('^# ' + name + ' (\\d+)\\s*$', 'gm'))];
-    if (values.length !== 1 || !Number.isSafeInteger(Number(values[0][1]))) fail('Missing/ambiguous Node TAP counter: ' + name);
-    return Number(values[0][1]);
-  };
-  const result = {tests:number('tests'),failures:number('fail'),errors:number('cancelled'),skipped:number('skipped') + number('todo')};
-  const passed = number('pass');
-  const points = [...tap.matchAll(/^(ok|not ok) (\d+)([^\r\n]*)$/gm)];
-  const ordinary = points.filter(point => !/#\s*(?:SKIP|TODO)\b/i.test(point[3]));
-  if (passed + result.failures + result.errors + result.skipped !== result.tests
-      || points.length !== result.tests || new Set(points.map(point => point[2])).size !== points.length
-      || ordinary.filter(point => point[1] === 'ok').length !== passed
-      || ordinary.filter(point => point[1] === 'not ok').length !== result.failures + result.errors
-      || points.length - ordinary.length !== result.skipped) fail('Node TAP counters differ from flat testcase outcomes');
-  result.status = result.failures || result.errors ? 'FAILED' : result.tests && !result.skipped ? 'PASSED' : 'NOT_EXECUTED';
-  return result;
+  return atlasNativeSummary(() => {
+    const {tests, failed, cancelled, skipped, todo} = readNodeTap(tap);
+    return {tests, failures: failed, errors: cancelled, skipped: skipped + todo};
+  });
 }
 
 /** Validate declared evidence against bytes and source; semantic completeness remains a human review. */

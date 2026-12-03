@@ -126,7 +126,8 @@ Prefix Java local: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/DocumentationReadabilityRules.java` | Model comun de lizibilitate; rolul documentului și politica strategiei de testare rămân locale |
 | `documentation/MarkdownDocumentationRules.java` | Sintaxă comună a referințelor și ID-uri HTML reale; inventar și destinații locale |
 | `tools/governance/governance-profile.mjs` | Subiectele locale ale celor 16 cazuri, namespace-uri istorice, lățimi și rute ale responsabililor |
-| `lib/atf-governance-kit-1.0.0-g2-t2-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
+| `tools/testing/evidence.mjs` | Cititoare comune TAP/Surefire; selecția explicită a runnerului, contabilizarea invocărilor repetate și politica de verdict rămân locale |
+| `lib/atf-governance-kit-1.0.0-g2-t3-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
 
 | Mediu de execuție | Cerință |
 | --- | --- |
