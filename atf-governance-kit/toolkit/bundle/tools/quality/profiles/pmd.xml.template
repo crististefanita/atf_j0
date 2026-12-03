@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="ATF quality discovery"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+  <description>Advisory discovery across production and test code; findings require source review.</description>
+  <rule ref="category/java/bestpractices.xml"/>
+  <rule ref="category/java/design.xml">
+    <exclude name="LoosePackageCoupling"/>
+  </rule>
+  <!-- Replace the bulk default with the same rule configured for governance helpers. -->
+  <rule ref="category/java/design.xml/LoosePackageCoupling">
+    <properties>
+      <property name="packages" value="{{couplingPackage}}"/>
+    </properties>
+  </rule>
+  <rule ref="category/java/errorprone.xml"/>
+  <rule ref="category/java/multithreading.xml"/>
+  <rule ref="category/java/performance.xml"/>
+</ruleset>

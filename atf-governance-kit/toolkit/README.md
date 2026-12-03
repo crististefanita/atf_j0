@@ -68,10 +68,24 @@ The context preserves synchronous APIs and isolates concurrent project profiles.
 <summary>Commands — component qualification and packaging</summary>
 
 ```powershell
-node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs
-node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t3
+node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs toolkit/quality-profile.test.mjs
+node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t4
 ```
 
 Run these commands from the producer module. The output directory must be new. Publication separately seals the canonical toolkit sources and native evidence before distributing the ZIP, loader and descriptor.
+
+</details>
+
+## Shared configuration for Java analysis
+
+The [quality profile](bundle/tools/quality/rulesets.mjs) reproduces the eight Checkstyle checks and five PMD categories used by ATF_AI and Whist. Each project selects the Java package for `LoosePackageCoupling`. The `check` command identifies the first differing line in each file. Use `emit` to generate both files in a new directory for comparison.
+
+<details>
+<summary>Commands for verification and generation</summary>
+
+```powershell
+node toolkit/bundle/tools/quality/rulesets.mjs check $configDirectory $couplingPackage
+node toolkit/bundle/tools/quality/rulesets.mjs emit $newDirectory $couplingPackage
+```
 
 </details>
