@@ -5024,3 +5024,20 @@ testChanges:
 ```
 
 </details>
+
+## Acceptanța nativă a proiecției metodelor
+
+```yaml
+testChanges:
+  - id: GOV-METHOD-PROJECTION-20261204
+    status: VERIFIED
+    base: 4f2b7ee52eb6670ee3c58c1fe0c143c57b5da06d
+    expires: 2026-12-18
+    reason: Califică proiecția comună a metodelor din sursă și probele generice transferate pentru parserul rapoartelor native în construcția sigilată a producătorului.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/jvm/tests/ReviewedMethodProjectionTest.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+```

@@ -21,6 +21,27 @@ class NativeTestReportsTest {
         assertEquals(1, NativeTestReports.read(report(xml), Set.of("Example#works")).get("tests"));
     }
 
+    @Test void reportSelectionRejectsNestedCasesAndContradictoryOutcomes() throws Exception {
+        var expected = Set.of("Example#works");
+        String opening = "<testsuite tests='1' failures='0' errors='0' skipped='0'>";
+        String testCase = "<testcase classname='Example' name='works'/>";
+        String closing = "</testsuite>";
+        var nested = assertThrows(NativeXmlReports.InvalidReport.class, () -> NativeTestReports.selected(
+                report(opening + "<system-out>" + testCase + "</system-out>" + closing), expected));
+        assertEquals("REPORT-NATIVE-TESTS", nested.code());
+        assertTrue(nested.getMessage().contains("REPORT-NATIVE-CASE"));
+        for (String outcome : new String[] {"failure", "error", "skipped"}) {
+            String contradictory = testCase.replace("/>", "><" + outcome + "/></testcase>");
+            var mismatch = assertThrows(NativeXmlReports.InvalidReport.class, () -> NativeTestReports.selected(
+                    report(opening + contradictory + closing), expected));
+            assertEquals("REPORT-NATIVE-TESTS", mismatch.code());
+            assertTrue(mismatch.getMessage().contains("REPORT-NATIVE-COUNTS"));
+        }
+        var repaired = NativeTestReports.selected(report(opening + testCase + closing), expected);
+        assertTrue(repaired.passed());
+        assertEquals(1, repaired.cases().size());
+    }
+
     @Test void failuresAndSkipsRemainActualOutcomes() throws Exception {
         for (String outcome : new String[] {"failure", "error", "skipped"}) {
             String xml = "<testsuite tests='1' failures='" + (outcome.equals("failure") ? 1 : 0)

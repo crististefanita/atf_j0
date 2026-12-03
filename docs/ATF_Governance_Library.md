@@ -4,7 +4,7 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g6` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g7` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -50,6 +50,15 @@ Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste
 - Modulele, release-urile, pragurile și excepțiile aprobate aparțin proiectului. Regulile aplicației și autoritatea dovezilor rămân la consumator.
 - Un wrapper poate adăuga verificări documentate. Nu poate elimina reguli obligatorii, ascunde încălcări sau transforma un inventar gol în succes.
 
+## Proiecția metodelor și rapoartele native
+
+| Intrare admisă | API comun | Decizia consumatorului |
+|---|---|---|
+| Instantaneu sintactic Java | [ReviewedTestMethods.project](../atf-governance-kit/src/main/java/atf/governance/jvm/tests/ReviewedTestMethods.java) furnizează clasele declaratoare, semnăturile, numele scrise și identitățile adnotărilor și liniile sursă | Vocabularul adnotărilor și identitățile scenariilor obligatorii |
+| XML Surefire original | [NativeTestReports.selected](../atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) citește suita o singură dată și păstrează forma contoarelor, domeniul proprietăților și rezultatele cazurilor | Identitățile native așteptate, dovada motorului și rezultatele acceptate |
+
+Producătorul califică rezoluția adnotărilor și interpretarea rapoartelor prin probe native reutilizabile. Testele consumatorului verifică binarul încărcat și aplică aceste date la cerințele proiectului.
+
 ## Distribuire și portabilitate
 
 [Harta celor șapte proiecte](governance/Shared_Governance_Reuse_Map.md) identifică API-urile folosite, responsabilul fiecărei reguli și mecanismele rămase locale.
@@ -82,7 +91,7 @@ Clasificarea resurselor este un inventar versionat exact. Nu poate excepta tot M
 ## Verificare și limite
 
 - Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
-- Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.
+- Revizuiește identitățile adnotărilor nerezolvate față de vocabularul declarat. Proiecția folosește datele sintactice din instantaneul admis.
 
 Testele native califică algoritmii, iar o execuție separată consumă JAR-ul fără sursele producătorului. Consumatorii trebuie apoi să ruleze propriile wrapper-e; testele producătorului nu atestă integrarea lor.
 

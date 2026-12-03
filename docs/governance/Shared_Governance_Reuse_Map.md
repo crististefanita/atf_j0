@@ -155,14 +155,18 @@ Console c3 și Mock m3 declară Core c5. Profilurile de compatibilitate permit d
 
 `Profile.withImmutableOwners` normalizează sfârșiturile de linie și verifică cele trei câmpuri. O implementare modificată declanșează `GOV-IMMUTABLE-OWNER` și verificările obișnuite ale copiilor istorice. Celelalte clase și căi rămân în perimetrul verificat.
 
-## Instrumente de calitate provenite din ATF_AI
+<a id="instrumente-de-calitate-provenite-din-atf_ai"></a>
+## Instrumente comune pentru calitatea codului și a testelor
+
+ATF_AI a contribuit cu verificările originale pentru analizoare și cu lansatorul Maven izolat.
 
 | Mecanism comun | Decizia păstrată de consumator |
 |---|---|
 | `MavenAuditBootstrap` păstrează argumentele Maven între procese | Obiective, durate maxime și păstrarea dovezilor |
 | `NativeSourceLocations` identifică fișierele prin căi exacte sau neambigue | Inventarul înghețat al surselor și claselor compilate |
-| `jvm.tests.ReviewedTestMethods` identifică și compară metodele adnotate | Semantica lansatorului și identitățile aprobate |
-| `NativeAnalyzerDocument` și `NativeTestDocument` citesc octeții originali ai raportului | Subiectele obligatorii, pragurile și rezultatele admisibile |
+| `ReviewedTestMethods.project` furnizează clasele declaratoare, semnăturile, adnotările și liniile sursă | Vocabularul adnotărilor, semantica lansatorului și identitățile aprobate |
+| `NativeAnalyzerDocument` citește octeții originali ai raportului de analiză | Subiectele obligatorii, pragurile și observațiile admisibile |
+| `NativeTestReports.selected` citește o singură dată suita Surefire originală și păstrează contoarele exacte, proprietățile și cazurile | Identitățile așteptate, marcajul obligatoriu al motorului și rezultatele acceptate |
 
 Whist poate analiza o observație SpotBugs la nivel de clasă. Un audit atribuit unei surse cere o linie admisă. Ambii consumatori citesc aceeași observație și aplică propriile criterii pentru dovezi.
 
@@ -175,13 +179,13 @@ Whist poate analiza o observație SpotBugs la nivel de clasă. Un audit atribuit
 
 | Responsabil | Autoritate păstrată | Motivul păstrării locale |
 |---|---|---|
-| Producător | Teste native pe sursa curentă și consumator binar fără surse | Califică algoritmul și intrările exacte publicate |
+| Producător | Probe native de sintaxă și interpretare, cu un consumator binar fără surse | Califică algoritmul și intrările exacte publicate |
 | J0 | Suita nativă completă și căile protejate declarate în `changes/` | Reactorul cu surse verifică regulile consumatorului și modificările protejate |
 | J1 | Instantaneele surselor, selecția și rapoartele originale din `changes/evidence/` | Procedura leagă rulările acceptate și respinse de sursele revizuite |
 | J4 | Revizia `testchange/`, selectorii originali și recipisele | Modificările protejate și dovezile acceptate sunt autoritate de proiect |
 | J5 | `LibraryAdoptionTest` și `TestSourceInventoryTest` | Rentz verifică arhivele livrate și selecția testelor pentru aplicație. |
 | J7 | `SharedGovernanceAdoptionTest` și `TestChangeReceipt` | Șah păstrează regulile Android și informațiile obligatorii pentru fiecare caz. |
-| J8 | `review/ReviewContract.java` și admiterea rapoartelor native | Definește dovezile aplicației, nu mecanismele XML/hash |
+| J8 | Politica scenariilor Shop și `review/ReviewContract.java` | Verifică selecția aplicației, marcajul motorului și diagnosticele pachetului de dovezi |
 | ATF_AI | Fixture-uri Java/Node invalide/reparate și recipisele edițiilor | Păstrează verdictele independente și domeniul real al randării |
 
 Mutarea implementării trebuie să-i păstreze identitatea nativă selectată. Eliminarea unui wrapper, fișier sau membru obligatoriu al suitei trebuie să producă un refuz precis. Un comentariu, un raport vechi sau un container fără teste nu pot înlocui execuția.

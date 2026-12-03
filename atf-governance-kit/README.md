@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g4`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g7`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -65,6 +65,7 @@ ATF_AI a furnizat reconcilierea originală a analizoarelor, inventarul metodelor
 | Cum primește Maven căile originale? | `MavenAuditBootstrap` | Instalarea Maven, directorul etapei, obiectivele, bugetul JVM și cache-ul |
 
 - `NativeTestDocument` păstrează rezultatul original al suitei, inclusiv cazurile omise și suitele goale.
+- `ReviewedTestMethods.project` păstrează liniile sursă, modificatorii, semnăturile metodelor și adnotările originale și rezolvate din analiza existentă. Consumatorii furnizează numele adnotărilor. Analiza sintactică lasă adnotările ambigue nerezolvate.
 - `requireIdentities` verifică selecția declarată de consumator.
 - SpotBugs poate identifica doar clasa. Un audit atribuit unei linii cere fișierul sursă și amprenta sa.
 
