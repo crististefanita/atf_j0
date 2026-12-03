@@ -2,7 +2,7 @@
 
 ## At a glance
 
-This map names the mechanisms, source routes and local decisions across J0, J1, J4, J8 and ATF_AI. It describes integration candidates; final native receipts decide acceptance. A delegate or a version pin alone is not an execution claim.
+This map names the mechanisms, source routes and local decisions across J0, J1, J4, J5, J7, J8 and ATF_AI. It describes integration candidates; final native receipts decide acceptance. A delegate or a version pin alone is not an execution claim.
 
 All API names below use the `atf.governance` namespace unless Core is named. Paths are relative to the project identified by each section, never to a workstation.
 
@@ -76,6 +76,7 @@ Local prefix: `atf-tests/src/test/java/atf/api/tests/governance/`.
 | Local helper or entry point | Common route and retained policy |
 |---|---|
 | `layers/AtfJavaSourceInventory.java` | `SourceInventory`; configured-root optionality is declared explicitly |
+| `changes/evidence/EvidenceReports.java`, `quality/QualityReports.java` | Native XML, suite and analyzer facts. J1 owns the proof stamp, selected cases and class enrollment. |
 | `source/JavaMethodSpacing.java` | `JavaDeclarationSpacing`; `ANY_REAL_BLANK` profile and local DTO |
 | `ArchitectureModuleBoundaryTest.java` | Batch source facts and Maven predicates; module/console boundaries remain local |
 | `layers/AtfTestLayerArchitectureTest.java` | Shared annotation/type facts in one admitted syntax batch; native policy remains local |
@@ -93,11 +94,20 @@ Local prefix: `atf-tests/src/main/java/atf/tests/`.
 |---|---|
 | `jvm/AtfJavaSourceInventory.java` | Maven discovery and literal module facts |
 | `jvm/JvmSourceInventory.java` | Canonical roots, strict overlap and reactor checks; additional Gradle roots remain supplied data |
+| `quality/NativeQualityReports.java` | Shared analyzer facts. Whist selects sources and bytecode, checks duplicate groups and keeps class-level observations. |
 | `jvm/SourceQualityRules.java` | Shared package/import/namespace facts; diagnostic and layer vocabulary remain local |
 | `jvm/JavaMethodSpacing.java` | Shared declaration engine; `BEFORE_LEADING_COMMENTS` preserves the reviewed rule |
 | `jvm/JvmArchitecture.java` | Batch facts and exact namespace ownership; module policy remains in its owned configuration |
 
 Android subjects, device assertions and release identities stay with their owner. Generic parsing or graph traversal does not become an Android rule merely because that project first used it.
+
+### J5 — Rentz
+
+The native wrapper checks the published JAR and POM before loading the library. Source admission and Java parsing use the same library as the other consumers. Rentz owns the suite selectors, layer decisions and exceptions for its application.
+
+### J7 — Chess
+
+The documentation wrapper reads Mermaid statements and legend findings with their original line numbers. Chess selects the documentation perimeter and repair wording. Android rules and the chess assertion evidence schema belong to the project.
 
 ### J8 — profiled rules and evidence review
 
@@ -121,7 +131,7 @@ Local Java prefix: `atf-governance/src/main/java/com/atf/governance/`.
 |---|---|
 | `JavaSourceScanner.java`, `JavaTypeReferences.java` | Shared lexical/reference facts; retained compatibility vocabulary |
 | `FrameworkArchitectureRules.java` | Shared batches, XML and cycles; layer graph, runner policy and module expectations remain local |
-| `QualityAuditReports.java` | Shared native analyzer/test decoding; module, expected methods, source resolver and duplication threshold remain local |
+| `QualityAuditReports.java` | Shared report decoding and source attribution. The project selects modules, methods and duplication threshold. |
 | `documentation/DocumentationEditionRules.java`, `DocumentationTranslationRules.java` | Shared complete-file, HTML/prose and review projections; exact inventories, markers, 12-word threshold and schema remain local |
 | `documentation/DocumentationReadabilityRules.java` | Shared readability model; document-role and testing-strategy lane policy remain local |
 | `documentation/MarkdownDocumentationRules.java` | Common reference-link syntax and real HTML IDs; local inventory and destinations remain owner data |
@@ -143,6 +153,17 @@ Console c3 and Mock m3 declare Core c5. Their compatibility profiles admit only 
 | Canonical UTF-8/LF SHA-256 | `a2318c5b6ae08d8570bd56c35c873a427d137f940232384f45479630dd275cf8` |
 
 `Profile.withImmutableOwners` normalizes line endings and checks all three fields. Changed bytes trigger `GOV-IMMUTABLE-OWNER` and the usual legacy checks. Other classes and paths remain subject to inspection.
+
+## Quality tools contributed by ATF_AI
+
+| Common mechanism | Decision retained by the consumer |
+|---|---|
+| `MavenAuditBootstrap` preserves Maven arguments across process boundaries | Goals, timeouts and evidence retention |
+| `NativeSourceLocations` identifies exact and unambiguous source paths | Frozen source and bytecode enrollment |
+| `ReviewedTestMethods` finds and compares annotated methods | Runner semantics and approved identities |
+| `NativeAnalyzerDocument` and `NativeTestDocument` read original report bytes | Required subjects, thresholds and admissible outcomes |
+
+A class-only SpotBugs observation can be reviewed in Whist. A source-bound audit requires an admitted source line. Both consumers read the same finding and apply their own evidence criteria.
 
 ## Original authority and fixtures
 

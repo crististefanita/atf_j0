@@ -44,8 +44,18 @@ public final class PublishedLibrary {
     public record RecordIdentity(Path jar, Path pom, String coordinate, String producerInputsSha256, int nativeTests) { }
 
     public static RecordIdentity verify(Path root, Descriptor descriptor, LibraryIdentity loaded) throws Exception {
+        return verify(root, descriptor, loaded, true);
+    }
+
+    /** Verifies physical producer evidence without claiming that the current JVM loaded its classes. */
+    public static RecordIdentity verify(Path root, Descriptor descriptor) throws Exception {
+        return verify(root, descriptor, null, false);
+    }
+
+    private static RecordIdentity verify(Path root, Descriptor descriptor, LibraryIdentity loaded, boolean checkLoaded) throws Exception {
         if (descriptor.sourceIncluded()) fail(Code.LAYOUT, "sourceIncluded must be false; publish only the binary JAR and standalone POM");
-        var pair = verifyPair(root, new Pair(descriptor.coordinate(), descriptor.jar(), descriptor.pom(), descriptor.jarSha256(), descriptor.pomSha256()), loaded);
+        var physical = new Pair(descriptor.coordinate(), descriptor.jar(), descriptor.pom(), descriptor.jarSha256(), descriptor.pomSha256());
+        var pair = verifyPair(root, physical, loaded, checkLoaded);
         String inputs = inputDigest(descriptor.producerInputFiles());
         if (!inputs.equals(descriptor.producerSourceInputsSha256()))
             fail(Code.SOURCE_INPUTS, "producer input digest differs from its ordered manifest; restore the source-bound qualification receipt");

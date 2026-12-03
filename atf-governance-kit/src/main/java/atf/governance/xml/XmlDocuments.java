@@ -27,6 +27,14 @@ public final class XmlDocuments {
         catch (Exception invalid) { throw new IOException("GOV-XML: restore well-formed local XML: " + invalid.getMessage(), invalid); }
     }
 
+    /** Parses the original bytes with the encoding declared by XML or its byte-order mark. */
+    public static Document parse(byte[] bytes, DtdPolicy policy) throws IOException {
+        Objects.requireNonNull(bytes, "XML bytes");
+        try { return admitted(builder(policy).parse(new java.io.ByteArrayInputStream(bytes))); }
+        catch (IOException invalid) { throw invalid; }
+        catch (Exception invalid) { throw new IOException("GOV-XML: restore well-formed local XML: " + invalid.getMessage(), invalid); }
+    }
+
     public static Document parse(Path file, DtdPolicy policy) throws IOException {
         Objects.requireNonNull(file, "XML file");
         try { return admitted(builder(policy).parse(file.toFile())); }
