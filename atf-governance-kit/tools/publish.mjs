@@ -27,6 +27,7 @@ function inventory(){
   }}
   walk(path.join(root,'src'));
   walk(path.join(root,'tools'));
+  walk(path.join(root,'toolkit'));
   for(const name of ['.gitattributes','pom.xml','README.md'])files.push({path:name,sha256:sha(fs.readFileSync(path.join(root,name)))});
   files.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
   if(!files.some(f=>f.path.startsWith('src/main/'))||!files.some(f=>f.path.startsWith('src/test/')))fail('nonempty implementation and native test inventories required');

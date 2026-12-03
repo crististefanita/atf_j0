@@ -91,4 +91,24 @@ class PlatformLibraryContractTest {
             assertEquals(9, ((List<?>) configuration.getClass().getMethod("routes").invoke(configuration)).size());
         }
     }
+
+    @Test void coreCompatibilityIsDirectedAndLimitedToReviewedImmutableOwnerVersions() throws Exception {
+        String console = "<project><groupId>atf.api</groupId><artifactId>atf-console</artifactId><version>1.0.0-c3</version>"
+                + "<properties><atf.core.version>1.0.0-c5</atf.core.version></properties><dependencies>"
+                + "<dependency><groupId>atf.api</groupId><artifactId>atf-core</artifactId><version>${atf.core.version}</version></dependency>"
+                + "</dependencies></project>";
+        PlatformLibrarySurface.assertCoreVersion(console, "1.0.0-c5");
+        PlatformLibrarySurface.assertCoreVersion(console, "1.0.0-c6");
+        for (String unsupported : List.of("1.0.0-c4", "1.0.0-c7", ""))
+            assertEquals("LIB-CORE-VERSION", assertThrows(IllegalStateException.class,
+                    () -> PlatformLibrarySurface.assertCoreVersion(console, unsupported)).getMessage());
+        assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertCoreVersion(
+                console.replace("<version>1.0.0-c3</version>", "<version>1.0.0-c4</version>"), "1.0.0-c6"));
+        assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertCoreVersion(
+                console.replace("1.0.0-c5", "1.0.0-c6"), "1.0.0-c5"));
+        assertThrows(IllegalStateException.class, () -> PlatformLibrarySurface.assertCoreVersion(
+                console.replace("<dependencies>", "<!--<dependencies>").replace("</dependencies>", "</dependencies>-->"), "1.0.0-c6"));
+        PlatformLibrarySurface.assertCoreVersion(console.replace("atf-console", "atf-mock").replace("1.0.0-c3", "1.0.0-m3"), "1.0.0-c6");
+        PlatformLibrarySurface.assertCoreVersion(console, "1.0.0-c6");
+    }
 }

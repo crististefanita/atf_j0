@@ -7,10 +7,18 @@ import java.util.regex.Pattern;
 
 /** Java namespace references in code; documentation and literal examples are not dependencies. */
 public final class AtfJavaSourceReferences {
+    /** Aligned projections after exactly one Java Unicode translation and one lexical scan. */
+    public record Regions(String translated, String code, String comments, String literals, String withoutComments) { }
+
     private AtfJavaSourceReferences() { }
 
     public static boolean containsNamespace(String source, String namespace) {
         Objects.requireNonNull(source, "source");
+        Pattern pattern = namespacePattern(namespace);
+        return matchesCode(codeOnly(source), pattern);
+    }
+
+    private static Pattern namespacePattern(String namespace) {
         Objects.requireNonNull(namespace, "namespace");
         if (!namespace.matches("[\\p{javaJavaIdentifierStart}][\\p{javaJavaIdentifierPart}]*"
                 + "(?:\\.[\\p{javaJavaIdentifierStart}][\\p{javaJavaIdentifierPart}]*)*")) {
@@ -19,14 +27,30 @@ public final class AtfJavaSourceReferences {
         String qualifiedName = String.join("\\s*\\.\\s*",
                 Arrays.stream(namespace.split("\\.")).map(Pattern::quote).toList());
         return Pattern.compile("(?<![\\p{javaJavaIdentifierPart}.])" + qualifiedName
-                        + "(?![\\p{javaJavaIdentifierPart}])")
-                .matcher(codeOnly(source)
-                        .replaceAll("\\s*\\.\\s*", ".")).find();
+                        + "(?![\\p{javaJavaIdentifierPart}])");
+    }
+
+    /** Checks an already projected code region without translating or scanning it again. */
+    public static boolean containsCodeNamespace(String code, String namespace) {
+        Objects.requireNonNull(code, "code");
+        return matchesCode(code, namespacePattern(namespace));
+    }
+
+    private static boolean matchesCode(String code, Pattern pattern) {
+        return pattern.matcher(code.replaceAll("\\s*\\.\\s*", ".")).find();
     }
 
     /** Lexical code for source guards, with Java Unicode translation before comment/literal removal. */
     public static String codeOnly(String source) {
-        return scanCode(translateUnicodeEscapes(Objects.requireNonNull(source, "source")), false);
+        return regions(source).code();
+    }
+
+    public static String commentsOnly(String source) { return regions(source).comments(); }
+
+    public static String literalsOnly(String source) { return regions(source).literals(); }
+
+    public static Regions regions(String source) {
+        return projectTranslated(translateUnicodeEscapes(Objects.requireNonNull(source, "source")));
     }
 
     /** Reads a real owner annotation, retaining argument literals but excluding comments and literal examples. */
@@ -95,7 +119,15 @@ public final class AtfJavaSourceReferences {
     }
 
     private static String scanCode(String source, boolean retainLiterals) {
+        Regions regions = projectTranslated(source);
+        return retainLiterals ? regions.withoutComments() : regions.code();
+    }
+
+    private static Regions projectTranslated(String source) {
         StringBuilder code = new StringBuilder(source.length());
+        StringBuilder comments = new StringBuilder(source.length());
+        StringBuilder literals = new StringBuilder(source.length());
+        StringBuilder withoutComments = new StringBuilder(source.length());
         for (int cursor = 0; cursor < source.length();) {
             char current = source.charAt(cursor);
             int start = cursor;
@@ -103,22 +135,38 @@ public final class AtfJavaSourceReferences {
                 cursor += 2;
                 while (cursor < source.length() && source.charAt(cursor) != '\n'
                         && source.charAt(cursor) != '\r') cursor++;
-                mask(code, source, start, cursor);
+                append(code, source, start, cursor, false);
+                append(comments, source, start, cursor, true);
+                append(literals, source, start, cursor, false);
+                append(withoutComments, source, start, cursor, false);
             } else if (source.startsWith("/*", cursor)) {
                 int end = source.indexOf("*/", cursor + 2);
                 cursor = end < 0 ? source.length() : end + 2;
-                mask(code, source, start, cursor);
+                append(code, source, start, cursor, false);
+                append(comments, source, start, cursor, true);
+                append(literals, source, start, cursor, false);
+                append(withoutComments, source, start, cursor, false);
             } else if (current == '"' || current == '\'') {
                 boolean textBlock = source.startsWith("\"\"\"", cursor);
                 cursor = skipLiteral(source, cursor + (textBlock ? 3 : 1), current, textBlock);
-                if (retainLiterals) code.append(source, start, cursor);
-                else mask(code, source, start, cursor);
+                append(code, source, start, cursor, false);
+                append(comments, source, start, cursor, false);
+                append(literals, source, start, cursor, true);
+                append(withoutComments, source, start, cursor, true);
             } else {
                 code.append(current);
+                comments.append(current == '\n' || current == '\r' ? current : ' ');
+                literals.append(current == '\n' || current == '\r' ? current : ' ');
+                withoutComments.append(current);
                 cursor++;
             }
         }
-        return code.toString();
+        return new Regions(source, code.toString(), comments.toString(), literals.toString(), withoutComments.toString());
+    }
+
+    private static void append(StringBuilder target, String source, int start, int end, boolean keep) {
+        if (keep) target.append(source, start, end);
+        else mask(target, source, start, end);
     }
 
     private static void mask(StringBuilder target, String source, int start, int end) {

@@ -30,30 +30,34 @@ public class ConsumerSuiteCoverageGovernanceTest {
     @Test
     void everyConsumerExecutableHasExactlyOnePrimaryGateWithTheRightLayer() throws Exception {
         Path root = AtfGovernanceTestSupport.locateProjectRoot();
-        var annotations = AtfTestLayerArchitectureTest.annotationSources(root);
-        for (var module : PRIMARY.entrySet()) {
-            if (!AtfGovernanceTestSupport.consumerDeclared(root, module.getKey())) continue;
-            var tests = new ArrayList<TestSource>();
-            var suites = new ArrayList<Selection>();
-            for (Path file : AtfTestLayerArchitectureTest.testSources(root.resolve(module.getKey()))) {
-                String source = Files.readString(file);
-                if (!AtfTestLayerArchitectureTest.isConcreteExecutable(source)) continue;
-                String name = file.getFileName().toString().replace(".java", "");
-                if (declaresSuite(source, annotations)) {
-                    assertTrue(module.getValue().contains(name), "Redundant consumer suite: " + file);
-                    suites.add(selection(name, source));
-                } else {
-                    var layers = AtfTestLayerArchitectureTest.declaredLayers(source, annotations);
-                    assertEquals(1, layers.size(), "Declare exactly one layer before selecting " + file);
-                    tests.add(new TestSource(packageName(source) + "." + name, layers.getFirst()));
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root, AtfJavaSourceInventory.requireAllSources(root))) {
+            var model = atf.governance.jvm.layers.JavaLayerRules.from(context);
+            for (var module : PRIMARY.entrySet()) {
+                if (!AtfGovernanceTestSupport.consumerDeclared(root, module.getKey())) continue;
+                var tests = new ArrayList<TestSource>();
+                var suites = new ArrayList<Selection>();
+                for (Path file : AtfTestLayerArchitectureTest.testSources(root.resolve(module.getKey()))) {
+                    var source = context.source(file);
+                    String key = source.relativePath().toString().replace((char) 92, '/');
+                    if (!model.concreteExecutable(key, AtfTestLayerArchitectureTest.EXECUTION)) continue;
+                    String name = file.getFileName().toString().replace(".java", "");
+                    if (!model.declaredAnnotations(key, Set.of("@Suite")).isEmpty()) {
+                        assertTrue(module.getValue().contains(name), "Redundant consumer suite: " + file);
+                        suites.add(selection(name, source.text()));
+                    } else {
+                        var layers = model.declaredAnnotations(key, AtfTestLayerArchitectureTest.LAYER_ANNOTATIONS);
+                        assertEquals(1, layers.size(), "Declare exactly one layer before selecting " + file);
+                        tests.add(new TestSource(model.unit(key).packageName() + "." + name, layers.getFirst()));
+                    }
                 }
+                assertEquals(module.getValue(), suites.stream().map(Selection::name)
+                        .collect(java.util.stream.Collectors.toSet()), "Missing primary gate: " + module.getKey());
+                assertTrue(!tests.isEmpty(), "Consumer inventory must not be empty: " + module.getKey());
+                List<String> violations = violations(tests, suites);
+                assertTrue(violations.isEmpty(), () -> module.getKey()
+                        + " suite coverage: add missing selections; remove overlap, never tests: " + violations);
             }
-            assertEquals(module.getValue(), suites.stream().map(Selection::name)
-                    .collect(java.util.stream.Collectors.toSet()), "Missing primary gate: " + module.getKey());
-            assertTrue(!tests.isEmpty(), "Consumer inventory must not be empty: " + module.getKey());
-            List<String> violations = violations(tests, suites);
-            assertTrue(violations.isEmpty(), () -> module.getKey()
-                    + " suite coverage: add missing selections; remove overlap, never tests: " + violations);
+            assertEquals(1, context.taskCount(), "Consumer suite coverage must reuse one admitted source batch");
         }
     }
 

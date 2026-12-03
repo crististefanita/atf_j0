@@ -2,6 +2,8 @@ package atf.api.tests.governance;
 
 import atf.api.tests.governance.layers.AtfJavaSourceInventory;
 import atf.core.files.AtfJavaSourceReferences;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.JavaSourceRules;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -11,10 +13,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,11 +24,6 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 /** Keeps source imports and reporting call sites readable across declared Maven layouts. */
 @AtfComponentTest
 public class AtfSourceReadabilityGovernanceTest {
-    private static final Pattern FULLY_QUALIFIED_ATF_INVOCATION = Pattern.compile(
-            "(?<![\\p{javaJavaIdentifierPart}.])atf\\s*\\.\\s*[\\w$]+"
-                    + "(?:\\s*\\.\\s*[\\w$]+)+\\s*\\(");
-    private static final Pattern IMPORT = Pattern.compile(
-            "\\bimport\\s+(static\\s+)?([\\w$]+(?:\\s*\\.\\s*(?:[\\w$]+|\\*))*)\\s*;");
     private static final Set<String> REVIEWED_ADAPTERS = Set.of(
             "atf/reporting/support/CoreReportPortsAdapter.java",
             "atf/ui/tests/extent/support/audit/ReportAuditContext.java",
@@ -102,8 +97,7 @@ public class AtfSourceReadabilityGovernanceTest {
                 Imported.run();
                 run();
                 """;
-        assertEquals(3, FULLY_QUALIFIED_ATF_INVOCATION.matcher(
-                AtfJavaSourceReferences.codeOnly(sample)).results().count());
+        assertEquals(3, JavaSourceRules.fullyQualifiedInvocationOffsets(sample, "atf").size());
     }
 
     @Test
@@ -155,37 +149,26 @@ public class AtfSourceReadabilityGovernanceTest {
 
     private static List<String> duplicateImports(Path project) throws Exception {
         var violations = new ArrayList<String>();
-        for (Path file : AtfJavaSourceInventory.requireAllSources(project)) inspectDuplicateImports(file, project, violations);
+        try (var analysis = JavaSourceContext.analyze(project, AtfJavaSourceInventory.requireAllSources(project))) {
+            for (var source : analysis.sources()) {
+                var duplicates = JavaSourceRules.duplicateImports(source.facts());
+                if (!duplicates.isEmpty()) violations.add(source.relativePath() + " -> " + duplicates);
+            }
+        }
         return violations;
     }
 
     private static void inspect(Path path, Path sourceRoot, List<String> violations) {
         try {
             if (REVIEWED_ADAPTERS.contains(sourceRoot.relativize(path).toString().replace('\\', '/'))) return;
-            String code = AtfJavaSourceReferences.codeOnly(Files.readString(path));
-            var calls = FULLY_QUALIFIED_ATF_INVOCATION.matcher(code);
-            while (calls.find()) {
-                long line = 1 + code.substring(0, calls.start()).chars().filter(value -> value == '\n').count();
+            String source = Files.readString(path);
+            String code = AtfJavaSourceReferences.codeOnly(source);
+            for (int offset : JavaSourceRules.fullyQualifiedInvocationOffsets(source, "atf")) {
+                long line = 1 + code.substring(0, offset).chars().filter(value -> value == '\n').count();
                 violations.add(sourceRoot.relativize(path) + ":" + line);
             }
         } catch (Exception error) {
             violations.add("cannot read " + sourceRoot.relativize(path) + ": " + error.getMessage());
-        }
-    }
-
-    private static void inspectDuplicateImports(Path path, Path projectRoot, List<String> violations) {
-        try {
-            Set<String> imports = new HashSet<>();
-            Set<String> duplicates = new LinkedHashSet<>();
-            var declarations = IMPORT.matcher(AtfJavaSourceReferences.codeOnly(Files.readString(path)));
-            while (declarations.find()) {
-                String canonical = "import " + (declarations.group(1) == null ? "" : "static ")
-                        + declarations.group(2).replaceAll("\\s+", "") + ";";
-                if (!imports.add(canonical)) duplicates.add(canonical);
-            }
-            if (!duplicates.isEmpty()) violations.add(projectRoot.relativize(path) + " -> " + duplicates);
-        } catch (Exception error) {
-            violations.add("cannot read " + projectRoot.relativize(path) + ": " + error.getMessage());
         }
     }
 

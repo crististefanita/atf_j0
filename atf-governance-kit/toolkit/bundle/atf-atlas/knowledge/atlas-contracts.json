@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 1,
+  "id": "atf-atlas-contracts",
+  "language": "en",
+  "archiveRevision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+  "retrievalPolicy": "MANDATORY_PLUS_DETERMINISTIC_LEXICAL",
+  "records": [
+    {
+      "id": "KB-STYLE",
+      "title": "Dedicated canonical report stylesheet",
+      "topics": [
+        "stylesheet",
+        "css",
+        "visual",
+        "canonical"
+      ],
+      "mandatory": true,
+      "requirement": "Maintain a dedicated Atlas stylesheet derived from the reviewed shared design. Embed the canonical UTF-8 LF representation in the standalone HTML; do not require a separate stylesheet or invent local visual overrides. Round orthogonal routing corners within adjacent half-segments; preserve ports, direction and labels, and recheck native foreign-label clearance and arrow paint.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "docs/shared-report-reference.css",
+          "sha256": "d9a1ec153b4f9b7231fc25c37494e01ded8089788c775450728f843ae405cb1c",
+          "quote": "Canonical shared stylesheet for langgraph-business-understanding.html reports."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasBaseRuleCatalog.java",
+          "sha256": "b39b60eb88ee1fbc1856d39bac782cec0913a44283e8a940f72d011361840637",
+          "quote": "The atlas must reuse the shared report visual system instead of inventing local styling."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "assets/construction-extent.css"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-ROUTING-001: BOUNDED_ORTHOGONAL_ROUTES_V1"
+        }
+      ]
+    },
+    {
+      "id": "KB-COLLAPSE",
+      "title": "Navigable native report sections",
+      "topics": [
+        "navigation",
+        "sections",
+        "collapse",
+        "disclosure",
+        "summary"
+      ],
+      "mandatory": true,
+      "requirement": "Organize complete report information into navigable details/summary sections. Keep a concise overview open and preserve native disclosure without requiring executable scripts.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasBaseRuleCatalog.java",
+          "sha256": "b39b60eb88ee1fbc1856d39bac782cec0913a44283e8a940f72d011361840637",
+          "quote": "Atlas readers need navigable sections, not one long wall of HTML."
+        }
+      ]
+    },
+    {
+      "id": "KB-BEHAVIOR",
+      "title": "Behavior understanding before class inventory",
+      "topics": [
+        "behavior",
+        "business",
+        "framework",
+        "flow",
+        "domain",
+        "objects"
+      ],
+      "mandatory": true,
+      "requirement": "Explain existing source-backed behavior using actors, intent, operations, meaningful objects and observed or source-reviewed outcomes. Keep dependency and class inventories separate. When behavior is unknown, expose the limit instead of manufacturing a flow.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasBaseRuleCatalog.java",
+          "sha256": "b39b60eb88ee1fbc1856d39bac782cec0913a44283e8a940f72d011361840637",
+          "quote": "A business atlas without business flow diagrams is only a test inventory."
+        }
+      ]
+    },
+    {
+      "id": "KB-TRACE",
+      "title": "Reopen claims from exact source and oracle evidence",
+      "topics": [
+        "trace",
+        "source",
+        "oracle",
+        "assertion",
+        "quote",
+        "path",
+        "line"
+      ],
+      "mandatory": true,
+      "requirement": "Bind claims, behavior transitions and available test oracles to exact source fragments and useful line ranges. State missing or unexecuted oracles explicitly; related governance is not complete coverage of every clause.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasBaseRuleCatalog.java",
+          "sha256": "b39b60eb88ee1fbc1856d39bac782cec0913a44283e8a940f72d011361840637",
+          "quote": "Rows must expose a repeatable mapping shape so the atlas is auditable."
+        }
+      ]
+    },
+    {
+      "id": "KB-READONLY",
+      "title": "Preserve analyzed project ownership",
+      "topics": [
+        "readonly",
+        "ownership",
+        "target",
+        "source",
+        "mutation"
+      ],
+      "mandatory": true,
+      "requirement": "Analyze the selected project read only unless the task authorizes a specific edit. Preserve concurrent work and publish generated documents in the caller-selected artifact area.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasBaseRuleCatalog.java",
+          "sha256": "b39b60eb88ee1fbc1856d39bac782cec0913a44283e8a940f72d011361840637",
+          "quote": "The atlas skill is analysis-only; changing analyzed sources violates the contract."
+        }
+      ]
+    },
+    {
+      "id": "KB-COMPLETE",
+      "title": "Complete self-contained understanding document",
+      "topics": [
+        "complete",
+        "standalone",
+        "html",
+        "offline",
+        "evidence",
+        "embed"
+      ],
+      "mandatory": true,
+      "requirement": "Deliver one complete business understanding HTML that remains readable offline. Preserve complete source traces, original documents, retrieved policy and execution evidence in the separate adjacent audit; never truncate or discard them. Missing facts stay visible in reader limits. The HTML does not embed raw technical inputs.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-001: Publish business understanding in one numbered offline HTML; preserve source, commands, file verification, raw JSON and execution evidence in a separate adjacent audit, never hidden in the reader."
+        }
+      ]
+    },
+    {
+      "id": "KB-ONE-TARGET",
+      "title": "Exactly one understanding HTML per invocation",
+      "topics": [
+        "single",
+        "one",
+        "target",
+        "project",
+        "delivery",
+        "html"
+      ],
+      "mandatory": true,
+      "requirement": "For one selected project, publish exactly one complete understanding HTML in its delivery directory. Keep audit sidecars outside delivery and preserve exactly one project/revision identity; never blend another project's facts or execution proof. This applies to ATF and non-ATF projects.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "Each invocation publishes exactly one complete understanding HTML for exactly one selected project."
+        }
+      ]
+    },
+    {
+      "id": "KB-TARGET-ADAPTATION",
+      "title": "Adapt to the actual selected project",
+      "topics": [
+        "generic",
+        "language",
+        "build",
+        "no",
+        "tests",
+        "git",
+        "single",
+        "component",
+        "unknown"
+      ],
+      "mandatory": true,
+      "requirement": "Adapt to the actual project language, build system, local owners and selected consumed contracts. Never reuse an ATF module graph for an unrelated project or claim producer source from consumed packages. Projects with no tests or Git retain legitimate source-only or historical inputs with unknown identity or missing oracles. A single component and zero declared edges must remain truthful in the audit; use reasoned TEXT_ONLY in the reader rather than padding a small idea. Current understand requires actual GIT_WORKTREE_V1 and stops when that capture cannot be established. Use oracleStatus NOT_FOUND with an UNKNOWN oracle claim and source-backed search rather than inventing a suite.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "The selected project may use any language or build system, or have no tests or Git metadata."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-002: SOURCE_GRAPH_V2 renders a diagram only when it contains at least three meaningful nodes and two distinct real directed relationships; use TEXT_ONLY with a substantive diagramReason for a compact idea, never pad nodes or invent dependencies."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CAPTURE-001: GIT_WORKTREE_V1 captures the actual Git revision and complete indexed source with exact canonical porcelain status; retain leading status spaces, distinguish CLEAN from DIRTY and explain dirty-source limits in business language without presenting unpublished changes as a clean committed release."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-ORIGIN-001: SOURCE_ORIGINS_V1 distinguishes LOCAL_SOURCE units from CONSUMED_ARTIFACT boundaries; each selected consumed coordinate owns an indexed raw JAR/POM pair and a reviewed POM declaration, while absent producer implementation and native oracles remain explicit limits."
+        }
+      ]
+    },
+    {
+      "id": "KB-ENGLISH",
+      "title": "Canonical English authored report",
+      "topics": [
+        "english",
+        "language",
+        "comments",
+        "code"
+      ],
+      "mandatory": true,
+      "requirement": "Keep authored report prose, code and comments English. Preserve exact external source excerpts and original retained evidence as attributed data instead of silently translating source facts. Keep the framework root README focused on project orientation without translated branch routes; edition administration belongs to its dedicated guide.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "The final document is English; code and comments remain English."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "DOC-ROOT-FOCUS-001: The root README routes project decisions to owner guides; keep translated branch names and URLs in the edition guide, including references in comments and encoded examples."
+        }
+      ]
+    },
+    {
+      "id": "KB-EVIDENCE",
+      "title": "Execution verdict and captured source identity",
+      "topics": [
+        "execution",
+        "evidence",
+        "verdict",
+        "failed",
+        "passed",
+        "xml",
+        "tap",
+        "snapshot"
+      ],
+      "mandatory": true,
+      "requirement": "Separate source review, real execution, historical reports and unknowns. Preserve actual native counters and verdicts plus the original executed source manifest. A passing consistency check or selected expected-negative component cannot relabel a failed whole-project gate or certify later edits. Require GIT_WORKTREE_V1 for fresh understand: actual HEAD, complete indexed source and exact canonical porcelain status with leading spaces preserved; normalize CRLF to LF and trim only the end. Explain DIRTY unpublished-source limits in business language and keep raw status in the adjacent audit.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "execution stays FAILED even if consistency verification passes."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CAPTURE-001: GIT_WORKTREE_V1 captures the actual Git revision and complete indexed source with exact canonical porcelain status; retain leading status spaces, distinguish CLEAN from DIRTY and explain dirty-source limits in business language without presenting unpublished changes as a clean committed release."
+        }
+      ]
+    },
+    {
+      "id": "KB-SCORES",
+      "title": "No invented assessment score",
+      "topics": [
+        "score",
+        "rubric",
+        "assessment",
+        "not",
+        "assessed",
+        "maturity"
+      ],
+      "mandatory": true,
+      "requirement": "Visible review cards reference the original scoped authored assessment; project and Atlas groups remain distinct. Every axis exposes a goal, question, measure, limits, original forty-thirty-thirty inputs and a reasoned ceiling. High grades require original execution evidence and explicit remaining limits. Link every featured card to native local rationale; do not add an automatic Overall or derive grades from passing counts. Raw source and technical proof remain in the adjacent audit.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-004: Explain verification and assessment limits in reader language; do not infer a project quality grade from consistency, retrieval or passing checks."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-SCORE-VIEW-001: Visible score cards must reopen to their original scoped authored axes, separate project and Atlas groups, expose goal-question-measure rationale and forty-thirty-thirty inputs, and respect a reasoned ceiling; passing checks never manufacture a score or application acceptance."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasScoreRuleCatalog.java",
+          "sha256": "dcd76b8a7e428928931e9b4d35c17f7128abba6fae7e06788dec8762b603864a",
+          "quote": "Scores must be explained, not merely displayed."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/test/java/com/ai/skills/atlas/tests/candidate/AtlasCandidateScoreContractTest.java",
+          "sha256": "7b6b283d6067cf052008a1b0df6b7ae644339c39188e883775108204b6e10874",
+          "quote": "public void candidateAtlasScoreUsesGoalQuestionEvidenceChain()"
+        }
+      ]
+    },
+    {
+      "id": "KB-SEMANTICS",
+      "title": "Human review owns semantic correspondence",
+      "topics": [
+        "semantics",
+        "review",
+        "truth",
+        "coverage",
+        "limits",
+        "claims"
+      ],
+      "mandatory": true,
+      "requirement": "Treat structural validation and source/evidence identity as bounded consistency checks. A reviewer still verifies meaning, graph correspondence and proof limits; matching keywords do not establish semantic truth or complete coverage.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "identity and structure; it cannot infer that prose is true from matching words."
+        }
+      ]
+    },
+    {
+      "id": "KB-GRAPH-READABILITY",
+      "title": "Readable supporting graph relationships",
+      "topics": [
+        "graph",
+        "arrowheads",
+        "relationship",
+        "labels",
+        "svg",
+        "readability",
+        "no horizontal scroll",
+        "two disclosures",
+        "references",
+        "transformed text"
+      ],
+      "mandatory": true,
+      "requirement": "Use visible minimal SVG shapes, understandable relationship labels and arrowheads. Inspect real desktop rendering for overlap, clipped labels and ambiguous direction; valid markup alone is insufficient. Require SOURCE_GRAPH_V2 for fresh understand: preserve full source/domain relationship labels and arrow direction, distinguish actual refusal boundaries from future frontiers, use calm shared primitives, consistent scale, compact horizontal layouts and closed local bullet legends. Audit actual native labels, endpoints, outlines, arrowheads, overlap and clipping; never replace a long relationship with a generic observe label. Adapt archive guidance to the current English audience and keep raw technical proof outside the HTML. Each rendered view needs at least three meaningful nodes and two distinct real directed relationships. Compact journey or architecture ideas use TEXT_ONLY with a substantive diagramReason; preserve truthful audit graphs, cases and ownership without padding nodes or fabricating dependencies. Historical SOURCE_GRAPH_V1 captures retain their original assessment; compatibility publication does not recertify them as the current profile. Fresh reference presentation opens the actual primary map and closes support, uses three reading bands for rich maps, retains local facet-bound maturity and independent object proof, and measures initial state before interaction. Never use test metadata or invented future features as primary business objects. Historical V3 requires BUSINESS_REFERENCE_V2. No horizontal scrolling in diagrams, tables or expanded details. Measure actual transformed type at native desktop widths, not multiline bounding-box height. Keep every graph at a consistent calm scale with two initially closed local disclosures: a three-bullet source-specific legend and owned references, original verdicts and limits. An empty shell or repeated generic caption does not qualify. Split an overly wide source story into meaningful subviews or prose without removing its complete audit. The no-scroll extension is a current project decision, distinct from the archived rules. Measure actual transformed node and relationship-label rectangles against complete source identities. Require at least six CSS pixels between distinct boxes and labels; reject crowded finite measurements and missing geometry with an owned repair hint. Never shrink fonts or remove source relationships to pass spacing. The source archive rejects diagram-grid flow panels; adapt its width rhythm to an independent main-map band. A fluid canvas may scale route geometry, but never stretch text or node borders. Measure native neutral node fills, centered label lines and resolved painted arrowheads; declarations alone do not prove visible direction. Adapt archived primitive intent to current source identities without copying obsolete class names or decorative complexity quotas. Govern compact native canvas/content height, 56–76 px nodes, readable 13–18 px type and restrained strokes without narrowing the full inner band. Preserve the published baseline and repeat a fresh live-source intake in an independent output root; compare exact evidence, semantic projections and HTML digests. Do not present repeatability as automatic semantic understanding. ATLAS-RELATION-MEANING-001: Read every relationship from its source to its target; identify the actor that performs the action and distinguish calls from observed-data transfer. Data enters validation; the validator owns the comparison and verdict. Check each label against the live owner before geometry review. A passing style gate is not proof of semantic correctness.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/resources/skills/atlas/contracts/graph-reporting.yml",
+          "sha256": "ad3d419f2cffe010d53d63ddc07c4c947bd1a1888c8ff5fa55b76b3e3700bf6b",
+          "quote": "supportingGraphEdgesRequireArrowheads: true"
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/resources/skills/atlas/contracts/graph-reporting.yml",
+          "sha256": "ad3d419f2cffe010d53d63ddc07c4c947bd1a1888c8ff5fa55b76b3e3700bf6b",
+          "quote": "supportingGraphEdgesRequireRelationshipLabels: true"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-001: Recover the archived shared visual grammar through source-specific readable nodes, complete relationship labels and arrowheads, horizontal dependency direction, compact supporting graphs, closed local bullet legends and honest boundary cues; compare the actual native graph with source endpoints and reject overlaps, clipping, missing cues and generic label substitution."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java",
+          "sha256": "bfba3d2e4b1b9019617668810598a58a0ef72e39b5af3b770124348c5587001c",
+          "quote": "Graphs should reuse the proven html-ex visual primitives."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "docs/prompts/html_EN/shared/graph-style-primitives.html",
+          "sha256": "f9f44d324af4106f4b717b41782d7ab09d60eef0ed0ca418718be4beb40be1d7",
+          "quote": "Business nodes must represent actors, decisions, owned objects, and observable outcomes."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-002: SOURCE_GRAPH_V2 renders a diagram only when it contains at least three meaningful nodes and two distinct real directed relationships; use TEXT_ONLY with a substantive diagramReason for a compact idea, never pad nodes or invent dependencies."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-REFERENCE-001: Keep one source-bound primary business map open in the initial reader, with supporting maps, local legends, object proof and score rationale closed; explain the actual project objects rather than runtime module topology or authoring metadata."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-LOCAL-PROOF-001: Bind every primary object to actual owner facets, selected implementation claims and independent existing oracles; retain the least-established selected maturity, visible original failures and local remaining limits beside the graph."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-REFERENCE-STYLE-001: Reuse canonical calm node, edge and legend primitives; rich primary maps use context, operation and outcome bands, complete readable relationship labels and honest maturity cues, verified against actual native geometry and initial disclosure state."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java",
+          "sha256": "bfba3d2e4b1b9019617668810598a58a0ef72e39b5af3b770124348c5587001c",
+          "quote": "Keep Business Subgraphs collapsed unless the main graph requires immediate support."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/graph/style/AtlasGraphVisualScaleRule.java",
+          "sha256": "4d517f8d23e5c20f6d5e75bde7018bcbc10e641c79bb2aad49dd506fd82df1a7",
+          "quote": "private static final int MIN_MAIN_GRAPH_NODE_BANDS = 3;"
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/graph/proof/AtlasMainGraphNodeMaturityProofRule.java",
+          "sha256": "659ec04df0cc72d82491864275acad7c4785ffc4c38303b274741141fcf2d024",
+          "quote": "Primary Business Flow Graph nodes expose their maturity in-node and reconcile with local proof-strip rows that state method, layer, maturity, evidence and limit."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-FIT-001: Fresh CURRENT_UNDERSTANDING_V3 requires BUSINESS_REFERENCE_V2; every diagram and table fits without horizontal scrolling, clipping or reduced text, with actual transformed SVG type of at least 13 CSS px at the qualified desktop widths; split a wide idea into meaningful source-bound subviews or prose and retain its complete audit."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-SUPPORT-001: Every current diagram has exactly two initially closed local disclosures, a source-specific bulleted legend and references with owned subjects, original proof and remaining limits; compare their actual rendered content with the original source-bound projection, never accept empty shells or generic legend filler."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/graph/legend/AtlasLegendContentQualityRule.java",
+          "sha256": "70e3c43d6e68b8be20ad39c09ec58d0dc57d56aabcf30241e3da5a34390679df",
+          "quote": "Every graph Legend is schematic and useful: bullet-based, business-aware, and explicit about what the graph adds."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/test/java/com/ai/skills/atlas/tests/candidate/AtlasCandidateGraphNegativeFixtureContractTest.java",
+          "sha256": "c36a5af991bd2d31b171cb7b396dd16437d06f39d456586251e3af90f7f3232b",
+          "quote": "Main graph should tell the agent to mark the primary owned business object."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/test/java/com/ai/skills/atlas/tests/candidate/AtlasCandidateGraphContractTest.java",
+          "sha256": "d932a551eb3af19e7b88a7786c62bbf2a46cc836bbdf18762b187c3aed803e33",
+          "quote": "public void candidateAtlasGraphProofStripsStayBelowCollapsedLegends() throws IOException {"
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java",
+          "sha256": "bfba3d2e4b1b9019617668810598a58a0ef72e39b5af3b770124348c5587001c",
+          "quote": "Give Business Subgraphs the same content width rhythm as the main graph."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/base/AtlasDiagramStyleRule.java",
+          "sha256": "d4b05cddd7c9afb889daf8b2e09d65673742edec2658252b3c18b913223a876a",
+          "quote": "Business-flow diagrams use minimal shared-report styling: mostly neutral nodes, subtle overlay, no strong traffic-light fills."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/graph/AtlasReferenceDiagramPrimitiveRule.java",
+          "sha256": "eb919aaff2924f369015a4c842360eae137da39b6cc03eb0844adf23f81282fe",
+          "quote": "Center node labels inside each shape: x should be near half the node width and text-anchor should be middle."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/rules/graph/style/AtlasGraphVisualScaleRule.java",
+          "sha256": "4d517f8d23e5c20f6d5e75bde7018bcbc10e641c79bb2aad49dd506fd82df1a7",
+          "quote": "All atlas graphs keep a stable visual scale, and the primary Business Flow Graph is visually readable:"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-STYLE-001: NEUTRAL_DIAGRAMS_V1"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DENSITY-001: COMPACT_DIAGRAMS_V1"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-RELATION-MEANING-001: Read every relationship from its source to its target; identify the actor that performs the action and distinguish calls from observed-data transfer. Data enters validation; the validator owns the comparison and verdict. Check each label against the live owner before geometry review. A passing style gate is not proof of semantic correctness."
+        }
+      ]
+    },
+    {
+      "id": "KB-REPAIR-DIAGNOSTICS",
+      "title": "Actionable visual governance failures",
+      "topics": [
+        "failure",
+        "diagnostics",
+        "repair",
+        "hint",
+        "feedback",
+        "graph"
+      ],
+      "mandatory": false,
+      "requirement": "A failure must identify the observed missing graph or evidence property and give an owned repair route and recheck selection. Preserve original evidence and distinguish a repair suggestion from an established root cause.",
+      "sources": [
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/resources/skills/atlas/contracts/graph-reporting.yml",
+          "sha256": "ad3d419f2cffe010d53d63ddc07c4c947bd1a1888c8ff5fa55b76b3e3700bf6b",
+          "quote": "supporting graph edges missing arrowheads"
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/resources/skills/atlas/contracts/graph-reporting.yml",
+          "sha256": "ad3d419f2cffe010d53d63ddc07c4c947bd1a1888c8ff5fa55b76b3e3700bf6b",
+          "quote": "supporting graph missing relationship labels"
+        }
+      ]
+    },
+    {
+      "id": "KB-BREADTH",
+      "title": "Declared source-backed understanding breadth",
+      "topics": [
+        "breadth",
+        "units",
+        "facets",
+        "inventory",
+        "scope",
+        "purpose",
+        "configuration",
+        "failure"
+      ],
+      "mandatory": true,
+      "requirement": "Declare PROJECT or SELECTED understanding scope from actual source-owner inventory. Review purpose, structure, behavior, data, configuration, failure and verification per unit with evidence-backed REVIEWED/PARTIAL or explicit UNKNOWN/NOT_APPLICABLE. Align owner units, architecture nodes and existing flows without inferring semantic completeness from indexed files. Require SOURCE_ORIGINS_V1 for fresh understand. Every unit declares LOCAL_SOURCE or CONSUMED_ARTIFACT; a consumed unit is a BOUNDARY with selected coordinates and distinct indexed owned raw JAR/POM pairs whose POM declarations are reviewed. Producer implementation and native oracle absence remain explicit. Consumer package controls establish selected consumption, not complete producer behavior.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "A full source inventory is not a declaration of complete semantic understanding."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-ORIGIN-001: SOURCE_ORIGINS_V1 distinguishes LOCAL_SOURCE units from CONSUMED_ARTIFACT boundaries; each selected consumed coordinate owns an indexed raw JAR/POM pair and a reviewed POM declaration, while absent producer implementation and native oracles remain explicit limits."
+        }
+      ]
+    },
+    {
+      "id": "KB-EXECUTION-SUBJECT",
+      "title": "Exact retained behavior and oracle testcase subjects",
+      "topics": [
+        "execution",
+        "testcase",
+        "oracle",
+        "subjects",
+        "identity",
+        "xml",
+        "tap",
+        "outcomes"
+      ],
+      "mandatory": true,
+      "requirement": "An EXECUTED behavior or oracle claim binds every referenced run to an exact retained XML classname/name or flat Node TAP test name, a source path already quoted by the claim and its original outcome. Preserve source-manifest and counter checks. Missing, duplicated, ambiguous, skipped or TODO subjects cannot prove execution; source-only projects retain explicit oracle gaps.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "An executed behavior or oracle claim requires executionSubjects bound to retained testcase identities and outcomes."
+        }
+      ]
+    },
+    {
+      "id": "KB-ASSESSMENT",
+      "title": "Scoped evidence-bound quality review axes",
+      "topics": [
+        "assessment",
+        "scores",
+        "rubric",
+        "reviewer",
+        "quality",
+        "axes",
+        "weight",
+        "limitations"
+      ],
+      "mandatory": false,
+      "requirement": "When an authored assessment is requested, separate project quality from Atlas quality. Declare reviewer, scope, rationale and limits; cite reviewed claims and any retained execution. Use integer 1–100 correctness/verification/clarity inputs and a 40/30/30 score, with axis weights totaling 100 per group. Do not derive a score from gate success or claim automatic semantic coverage or human approval. Without assessment display NOT_ASSESSED.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "An assessment is a scoped authored review, not a test pass rate or an automatic score."
+        }
+      ]
+    },
+    {
+      "id": "KB-CASE-WITNESS",
+      "title": "Existing positive and negative behavior case witnesses",
+      "topics": [
+        "case",
+        "cases",
+        "negative",
+        "positive",
+        "oracle",
+        "assertion",
+        "path",
+        "witness"
+      ],
+      "mandatory": true,
+      "requirement": "For each new behavior capture declare actual positive/negative cases with preconditions, triggers, expected observations, contiguous node/edge walks, local source claims and exact existing oracle sourceRef indices. Explain reviewed negative scope or an evidence-backed searched gap; NOT_FOUND keeps an UNKNOWN oracle and source search evidence. Do not invent tests or infer case kind from names. Require SOURCE_BOUND_COMPARISONS_V1: actual oracle observedSubject, independent expectedCriterion, supported relation and failureMeaning, with a concrete CUSTOM explanation. Describe compared state, never fabricate runtime actuals. Exception type is not original failure identity; membership is not order; a callback flag is not an exact count. A refusal must retain its intended observed condition, not an unrelated failure.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "Negative observations are explicit reviewed cases or an evidence-backed search gap, never inferred from a happy-path diagram."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-COMPARISON-001: SOURCE_BOUND_COMPARISONS_V1 binds every represented case to its actual oracle subject, independent expected criterion, supported comparison relation and failureMeaning; describe compared state without inventing runtime actuals or treating an unrelated failure as the intended refusal."
+        }
+      ]
+    },
+    {
+      "id": "KB-REACHABILITY",
+      "title": "Reachable outcomes and bounded graph traversal",
+      "topics": [
+        "graph",
+        "reachability",
+        "entry",
+        "outcome",
+        "cycle",
+        "traversal",
+        "metamorphic",
+        "component"
+      ],
+      "mandatory": true,
+      "requirement": "Every behavior node must be reachable from the declared entry and able to reach an OUTCOME, and every declared OUTCOME needs a source-bound case witness. Validate finite contiguous case walks and declared edge coverage without enumerating every loop schedule. Supported cycles remain valid; disconnected operations and trapped cycles fail. Keep dependency graphs separate and preserve semantic-review limits.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "Every declared behavior outcome has a source-bound case witness reachable from its entry."
+        }
+      ]
+    },
+    {
+      "id": "KB-BUSINESS-READER",
+      "title": "Business audience and governed numbering",
+      "topics": [
+        "business",
+        "audience",
+        "numbering",
+        "reader",
+        "creation",
+        "audit",
+        "rendering",
+        "concise",
+        "reader questions",
+        "comparison tables",
+        "shared boundary",
+        "progressive disclosure",
+        "screen width"
+      ],
+      "mandatory": true,
+      "requirement": "Use renderer 5 business projection with source-bound capabilities, meaningful positive and negative cases, visible unknowns, and ordered hierarchical section numbering mirrored in navigation. Keep SSH, commands, file checks, raw JSON and proof payloads outside the HTML, including hidden templates. Preserve the adjacent audit, component negative/repair controls and native desktop render review; semantic meaning still needs a reviewer. Calibrate the actual artifact against live source and project documentation: follow delegation to implementation, separate expected cases from actual recorded verdicts, expose partial review depth, exercise native navigation from closed sections, and inspect source-bound architecture/behavior diagrams and adjacent legends. Keep known masking and sharing limits explicit; metadata does not attest semantic truth. Fresh understand requires comparison V1, source graph V2, Git worktree capture V1 and source origins V1 together. Legacy publish preserves captured assessment without upgrading history; dirty capture and absent producer source remain visible confidence limits. Historical V2 publishes CURRENT_UNDERSTANDING_V2 and requires BUSINESS_REFERENCE_V1 as well as the four source-bound profiles. Verify one open primary map, closed supporting disclosures, local object support, readable source-bound scores and native rationale navigation. Preserve historical V1 declarations at their original presentation assessment. Fresh V4 requires CONCISE_READING_V1. Favor a short source-owned guide and comparative tables over repeated proof paragraphs or card walls. Use available desktop width with a calm primary-map/project-brief opening. Cases and individual score rationale open only on request. Deduplicate a boundary only when every original row has exactly the same text; preserve distinct limits, every original case situation, expected observation and actual verdict. Keep complete construction and technical proof in the adjacent audit. Source links are prerequisites, not automatic semantic truth. Remove exact repeated business sentences; do not fuzzy-merge distinct claims or proof limits. Keep short answers within 40 words and boundaries within 30. Group detailed capability review in one initially closed disclosure. Choose only useful existing headline scores; retain all original rationale. Unknown failure scope is distinct from partial, reviewed and not applicable. The primary map now owns its full-width band: put the brief above, support below, and reject sidebars or artificial canvas caps. Measure actual panel and SVG bounds while keeping type and borders uniform. No generic footer, redundant score instruction or unowned narrative belongs outside dedicated sections; retain confidence and limits in their existing owners. This current decision supersedes the former split opening without recertifying historical captures. Every supporting diagram follows the same full-width panel rhythm; measure its actual SVG canvas and reject artificial caps while retaining uniform native text and border weight. Center the reader at 90% viewport width, capped at 1680 CSS pixels, with symmetric solid dark gutters. Full width means the inner reading frame, not the whole viewport. Replace long review inventories with short source-owned scope/boundary table answers, at most 40 words each. Clean provenance and exact date belong in one closed Review basis; dirty warnings and failed checks remain visible. Inspect all six sections through actual normal navigation as well as expanded source comparison. Deepen selected business decisions through flow-owned concrete declarations and every original case, with original verdicts and explicit remaining limits. Use BUSINESS_IMPLEMENTATION_V1 sourceTrace in a closed architecture table, refuse invented methods and comment/string lookalikes, and never present lexical declaration checks as a transitive call graph. Keep business objects as graph nodes. Measure panel-colored label halos before original text fill. Adapt the archived MCP rule/observation/hint/recheck format; a separate derived Extent construction report must bind the exact reader and original current Node/native/publisher receipts. The governed relative link is optional proof, not a substitute for the complete single business HTML or a new MCP execution. Measure actual connector paths against foreign relationship labels; separate branch ports must retain original endpoints and text. A readable halo alone does not establish relationship ownership.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-002: Use stable ordered section numbers mirrored in navigation, hierarchical child numbers, valid local anchors and adjacent diagram legends; keep concise explanations, meaningful cases and balanced tables."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-003: Retrieve mandatory audience and numbering policy, author the project-specific projection from actual source, preserve negative controls and repairs, verify the adjacent audit, and inspect native rendering before selecting the final reader."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CALIBRATION-001: Audit the actual rendered artifact against live source and project documentation; distinguish expected behavior from recorded verdicts, expose partial review, test native navigation, and retain source-bound architecture and behavior diagrams with adjacent legends."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-AUTHORING-001: Fresh understand authoring requires SOURCE_BOUND_COMPARISONS_V1, SOURCE_GRAPH_V2, GIT_WORKTREE_V1 and SOURCE_ORIGINS_V1 together; legacy publish preserves captured history without silently upgrading its assessment."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-REFERENCE-AUTHORING-001: Fresh CURRENT_UNDERSTANDING_V2 requires BUSINESS_REFERENCE_V1 in addition to the source, comparison, origin and diagram profiles; preserve historical V1 declarations without upgrading their presentation assessment."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READING-001: Fresh CURRENT_UNDERSTANDING_V4 requires CONCISE_READING_V1: a short source-bound reader guide, comparative responsibility and behavior tables, cases and individual score rationale closed on request, and meaningful use of native desktop width; favor understanding and calm presentation over repeated proof prose."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READING-PROOF-001: A concise guide binds each answer to every selected existing flow and its independent oracle or disclosed gap; deduplicate only exactly identical boundaries, preserve distinct limits and original case situations, expectations and verdicts, and keep complete construction detail in the adjacent audit."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CLARITY-001: Remove exact repeated business sentences from the summary, value statements and guide answers; preserve distinct claims and proof boundaries, group capability-review detail in one initially closed disclosure, and feature only the most useful existing scores for the reader's purpose."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-SPACING-001: Measure complete transformed native node and relationship-label rectangles; retain at least six CSS pixels between distinct boxes and labels, without shrinking type, clipping text, inventing nodes or removing source relationships."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-PRIMARY-BAND-001: The open primary map owns an independent full-width content band, with a short brief above it and support below; measure both its panel and actual SVG canvas, reject sidebars and fixed narrow caps, and preserve uniform readable type, borders and every source relationship."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-NOISE-001: Fresh concise readers contain no generic footer, redundant score instruction or unowned narrative outside dedicated sections; keep confidence and remaining limits in their existing owned sections, without repeating global offline or scope labels."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-DIAGRAM-WIDTH-001: Every current concise diagram uses the full width available in its own panel; measure both figure and actual SVG canvas, reject artificial width caps and overflow, and scale route geometry without stretching text or border weight."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-READER-FRAME-001: Center the current reader at 90% viewport width with a maximum of 1680 CSS pixels and symmetric solid dark gutters; every diagram still fills its own inner panel, without clipping, horizontal scrolling or scaled-down type."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CONFIDENCE-001: Present review scope and its unproven boundary as short source-owned table answers, at most 40 words each; keep the exact date and clean-source provenance in one initially closed Review basis, retain dirty-source warnings and failed checks visibly, and inspect all six sections through native navigation."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-BUSINESS-TRACE-001: Explain selected business decisions through concrete declarations in their actual flow-owned source fragments and every original case of each selected flow; retain original verdicts and limits, refuse invented symbols or borrowed evidence, and keep implementation detail in a closed architecture trace rather than replacing business graph objects with classes."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-LABEL-SURFACE-001: Keep connector labels readable with an opaque panel-colored halo painted before their original text fill, measured at 3–6 native CSS pixels; preserve every original edge, uniform type and local legend, and do not treat paint or geometry checks as proof of semantic correctness."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-CONSTRUCTION-001: A separate derived Extent construction report may link from the closed review basis through its governed project-relative path; bind its reader and report digests to the original passing Node, native-render and publisher-control receipts, and state that this is derived construction evidence rather than a fresh MCP or application execution."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/main/java/com/ai/skills/atlas/contract/catalog/AtlasTraceRuleCatalog.java",
+          "sha256": "6df424b9ad08891bfcbd04e82d4d34bfeafc84b8600609ad75dddfab1a6ffa84",
+          "quote": "Mapping must be deeper than class name -> business label."
+        },
+        {
+          "kind": "ARCHIVE",
+          "revision": "70a7279c2a9560d39e6bd2554cd2f96a88626692",
+          "path": "src/test/java/com/ai/skills/mcp/tests/latest/report/McpLatestPackageBusinessGraphPresentationContractTest.java",
+          "sha256": "6042502580adb359db05fb0946dfaf0f8a7c2283c3418a1b92d12266ed624a0b",
+          "quote": "businessFlowGraphUsesCalmNodeTypography"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-FOREIGN-LABEL-ROUTE-001: Measure actual connector paths against other relationship-label rectangles and refuse ambiguous crossings; use separate source-owned branch ports where needed, preserve every endpoint and label, and never treat a readable halo as sufficient proof of relationship ownership."
+        }
+      ]
+    },
+    {
+      "id": "KB-SEMANTIC-FACETS",
+      "title": "Scoped semantic qualification and compact identity",
+      "topics": [
+        "semantic",
+        "facets",
+        "review",
+        "scope",
+        "implementation",
+        "oracle",
+        "identity",
+        "header"
+      ],
+      "mandatory": true,
+      "requirement": "For semantic qualification require SEMANTIC_FACETS_V1: distinct facet observations, explicit reviewed scope and limits, owned source fragments and independent existing oracles. Bind executed facet oracles to their original testcase identities. Review actual data relationships, initialization, caching and failure paths; passing one narrow oracle never proves a broader guarantee. Keep partial scopes visible. Use one compact Atlas/project identity line, no redundant English badge, with actual native geometry checks. Inventory size and passing tests do not compute semantic completeness or a quality grade.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-SEMANTICS-001: Qualify semantic understanding through distinct scoped facet observations, owned implementation fragments and independent existing oracles; preserve remaining boundaries and verify the actual visible facet projection instead of inferring completeness from source inventory or test counts."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-IDENTITY-001: Use one compact Atlas and project-title line without a redundant language badge; retain review date with confidence, preserve readable text and measure the actual rendered header at both desktop widths."
+        }
+      ]
+    },
+    {
+      "id": "KB-FACET-REFINEMENT",
+      "title": "Preserved semantic baseline and evidence of actual progress",
+      "topics": [
+        "refinement",
+        "baseline",
+        "partial",
+        "promotion",
+        "scope",
+        "configuration",
+        "data"
+      ],
+      "mandatory": true,
+      "requirement": "For refinement preserve the original adjacent audit as semantic-baseline.json with its exact digest and revision. Compare all original facet states. Investigate every previously partial facet once, retain its original scope and limits in the new dossier, and require additional owned implementation plus independent oracle fragments before promotion. Never count scope deletion, changed wording or recycled old receipts as progress. Distinguish component SDK configuration from actual pixels or an operating-system matrix; keep application cleanup and unsupported data guarantees visible. For successive BOUNDED_OBSERVATIONS_V2 reviews retain earlier proof boundaries against the actual prior audit. Bind new proof to additional oracle fragments. Expose remaining questions and evidence boundaries for partial application behavior and data, collapsed by default. Input shape, local rejection and immutable copies do not establish deployment persistence, global uniqueness or data deletion; these limits are not new product-flow tasks. Preserve full original large escaped audit inputs; use stack-independent iterative tokenization with JSON syntax and duplicate-member diagnostics intact. Never truncate history to avoid parsing failure, and keep construction payload outside the business HTML. Retain proof through digest-verified cold archives before removing original historical trees. Inventory regenerable output and duplicate caches; preserve directly usable pinned main_mcp references and never follow reparse points during cleanup.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-REFINEMENT-001: Compare every original partial facet with the preserved baseline audit, retain its original scope and limits, record the investigated question and decision, and require additional owned implementation and independent oracle fragments before promotion; scope deletion or recycled receipts cannot count as progress."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-SUCCESSIVE-001: Preserve prior observation proofs against the actual baseline, bind each new proof to its additional oracle fragments, and keep partial application facets explicit through source-bound remaining questions; local input or validation checks do not establish deployment persistence, global uniqueness or data deletion."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-AUDIT-SIZE-001: Preserve full original baseline evidence and parse large escaped audit strings without tokenization-stack failure; retain JSON syntax and duplicate-member diagnostics, and keep construction payloads outside the business HTML."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-RETENTION-001: VERIFIED_COLD_HISTORY_V1"
+        }
+      ]
+    },
+    {
+      "id": "KB-OBSERVATION-BOUNDARIES",
+      "title": "Bounded previews, image payloads and local versus application proof",
+      "topics": [
+        "observation",
+        "preview",
+        "payload",
+        "image",
+        "application",
+        "component",
+        "nonclaims"
+      ],
+      "mandatory": true,
+      "requirement": "For observation refinement declare BOUNDED_OBSERVATIONS_V1 and a proof boundary on every investigated facet. Component claims need their actual named passing oracle execution; source-only observations remain partial. Follow the live shared response projection: whitespace normalization and bounded previews do not preserve a complete raw body. Image bytes do not prove page layout, masking or pixel meaning. Request association does not establish every delayed event or redirect. Local validation, randomized contacts and flat resource lookup do not establish remote persistence, global uniqueness or account cleanup. Preserve original scope, limits and explicit non-claims in the reader and native comparison. Answer each remaining partial question using its actual facet-owned implementation and independent oracle, retaining the original evidence requirement and explicit non-acceptance. Inspect every derived Extent refusal and visible original source attribution; SDK display counters and creation timestamps are not fresh execution proof. Use the dedicated construction Extent skin; inspect fixed-navigation coverage and the real back interaction as well as document overflow. Measure both dashboard and detail frames against fixed navigation; visible original attribution text can still be occluded by a sidebar. Derive reader headings from actual question dispositions: known source limits are distinct from unverified environment questions; retain every original question and PARTIAL acceptance boundary.",
+      "sources": [
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-OBSERVATION-001: Separate observed response fields and bounded previews from complete payloads, image bytes from pixel meaning, and local component validation from application acceptance; a reviewed observation facet needs original passing component oracle subjects and explicit non-claims, while additional source-only observations remain partial."
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-QUESTIONS-001: SOURCE_BOUND_QUESTIONS_V1"
+        },
+        {
+          "kind": "CURRENT_CONTRACT",
+          "path": "atf-atlas/Report_Contract.md",
+          "quote": "ATLAS-QUESTION-READING-001: SOURCE_BOUND_QUESTIONS_V1"
+        }
+      ]
+    }
+  ]
+}

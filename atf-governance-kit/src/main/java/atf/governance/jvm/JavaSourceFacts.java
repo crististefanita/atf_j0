@@ -18,11 +18,18 @@ public record JavaSourceFacts(CompilationUnitTree tree, String packageName, List
                               List<Reference> references, SourcePositions positions) {
     public record Declaration(String kind, String name, long start, long end, boolean hasBody) { }
     public record Reference(String name, long line, long start, long end) { }
+    public record Import(String qualifiedName, boolean isStatic, boolean onDemand, long line, long start, long end) { }
     public JavaSourceFacts { imports = List.copyOf(imports); declarations = List.copyOf(declarations); references = List.copyOf(references); }
     public static JavaSourceFacts parse(String source) {
         try (var parser = new JavaSourceParser()) {
-            var tree = parser.parse(source); var declarations = new ArrayList<Declaration>();
-            var references = new ArrayList<Reference>(); var positions = parser.positions(); char[] literals = source.toCharArray();
+            return fromParsed(source, parser.parse(source), parser.positions());
+        }
+    }
+
+    /** Projects an already parsed unit; callers can share one task across an admitted inventory. */
+    public static JavaSourceFacts fromParsed(String source, CompilationUnitTree tree, SourcePositions positions) {
+            var declarations = new ArrayList<Declaration>();
+            var references = new ArrayList<Reference>(); char[] literals = source.toCharArray();
             new TreeScanner<Void, Void>() {
                 @Override public Void visitClass(ClassTree node, Void ignored) {
                     declarations.add(new Declaration(node.getKind().name(), node.getSimpleName().toString(),
@@ -50,7 +57,16 @@ public record JavaSourceFacts(CompilationUnitTree tree, String packageName, List
             return new JavaSourceFacts(tree, tree.getPackageName() == null ? "" : tree.getPackageName().toString(),
                 tree.getImports().stream().map(node -> node.getQualifiedIdentifier().toString()).toList(),
                 AtfJavaSourceReferences.codeOnly(source), declarations, new String(literals), references, positions);
-        }
     }
-    public boolean containsNamespace(String namespace) { return AtfJavaSourceReferences.containsNamespace(codeOnly, namespace); }
+
+    public List<Import> importFacts() {
+        return tree.getImports().stream().map(node -> {
+            String qualified = node.getQualifiedIdentifier().toString();
+            long start = positions.getStartPosition(tree, node);
+            return new Import(qualified, node.isStatic(), qualified.endsWith(".*"),
+                    start < 0 ? -1 : tree.getLineMap().getLineNumber(start), start,
+                    positions.getEndPosition(tree, node));
+        }).toList();
+    }
+    public boolean containsNamespace(String namespace) { return AtfJavaSourceReferences.containsCodeNamespace(codeOnly, namespace); }
 }

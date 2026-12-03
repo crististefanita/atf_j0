@@ -3,6 +3,8 @@ package atf.api.tests.governance.layers;
 import atf.api.tests.governance.distribution.ReportingGovernanceSurface;
 
 import atf.testkit.AtfIntegrationTest;
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.layers.JavaLayerRules;
 import atf.api.tests.governance.AtfGovernanceTestSupport;
 
 import org.junit.jupiter.api.Test;
@@ -10,16 +12,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,18 +26,39 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Enforces one executable test hierarchy across every ATF module. */
 @AtfIntegrationTest
 public class AtfTestLayerArchitectureTest {
-    private static final Set<String> LAYER_ANNOTATIONS = Set.of(
+    static final Set<String> LAYER_ANNOTATIONS = Set.of(
             "@AtfUnitTest", "@AtfComponentTest", "@AtfIntegrationTest", "@AtfE2eTest");
-    private static final Pattern TEST_DECLARATION = Pattern.compile(
-            "(?m)^\\s*@(Test|ParameterizedTest|TestFactory|TestTemplate|RepeatedTest|Suite|SelectPackages)\\b");
-    private static final Pattern ANNOTATION = Pattern.compile("(?m)^\\s*@([\\w.]+)\\b");
-    private static final Pattern ANNOTATION_TYPE = Pattern.compile(
-            "(?m)^\\s*(?:public\\s+)?@interface\\s+(\\w+)\\b");
-    private static final Pattern PACKAGE = Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;");
-    private static final Pattern IMPORT = Pattern.compile("(?m)^\\s*import\\s+([\\w.]+)\\s*;");
-    private static final Pattern TYPE_DECLARATION = Pattern.compile(
-            "(?m)^\\s*(?:(?:public|protected|private|static|final|abstract|sealed|non-sealed)\\s+)*"
-                    + "(?:class|interface|enum|record|@interface)\\s+\\w+");
+    static final JavaLayerRules.ExecutionProfile EXECUTION = new JavaLayerRules.ExecutionProfile(
+            Set.of("Suite", "SelectPackages"), Set.of("Test", "ParameterizedTest", "TestFactory", "TestTemplate", "RepeatedTest"), "Nested");
+    private static final Set<String> STANDALONE_GOVERNANCE_TESTS = Set.of(
+            "atf-governance-kit/src/test/java/atf/governance/BinaryConsumerTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/GovernanceKitTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/MavenDependencyRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/PublishedLibraryPairTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/SourceInventoryTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/html/EditionRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/profiled/DocumentationOwnerRegistryTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/documentation/readability/ReadabilityRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/graph/DirectedGraphsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/JavaLexicalFactsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceContextTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/JavaTestDeclarationsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/NamespaceOwnershipRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/layers/JavaLayerRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/jvm/references/JavaReferenceFactsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownCodeSpansTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/maven/MavenPolicyRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/ownership/LegacyImplementationRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/reports/NativeAnalyzerReportsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/xml/XmlDocumentsTest.java");
     private static final String STANDALONE_LIBRARY_LAYER = "standalone-independent";
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
@@ -98,29 +116,31 @@ public class AtfTestLayerArchitectureTest {
     @Test
     void everyConcreteExecutableTestDeclaresExactlyOneLayer() throws Exception {
         Path projectRoot = locateProjectRoot();
-        Map<String, String> annotations = annotationSources(projectRoot);
-        for (Path file : testSources(projectRoot)) {
-            String source = Files.readString(file);
-            if (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot)) continue;
-            if (!isConcreteExecutable(source)) continue;
-
-            List<String> declared = declaredLayers(source, annotations);
-            assertEquals(1, declared.size(),
-                    () -> "Executable test must declare exactly one layer: " + file);
-            assertNoForbiddenImports(file, projectRoot, source, declared.getFirst());
+        try (var context = sourceContext(projectRoot)) {
+            var model = JavaLayerRules.from(context);
+            for (Path file : testSources(projectRoot)) {
+                String relative = projectRoot.relativize(file).toString().replace('\\', '/');
+                if (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot)) continue;
+                if (!model.concreteExecutable(relative, EXECUTION)) continue;
+                List<String> declared = model.declaredAnnotations(relative, LAYER_ANNOTATIONS);
+                assertEquals(1, declared.size(), () -> "Executable test must declare exactly one layer: " + file);
+                assertNoForbiddenImports(file, projectRoot, context.source(file).text(), declared.getFirst());
+            }
+            assertEquals(1, context.taskCount(), "Layer ownership must use one admitted syntax batch");
         }
     }
 
     @Test
     void supportDoesNotBecomeAHiddenExecutionLayer() throws Exception {
         Path projectRoot = locateProjectRoot();
-        for (Path file : testSources(projectRoot)) {
-            if (!file.toString().replace('\\', '/').contains("/support/")) continue;
-            String source = Files.readString(file);
-            if (!isConcreteExecutable(source)) continue;
-            assertFalse(source.contains("@AtfE2eTest")
-                            || source.contains("@AtfIntegrationTest"),
-                    () -> "Support must not own browser/module execution: " + file);
+        try (var context = sourceContext(projectRoot)) {
+            var model = JavaLayerRules.from(context);
+            for (Path file : testSources(projectRoot)) {
+                String relative = projectRoot.relativize(file).toString().replace('\\', '/');
+                if (!relative.contains("/support/") || !model.concreteExecutable(relative, EXECUTION)) continue;
+                assertTrue(model.declaredAnnotations(relative, Set.of("@AtfE2eTest", "@AtfIntegrationTest")).isEmpty(),
+                        () -> "Support must not own browser/module execution: " + file);
+            }
         }
     }
 
@@ -173,8 +193,8 @@ public class AtfTestLayerArchitectureTest {
         assertGovernanceProducerPom(root);
         List<Path> nativeSources = testSources(root).stream()
                 .filter(file -> file.startsWith(root.resolve("atf-governance-kit/src/test"))).toList();
-        assertEquals(Set.of("GovernanceKitTest.java", "BinaryConsumerTest.java"), nativeSources.stream()
-                .map(file -> file.getFileName().toString()).collect(java.util.stream.Collectors.toSet()),
+        assertEquals(STANDALONE_GOVERNANCE_TESTS, nativeSources.stream()
+                .map(file -> root.relativize(file).toString().replace('\\', '/')).collect(java.util.stream.Collectors.toSet()),
                 "Independent producer qualification remains an explicit finite inventory");
         for (Path file : nativeSources) {
             assertTrue(isStandaloneGovernanceTest(file, root), "Native producer source has an undeclared package: " + file);
@@ -217,22 +237,23 @@ public class AtfTestLayerArchitectureTest {
     @Test
     void moduleLayerMatrixIsDerivedFromDeclaredAnnotations() throws Exception {
         Path projectRoot = locateProjectRoot();
-        Map<String, String> annotations = annotationSources(projectRoot);
         Map<String, Set<String>> matrix = new TreeMap<>();
-        for (Path file : testSources(projectRoot)) {
-            String source = Files.readString(file);
-            if (!isConcreteExecutable(source)) continue;
-            String relative = projectRoot.relativize(file).toString().replace('\\', '/');
-            String module = relative.substring(0, relative.indexOf('/'));
-            List<String> declared = (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot))
-                    ? List.of(STANDALONE_LIBRARY_LAYER)
-                    : declaredLayers(source, annotations);
-            assertEquals(1, declared.size(),
-                    () -> "Executable test must declare exactly one layer: " + file);
-            String layer = declared.getFirst();
-            matrix.computeIfAbsent(module, ignored -> new TreeSet<>()).add(layer);
-        }
+        try (var context = sourceContext(projectRoot)) {
+            var model = JavaLayerRules.from(context);
+            for (Path file : testSources(projectRoot)) {
+                String relative = projectRoot.relativize(file).toString().replace('\\', '/');
+                if (!model.concreteExecutable(relative, EXECUTION)) continue;
+                String module = relative.substring(0, relative.indexOf('/'));
+                List<String> declared = (isStandaloneReportingTest(file, projectRoot) || isStandaloneGovernanceTest(file, projectRoot))
+                        ? List.of(STANDALONE_LIBRARY_LAYER)
+                        : model.declaredAnnotations(relative, LAYER_ANNOTATIONS);
+                assertEquals(1, declared.size(),
+                        () -> "Executable test must declare exactly one layer: " + file);
+                String layer = declared.getFirst();
+                matrix.computeIfAbsent(module, ignored -> new TreeSet<>()).add(layer);
+            }
 
+        }
         assertFalse(matrix.isEmpty(), "the live reactor must expose an executable test matrix");
         var reporting = ReportingGovernanceSurface.read(projectRoot);
         if (reporting.source()) assertEquals(Set.of(STANDALONE_LIBRARY_LAYER), matrix.get("atf-reporting"),
@@ -248,8 +269,7 @@ public class AtfTestLayerArchitectureTest {
     }
 
     public static boolean isConcreteExecutable(String source) {
-        return TEST_DECLARATION.matcher(source).find()
-                && !source.matches("(?s).*\\babstract\\s+class\\s+\\w+.*");
+        return JavaLayerRules.concreteExecutable(source, EXECUTION);
     }
 
     @Test
@@ -293,60 +313,13 @@ public class AtfTestLayerArchitectureTest {
 
     /** Shared annotation graph for layer, reporting-marker and suite governance. */
     public static List<String> declaredAnnotations(String source, Map<String, String> annotations, Set<String> terminals) {
-        return declaredAnnotations(source, annotations, terminals, new HashSet<>());
+        return JavaLayerRules.declaredAnnotations(source, annotations, terminals);
     }
 
-    private static List<String> declaredAnnotations(String source, Map<String, String> annotations,
-                                                   Set<String> terminals, Set<String> resolving) {
-        source = atf.core.files.AtfJavaSourceReferences.codeOnly(source);
-        var declaration = TYPE_DECLARATION.matcher(source);
-        if (declaration.find()) source = source.substring(0, declaration.start());
-        var imports = new HashMap<String, String>();
-        IMPORT.matcher(source).results().forEach(match -> {
-            String name = match.group(1);
-            imports.put(name.substring(name.lastIndexOf('.') + 1), name);
-        });
-        var packageMatcher = PACKAGE.matcher(source);
-        String packagePrefix = packageMatcher.find() ? packageMatcher.group(1) + "." : "";
-        var result = new ArrayList<String>();
-        ANNOTATION.matcher(source).results().forEach(match -> {
-            String name = match.group(1);
-            String layer = "@" + name.substring(name.lastIndexOf('.') + 1);
-            if (terminals.contains(layer)) {
-                result.add(layer);
-                return;
-            }
-            String type = imports.getOrDefault(name, name.contains(".") ? name : packagePrefix + name);
-            String composed = annotations.get(type);
-            if (composed != null && resolving.add(type)) {
-                result.addAll(declaredAnnotations(composed, annotations, terminals, resolving));
-                resolving.remove(type);
-            }
-        });
-        return List.copyOf(result);
-    }
+
 
     public static Map<String, String> annotationSources(Path root) throws Exception {
-        var result = new HashMap<String, String>();
-        Set<Path> sources = new LinkedHashSet<>(AtfJavaSourceInventory.mainSources(root));
-        sources.addAll(testSources(root));
-        for (Path file : sources) {
-            String source = Files.readString(file);
-            var owner = PACKAGE.matcher(source);
-            if (!owner.find()) continue;
-            var type = ANNOTATION_TYPE.matcher(source);
-            while (type.find()) {
-                String prefix = source.substring(0, type.start()).replace("\r\n", "\n");
-                int block = prefix.lastIndexOf("\n\n");
-                String header = "package " + owner.group(1) + ";\n"
-                        + IMPORT.matcher(source).results()
-                                .map(match -> "import " + match.group(1) + ";\n")
-                                .collect(java.util.stream.Collectors.joining());
-                result.put(owner.group(1) + "." + type.group(1),
-                        header + prefix.substring(block < 0 ? 0 : block));
-            }
-        }
-        return Map.copyOf(result);
+        try (var context = sourceContext(root)) { return JavaLayerRules.from(context).annotationSources(); }
     }
 
     private static void assertNoForbiddenImports(Path file, Path projectRoot,
@@ -379,9 +352,11 @@ public class AtfTestLayerArchitectureTest {
     }
 
     private static boolean isStandaloneGovernanceTest(Path file, Path projectRoot) {
-        String relative = projectRoot.relativize(file).toString().replace('\\', '/');
-        return Set.of("atf-governance-kit/src/test/java/atf/governance/GovernanceKitTest.java",
-                "atf-governance-kit/src/test/java/atf/governance/BinaryConsumerTest.java").contains(relative);
+        return STANDALONE_GOVERNANCE_TESTS.contains(projectRoot.relativize(file).toString().replace('\\', '/'));
+    }
+
+    private static JavaSourceContext sourceContext(Path root) throws Exception {
+        return JavaSourceContext.analyze(root, AtfJavaSourceInventory.requireAllSources(root));
     }
 
     private static Path locateProjectRoot() {

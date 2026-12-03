@@ -9,8 +9,12 @@ import java.util.regex.Pattern;
 /** Semantic projection for governance, not a Mermaid rendering engine. Labels cannot create edges. */
 public record MermaidGraph(String type, String direction, Set<String> nodes, List<Edge> edges, List<String> styles, List<String> shapes, List<String> directions) {
     public record Edge(String from, String to, String label, String kind) { }
+    public record NodeLabel(String id, String label, int line) { }
+    private record Quote(int start, int end, char delimiter) { }
+    private record LexicalLine(String code, List<Quote> quotes) { }
     public MermaidGraph { nodes = Set.copyOf(nodes); edges = List.copyOf(edges); styles = List.copyOf(styles); shapes = List.copyOf(shapes); directions = List.copyOf(directions); }
-    private static final Pattern RELATION = Pattern.compile("([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[[^]]*]|\\([^)]*\\)|\\{[^}]*})?\\s*(-->>|->>|-->|-\\.->|-\\.\\s+.+?\\s+\\.->|==>|---|->)\\s*(?:\\|([^|]*)\\|)?\\s*([A-Za-z_][A-Za-z0-9_-]*)");
+    private static final Pattern RELATION = Pattern.compile("([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[[^]]*]|\\([^)]*\\)|\\{[^}]*})?\\s*(-->>|->>|-->|-\\.->|-\\.\\s+.+?\\s+\\.->|==>|---|~~~|->)\\s*(?:\\|([^|]*)\\|)?\\s*([A-Za-z_][A-Za-z0-9_-]*)");
+    private static final Pattern NODE_PREFIX = Pattern.compile("(?<![A-Za-z0-9_-])([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[|\\(|\\{)");
     public static MermaidGraph parse(String source) {
         var nodes = new LinkedHashSet<String>(); var edges = new ArrayList<Edge>(); var styles = new ArrayList<String>(); var shapes = new ArrayList<String>(); var directions = new ArrayList<String>();
         String type = "", direction = "";
@@ -36,7 +40,7 @@ public record MermaidGraph(String type, String direction, Set<String> nodes, Lis
                 edges.add(new Edge(from, to, label, arrow));
                 next = relation.start(4); if (next >= line.length()) break;
             }
-            var node = Pattern.compile("(?<![A-Za-z0-9_-])([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[|\\(|\\{)").matcher(line);
+            var node = NODE_PREFIX.matcher(line);
             while (node.find()) { nodes.add(node.group(1)); shapes.add(node.group(1) + ":" + line.charAt(node.end() - 1)); }
         }
         return new MermaidGraph(type, direction, nodes, edges, styles, shapes, directions);
@@ -50,16 +54,46 @@ public record MermaidGraph(String type, String direction, Set<String> nodes, Lis
         directions.forEach(value -> result.add("direction:" + value));
         styles.forEach(style -> result.add("style:" + style)); return List.copyOf(result);
     }
-    private static String withoutCommentAndQuotedContent(String line) {
-        var result = new StringBuilder(); boolean quoted = false; char quote = 0;
+    /** Quoted explicit node facts share exactly the relation parser's comment/quote projection. */
+    public static List<NodeLabel> quotedNodeLabels(String source) {
+        var result = new ArrayList<NodeLabel>();
+        var lines = source.replace("\r\n", "\n").split("\n", -1);
+        for (int index = 0; index < lines.length; index++) {
+            String raw = lines[index].trim();
+            var lexical = lexicalLine(raw);
+            var nodes = NODE_PREFIX.matcher(lexical.code());
+            while (nodes.find()) {
+                char opening = raw.charAt(nodes.end() - 1);
+                if (opening != '[' && opening != '{') continue;
+                int next = nodes.end();
+                while (next < raw.length() && Character.isWhitespace(raw.charAt(next))) next++;
+                int quoteStart = next;
+                var label = lexical.quotes().stream().filter(quote -> quote.start() == quoteStart && quote.delimiter() == '"').findFirst();
+                if (label.isEmpty()) continue;
+                int closing = label.get().end();
+                while (closing < raw.length() && Character.isWhitespace(raw.charAt(closing))) closing++;
+                if (closing < raw.length() && raw.charAt(closing) == (opening == '[' ? ']' : '}'))
+                    result.add(new NodeLabel(nodes.group(1), raw.substring(quoteStart + 1, label.get().end() - 1), index + 1));
+            }
+        }
+        return List.copyOf(result);
+    }
+
+    private static String withoutCommentAndQuotedContent(String line) { return lexicalLine(line).code(); }
+
+    private static LexicalLine lexicalLine(String line) {
+        var result = new StringBuilder();
+        var quotes = new ArrayList<Quote>();
+        boolean quoted = false; char quote = 0; int start = -1;
         for (int index = 0; index < line.length(); index++) {
             char current = line.charAt(index);
             if (!quoted && line.startsWith("%%", index)) break;
             if ((current == '\"' || current == '\'') && (index == 0 || line.charAt(index - 1) != '\\')) {
-                if (!quoted) { quoted = true; quote = current; } else if (current == quote) quoted = false;
+                if (!quoted) { quoted = true; quote = current; start = index; }
+                else if (current == quote) { quoted = false; quotes.add(new Quote(start, index + 1, quote)); }
                 result.append(' ');
             } else result.append(quoted ? ' ' : current);
         }
-        return result.toString();
+        return new LexicalLine(result.toString(), List.copyOf(quotes));
     }
 }

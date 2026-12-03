@@ -2,86 +2,111 @@
 
 ## Overview
 
-One library owns portable governance algorithms. Each project owns its required file population, accepted profile, native JUnit entry points and additional product rules. Findings retain a stable code, source position, observed problem, governing rule and repair hint.
+One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The standalone coordinate is `atf.api:atf-governance-kit:1.0.0-g1`. The kit has one runtime dependency: the pinned neutral `atf.api:atf-core:1.0.0-c5` lexical scanner. It does not depend on TestKit, Reporting, an application or a test engine at runtime.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g3`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. These version labels do not claim a native pass. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
 ```mermaid
 flowchart LR
-    PROFILE["Local profile"] -->|selects| INPUT["Required inputs"]
-    INPUT -->|feeds| ENGINE["Shared rules"]
-    ENGINE -->|returns| FINDING["Findings and hints"]
-    LOCAL["Product rules"] -->|adds| FINDING
-    FINDING -->|fails| JUNIT["Native wrapper"]
+    Policy["Local profile"] -->|selects| Inputs["Required inputs"]
+    Inputs -->|enter| Engine["Shared mechanisms"]
+    Engine -->|returns| Findings["Findings + hints"]
+    Findings -->|inform| Native["Native wrapper"]
+    Authority["Local proof authority"] -->|qualifies| Native
 ```
 
 <details>
-<summary>Legend: shared implementation, local accountability</summary>
+<summary>Legend — implementation and accountability</summary>
 
-- The library owns parsing and portable rule implementation; a consumer owns selection and severity decisions.
-- Native wrappers preserve their original identities and negative fixtures. A library upgrade cannot silently remove local product checks.
+- The library owns parsing, traversal and portable algorithms.
+- The profile supplies subjects, thresholds, exclusions and expected relations.
+- The native wrapper preserves its identity, independent fixtures and authority over closure.
 
 </details>
 
-| Surface | Shared responsibility | Consumer responsibility |
+<details>
+<summary>References — code and adoption map</summary>
+
+- [Selected dependency and build contract](pom.xml).
+- [Concrete reuse map across five projects](../docs/governance/Shared_Governance_Reuse_Map.md).
+- [Consumer distribution contract](../docs/ATF_Governance_Library.md).
+
+</details>
+
+## Mechanisms and local policy
+
+| Shared surface | Mechanism | Retained local decision |
 |---|---|---|
-| Documentation | Style, prose, structure, links, paths, diagrams and lexical facts | Required documents, language and calibrated legend profile |
-| Source | Syntax-only JDK parsing, declaration positions and Core namespace scanning | Module boundaries, approved packages and test-layer ownership |
-| XML | Secure, non-resolving DOM and Maven facts | Expected coordinates, modules, dependencies and versions |
-| Admission | Canonical required file sets, executed rule identities and loaded binary identity | Required coverage, native discovery and pinned provenance |
+| Sources | Literal roots, canonical admission and one syntax batch | Module inventory, additional roots and required scope |
+| Java rules | Spacing, imports, namespace and executable facts | Gap profile, forbidden layers and reviewed adapters |
+| Ownership | Legacy identity, structural copies and facade delegation | Exact approved facade paths and targets |
+| Documentation | Markdown, diagrams, tables, language and parity facts | Required story, dictionaries, owners and calibrated profiles |
+| HTML and editions | Styles/routes, protected facts and source-bound review | Self-containment, language markers and review schema |
+| Test layers | Composed annotation/type graphs and source reachability | Layer terminals, reporting markers and forbidden references |
+| Native reports | Analyzer schemas and exact test counters | Expected methods, input files, thresholds and receipt authority |
+| Maven and XML | Direct/managed facts, profiled dependency rules, inert or rejected DTD | Required edges, selected region and accepted schema |
+| Evidence | Canonical files, cohorts, pinned inputs and physical publications | Expected cases, native authority and closure policy |
 
-## API and extension points
+The [reuse map](../docs/governance/Shared_Governance_Reuse_Map.md) names the actual helper paths, delegates and remaining generic gaps. A different package name does not make an implementation project-specific.
 
-| API | Shared contract |
+## Technology and runtime
+
+| Component | Role | Boundary |
+|---|---|---|
+| Java 21 and Core c6 | Syntax, lexical regions and neutral mechanisms | Core preserves one lexical implementation |
+| Native test engine | Producer and consumer verification | No JUnit or TestKit runtime dependency |
+| Node.js tools | Optional audit and presentation engines, `>=24.22.3 <25` | Project subjects come from the consumer profile |
+| Pinned toolkit assets | CSS, contract JSON and citation Markdown | Exact hashed runtime bytes, not translated copies |
+
+Core retains the Jackson transitives declared in its standalone POM. The kit does not depend on Reporting, an application or a test engine at runtime.
+
+## Contracts that must survive extraction
+
+- Required roots, files and rule inventories refuse missing, empty, duplicate or escaped input.
+- Java analysis captures source bytes once; findings retain the admitted file and position. Syntax failure cannot remove a file silently.
+- Build-output exclusions apply to discovery. Legal `target` or `artifacts` packages inside admitted roots remain authored code.
+- A thin facade declares its exact file, type and common targets. Local compiler or XML backends cannot hide inside it.
+- Physical pair checks and actual loaded class origin are distinct. A fixture pair alone cannot prove the JVM used it.
+- Native selection, invalid/repaired controls and original execution-proof protocols remain visible in the consumer.
+
+## Toolkit assets and language editions
+
+The loader verifies the archive, its own file and each entry before extraction. The consumer supplies the project root and local profile.
+
+| Content | Contract across editions |
 |---|---|
-| DocumentationGovernance.validate | Explicit nonempty unique selection; immutable findings with code, relative path, line, observation, rule and repair hint. |
-| DocumentationProfile | Language en/ro, orientation aliases, required orientation and root-map compactness. |
-| Legend policy | ADJACENT: immediate collapsed labelled legend; COMPOSITE: also schematic body; BULLET_ONLY: flat bullets. The calibrated choice stays local. |
-| EdgeLabelPolicy | ALL requires labels even for one relationship; MULTI_RELATIONSHIP keeps the threshold of two or more. The local profile selects its requirement. |
-| MarkdownSource / MarkdownChecks | Physical lines, fenced blocks, disclosures, tables and structural problems; parameterized semantic checks. |
-| MermaidGraph | Supported relationships and presentation directives; translated labels do not become topology. |
-| JavaSourceParser / JavaSourceFacts | Syntax trees, positions, declarations and references; no type analysis, application loading or annotation processing. Reuses the Core lexer. |
-| ProjectScope.required | Refuses missing roots, empty inventories, duplicates, traversal and noncanonical selections. |
-| Admission.requireRules | Refuses missing or empty required coverage. |
-| LibraryIdentity.loaded | Loaded archive origin and SHA-256; the consumer selects the pinned pair. |
-| PublishedLibrary.verify | Physical pair, loaded archive, embedded POM, input digest and nonempty native qualification. JSON parsing and the accepted coordinate stay local. |
-| PublishedLibrary.verifyPair | Checks an existing dependency without claiming fresh source qualification. |
-
-| Extension | Appropriate local rule | Ownership boundary |
-|---|---|---|
-| Application | APK identity, invoice rules or release evidence | Remains in its project |
-| Documentation | Required module story or approved terminology | Uses shared facts and adds local findings |
-| Framework | Native suite population, test layers and dependency boundaries | Remains discoverable through local JUnit wrappers |
+| Markdown contract, JSON and two CSS files under `toolkit/bundle/atf-atlas/` | Identical bytes and hashes |
+| README and integration guides | Corresponding paths and translated explanations |
+| Toolkit component tests | Verify loading, analysis and interpretation of existing reports |
 
 ## Verification and publication
 
-Native tests contain positive, negative and repaired fixtures, including explicit population admission, immutable results, secure XML, comment and fence masking, syntax failures and namespace false positives. A separate consumer compiles and launches with only the candidate binary and pinned Core JAR; no producer source directory is available on its classpath.
+The producer qualifies reusable mechanisms with nonempty positive, negative and repaired native controls. A separate binary consumer checks the candidate without producer sources. Every adopting project then executes its own wrappers; a producer pass does not qualify another project.
 
 <details>
-<summary>Build and qualify from the producer module</summary>
+<summary>Commands — qualify the producer module</summary>
 
-Bootstrap the pinned Core JAR/POM pair with the repository distribution tooling first. Use a full JDK 21 or later.
+Bootstrap the selected Core c6 JAR/POM into an owned Maven cache before invoking this parentless module. Use a full JDK 21 or later.
 
 ```powershell
 node tools/publish.mjs seal ../target/governance/input-seal.json
-mvn clean verify
-node --test tools/publish.test.mjs
+mvn -B -ntp clean verify
+node --test tools/publish.test.mjs toolkit/toolkit.test.mjs
 node tools/publish.mjs publish ../target/governance/input-seal.json ../target/governance/candidate
 ```
 
-The publication helper binds source inputs to fresh native Surefire results, requires a binary-only JAR and checks the embedded POM. Keep the seal and publication output outside the module. Any source change requires a new seal and verification.
-
-Default native verification rejects an empty test population. Explicit targeted reactor selections may use Maven's `surefire.failIfNoSpecifiedTests=false`; they cannot qualify a publication because the publication gate separately requires fresh, nonempty native results.
+Keep seals and candidate output outside the module. Any source, test, profile resource or runtime-asset change needs a new seal and verification. A targeted selection that permits absent tests cannot qualify publication.
 
 </details>
 
-## Limits and consumer integration
+The [source-analysis comparison](tools/Source_Analysis_Benchmark.md) records identical admitted inputs, fact/finding digests, actual compiler tasks, elapsed time and bounded heap metrics. Measurement supplements native acceptance; no fixed machine-independent speedup is promised.
 
-- Markdown facts model source structure; browser rendering needs a separate visual review.
-- Mermaid projection supports the syntax exercised by consumer fixtures.
-- Maven facts describe literal XML and parent coordinates, without executing Maven or resolving profiles.
-- Java parsing requires a full JDK.
+## Limits
 
-Consumers keep the physical JAR/POM pair and pinned Core dependency, add thin native adapters, run their retained negative fixtures and document additional policy. [Library integration](../docs/ATF_Governance_Library.md) defines the distribution and ownership contract.
+- Java parsing is syntax-only: no type analysis, annotation processing or application loading.
+- Maven facts do not execute builds or resolve parent/profile behavior implicitly.
+- XML `INERT` mode accepts a declaration without loading external DTDs or expanding entities; `REJECT` refuses declarations.
+- Markdown structure is not browser rendering. Visual acceptance keeps its own original evidence.
+- Existing-link fixtures are read-only and explicit; receipts distinguish an exercised branch from an unavailable fixture.

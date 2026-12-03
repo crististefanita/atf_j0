@@ -16,6 +16,26 @@
 | Releasing resources in reverse order | `CleanupRegistry` |
 | Selective synchronization with baseline verification | `AtfPromotionManifest`, `AtfPromotionGuard` |
 
+## Selected publication
+
+| Property | Selected value |
+|---|---|
+| Coordinate | `atf.api:atf-core:1.0.0-c6` |
+| Physical pair | [JAR](atf-core-1.0.0-c6.jar) · [POM](atf-core-1.0.0-c6.pom) |
+| Producer native qualification | 313 tests; 52 suites; 0 failures/errors/skipped |
+
+A source-free binary consumer and a production rebuild were verified separately. The evidence qualifies the Core publication; each project verifies its integration. Immutable Console c3 and Mock m3 POMs retain Core c5, with c5→c6 substitution admitted only by the explicit compatibility profile.
+
+<details>
+<summary>Identity — Core c6 publication hashes</summary>
+
+```text
+JAR SHA-256: 77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6
+POM SHA-256: 8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba
+```
+
+</details>
+
 <a id="minimal-example"></a>
 <a id="exemplu-minim"></a>
 ## Minimal example

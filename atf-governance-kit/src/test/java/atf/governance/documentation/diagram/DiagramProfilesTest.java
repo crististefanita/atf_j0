@@ -1,0 +1,77 @@
+package atf.governance.documentation.diagram;
+
+import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.markdown.MarkdownSource;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class DiagramProfilesTest {
+    private static final WordLegendRules.Profile LEGEND = new WordLegendRules.Profile(Pattern.compile("(?iu)^legend"),
+            10, 2, 3, 45, new LegendBodyRules.Profile(true, false, true, true));
+    private static final String BULLETS = "- Arrows show delegation.\n- Vendor details stay with the provider.\n";
+    private static final String SUPPORT = "<details>\n<summary>Legend: ownership</summary>\n\n" + BULLETS + "\n</details>\n";
+
+    @Test void wordLegendsRetainAdjacentDisclosureAndOriginalNegativeRepairBoundaries() {
+        assertTrue(WordLegendRules.markdown(SUPPORT.lines().toList(), 0, LEGEND).isEmpty());
+        for (String changed : List.of("Unrelated prose.\n" + SUPPORT, SUPPORT.replace("<details>", "<details open>"),
+                SUPPORT.replace("Legend: ownership", "More"), SUPPORT.replace(BULLETS, ""),
+                SUPPORT.replace(BULLETS, "<!--\n" + BULLETS + "-->"), SUPPORT.replace("</details>", "")))
+            assertTrue(WordLegendRules.markdown(changed.lines().toList(), 0, LEGEND).stream()
+                    .anyMatch(check -> check.code().equals("DOC-DIAGRAM-DISCLOSURE")), changed);
+        for (String changed : List.of("One unstructured paragraph.", "- One short item.\n", "- A\n- B\n",
+                "```text\n" + BULLETS + "```", BULLETS + "\n  - A nested item.\n", "- " + "detail ".repeat(46) + "\n- Arrows show delegation.\n"))
+            assertTrue(WordLegendRules.markdown(SUPPORT.replace(BULLETS, changed).lines().toList(), 0, LEGEND).stream()
+                    .anyMatch(check -> check.code().equals("DOC-DIAGRAM-LEGEND-BULLETS")), changed);
+        assertTrue(WordLegendRules.markdown(SUPPORT.replace("Vendor details stay", "Vendor details\n  stay").lines().toList(), 0, LEGEND).isEmpty());
+        assertTrue(WordLegendRules.markdown(SUPPORT.replace("<summary>Legend: ownership</summary>", "<summary>\nLegend: ownership\n</summary>").lines().toList(), 0, LEGEND).isEmpty());
+        assertTrue(WordLegendRules.markdown(SUPPORT.lines().toList(), 0, LEGEND).isEmpty());
+    }
+
+    @Test void staticHtmlLegendsBindActualFiguresAndDoNotInferRenderedMeaning() {
+        String markdown = "```mermaid\nflowchart LR\nA --> B\n```\n";
+        String html = "<figure><svg></svg></figure><details><summary>Legend: ownership</summary><ul><li>Arrows show delegation.</li><li>The provider owns resources.</li></ul></details>";
+        assertTrue(WordLegendRules.staticHtml(markdown, html, LEGEND).isEmpty());
+        for (String changed : List.of(html.replace("<details>", "<details open>"), html.replace("<svg>", "<span>"),
+                html.replace("Legend: ownership", "More"), html.replace("<li>Arrows show delegation.</li>", ""), "<pre>" + html + "</pre>", html + html))
+            assertFalse(WordLegendRules.staticHtml(markdown, changed, LEGEND).isEmpty());
+        assertTrue(WordLegendRules.staticHtml(markdown, html, LEGEND).isEmpty());
+    }
+
+    @Test void flowAndNestedDirectionsUseCanonicalFactsWhileSequenceAndLiteralExamplesKeepMeaning() {
+        var profile = new DiagramPresentationRules.Profile(Set.of("LR"), false, null, 4, 8, 2, 24, LEGEND);
+        String valid = "```mermaid\nflowchart LR\nA -->|uses| B\n```\n" + SUPPORT;
+        assertTrue(DiagramPresentationRules.inspect(valid.lines().toList(), profile).isEmpty());
+        for (String direction : List.of("TB", "TD", "BT", "RL")) {
+            assertTrue(DiagramPresentationRules.inspect(valid.replace("flowchart LR", "flowchart " + direction).lines().toList(), profile)
+                    .stream().anyMatch(check -> check.code().equals("DOC-DIAGRAM-ORIENTATION")));
+            assertTrue(DiagramPresentationRules.inspect(valid.replace("flowchart LR", "flowchart LR\nsubgraph Group\ndirection " + direction + "\nend").lines().toList(), profile)
+                    .stream().anyMatch(check -> check.observed().contains("nested direction")));
+        }
+        assertTrue(DiagramPresentationRules.inspect(valid.replace("flowchart LR\nA -->|uses| B", "sequenceDiagram\nA->>B: Invoke").lines().toList(), profile).isEmpty());
+        assertTrue(DiagramPresentationRules.inspect(("````text\n" + valid + "````\n").lines().toList(), profile).isEmpty());
+    }
+
+    @Test void moduleProfilesGovernVisibleOrientationMapLabelsAndOwnedPackageNotes() {
+        var profile = new DiagramPresentationRules.Profile(Set.of("LR"), true, "<a id=\"packages\"></a>", 4, 8, 2, 24, LEGEND);
+        var orientation = new TechnologyOverviewRules.ModuleOrientation("## At a glance", "<a id=\"glance\"></a>", "<a id=\"overview\"></a>",
+                "<a id=\"technologies\"></a>", "| Decision | Contract |", List.of("Result", "Boundary", "Verify"), 2, "fixtures/local.xml");
+        String prefix = "# Module\n\nOne reusable responsibility.\n<a id=\"overview\"></a>\n<a id=\"glance\"></a>\n## At a glance\n\n"
+                + "| Decision | Contract |\n|---|---|\n| Result | Neutral operation. |\n| Boundary | Caller owns assertions. |\n| Verify | [Suite](fixtures/local.xml) |\n\n<a id=\"technologies\"></a>\n";
+        String map = "```mermaid\nflowchart LR\nA[\"Consumer\"] -->|uses| B[\"Provider\"]\nB -->|uses| C[\"Engine\"]\nC -->|uses| D[\"Session\"]\n```\n";
+        String notes = "<a id=\"packages\"></a>\n<details>\n<summary>Private packages</summary>\nOwned helpers.\n</details>\n";
+        String valid = prefix + map + SUPPORT + notes;
+        assertTrue(DiagramPresentationRules.inspect(valid.lines().toList(), profile).isEmpty());
+        assertTrue(TechnologyOverviewRules.moduleOrientation(MarkdownSource.parse(valid), orientation).isEmpty());
+        for (String changed : List.of(valid.replace("Engine", "An excessively long implementation label"), valid.replace("Engine", "One<br/><br/>Two"),
+                valid.replace("B -->|uses| C", "A[\"Different meaning\"]\nB -->|uses| C"), valid.replace(notes, "")))
+            assertFalse(DiagramPresentationRules.inspect(changed.lines().toList(), profile).isEmpty());
+        for (String changed : List.of(valid.replace("| Result | Neutral operation. |", ""), valid.replace("fixtures/local.xml", "fixtures/unowned.xml"),
+                valid.replace("One reusable responsibility.", "<!-- Hidden purpose -->")))
+            assertFalse(TechnologyOverviewRules.moduleOrientation(MarkdownSource.parse(changed), orientation).isEmpty());
+        assertTrue(DiagramPresentationRules.inspect(valid.lines().toList(), profile).isEmpty());
+    }
+}

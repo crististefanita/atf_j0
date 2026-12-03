@@ -4,10 +4,12 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
+GovKit `1.0.0-g3` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+
 | Layer | Shared | Local |
 |---|---|---|
 | Documentation | Structure, style, prose, diagrams and links | Language, inventory and approved exceptions |
-| Sources | Lexical models and structural facts | Module graph and application rules |
+| Sources | Literal roots, lexical views and batch structural facts | Module graph, exclusions and application rules |
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
@@ -42,7 +44,7 @@ flowchart LR
 
 ## Boundaries and customization
 
-The `atf-governance-kit` module is the producer: shared code in `src/main`, native tests and negative fixtures in `src/test`. Its POM does not inherit the reactor; the Core c5 dependency pins the delivered lexical engine separately from reactor Core sources.
+The `atf-governance-kit` module is the producer: shared code in `src/main`, native tests and negative fixtures in `src/test`. Its POM does not inherit the reactor; the Core c6 dependency pins the delivered lexical engine separately from reactor Core sources.
 
 - The profile explicitly declares language and orientation requirements; an absent root must not select a smaller rule set.
 - Modules, releases, thresholds and approved exceptions belong to the project. Application rules and evidence authority remain with the consumer.
@@ -50,9 +52,11 @@ The `atf-governance-kit` module is the producer: shared code in `src/main`, nati
 
 ## Distribution and portability
 
-Physical pairs in `lib/` and published POMs retain transitive dependencies. Bootstrap runs from the project root using relative paths; it requires no neighboring checkout or personal directory.
+The [five-project reuse map](governance/Shared_Governance_Reuse_Map.md) identifies the shared APIs, policy owners and mechanisms still maintained locally.
 
-For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`. With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
+- Distribute the JAR/POM pair from `lib/` to retain transitive dependencies.
+- Bootstrap from the project root with relative paths.
+- For parallel runs, select separate Maven caches with `-Dmaven.repo.local`. When sharing a cache, finish installation before starting test JVMs.
 
 | Control | Required evidence | Failure to detect |
 |---|---|---|
@@ -61,6 +65,19 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 | Inputs | Explicit, real, nonempty inventory | Wrong root, missing file, duplicate or escape |
 | Coverage | Required IDs and discovered JUnit tests | Omitted rule or empty test selection |
 | Compatibility | Bad and repaired fixtures in native wrappers | Changed verdict or lost diagnostic |
+
+## Runtime inputs and translated guides
+
+The optional toolkit has a pinned ZIP, matching loader and hashed entry inventory. Project subjects, historical namespace mappings, rendering widths and evidence-owner routes are supplied by the local profile.
+
+| Content | Governance | Edition rule |
+|---|---|---|
+| Human README and integration guide | Navigable structure, concise explanations and original claims | Corresponding EN/RO paths and translated text |
+| Runtime contract Markdown and JSON | Selected version, exact path and SHA-256 | Identical canonical bytes in both editions |
+| Runtime CSS | Selected version and rendering/calibration fixtures | Identical canonical bytes in both editions |
+| Local profile | Required subjects, native identities and policy limits | Code remains English; user-facing guides are translated |
+
+Asset classification is an exact versioned inventory. It must not exempt all Markdown or a whole tools directory from documentation governance. Packaging or parser tests alone do not attest a newly generated Atlas or application E2E run.
 
 ## Verification and limits
 

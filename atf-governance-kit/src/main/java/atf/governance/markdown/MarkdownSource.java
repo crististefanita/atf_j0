@@ -23,7 +23,7 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
     public List<String> visibleLines() { return lines.stream().map(Line::text).toList(); }
     private static final Pattern FENCE = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$");
     private static final class Open {
-        int start, depth; String label = ""; boolean open, nested, summarySeen, bodySeen;
+        int start, depth; String label = ""; boolean open, nested, summarySeen, summaryOpen, bodySeen;
         List<String> body = new ArrayList<>();
         Open(int start, int depth, boolean open) { this.start = start; this.depth = depth; this.open = open; }
     }
@@ -69,7 +69,7 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
                 lines.add(new Line(number, "", stack.size())); continue;
             }
             lines.add(new Line(number, visible, stack.size())); String structural = maskInlineCode(visible);
-            var tags = Pattern.compile("(?i)<details\\b[^>]*>|</details\\s*>|<summary\\b[^>]*>.*?</summary\\s*>").matcher(structural);
+            var tags = Pattern.compile("(?i)<details\\b[^>]*>|</details\\s*>|<summary\\b[^>]*>|</summary\\s*>").matcher(structural);
             int previous = 0;
             while (tags.find()) {
                 appendBody(stack, visible.substring(previous, tags.start()), false);
@@ -85,18 +85,30 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
                             problems.add(new Problem("DOC-SUMMARY", number, "summary is duplicated or appears after body content"));
                             current.nested = true;
                         }
-                        current.summarySeen = true; current.label = tag.replaceAll("<[^>]+>", "").trim();
+                        current.summarySeen = true; current.summaryOpen = true;
                     }
+                } else if (tag.matches("(?i)</summary\\s*>")) {
+                    if (stack.isEmpty() || !stack.peek().summaryOpen)
+                        problems.add(new Problem("DOC-SUMMARY", number, "unmatched closing summary element"));
+                    else stack.peek().summaryOpen = false;
                 } else if (stack.isEmpty()) problems.add(new Problem("DOC-DISCLOSURE", number, "unmatched closing details element"));
                 else {
-                    Open current = stack.pop(); disclosures.add(new Disclosure(current.start, number, current.depth, current.label, current.body, current.open, true, current.nested));
+                    Open current = stack.pop();
+                    if (current.summaryOpen) {
+                        problems.add(new Problem("DOC-SUMMARY", number, "summary element is not closed before details"));
+                        current.nested = true;
+                    }
+                    disclosures.add(new Disclosure(current.start, number, current.depth, current.label.strip(), current.body, current.open, true, current.nested));
                 }
                 previous = tags.end();
             }
             appendBody(stack, visible.substring(previous), previous == 0);
         }
         if (marker != null) blocks.add(new Block(blockStart, physical.size(), language, String.join("\n", body), String.join("\n", original), false));
-        for (Open current : stack) disclosures.add(new Disclosure(current.start, physical.size(), current.depth, current.label, current.body, current.open, false, current.nested));
+        for (Open current : stack) {
+            if (current.summaryOpen) problems.add(new Problem("DOC-SUMMARY", physical.size(), "unterminated summary element"));
+            disclosures.add(new Disclosure(current.start, physical.size(), current.depth, current.label.strip(), current.body, current.open, false, current.nested));
+        }
         disclosures.sort(java.util.Comparator.comparingInt(Disclosure::start)); var tables = new ArrayList<Table>();
         for (int index = 0; index < lines.size(); index++) if (lines.get(index).text().trim().startsWith("|")) {
             int start = index; var rows = new ArrayList<List<String>>();
@@ -108,24 +120,19 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
     }
     private static void appendBody(ArrayDeque<Open> stack, String text, boolean preserveBlank) {
         if (text.isBlank() && !preserveBlank) return;
-        for (Open current : stack) { current.body.add(text); if (!text.isBlank()) current.bodySeen = true; }
+        for (Open current : stack) {
+            if (current.summaryOpen) current.label += " " + text.replaceAll("<[^>]+>", "").strip();
+            else { current.body.add(text); if (!text.isBlank()) current.bodySeen = true; }
+        }
     }
-    private static boolean hasAttribute(String tag, String wanted) {
+    public static boolean hasAttribute(String tag, String wanted) {
         var attributes = Pattern.compile("([^\\s\"'<>/=]+)(?:\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\"'=<>`]+))?")
             .matcher(tag.substring(tag.indexOf(' ') < 0 ? tag.length() - 1 : tag.indexOf(' ')));
         while (attributes.find()) if (attributes.group(1).equalsIgnoreCase(wanted)) return true;
         return false;
     }
     public static String maskInlineCode(String line) {
-        char[] result = line.toCharArray(); int opening = -1, length = 0;
-        for (int index = 0; index < line.length();) {
-            if (line.charAt(index) != '`') { index++; continue; }
-            int end = index; while (end < line.length() && line.charAt(end) == '`') end++;
-            if (opening < 0) { opening = index; length = end - index; }
-            else if (end - index == length) { java.util.Arrays.fill(result, opening, end, ' '); opening = -1; }
-            index = end;
-        }
-        return new String(result);
+        return MarkdownCodeSpans.mask(line);
     }
     public static List<String> tableCells(String source) {
         String line = source.trim(); if (line.startsWith("|")) line = line.substring(1);

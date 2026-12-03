@@ -79,8 +79,8 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Consumer inventory | J1 selects six JAR/POM pairs, this index, and six usage guides directly in `lib`; other consumers retain their own selected catalogs. No extra versions, nested repository or release notes. |
-| Dependencies | Console and Mock pin the verified Core version; a dependency change requires republishing the JAR/POM pair together, without editing only the POM. |
+| Consumer inventory | J1 selects seven JAR/POM pairs, this index, and seven usage guides directly in `lib`; other consumers retain their own selected catalogs. No extra versions, nested repository or release notes. |
+| Dependencies | Immutable Console c3 and Mock m3 retain Core c5 in their POMs. Local governance admits only their reviewed c5→c6 substitution; changing a publication still requires a new JAR/POM pair, never editing its POM alone. |
 | Identity | POM coordinates, hashes and root provenance agree; the embedded POM matches the published pair. |
 | Loading | CodeSource identifies the physical JAR; parallel library source and the native harness stay outside the consumer. |
 | Tests | [Executable JAR/POM examples](../docs/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) in J0; local consumer acceptance. |

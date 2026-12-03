@@ -99,6 +99,8 @@ Core contracts and those in the Reporting library have separate owners. The cons
   cover imports, qualified names and similar prefixes.
 - `AtfJavaSourceReferences.annotationArguments(...)` reads the owner’s actual annotation,
   preserving argument literals while excluding comments, string/text-block examples and nested declarations; Unicode escapes are translated first.
+- `regions(...)` returns aligned code, comment and literal projections from one Unicode translation and one lexical scan.
+- `containsCodeNamespace(...)` consumes an existing code projection. Batch governance reuses it instead of rescanning the original file for every namespace.
 
 <a id="generic-and-reusable-life-cycle"></a>
 <a id="ciclu-de-viață-generic-și-reutilizabil"></a>
@@ -501,9 +503,9 @@ J1–J6 consume the same Core JAR/POM pair directly in lib, alongside the indepe
 
 The contract distinguishes the expiry before the disassembly from the timeout of a future taken over: only the second can be cancelled by the executor. The samples use the existing injectable clicker and check the number of mismatches, duration, outcomer and absence of an invented response, without assumptions of scheduling in a real budget of 30 ms.
 
-<a id="the-samples-of-the-deadline-and-the-ownership-of-the-fuck"></a>
+<a id="deadline-evidence-and-future-ownership"></a>
 <a id="probele-deadline-ului-și-ownership-ul-future-ului"></a>
-## The samples of the deadline and the ownership of the fuck
+## Deadline evidence and Future ownership
 
 A deadline may expire before the shipment is called. Native samples check the two states separately without increasing the execution budget.
 
