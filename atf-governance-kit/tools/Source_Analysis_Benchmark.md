@@ -1,3 +1,4 @@
+<a id="comparația-analizei-surselor"></a>
 # Source analysis comparison
 
 GOV-006 compares the same admitted file inventory in two fresh JVMs. The per-file mode creates one compiler task per source. The batch mode creates one task for the entire invocation. Both execute the same fact projection and legacy implementation rules.

@@ -126,7 +126,8 @@ Local Java prefix: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/DocumentationReadabilityRules.java` | Shared readability model; document-role and testing-strategy lane policy remain local |
 | `documentation/MarkdownDocumentationRules.java` | Common reference-link syntax and real HTML IDs; local inventory and destinations remain owner data |
 | `tools/governance/governance-profile.mjs` | Local 16-case subjects, historical namespace mapping, widths and owner routes |
-| `lib/atf-governance-kit-1.0.0-g2-t2-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
+| `tools/testing/evidence.mjs` | Common TAP/Surefire readers; explicit runner selection, repeated invocation accounting and verdict policy remain local |
+| `lib/atf-governance-kit-1.0.0-g2-t3-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
 
 | Runtime | Selected boundary |
 | --- | --- |

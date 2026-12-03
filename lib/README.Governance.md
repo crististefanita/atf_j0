@@ -18,11 +18,13 @@ Governance Kit provides one implementation of portable documentation and source 
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
 
+<a id="dovezile-publicației"></a>
 ## Publication evidence
 
 | Scope | Current evidence |
 |---|---|
 | Selected pair | [JAR g3](atf-governance-kit-1.0.0-g3.jar) · [POM g3](atf-governance-kit-1.0.0-g3.pom) |
+| Selected Node toolkit | [Tools g2-t3](atf-governance-kit-1.0.0-g2-t3-tools.zip) · [Loader g2-t3](atf-governance-kit-1.0.0-g2-t3-tools-loader.mjs) · [Pinned descriptor](library-provenance.json) |
 | Producer native qualification | 128 tests; 0 failures/errors/skipped |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 

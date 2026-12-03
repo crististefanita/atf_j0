@@ -1,5 +1,6 @@
 # Governance tools
 
+<a id="prezentare"></a>
 ## Overview
 
 The tools classifier packages reusable Node engines separately from the Java library. A project retains its native tests, thin entry points and explicit policy. No Java installation is required to load the tools ZIP.
@@ -42,16 +43,20 @@ flowchart LR
 
 - **Runtime.** The manifest records the supported Node range and the qualified runtime, 24.22.3.
 - **Cache.** The loader extracts into `target/govtools` by version and archive digest. It rejects altered files and directories outside its ownership.
-- **Provenance.** Revision `1.0.0-g2-t2` has its own source inventory and Node tests. Its Java `1.0.0-g2` reference identifies the release used at build time.
+- **Provenance.** Revision `1.0.0-g2-t3` has its own source inventory and native Node tests. The Java release has a separate binary and provenance record.
 
+<a id="profiluri-și-verificări-native"></a>
 ## Profiles and native checks
 
 | Engine surface | Reusable mechanism | Project policy |
 |---|---|---|
 | Documentation rendering | Source, asset and measured-view consistency | Modules, languages, desktop widths and owner links |
 | Native report audit | XML/HTML parsing, source identity and method ownership | Existing subjects, validation owners and setup phases |
+| Native test results | Parse TAP and Surefire, then reconcile the reports with their observed outcomes | Selected runners, report locations and proof verdicts |
 | Project understanding | Source/evidence binding, retrieval, diagrams and reader rendering | Reviewed project facts, case inventories and explicit unknowns |
 | Artifact collection | Canonical paths and publication structure | Selected output roots and retained application evidence |
+
+The [native test readers](bundle/tools/evidence/native-test-reports.mjs) export `readNodeTap` and `readSurefireXml`. They reject contradictory plans or counters and retain each Surefire invocation, including repeated TestNG method names. Consumers bind the parsed facts to their own test selection and evidence policy.
 
 The context preserves synchronous APIs and isolates concurrent project profiles. Browser probe exports retain their self-contained source so native inspection can serialize the original function. A passing component fixture is not a browser run.
 
@@ -63,8 +68,8 @@ The context preserves synchronous APIs and isolates concurrent project profiles.
 <summary>Commands — component qualification and packaging</summary>
 
 ```powershell
-node --test toolkit/toolkit.test.mjs
-node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t2
+node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs
+node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version 1.0.0-g2-t3
 ```
 
 Run these commands from the producer module. The output directory must be new. Publication separately seals the canonical toolkit sources and native evidence before distributing the ZIP, loader and descriptor.
