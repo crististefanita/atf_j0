@@ -155,14 +155,18 @@ Console c3 and Mock m3 declare Core c5. Their compatibility profiles admit only 
 
 `Profile.withImmutableOwners` normalizes line endings and checks all three fields. Changed bytes trigger `GOV-IMMUTABLE-OWNER` and the usual legacy checks. Other classes and paths remain subject to inspection.
 
-## Quality tools contributed by ATF_AI
+<a id="quality-tools-contributed-by-atf_ai"></a>
+## Shared code and test quality
+
+ATF_AI contributed the original analyzer reconciliation and isolated Maven launcher.
 
 | Common mechanism | Decision retained by the consumer |
 |---|---|
 | `MavenAuditBootstrap` preserves Maven arguments across process boundaries | Goals, timeouts and evidence retention |
 | `NativeSourceLocations` identifies exact and unambiguous source paths | Frozen source and bytecode enrollment |
-| `jvm.tests.ReviewedTestMethods` finds and compares annotated methods | Runner semantics and approved identities |
-| `NativeAnalyzerDocument` and `NativeTestDocument` read original report bytes | Required subjects, thresholds and admissible outcomes |
+| `ReviewedTestMethods.project` returns declared owners, signatures, annotations and source lines | Annotation vocabulary, runner semantics and approved identities |
+| `NativeAnalyzerDocument` reads original analyzer report bytes | Required subjects, thresholds and admissible observations |
+| `NativeTestReports.selected` reads one original Surefire suite and retains its exact counters, properties and cases | Expected identities, required engine stamp and accepted outcomes |
 
 A class-only SpotBugs observation can be reviewed in Whist. A source-bound audit requires an admitted source line. Both consumers read the same finding and apply their own evidence criteria.
 
@@ -175,13 +179,13 @@ The [shared profile](../../atf-governance-kit/toolkit/bundle/tools/quality/rules
 
 | Owner | Authority retained | Why it remains local |
 |---|---|---|
-| Producer | Current-source native tests and source-free binary consumer | Qualifies the algorithm and exact published inputs |
+| Producer | Native syntax and parser fixtures, with a source-free binary consumer | Qualifies the algorithm and exact published inputs |
 | J0 | Native whole suite and exact path controls in `changes/` | The source reactor checks the consumer contract and protected changes |
 | J1 | `changes/evidence/` source snapshots, selection and original reports | The recorder binds successful and rejected runs to the reviewed sources |
 | J4 | `testchange/` review and original proof selectors/receipts | Protected edits and accepted evidence are project authority |
 | J5 | `LibraryAdoptionTest` and `TestSourceInventoryTest` | Rentz checks the delivered archives and selects the required application tests. |
 | J7 | `SharedGovernanceAdoptionTest` and `TestChangeReceipt` | Chess owns Android requirements and the mandatory evidence for each case. |
-| J8 | `review/ReviewContract.java` and native/report admissions | Defines expected application evidence, not XML/hash mechanics |
+| J8 | Shop scenario policy and `review/ReviewContract.java` | Verifies the application selection, browser engine stamp and bundle diagnostics |
 | ATF_AI | Existing Java/Node invalid and repaired fixtures, edition receipts | Preserves independently observed verdicts and real rendering scope |
 
 Moving an implementation must retain its selected native identity. Removing a wrapper, required file or suite member must still produce a specific refusal. A comment, stale report or zero-test container cannot replace execution.

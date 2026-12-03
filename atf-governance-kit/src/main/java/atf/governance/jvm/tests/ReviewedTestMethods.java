@@ -1,13 +1,16 @@
 package atf.governance.jvm.tests;
 
+import atf.governance.jvm.JavaSourceFacts;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.CompilationUnitTree;
+import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.ModifiersTree;
 import com.sun.source.tree.Tree;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -20,13 +23,75 @@ public final class ReviewedTestMethods {
 
     public record Selection(String annotation, boolean publicMethodsOnAnnotatedType) {
         public Selection {
-            if (!SourceVersion.isName(annotation) || !annotation.contains("."))
-                throw new IllegalArgumentException("TEST-METHOD-PROFILE: use a fully qualified annotation");
+            validateAnnotationName(annotation);
         }
     }
 
     public record Difference(List<String> removed, List<String> unregistered) {
         public Difference { removed = List.copyOf(removed); unregistered = List.copyOf(unregistered); }
+    }
+
+    /** A source annotation with its spelled name, syntax-resolved identity and declaration location. */
+    public record AnnotationUse(String rawName, Optional<String> qualifiedName, long line,
+                                List<? extends ExpressionTree> arguments) {
+        public AnnotationUse {
+            arguments = List.copyOf(arguments);
+        }
+
+        public boolean matches(String name) {
+            return qualifiedName.filter(name::equals).isPresent();
+        }
+    }
+
+    /** Ownership facts for a top-level or member type. */
+    public record TypeDeclaration(String qualifiedName, boolean topLevel, Tree.Kind kind, Set<Modifier> modifiers,
+                                  long line, List<AnnotationUse> annotations) {
+        public TypeDeclaration {
+            modifiers = Set.copyOf(modifiers);
+            annotations = List.copyOf(annotations);
+        }
+
+        public boolean concrete() {
+            return (kind == Tree.Kind.CLASS || kind == Tree.Kind.RECORD || kind == Tree.Kind.ENUM)
+                    && !modifiers.contains(Modifier.ABSTRACT);
+        }
+    }
+
+    /** Direct method syntax. The line starts at the declaration, including preceding annotations. */
+    public record MethodDeclaration(TypeDeclaration owner, String name, List<String> parameterTypes, String returnType,
+                                    Set<Modifier> modifiers, boolean hasBody, long line, List<AnnotationUse> annotations) {
+        public MethodDeclaration {
+            parameterTypes = List.copyOf(parameterTypes);
+            modifiers = Set.copyOf(modifiers);
+            annotations = List.copyOf(annotations);
+        }
+
+        public String signature() {
+            return name + "(" + String.join(",", parameterTypes) + ")";
+        }
+
+        public String identity() {
+            return owner.qualifiedName() + '#' + signature();
+        }
+    }
+
+    /** Stable declared owners and methods, with all source annotation uses in syntax order. */
+    public record Projection(List<TypeDeclaration> types, List<MethodDeclaration> methods, List<AnnotationUse> annotations) {
+        public Projection {
+            types = List.copyOf(types);
+            methods = List.copyOf(methods);
+            annotations = List.copyOf(annotations);
+        }
+    }
+
+    /**
+     * Projects an existing syntax snapshot. The supplied annotation names give the vocabulary for inferred
+     * package and on-demand lookup and for recognizing fully qualified spellings. Ambiguous or unbound
+     * names retain their spelling without an identity.
+     * Constructors and local or anonymous owners have no projected method identity.
+     */
+    public static Projection project(JavaSourceFacts facts, Set<String> knownAnnotations) {
+        return new JavaMethodProjector(facts, knownAnnotations).project();
     }
 
     public static Set<String> declared(CompilationUnitTree unit, Selection selection) {
@@ -63,6 +128,12 @@ public final class ReviewedTestMethods {
         var after = new TreeSet<>(actual);
         return new Difference(before.stream().filter(id -> !after.contains(id)).toList(),
                 after.stream().filter(id -> !before.contains(id)).toList());
+    }
+
+    static void validateAnnotationName(String annotation) {
+        if (!SourceVersion.isName(annotation) || !annotation.contains(".")) {
+            throw new IllegalArgumentException("TEST-METHOD-PROFILE: use a fully qualified annotation");
+        }
     }
 
     private static boolean namedType(Tree tree, String name) {

@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g6` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g7` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -50,6 +50,15 @@ The `atf-governance-kit` module is the producer: shared code in `src/main`, nati
 - Modules, releases, thresholds and approved exceptions belong to the project. Application rules and evidence authority remain with the consumer.
 - A wrapper may add documented checks. It must not drop required rules, hide violations or treat an empty inventory as success.
 
+## Method projections and native reports
+
+| Admitted input | Shared API | Consumer decision |
+|---|---|---|
+| Java syntax snapshot | [ReviewedTestMethods.project](../atf-governance-kit/src/main/java/atf/governance/jvm/tests/ReviewedTestMethods.java) supplies owners, signatures, annotation spellings and identities, and source lines | Annotation vocabulary and required scenario identities |
+| Original Surefire XML | [NativeTestReports.selected](../atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reads the suite once and retains raw counters, property scope and case outcomes | Expected native identities, engine evidence and accepted outcomes |
+
+The producer qualifies annotation resolution and report parsing with reusable native fixtures. Consumer tests verify the loaded binary and apply those facts to project requirements.
+
 ## Distribution and portability
 
 The [seven-project reuse map](governance/Shared_Governance_Reuse_Map.md) identifies the shared APIs, policy owners and mechanisms still maintained locally.
@@ -82,7 +91,7 @@ Asset classification is an exact versioned inventory. It must not exempt all Mar
 ## Verification and limits
 
 - The `JavaSourceFacts.references` projection contains identifiers and member selections; method-reference names require the exposed AST or `codeOnly`.
-- The wrapper retains its local rule and negative fixture for the syntax it governs.
+- Review unresolved annotation identities against the declared vocabulary. A projection uses syntax facts from the admitted snapshot.
 
 Native tests qualify the algorithms; a separate run consumes the JAR without producer sources. Consumers must then run their wrappers; producer tests do not attest their integration.
 

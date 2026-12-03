@@ -5024,3 +5024,20 @@ testChanges:
 ```
 
 </details>
+
+## Method projection native acceptance
+
+```yaml
+testChanges:
+  - id: GOV-METHOD-PROJECTION-20261204
+    status: VERIFIED
+    base: b695967009aa1db9c5daac8f73b8bb8c3df5b605
+    expires: 2026-12-18
+    reason: Qualify the shared source method projection and the transferred generic native report parser probes in the sealed producer build.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/jvm/tests/ReviewedMethodProjectionTest.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+```
