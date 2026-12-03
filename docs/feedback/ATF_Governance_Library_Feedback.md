@@ -11,6 +11,8 @@ M‑020’s producer scope is delivered in the [g2-t3 tools release](../../lib/R
 - ATF_AI contributed launcher, source and test identity cases. See the [ownership map](../governance/Shared_Governance_Reuse_Map.md).
 - Each project selects its required cases and verifies the rejected input and its repair.
 
+ATF_AI and Whist contributed the Checkstyle and PMD configurations. The [shared profile](../../atf-governance-kit/toolkit/README.md) generates them from the same rules and the project-selected coupling package. Each project verifies analyzer execution against its own native reports.
+
 <details>
 <summary>Change control for the shared quality tools</summary>
 

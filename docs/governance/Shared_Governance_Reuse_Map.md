@@ -137,7 +137,7 @@ Local Java prefix: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/MarkdownDocumentationRules.java` | Common reference-link syntax and real HTML IDs; local inventory and destinations remain owner data |
 | `tools/governance/governance-profile.mjs` | Local 16-case subjects, historical namespace mapping, widths and owner routes |
 | `tools/testing/evidence.mjs` | Common TAP/Surefire readers; explicit runner selection, repeated invocation accounting and verdict policy remain local |
-| `lib/atf-governance-kit-1.0.0-g2-t3-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
+| `lib/atf-governance-kit-1.0.0-g2-t4-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
 
 | Runtime | Selected boundary |
 | --- | --- |
@@ -165,6 +165,8 @@ Console c3 and Mock m3 declare Core c5. Their compatibility profiles admit only 
 | `NativeAnalyzerDocument` and `NativeTestDocument` read original report bytes | Required subjects, thresholds and admissible outcomes |
 
 A class-only SpotBugs observation can be reviewed in Whist. A source-bound audit requires an admitted source line. Both consumers read the same finding and apply their own evidence criteria.
+
+ATF_AI and Whist use the same eight Checkstyle checks and five PMD categories. The [shared profile](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduces both configurations. ATF_AI selects `com.atf.governance` and Whist selects `atf.tests.quality` for the coupling rule. Each project retains its native control over the analysis scope.
 
 ## Original authority and fixtures
 
