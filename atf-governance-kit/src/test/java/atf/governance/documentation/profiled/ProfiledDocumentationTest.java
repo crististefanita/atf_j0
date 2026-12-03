@@ -46,7 +46,8 @@ class ProfiledDocumentationTest {
         var profile = new FeedbackTableRules.Profile(4, 0, 1, 2, 3, Pattern.compile("ITEM-\\d+"),
                 Pattern.compile("\\| ID \\| Priority \\| Owner \\| Closure \\|"), List.of("P0", "P2"),
                 Pattern.compile("https?://"), Pattern.compile("scorecard|/100"), Set.of("DONE"), Pattern.compile("(?i)done.*"),
-                Pattern.compile(".*\\[[^]]+]\\((?!https?:)[^)]+\\).*"), 20, List.of("No pending items."), true, true);
+                Pattern.compile(".*\\[[^]]+]\\((?![A-Za-z][A-Za-z0-9+.-]*:|[/\\\\])[^)]+\\).*"),
+                20, List.of("No pending items."), true, true);
         String valid = "| ID | Priority | Owner | Closure |\n|---|---|---|---|\n"
                 + "| ITEM-1 | P0 | [Source](src) | Preserve the negative control and verify its actual repair |\n";
         assertTrue(FeedbackTableRules.inspect(valid, profile).isEmpty());
@@ -55,6 +56,15 @@ class ProfiledDocumentationTest {
             assertFalse(FeedbackTableRules.inspect(changed, profile).isEmpty());
         assertTrue(FeedbackTableRules.inspect(valid, profile).isEmpty());
         assertTrue(FeedbackTableRules.inspect("No pending items.", profile).isEmpty());
+        String row = valid.lines().filter(line -> line.startsWith("| ITEM-")).findFirst().orElseThrow();
+        assertTrue(FeedbackTableRules.inspect(valid + row, profile).stream()
+                .anyMatch(issue -> issue.code().equals("FEEDBACK-ID")));
+        assertTrue(FeedbackTableRules.inspect(valid.replace("(src)", "(C:/workspace/src)"), profile).stream()
+                .anyMatch(issue -> issue.code().equals("FEEDBACK-OWNER")));
+        String lowerPriority = row.replace("ITEM-1", "ITEM-2").replace("P0", "P2");
+        assertTrue(FeedbackTableRules.inspect(valid + lowerPriority, profile).isEmpty());
+        assertTrue(FeedbackTableRules.inspect(valid.replace(row, lowerPriority + "\n" + row), profile)
+                .stream().anyMatch(issue -> issue.code().equals("FEEDBACK-PRIORITY")));
     }
 
     @Test void technologyClaimsNeedTheirSelectedValueOwnerAndVisibleSection() {
@@ -65,7 +75,15 @@ class ProfiledDocumentationTest {
                 + "| Compiler | 21 | Compile sources | [Declaration](build.xml) |\n\n</details>\n";
         var selected = Map.of("Compiler", "21"); var owners = Map.of("Compiler", "build.xml");
         assertTrue(TechnologyOverviewRules.inspect(MarkdownSource.parse(valid), selected, owners, profile).isEmpty());
-        for (String changed : List.of(valid.replace("| 21 |", "| 22 |"), valid.replace("(build.xml)", "(another.xml)"), "```markdown\n" + valid + "```\n"))
+        String row = valid.lines().filter(line -> line.startsWith("| Compiler |")).findFirst().orElseThrow();
+        for (String changed : List.of(valid.replace("| 21 |", "| 22 |"), valid.replace("(build.xml)", "(another.xml)"),
+                "~~~markdown\n" + valid + "~~~\n", "<!--\n" + valid + "\n-->",
+                "<details>\n<summary>Support</summary>\n" + valid + "\n</details>",
+                valid.replace("<details>", "<details open>"), valid.replace("</details>", ""),
+                valid.replace(row, "<!-- " + row + " -->"), valid.replace(row, "~~~text\n" + row + "\n~~~"),
+                valid.replace(row, "") + "\n## Other owner\n\n" + row,
+                valid.replace("<summary>Inventory</summary>", "<summary>More</summary>"),
+                valid.replace("| Compiler |", "| Other |"), valid + "\n<a id=\"stack\"></a>"))
             assertFalse(TechnologyOverviewRules.inspect(MarkdownSource.parse(changed), selected, owners, profile).isEmpty());
         assertTrue(TechnologyOverviewRules.inspect(MarkdownSource.parse(valid), selected, owners, profile).isEmpty());
     }

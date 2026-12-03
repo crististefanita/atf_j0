@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g7` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g8` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -50,14 +50,16 @@ The `atf-governance-kit` module is the producer: shared code in `src/main`, nati
 - Modules, releases, thresholds and approved exceptions belong to the project. Application rules and evidence authority remain with the consumer.
 - A wrapper may add documented checks. It must not drop required rules, hide violations or treat an empty inventory as success.
 
-## Method projections and native reports
+## Method projections and source evidence
 
 | Admitted input | Shared API | Consumer decision |
 |---|---|---|
 | Java syntax snapshot | [ReviewedTestMethods.project](../atf-governance-kit/src/main/java/atf/governance/jvm/tests/ReviewedTestMethods.java) supplies owners, signatures, annotation spellings and identities, and source lines | Annotation vocabulary and required scenario identities |
 | Original Surefire XML | [NativeTestReports.selected](../atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reads the suite once and retains raw counters, property scope and case outcomes | Expected native identities, engine evidence and accepted outcomes |
+| Source citation | [SourceCitations](../atf-governance-kit/src/main/java/atf/governance/evidence/SourceCitations.java) checks canonical paths, exact SHA-256 and line bounds | Citation vocabulary and source requirements |
+| Case and invocation ledgers | [OrderedExecutionEvidence](../atf-governance-kit/src/main/java/atf/governance/evidence/OrderedExecutionEvidence.java) matches the selected identities and the recorded order | Identity projection, required selection and timing policy |
 
-The producer qualifies annotation resolution and report parsing with reusable native fixtures. Consumer tests verify the loaded binary and apply those facts to project requirements.
+The producer qualifies reusable rules with native fixtures. The publication receipt records case identities from the original reports. Consumer tests verify the loaded binary and apply those facts to project requirements.
 
 ## Distribution and portability
 

@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g7`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. These version labels do not claim a native pass. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g8`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -131,6 +131,8 @@ node tools/publish.mjs publish ../target/governance/input-seal.json ../target/go
 ```
 
 Keep seals and candidate output outside the module. Any source, test, profile resource or runtime-asset change needs a new seal and verification. A targeted selection that permits absent tests cannot qualify publication.
+
+The publication receipt lists the case identities read from the original Surefire XML. Use those identities and the sealed producer test sources when retiring duplicate consumer probes.
 
 </details>
 

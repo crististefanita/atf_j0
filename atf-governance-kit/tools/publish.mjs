@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import {fileURLToPath} from 'node:url';
+import {readSurefireXml} from '../toolkit/bundle/tools/evidence/native-test-reports.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
@@ -70,13 +71,19 @@ if(args[0]==='seal'&&args.length===2){
   const names=fs.readdirSync(reports).filter(n=>/^TEST-.*\.xml$/.test(n));
   if(names.length===0)fail('native JUnit reports missing');
   let tests=0;
+  const caseIdentities=new Set();
   for(const name of names){
     const file=path.join(reports,name),xml=fs.readFileSync(file,'utf8');
     if(fs.statSync(file).mtimeMs+1000<timestamp)fail('stale report '+name+'; run clean verify after sealing');
-    const header=xml.match(/<testsuite\s[^>]*>/)?.[0];if(!header)fail('invalid report '+name);
-    const number=key=>{const value=header.match(new RegExp('\\b'+key+'="(\\d+)"'))?.[1];if(value===undefined)fail('missing '+key+' in '+name);return Number(value);};
-    if(number('failures')||number('errors')||number('skipped'))fail('native reports must have zero failures, errors and skips');
-    tests+=number('tests');
+    let suite;
+    try { suite=readSurefireXml(xml); }
+    catch(error) { fail('invalid native report '+name+': '+error.message); }
+    if(suite.failures||suite.errors||suite.skipped)fail('native reports must have zero failures, errors and skips');
+    for(const testcase of suite.testcases){
+      if(!testcase.className.trim())fail('native case requires a class identity in '+name);
+      caseIdentities.add(testcase.className+'#'+testcase.name);
+    }
+    tests+=suite.tests;
   }
   if(tests===0)fail('zero native tests');
   const pom=fs.readFileSync(path.join(root,'pom.xml'));
@@ -88,7 +95,7 @@ if(args[0]==='seal'&&args.length===2){
   const output=path.resolve(args[2]);if(producerPath(output))fail('publish outside producer source');
   fs.mkdirSync(output,{recursive:true});
   fs.writeFileSync(path.join(output,filename+'.jar'),jar);fs.writeFileSync(path.join(output,filename+'.pom'),pom);
-  const metadata={coordinate:'atf.api:atf-governance-kit:'+version,jar:'lib/'+filename+'.jar',pom:'lib/'+filename+'.pom',jarSha256:sha(jar),pomSha256:sha(pom),producerModule:'atf-governance-kit',producerSourceInputsSha256:current.sha256,producerInputFiles:current.files,nativeQualification:{tests,failures:0,errors:0,skipped:0,reportFiles:names.sort(),sealedAt:seal.createdAt},sourceIncluded:false,policySchema:1};
+  const metadata={coordinate:'atf.api:atf-governance-kit:'+version,jar:'lib/'+filename+'.jar',pom:'lib/'+filename+'.pom',jarSha256:sha(jar),pomSha256:sha(pom),producerModule:'atf-governance-kit',producerSourceInputsSha256:current.sha256,producerInputFiles:current.files,nativeQualification:{tests,failures:0,errors:0,skipped:0,reportFiles:names.sort(),caseIdentities:Array.from(caseIdentities).sort(),sealedAt:seal.createdAt},sourceIncluded:false,policySchema:1};
   fs.writeFileSync(path.join(output,'governance-library.json'),JSON.stringify(metadata,null,2)+'\n');
   console.log('Published '+metadata.coordinate+' after '+tests+' native tests; consumer acceptance remains separate.');
 }else fail('usage: node tools/publish.mjs seal <external-seal.json> | publish <external-seal.json> <output-directory>');

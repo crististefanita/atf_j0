@@ -59,4 +59,33 @@ class MarkdownLinkSyntaxTest {
                 DocumentationLocalLinks.Profile.references(), direct);
         assertTrue(direct.isEmpty());
     }
+
+    @Test void existingFileDoesNotRepairAMissingLocalFragment() throws Exception {
+        Files.writeString(root.resolve("owner.md"), "# Owned contract\n");
+        assertRejectedFragment("[Owner](owner.md#missing)", "missing");
+        assertTrue(inspect("[Owner](owner.md#owned-contract)").isEmpty());
+    }
+
+    @Test void localExplicitIdsAndRepeatedHeadingSlugsRemainAddressable() throws Exception {
+        String text = "<a id=\"stable-contract\"></a>\n# Contract revizuit\n\n## Scope\n\n## Scope\n";
+        Files.writeString(root.resolve("Guide.md"), text);
+        String links = "[Stable](#stable-contract) [Heading](#contract-revizuit) [Second](#scope-1)";
+        assertTrue(inspect(text + "\n" + links).isEmpty());
+    }
+
+    @Test void commentsAndCodeExamplesCannotSupplyARealNavigationTarget() throws Exception {
+        String text = "<!-- <a id=\"fake\"></a> -->\n<a data-id=\"metadata-only\" data-note=\"id='quoted-only'\"></a>\n"
+                + "```markdown\n# Example only\n```\n# Real\n";
+        Files.writeString(root.resolve("Guide.md"), text);
+        for (String fragment : List.of("fake", "example-only", "metadata-only", "quoted-only"))
+            assertRejectedFragment(text + "\n[Target](#" + fragment + ")", fragment);
+        assertTrue(inspect(text + "\n[Target](#real)").isEmpty());
+    }
+
+    private void assertRejectedFragment(String text, String fragment) throws Exception {
+        var findings = inspect(text);
+        assertTrue(findings.stream().anyMatch(row -> row.code().equals("DOC-README-ANCHOR")
+                && row.finding().contains("#" + fragment)
+                && !row.fix().isBlank()), findings.toString());
+    }
 }

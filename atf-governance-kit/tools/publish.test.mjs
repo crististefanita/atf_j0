@@ -47,6 +47,8 @@ test('publication retains exact real binary/POM bytes and separate native eviden
   const result=f.run('publish',f.seal,f.output);assert.equal(result.status,0,result.stderr);
   const metadata=JSON.parse(fs.readFileSync(path.join(f.output,'governance-library.json'),'utf8'));
   assert.ok(metadata.nativeQualification.tests>0);assert.equal(metadata.sourceIncluded,false);
+  assert.ok(metadata.nativeQualification.caseIdentities.includes(
+    'atf.governance.jvm.JavaDeclarationSpacingTest#commentInternalBlanksAndAnnotationFormattingCannotSatisfyEitherPolicy'));
   assert.equal(metadata.jarSha256,crypto.createHash('sha256').update(fs.readFileSync(path.join(producer,'target',name+'.jar'))).digest('hex'));
 }));
 test('a changed implementation requires a new seal and native run',()=>check(f=>{
@@ -58,13 +60,15 @@ test('stale reports cannot authorize a newly sealed publication',()=>check(f=>{
   for(const name of fs.readdirSync(f.reports))fs.utimesSync(path.join(f.reports,name),stale,stale);
   reject(f.run('publish',f.seal,f.output),/stale report/);
 }));
-test('zero native tests cannot authorize publication',()=>check(f=>{
+test('counters that hide native cases cannot authorize publication',()=>check(f=>{
   for(const name of fs.readdirSync(f.reports)){const file=path.join(f.reports,name);fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/tests="\d+"/,'tests="0"'));}
-  reject(f.run('publish',f.seal,f.output),/zero native tests/);
+  reject(f.run('publish',f.seal,f.output),/counters differ/);
 }));
 test('failed or skipped native reports reject publication',()=>check(f=>{
   const file=path.join(f.reports,fs.readdirSync(f.reports)[0]);
-  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/failures="\d+"/,'failures="1"'));
+  fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/failures="\d+"/,'failures="1"')
+    .replace(/(<testcase\b[^>]*?)\/>|(<testcase\b[^>]*>)/,(_,empty,open)=>
+      empty?empty+'><failure/></testcase>':open+'<failure/>'));
   reject(f.run('publish',f.seal,f.output),/zero failures, errors and skips/);
 }));
 test('resealing cannot hide a POM that differs from the real binary',()=>check(f=>{

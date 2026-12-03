@@ -5041,3 +5041,27 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/jvm/tests/ReviewedMethodProjectionTest.java
       - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
 ```
+
+## Shared governance consolidation
+
+```yaml
+testChanges:
+  - id: GOV-SHARED-OWNERSHIP-20261204
+    status: VERIFIED
+    base: 4e2605e5e3d7d5beaa54619521b329d788355ce2
+    expires: 2026-12-18
+    reason: Qualify the moved documentation, Java and evidence probes as native producer cases while retaining project integration tests.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/DiagramSupportRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/EditionParityRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/OrderedExecutionEvidenceTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/SourceCitationsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java
+      - pom.xml
+```
