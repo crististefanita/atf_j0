@@ -99,6 +99,8 @@ Contractele Core și cele din biblioteca Reporting au owneri separați. Adaptoru
   acoperă importuri, nume calificate și prefixe asemănătoare.
 - `AtfJavaSourceReferences.annotationArguments(...)` citește adnotarea reală a
   ownerului, păstrând literalii argumentelor și ignorând comentariile, exemplele string/text block și declarațiile nested; escape-urile Unicode sunt traduse înaintea analizei.
+- `regions(...)` întoarce proiecții aliniate pentru cod, comentarii și literali, după o singură traducere Unicode și o singură scanare lexicală.
+- `containsCodeNamespace(...)` folosește o proiecție de cod existentă. Guvernanța pe loturi o reutilizează fără să rescaneze fișierul pentru fiecare namespace.
 
 <a id="generic-and-reusable-life-cycle"></a>
 <a id="ciclu-de-viață-generic-și-reutilizabil"></a>
@@ -504,7 +506,7 @@ J1–J6 consumă aceeași pereche Core JAR/POM direct în lib, lângă perechea 
 
 Contractul distinge expirarea înainte de dispatch de timeout-ul unui future preluat: numai al doilea poate fi anulat de executor. Probele folosesc clock-ul injectabil existent și verifică numărul de dispatch-uri, durata, outcome-ul și absența unui răspuns inventat, fără presupuneri de scheduling într-un buget real de 30 ms.
 
-<a id="the-samples-of-the-deadline-and-the-ownership-of-the-fuck"></a>
+<a id="deadline-evidence-and-future-ownership"></a>
 <a id="probele-deadline-ului-și-ownership-ul-future-ului"></a>
 ## Probele deadline-ului și ownership-ul future-ului
 

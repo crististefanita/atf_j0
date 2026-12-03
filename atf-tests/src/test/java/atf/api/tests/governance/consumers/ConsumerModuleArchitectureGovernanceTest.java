@@ -551,18 +551,18 @@ public class ConsumerModuleArchitectureGovernanceTest {
 
     @Test
     void consumerComponentAssertionsUseTheAuditedJUnitBoundary() throws Exception {
-        var annotations = atf.api.tests.governance.layers.AtfTestLayerArchitectureTest
-                .annotationSources(AtfGovernanceTestSupport.locateProjectRoot());
-        for (String name : List.of("atf-test-auto-ex", "atf-test-practice-shop")) {
-            if (!consumer(name)) continue;
-            var sources = new java.util.HashMap<String, String>();
-            for (Path path : javaFiles(module(name).resolve("src/test"))) {
-                String source = Files.readString(path);
-                var owner = java.util.regex.Pattern.compile("(?m)^\\s*package\\s+([\\w.]+)\\s*;").matcher(source);
-                if (owner.find()) sources.put(owner.group(1) + "." + path.getFileName().toString().replace(".java", ""), source);
+        Path root = AtfGovernanceTestSupport.locateProjectRoot();
+        try (var context = atf.governance.jvm.JavaSourceContext.analyze(root,
+                atf.api.tests.governance.layers.AtfJavaSourceInventory.requireAllSources(root))) {
+            var model = atf.governance.jvm.layers.JavaLayerRules.from(context);
+            for (String name : List.of("atf-test-auto-ex", "atf-test-practice-shop")) {
+                if (!consumer(name)) continue;
+                var keys = javaFiles(module(name).resolve("src/test")).stream()
+                        .map(file -> context.source(file).relativePath().toString().replace(java.io.File.separatorChar, '/')).toList();
+                var violations = ConsumerAuditSourceGraph.violations(model, keys);
+                assertTrue(violations.isEmpty(), () -> name + " audited boundary violations: " + violations);
             }
-            var violations = ConsumerAuditSourceGraph.violations(sources, annotations);
-            assertTrue(violations.isEmpty(), () -> name + " audited boundary violations: " + violations);
+            org.junit.jupiter.api.Assertions.assertEquals(1, context.taskCount(), "Consumer source audit must reuse one admitted syntax batch");
         }
     }
 

@@ -28,8 +28,8 @@
     </modules>
 
     <properties>
-        <atf.governance.core.version>1.0.0-c5</atf.governance.core.version>
-        <atf.governancekit.version>1.0.0-g1</atf.governancekit.version>
+        <atf.governance.core.version>1.0.0-c6</atf.governance.core.version>
+        <atf.governancekit.version>1.0.0-g3</atf.governancekit.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>

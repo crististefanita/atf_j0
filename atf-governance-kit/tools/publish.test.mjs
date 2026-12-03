@@ -8,12 +8,14 @@ import test from 'node:test';
 
 const producer=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const target=fs.realpathSync(path.join(producer,'target'));
-const name='atf-governance-kit-1.0.0-g1';
+const version=fs.readFileSync(path.join(producer,'pom.xml'),'utf8').match(/<artifactId>atf-governance-kit<\/artifactId>\s*<version>([^<]+)<\/version>/)[1];
+const name='atf-governance-kit-'+version;
 function fixture(){
   const dir=fs.mkdtempSync(path.join(target,'publication-control-')),root=path.join(dir,'producer');
   fs.mkdirSync(path.join(root,'tools'),{recursive:true});
   for(const file of ['.gitattributes','pom.xml','README.md','tools/publish.mjs'])fs.copyFileSync(path.join(producer,file),path.join(root,file));
   fs.cpSync(path.join(producer,'src'),path.join(root,'src'),{recursive:true,dereference:false});
+  fs.cpSync(path.join(producer,'toolkit'),path.join(root,'toolkit'),{recursive:true,dereference:false});
   fs.mkdirSync(path.join(root,'target/surefire-reports'),{recursive:true});
   fs.writeFileSync(path.join(root,'target',name+'.jar'),fs.readFileSync(path.join(producer,'target',name+'.jar')));
   const reports=path.join(root,'target/surefire-reports');

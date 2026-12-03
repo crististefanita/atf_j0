@@ -37,7 +37,7 @@ J0 deține publicarea neutră și testele permanente sursă/JAR. J1 coordonează
 
 J4 păstrează temporar corpurile TEXT native cu body limit explicit pentru valorile complete. Adopția și proba aplicației rămân în [handoff-ul consumerului](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md), fără assertions PASS artificiale.
 
-J4 deține calificarea aplicației și a accesului ADB pe dispozitiv; probele neutre Reporting nu folosesc dispozitivul. Consultați [contractul curent de captură și ownership](https://github.com/crististefanita/whist/blob/HEAD/docs/reporting/ATF_Android.md#capture-and-ownership).
+J4 deține calificarea aplicației și a accesului ADB pe dispozitiv; probele neutre Reporting nu folosesc dispozitivul. Consultați [contractul de captură și responsabilitățile din J4](https://github.com/crististefanita/whist/blob/main_RO/docs/reporting/ATF_Android.md#capturi-și-proprietate).
 
 <a id="observation-routes-and-large-publication-follow-up"></a>
 <a id="rute-de-observație-și-urmărirea-publicațiilor-mari"></a>

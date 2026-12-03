@@ -4,6 +4,7 @@ import atf.api.tests.governance.distribution.ReportingHarnessOwnership;
 
 import atf.core.config.module.AtfModuleIds;
 import atf.governance.jvm.JavaSourceFacts;
+import atf.governance.jvm.JavaSourceContext;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
 import atf.api.tests.governance.distribution.ReportingGovernanceSurface;
 import atf.api.tests.governance.distribution.core.CoreGovernanceSurface;
@@ -20,6 +21,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static atf.api.tests.governance.AtfGovernanceTestSupport.*;
 
 /** Whole-ATF guard for source imports, Maven direction and process-state ownership. */
@@ -113,6 +115,26 @@ public class ArchitectureModuleBoundaryTest {
     }
 
     @Test
+    void dependencyAssertionsRequireRealDirectEdgesAndIgnoreCommentedScopes() throws Exception {
+        Path module = Files.createDirectories(fixtureRoot.resolve("fixture"));
+        Path pom = module.resolve("pom.xml");
+        String edge = "<dependency><groupId> atf.api </groupId><artifactId>atf-core</artifactId>%s</dependency>";
+        Files.writeString(pom, "<project><!--" + edge.formatted("<scope>test</scope>") + "--></project>");
+        assertThrows(AssertionError.class,
+                () -> assertDependencyPresent(fixtureRoot, "fixture", "atf-core"));
+        assertDependencyAbsent(fixtureRoot, "fixture", "atf-core");
+        Files.writeString(pom, "<project><dependencies>" + edge.formatted("<!--<scope>test</scope>-->") + "</dependencies></project>");
+        assertThrows(AssertionError.class,
+                () -> assertProductionDependencyAbsent(fixtureRoot, "fixture", "atf-core"));
+        assertThrows(AssertionError.class,
+                () -> assertAllAtfDependenciesAreTestScoped(fixtureRoot, "fixture"));
+        Files.writeString(pom, "<project><dependencies>" + edge.formatted("<scope> test </scope>") + "</dependencies></project>");
+        assertDependencyPresent(fixtureRoot, "fixture", "atf-core");
+        assertDependencyScope(fixtureRoot, "fixture", "atf-core", "test");
+        assertAllAtfDependenciesAreTestScoped(fixtureRoot, "fixture");
+    }
+
+    @Test
     void reportingProductionCodeDoesNotReachIntoExecutionOrBusinessValidation() throws Exception {
         Path root = locateProjectRoot();
         var violations = new ArrayList<String>();
@@ -166,6 +188,7 @@ public class ArchitectureModuleBoundaryTest {
     void processStreamOutputBelongsOnlyToTheConsoleModule() throws Exception {
         Path root = locateProjectRoot();
         var violations = new ArrayList<String>();
+        var admitted = new java.util.LinkedHashSet<Path>();
         for (String module : AtfModuleIds.SOURCE_GOVERNED_MODULES) {
             if (module.equals(AtfModuleIds.CONSOLE)) continue;
             for (Path sourceRoot : List.of(
@@ -173,17 +196,15 @@ public class ArchitectureModuleBoundaryTest {
                     sourceRoots(root, module, true).getFirst())) {
                 if (!Files.isDirectory(sourceRoot)) continue;
                 try (var files = Files.walk(sourceRoot)) {
-                    files.filter(path -> path.toString().endsWith(".java")).forEach(path -> {
-                        try {
-                            for (String finding : processStreamFindings(Files.readString(path))) {
-                                violations.add(path + " " + finding);
-                            }
-                        } catch (Exception error) {
-                            violations.add("cannot read " + path + ": " + error.getMessage());
-                        }
-                    });
+                    admitted.addAll(files.filter(path -> path.toString().endsWith(".java")).toList());
                 }
             }
+        }
+        try (var analysis = JavaSourceContext.analyze(root, admitted)) {
+            for (var source : analysis.sources()) {
+                for (String finding : processStreamFindings(source.facts())) violations.add(source.relativePath() + " " + finding);
+            }
+            assertEquals(1, analysis.taskCount(), "Process-stream ownership must consume one shared source batch");
         }
         assertTrue(violations.isEmpty(), () ->
                 "Only atf-console may own process stream output: " + violations);
@@ -210,7 +231,10 @@ public class ArchitectureModuleBoundaryTest {
     }
 
     private static List<String> processStreamFindings(String source) {
-        var facts = JavaSourceFacts.parse(source);
+        return processStreamFindings(JavaSourceFacts.parse(source));
+    }
+
+    private static List<String> processStreamFindings(JavaSourceFacts facts) {
         var references = facts.references();
         var findings = new ArrayList<String>();
         if (references.stream().anyMatch(reference -> List.of("System.out", "java.lang.System.out").contains(reference.name())))
@@ -232,11 +256,10 @@ public class ArchitectureModuleBoundaryTest {
                 files.filter(path -> path.toString().endsWith(".java")).forEach(path -> {
                     try {
                         int lineNumber = 0;
-                        for (String line : Files.readAllLines(path)) {
+                        for (String line : atf.governance.jvm.JavaLexicalFacts.codeOnly(Files.readString(path)).lines().toList()) {
                             lineNumber++;
                             String trimmed = line.trim();
-                            if (trimmed.startsWith("//") || trimmed.startsWith("*")
-                                    || trimmed.contains(" static final ") || trimmed.startsWith("static final ")) continue;
+                            if (trimmed.contains(" static final ") || trimmed.startsWith("static final ")) continue;
                             if (trimmed.matches(".*\\bstatic\\s+(volatile\\s+)?[A-Za-z_$][\\w$<>?, .\\[\\]]*\\s+[A-Za-z_$][\\w$]*\\s*(=.*)?;.*")) {
                                 violations.add(path + ":" + lineNumber + " mutable static field");
                             }

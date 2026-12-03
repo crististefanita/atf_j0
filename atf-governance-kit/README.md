@@ -1,87 +1,113 @@
-# Biblioteca ATF de guvernanță
+# ATF Governance Kit
 
+<a id="prezentare"></a>
 ## Pe scurt
 
-O singură bibliotecă deține algoritmii portabili de guvernanță. Fiecare proiect deține populația obligatorie de fișiere, profilul acceptat, punctele native de intrare JUnit și regulile suplimentare de produs. Constatările păstrează un cod stabil, poziția în sursă, problema observată, regula și indicația de remediere.
+Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata independentă este `atf.api:atf-governance-kit:1.0.0-g1`. Biblioteca are o singură dependență de execuție: scannerul lexical neutru fixat `atf.api:atf-core:1.0.0-c5`. La execuție nu depinde de TestKit, Reporting, aplicație sau motor de teste.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
 ```mermaid
 flowchart LR
-    PROFILE["Profil local"] -->|selectează| INPUT["Intrări obligatorii"]
-    INPUT -->|alimentează| ENGINE["Reguli comune"]
-    ENGINE -->|întoarce| FINDING["Constatări și indicații"]
-    LOCAL["Reguli de produs"] -->|adaugă| FINDING
-    FINDING -->|respinge| JUNIT["Adaptor nativ"]
+    Policy["Profil local"] -->|selectează| Inputs["Intrări obligatorii"]
+    Inputs -->|intră în| Engine["Mecanisme comune"]
+    Engine -->|întoarce| Findings["Constatări + indicii"]
+    Findings -->|informează| Native["Wrapper nativ"]
+    Authority["Autoritate locală a dovezilor"] -->|califică| Native
 ```
 
 <details>
-<summary>Legendă: implementare comună, răspundere locală</summary>
+<summary>Legendă — implementare și răspundere</summary>
 
-- Biblioteca deține parsarea și implementarea regulilor portabile; consumatorul deține selecția și deciziile de severitate.
-- Adaptoarele native păstrează identitățile și exemplele negative originale. Actualizarea bibliotecii nu poate elimina implicit verificările locale de produs.
+- Biblioteca deține parsarea, traversarea și algoritmii portabili.
+- Profilul furnizează subiecte, praguri, excluderi și relații așteptate.
+- Wrapperul nativ își păstrează identitatea, fixture-urile independente și autoritatea asupra închiderii.
 
 </details>
 
-| Suprafață | Responsabilitate comună | Responsabilitatea consumatorului |
+<details>
+<summary>Referințe — cod și harta adoptării</summary>
+
+- [Dependența selectată și contractul de build](pom.xml).
+- [Harta concretă a reutilizării în cinci proiecte](../docs/governance/Shared_Governance_Reuse_Map.md).
+- [Contractul de distribuire către consumatori](../docs/ATF_Governance_Library.md).
+
+</details>
+
+## Mecanisme și politică locală
+
+| Suprafață comună | Mecanism | Decizie locală păstrată |
 |---|---|---|
-| Documentație | Stil, proză, structură, legături, căi, diagrame și fapte lexicale | Documente obligatorii, limbă și profil de legendă calibrat |
-| Sursă | Parsare sintactică JDK, poziții de declarații și scanare Core a spațiilor de nume | Granițe de module, pachete aprobate și responsabilitatea nivelurilor de teste |
-| XML | DOM securizat fără rezolvare și fapte Maven | Coordonate, module, dependențe și versiuni așteptate |
-| Admitere | Seturi canonice obligatorii de fișiere, identități de reguli executate și identitatea binarului încărcat | Acoperire obligatorie, descoperire nativă și proveniență fixată |
+| Surse | Rădăcini literale, admitere canonică și un lot sintactic | Inventarul modulelor, rădăcini suplimentare și domeniu obligatoriu |
+| Reguli Java | Spațiere, importuri, namespace-uri și fapte executabile | Profil de separare, niveluri interzise și adaptoare revizuite |
+| Responsabilitate | Identitate istorică, copii structurale și delegarea fațadelor | Căile exacte ale fațadelor aprobate și țintele lor |
+| Documentație | Fapte despre Markdown, diagrame, tabele, limbă și paritate | Poveste obligatorie, dicționare, responsabili și profiluri calibrate |
+| HTML și ediții | Stiluri/rute, fapte protejate și revizie legată de surse | Autonomie, markeri de limbă și schema reviziei |
+| Niveluri de teste | Grafuri de adnotări/tipuri și accesibilitatea surselor | Niveluri terminale, markeri reporting și referințe interzise |
+| Rapoarte native | Schemele analizoarelor și contoare exacte de teste | Metode, fișiere, praguri și autoritatea recipiselor |
+| Maven și XML | Fapte directe/gestionate, reguli profilate și DTD inert sau refuzat | Relații obligatorii, regiune selectată și schemă acceptată |
+| Dovezi | Fișiere canonice, cohorte, intrări fixate și publicații fizice | Cazuri așteptate, autoritate nativă și politica închiderii |
 
-## API și puncte de extindere
+[Harta reutilizării](../docs/governance/Shared_Governance_Reuse_Map.md) indică fișierele helper reale, delegările și golurile generice rămase. Un alt nume de pachet nu transformă o implementare în regulă specifică proiectului.
 
-| API | Contract comun |
+## Tehnologii și runtime
+
+| Componentă | Rol | Limită |
+|---|---|---|
+| Java 21 și Core c6 | Sintaxă, regiuni lexicale și mecanisme neutre | Core păstrează o singură implementare lexicală |
+| Motorul nativ de testare | Verificarea producătorului și a consumatorilor | Fără dependență runtime de JUnit sau TestKit |
+| Instrumente Node.js | Motoare opționale de audit și prezentare, `>=24.22.3 <25` | Subiectele proiectului vin din profilul consumatorului |
+| Resurse fixate ale setului de instrumente | CSS, contract JSON și Markdown de citare | Octeți runtime exacți, verificați prin hash; nu copii traduse |
+
+Core păstrează dependențele tranzitive Jackson declarate în POM-ul său independent. Kitul nu depinde la runtime de Reporting, de o aplicație sau de un motor de testare.
+
+## Contracte care trebuie păstrate la extragere
+
+- Rădăcinile, fișierele și inventarele obligatorii refuză intrări lipsă, goale, duplicate sau ieșite din domeniu.
+- Analiza Java capturează o singură dată octeții sursei; constatările păstrează fișierul admis și poziția. Sintaxa invalidă nu poate elimina în tăcere un fișier.
+- Excluderile de build se aplică descoperirii. Pachetele legale `target` sau `artifacts` din rădăcinile admise rămân cod autorat.
+- O fațadă subțire declară fișierul exact, tipul și țintele comune. Nu poate ascunde un compilator local sau un parser XML.
+- Verificarea perechii fizice și originea clasei încărcate sunt distincte. O pereche de fixture nu dovedește singură folosirea ei de către JVM.
+- Selecția nativă, controalele invalide/reparate și protocoalele originale ale dovezilor rămân vizibile la consumator.
+
+## Resursele instrumentelor și edițiile de limbă
+
+Încărcătorul verifică arhiva, propriul fișier și fiecare intrare înainte de extragere. Proiectul furnizează profilul local și rădăcina de lucru.
+
+| Conținut | Contract între ediții |
 |---|---|
-| DocumentationGovernance.validate | Selecție explicită, nevidă și fără duplicate; listă imuabilă de constatări cu cod, cale relativă, linie, observație, regulă și remediere. |
-| DocumentationProfile | Limba en/ro, aliasuri de orientare, orientare obligatorie și compactitatea hărții principale. |
-| Politica legendei | ADJACENT: etichetă colapsată imediată; COMPOSITE: și corp schematic; BULLET_ONLY: puncte simple. Alegerea calibrată rămâne locală. |
-| EdgeLabelPolicy | ALL cere etichete și pentru o singură relație; MULTI_RELATIONSHIP păstrează pragul de cel puțin două. Profilul local stabilește cerința. |
-| MarkdownSource / MarkdownChecks | Linii fizice, blocuri de cod, secțiuni colapsate, tabele și probleme structurale; verificări semantice parametrizate. |
-| MermaidGraph | Relații și directive de prezentare acceptate; etichetele traduse nu devin topologie. |
-| JavaSourceParser / JavaSourceFacts | Arbori, poziții, declarații și referințe sintactice; fără analiză de tipuri, încărcarea aplicației sau procesarea adnotărilor. Lexer-ul Core este reutilizat. |
-| ProjectScope.required | Refuză rădăcini lipsă, inventare vide, duplicate, traversări și selecții necanonice. |
-| Admission.requireRules | Refuză acoperirea obligatorie lipsă sau vidă. |
-| LibraryIdentity.loaded | Originea arhivei încărcate și SHA-256; consumatorul selectează perechea fixată. |
-| PublishedLibrary.verify | Pereche fizică, arhivă încărcată, POM inclus, amprenta intrărilor și calificare nativă nevidă. Parsarea JSON și coordonata acceptată sunt locale. |
-| PublishedLibrary.verifyPair | Verifică o dependență existentă fără a pretinde o nouă calificare a sursei. |
-
-| Extensie | Regulă locală potrivită | Granița responsabilității |
-|---|---|---|
-| Aplicație | Identitate APK, reguli de facturare sau dovezi de livrare | Rămâne în proiectul propriu |
-| Documentație | Povestea obligatorie a modulelor sau terminologia aprobată | Folosește faptele comune și adaugă constatări locale |
-| Framework | Populație nativă a suitei, niveluri de teste și granițe de dependențe | Rămâne descoperibil prin adaptoarele JUnit locale |
+| Contract Markdown, JSON și cele două fișiere CSS din `toolkit/bundle/atf-atlas/` | Aceiași octeți și aceleași hash-uri |
+| Ghiduri README și de integrare | Aceleași căi, cu explicații traduse |
+| Teste ale instrumentelor | Verifică încărcarea, analiza și interpretarea rapoartelor deja disponibile |
 
 ## Verificare și publicare
 
-Testele native conțin exemple pozitive, negative și remediate: admitere explicită a populației, rezultate imuabile, XML securizat, mascarea comentariilor și blocurilor, erori sintactice și referințe false la spații de nume. Un consumator separat compilează și pornește numai cu binarul candidat și JAR-ul Core fixat; sursa producătorului nu este disponibilă în calea sa de clase.
+Producătorul califică mecanismele reutilizabile prin controale native pozitive, negative și reparate, cu domeniu populat. Un consumator binar separat verifică rezultatul fără sursele producătorului. Fiecare proiect adoptant execută apoi propriile wrapper-e; trecerea producătorului nu califică alt proiect.
 
 <details>
-<summary>Construire și calificare din modulul producător</summary>
+<summary>Comenzi — calificarea modulului producător</summary>
 
-Pregătiți întâi perechea Core JAR/POM fixată prin instrumentele de distribuție ale repository-ului. Folosiți un JDK complet, versiunea 21 sau ulterioară.
+Pregătește perechea Core c6 JAR/POM selectată într-un cache Maven propriu înaintea acestui modul fără părinte. Folosește un JDK complet, versiunea 21 sau mai nouă.
 
 ```powershell
 node tools/publish.mjs seal ../target/governance/input-seal.json
-mvn clean verify
-node --test tools/publish.test.mjs
+mvn -B -ntp clean verify
+node --test tools/publish.test.mjs toolkit/toolkit.test.mjs
 node tools/publish.mjs publish ../target/governance/input-seal.json ../target/governance/candidate
 ```
 
-Instrumentul de publicare leagă intrările sursă de rezultatele native Surefire proaspete, cere un JAR exclusiv binar și verifică POM-ul inclus. Păstrați sigiliul și rezultatul publicării în afara modulului. Orice schimbare de sursă cere un sigiliu nou și reverificare.
-
-Verificarea nativă implicită respinge o populație vidă de teste. Selecțiile explicite din reactor pot folosi opțiunea Maven `surefire.failIfNoSpecifiedTests=false`; nu pot califica o publicare, deoarece poarta de publicare cere separat rezultate native proaspete și nevide.
+Păstrează sigiliile și candidatul în afara modulului. Orice modificare de sursă, test, resursă de profil sau resursă runtime cere un sigiliu nou și verificare. O selecție focalizată care permite absența testelor nu poate califica publicarea.
 
 </details>
 
-## Limite și integrarea consumatorului
+[Comparația analizei surselor](tools/Source_Analysis_Benchmark.md) înregistrează intrările admise identice, digest-urile faptelor/constatărilor, operațiile reale ale compilatorului, timpul și metricile limitate ale heap-ului. Măsurarea completează acceptanța nativă; nu promite o accelerare fixă independentă de calculator.
 
-- Faptele Markdown descriu structura sursei; randarea necesită o verificare vizuală separată.
-- Proiecția Mermaid acceptă sintaxa exercitată de fixture-urile consumatorilor.
-- Faptele Maven descriu XML-ul literal și coordonatele părintelui, fără execuție Maven sau rezolvare de profiluri.
-- Parsarea Java cere un JDK complet.
+## Limite
 
-Consumatorii păstrează perechea fizică JAR/POM și dependența Core fixată, adaugă adaptoare native subțiri, rulează exemplele negative păstrate și documentează politica suplimentară. [Integrarea bibliotecii](../docs/ATF_Governance_Library.md) definește contractul de distribuție și responsabilitate.
+- Parsarea Java este doar sintactică: fără analiză de tipuri, procesoare de adnotări sau încărcarea aplicației.
+- Faptele Maven nu execută build-uri și nu rezolvă implicit comportamentul părinților sau profilurilor.
+- Modul XML `INERT` acceptă o declarație fără încărcarea DTD-urilor externe sau extinderea entităților; `REJECT` refuză declarațiile.
+- Structura Markdown nu este randare în browser. Acceptanța vizuală își păstrează dovezile originale.
+- Fixture-urile cu legături existente sunt doar citite și declarate explicit; recipisele disting o ramură executată de un fixture indisponibil.

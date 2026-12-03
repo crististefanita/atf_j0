@@ -79,8 +79,8 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Inventar consumer | J1 selectează șase perechi JAR/POM, acest index și șase ghiduri direct în `lib`; ceilalți consumeri își păstrează cataloagele selectate. Fără versiuni suplimentare, depozit imbricat sau note de release. |
-| Dependențe | Console și Mock fixează versiunea Core verificată; schimbarea ei cere republicarea JAR/POM împreună, fără editarea izolată a POM-ului. |
+| Inventar consumer | J1 selectează șapte perechi JAR/POM, acest index și șapte ghiduri direct în `lib`; ceilalți consumeri își păstrează cataloagele selectate. Fără versiuni suplimentare, depozit imbricat sau note de release. |
+| Dependențe | Console c3 și Mock m3 imuabile păstrează Core c5 în POM. Guvernanța locală admite numai substituția c5→c6 revizuită; schimbarea unei publicații cere o pereche JAR/POM nouă, fără editarea izolată a POM-ului. |
 | Identitate | Coordonate din POM; hash-uri și proveniență la rădăcină; POM-ul încorporat coincide cu perechea publicată. |
 | Încărcare | CodeSource indică JAR-ul fizic; sursele paralele și harness-urile native nu revin în consumer. |
 | Teste | [Exemple JAR/POM](../docs/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) în J0; acceptanță locală la consumer. |

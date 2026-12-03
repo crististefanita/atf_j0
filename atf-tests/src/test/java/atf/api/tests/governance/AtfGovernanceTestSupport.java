@@ -8,6 +8,8 @@ import atf.core.files.AtfFileTree;
 import atf.core.files.AtfJavaSourceInventory;
 import atf.core.files.AtfJavaSourceReferences;
 import atf.core.files.AtfPathLocator;
+import atf.governance.maven.MavenDependencyRules;
+import atf.governance.maven.MavenProject;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -153,81 +155,40 @@ public final class AtfGovernanceTestSupport {
 
     static void assertDependencyPresent(Path root, String module, String dependency)
             throws Exception {
-        String pom = modulePom(root, module);
-        assertTrue(pom.contains("<artifactId>" + dependency + "</artifactId>"),
+        assertTrue(MavenDependencyRules.present(dependencies(root, module), MavenDependencyRules.ANY, dependency),
                 () -> module + " must depend on " + dependency);
     }
 
     static void assertDependencyAbsent(Path root, String module, String dependency)
             throws Exception {
-        String pom = modulePom(root, module);
-        assertFalse(pom.contains("<artifactId>" + dependency + "</artifactId>"),
+        assertFalse(MavenDependencyRules.present(dependencies(root, module), MavenDependencyRules.ANY, dependency),
                 () -> module + " must not depend on " + dependency);
     }
 
     static void assertProductionDependencyAbsent(Path root, String module, String dependency)
             throws Exception {
-        String pom = modulePom(root, module);
-        String marker = "<artifactId>" + dependency + "</artifactId>";
-        int start = pom.indexOf(marker);
-        if (start < 0) return;
-        int end = pom.indexOf("</dependency>", start);
-        assertTrue(end >= 0, () -> module + " has an unterminated dependency block for " + dependency);
-        String block = pom.substring(start, end);
-        assertTrue(block.contains("<scope>test</scope>"),
+        assertTrue(MavenDependencyRules.outsideScope(dependencies(root, module),
+                        MavenDependencyRules.ANY, dependency, "test").isEmpty(),
                 () -> module + " must not have a production dependency on " + dependency);
     }
 
     static void assertDependencyScope(Path root, String module, String dependency, String scope)
             throws Exception {
-        String pom = modulePom(root, module);
-        String marker = "<artifactId>" + dependency + "</artifactId>";
-        int dependencyStart = pom.indexOf(marker);
-        assertTrue(dependencyStart >= 0,
-                () -> module + " must declare dependency " + dependency);
-        int dependencyEnd = pom.indexOf("</dependency>", dependencyStart);
-        assertTrue(dependencyEnd >= 0,
-                () -> module + " has an unterminated dependency block for " + dependency);
-        String block = pom.substring(dependencyStart, dependencyEnd);
-        assertTrue(block.contains("<scope>" + scope + "</scope>"),
+        assertTrue(MavenDependencyRules.allHaveScope(dependencies(root, module),
+                        MavenDependencyRules.ANY, dependency, scope),
                 () -> module + " -> " + dependency + " must use " + scope + " scope");
     }
 
     static void assertAllAtfDependenciesAreTestScoped(Path root, String module)
             throws Exception {
-        String pom = modulePom(root, module);
-        var violations = new java.util.ArrayList<String>();
-        int cursor = 0;
-        while ((cursor = pom.indexOf("<dependency>", cursor)) >= 0) {
-            int end = pom.indexOf("</dependency>", cursor);
-            if (end < 0) break;
-            String block = pom.substring(cursor, end);
-            if (block.contains("<groupId>atf.api</groupId>")) {
-                String artifact = extractXmlValue(block, "artifactId");
-                if (artifact != null && !block.contains("<scope>test</scope>")) {
-                    violations.add(artifact + " is not test-scoped");
-                }
-            }
-            cursor = end + "</dependency>".length();
-        }
+        var violations = MavenDependencyRules.outsideScope(dependencies(root, module),
+                "atf.api", MavenDependencyRules.ANY, "test");
         assertTrue(violations.isEmpty(), () -> module
                 + " must keep every ATF dependency test-only: " + violations);
     }
 
     static void assertNoAtfDependencies(Path root, String module) throws Exception {
-        String pom = modulePom(root, module);
-        var violations = new java.util.ArrayList<String>();
-        int cursor = 0;
-        while ((cursor = pom.indexOf("<dependency>", cursor)) >= 0) {
-            int end = pom.indexOf("</dependency>", cursor);
-            if (end < 0) break;
-            String block = pom.substring(cursor, end);
-            if (block.contains("<groupId>atf.api</groupId>")) {
-                String artifact = extractXmlValue(block, "artifactId");
-                violations.add(artifact == null ? "unknown ATF dependency" : artifact);
-            }
-            cursor = end + "</dependency>".length();
-        }
+        var violations = MavenDependencyRules.matching(dependencies(root, module), "atf.api", MavenDependencyRules.ANY);
         assertTrue(violations.isEmpty(), () -> module
                 + " must not declare ATF module dependencies: " + violations);
     }
@@ -240,14 +201,8 @@ public final class AtfGovernanceTestSupport {
                 : Files.readString(root.resolve(module).resolve("pom.xml"));
     }
 
-    private static String extractXmlValue(String block, String element) {
-        String open = "<" + element + ">";
-        String close = "</" + element + ">";
-        int start = block.indexOf(open);
-        if (start < 0) return null;
-        start += open.length();
-        int end = block.indexOf(close, start);
-        return end < 0 ? null : block.substring(start, end).trim();
+    private static MavenProject dependencies(Path root, String module) throws Exception {
+        return MavenProject.parse(modulePom(root, module));
     }
 
     static void assertNoForbidden(Path sourceRoot, List<String> forbidden,

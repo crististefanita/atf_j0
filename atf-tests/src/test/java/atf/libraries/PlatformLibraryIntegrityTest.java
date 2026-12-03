@@ -70,6 +70,9 @@ class PlatformLibraryIntegrityTest {
         for (String extension : List.of("jar", "pom")) Files.writeString(root.resolve("lib/atf-core-fixture." + extension), "fixture");
         String pom = "<project><groupId>atf.api</groupId><artifactId>atf-" + artifact
                 + "</artifactId><version>fixture</version><properties><atf.core.version>fixture</atf.core.version></properties>"
+                + (List.of("console", "mock").contains(artifact)
+                        ? "<dependencies><dependency><groupId>atf.api</groupId><artifactId>atf-core</artifactId>"
+                                + "<version>${atf.core.version}</version></dependency></dependencies>" : "")
                 + (artifact.equals("debug-ui") ? "<dependencies><dependency><groupId>atf.api</groupId><artifactId>atf-console</artifactId><version>fixture</version></dependency>"
                         + "<dependency><groupId>atf.api</groupId><artifactId>atf-test-kit</artifactId><version>fixture</version><scope>test</scope></dependency></dependencies>" : "")
                 + "</project>";

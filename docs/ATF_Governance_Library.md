@@ -4,10 +4,12 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
 
+GovKit `1.0.0-g3` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+
 | Nivel | Comun | Local |
 |---|---|---|
 | Documentație | Structură, stil, proză, diagrame și legături | Limbă, inventar și excepții aprobate |
-| Surse | Modele lexicale și fapte structurale | Graful modulelor și regulile aplicației |
+| Surse | Rădăcini literale, proiecții lexicale și fapte structurale în lot | Graful modulelor, excluderi și regulile aplicației |
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
@@ -42,7 +44,7 @@ flowchart LR
 
 ## Granițe și personalizare
 
-Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste native și fixture-uri negative în `src/test`. POM-ul său nu moștenește reactorul; dependența Core c5 fixează analiza lexicală livrată, independent de Core-ul sursă al reactorului.
+Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste native și fixture-uri negative în `src/test`. POM-ul său nu moștenește reactorul; dependența Core c6 fixează analiza lexicală livrată, independent de Core-ul sursă al reactorului.
 
 - Profilul declară explicit limba și cerințele de orientare; un root absent nu selectează automat un set mai mic de reguli.
 - Modulele, release-urile, pragurile și excepțiile aprobate aparțin proiectului. Regulile aplicației și autoritatea dovezilor rămân la consumator.
@@ -50,9 +52,11 @@ Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste
 
 ## Distribuire și portabilitate
 
-Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
+[Harta celor cinci proiecte](governance/Shared_Governance_Reuse_Map.md) identifică API-urile folosite, responsabilul fiecărei reguli și mecanismele rămase locale.
 
-Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`. Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
+- Distribuie perechea JAR/POM din `lib/` pentru a păstra dependențele tranzitive.
+- Pornește din rădăcina proiectului cu căi relative.
+- Pentru rulări paralele, selectează cache-uri Maven distincte prin `-Dmaven.repo.local`. Într-un cache comun, termină instalarea înainte să pornești JVM-urile de test.
 
 | Control | Dovadă cerută | Eșec care trebuie detectat |
 |---|---|---|
@@ -61,6 +65,19 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 | Intrări | Inventar explicit, real și nevid | Root greșit, fișier absent, duplicat sau ieșire din proiect |
 | Acoperire | ID-uri obligatorii și teste JUnit descoperite | Regulă omisă sau selecție fără teste |
 | Compatibilitate | Fixture-uri invalide și reparate în wrapper-ele native | Schimbare de verdict sau pierdere de diagnostic |
+
+## Intrări runtime și ghiduri traduse
+
+Setul opțional de instrumente are ZIP fixat, încărcător corespondent și inventar al intrărilor verificat prin hash. Subiectele proiectului, namespace-urile istorice, lățimile de randare și rutele responsabililor dovezilor provin din profilul local.
+
+| Conținut | Guvernanță | Regula edițiilor |
+|---|---|---|
+| README și ghid de integrare pentru cititori | Structură navigabilă, explicații concise și afirmații originale | Căi EN/RO corespondente și text tradus |
+| Markdown și JSON de contract runtime | Versiune selectată, cale exactă și SHA-256 | Octeți canonici identici în ambele ediții |
+| CSS runtime | Versiune selectată și fixture-uri de randare/calibrare | Octeți canonici identici în ambele ediții |
+| Profil local | Subiecte obligatorii, identități native și limite de politică | Codul rămâne în engleză; ghidurile pentru cititori sunt traduse |
+
+Clasificarea resurselor este un inventar versionat exact. Nu poate excepta tot Markdown-ul sau un director întreg de instrumente de la guvernanța documentației. Testele de împachetare sau parsare nu atestă singure un Atlas nou sau o rulare E2E a aplicației.
 
 ## Verificare și limite
 

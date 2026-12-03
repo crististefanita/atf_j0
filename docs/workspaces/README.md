@@ -4,19 +4,19 @@
 
 ## Pe scurt
 
-J0 deține sursa Core, Reporting, Console, Mock, Test Kit și Debug UI. Acest index conectează fiecare producător sau consumer la documentația proiectului său; detaliile implementării și acceptanța rămân la owneri.
+J0 întreține cele șapte biblioteci enumerate mai jos. Fiecare proiect documentează domeniul aplicației și dovezile sale de acceptanță.
 
 | Workspace | Domeniu | Punct de intrare |
 |---|---|---|
-| J0 | 12 module sursă; ownership Core, Reporting, Console, Mock, Test Kit și Debug UI | [Atlasul sursei](../ATF_Context_Atlas.md) |
-| J1 | 5 module locale; scenarii Shop/AutoEx, șase perechi de biblioteci și primul consumer Debug UI | [Documentația proiectului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/README.md) |
+| J0 | 13 module sursă pentru Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit | [Atlasul sursei](../ATF_Context_Atlas.md) |
+| J1 | 5 module locale pentru Shop/AutoEx, cu șapte perechi de biblioteci | [Documentația proiectului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/README.md) |
 | J2 · WIP | 5 module; cozi și mesaje Kafka/Eventuate, fără UI/Debug UI | [Documentația proiectului](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
 | J3 | 4 module; transcriere audio în engleză | [Documentația proiectului](https://github.com/crististefanita/atf_j3/blob/main/docs/ATF_Speech_Architecture.md) |
-| J4 | 3 module; Whist Lab și testare Android | [Documentația proiectului](https://github.com/crististefanita/whist/blob/main_RO/docs/README.md) |
+| J4 | 4 module Maven în configurația implicită pentru Whist Lab și testarea Android | [Documentația proiectului](https://github.com/crististefanita/whist/blob/main_RO/docs/README.md) |
 | J5 | 2 module; Rentz Lab și teste offline | [Documentația proiectului](https://github.com/crististefanita/rentz/blob/main/README.md) |
 | J6 | 5 module; Hold’em Lab | [Documentația proiectului](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
 | J7 | 1 modul Maven; Chess Lab și consumul bibliotecilor ATF | [Documentația proiectului](https://github.com/crististefanita/chess/blob/main_RO/README.md) |
-| J8 | 8 module locale; adaptoare UI TestNG care consumă doar perechea standalone Reporting | [Documentația proiectului](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
+| J8 | 10 module pentru adaptoare UI JUnit care folosesc Core, Reporting și Governance Kit | [Documentația proiectului](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
 
 ## Ownership și limite
 

@@ -2,10 +2,12 @@ package atf.libraries;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import atf.governance.LibraryIdentity;
+import atf.governance.maven.MavenDependencyRules;
+import atf.governance.maven.MavenProject;
+import atf.governance.publication.PublishedLibrary;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
 import java.util.jar.JarFile;
@@ -14,6 +16,14 @@ import org.w3c.dom.Element;
 
 /** Consumer acceptance inspects the declared physical library; it never reconstructs its source. */
 public record PlatformLibrarySurface(Path root, String artifact) {
+    private static final java.util.Map<PublishedLibrary.Code, String> PAIR_CODES = java.util.Map.of(
+            PublishedLibrary.Code.HASH_JAR, "LIB-JAR-HASH", PublishedLibrary.Code.HASH_POM, "LIB-POM-HASH",
+            PublishedLibrary.Code.COORDINATE, "LIB-COORDINATE", PublishedLibrary.Code.EMBEDDED_POM, "LIB-EMBEDDED-POM",
+            PublishedLibrary.Code.LOADED_IDENTITY, "LIB-CODESOURCE", PublishedLibrary.Code.LAYOUT, "LIB-NAMESPACE");
+    private static final Set<MavenDependencyRules.VersionSubstitution> CORE_COMPATIBILITY = Set.of(
+            new MavenDependencyRules.VersionSubstitution("atf.api:atf-console:1.0.0-c3", "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"),
+            new MavenDependencyRules.VersionSubstitution("atf.api:atf-mock:1.0.0-m3", "atf.api:atf-core:1.0.0-c5", "atf.api:atf-core:1.0.0-c6"));
+
     public PlatformLibrarySurface {
         root = root.toAbsolutePath().normalize();
         require(List.of("console", "mock", "test-kit", "debug-ui").contains(artifact), "LIB-ARTIFACT");
@@ -48,12 +58,13 @@ public record PlatformLibrarySurface(Path root, String artifact) {
     }
 
     private void inspect(boolean verifyProducerOwnership) throws Exception {
-        var project = xml(pom());
+        String ownerPom = pom();
         if (source()) {
-            require(text(project, "artifactId").equals("atf-" + artifact), "LIB-SOURCE-COORDINATE");
+            require(MavenProject.parse(ownerPom).artifactId().equals("atf-" + artifact), "LIB-SOURCE-COORDINATE");
             require(Files.isDirectory(root.resolve("atf-" + artifact + "/src/main/java").resolve(namespace())), "LIB-SOURCE");
             return;
         }
+        var project = xml(ownerPom);
         require(project.getElementsByTagName("parent").getLength() == 0, "LIB-PARENT");
         require(text(project, "groupId").equals("atf.api") && text(project, "artifactId").equals("atf-" + artifact), "LIB-COORDINATE");
         var dependencies = project.getElementsByTagName("dependency");
@@ -80,7 +91,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         if (artifact.equals("debug-ui")) require(debugUiConsole && debugUiTestKit, "LIB-DEBUGUI-DEPENDENCIES");
         require(!Files.exists(root.resolve("atf-" + artifact)), "LIB-SOURCE-SHADOW");
         require(text(project, "version").equals(version(root, artifact)), "LIB-COORDINATE");
-        if (List.of("console", "mock").contains(artifact)) require(text(project, "atf.core.version").equals(version(root, "core")), "LIB-CORE-VERSION");
+        if (List.of("console", "mock").contains(artifact)) assertCoreVersion(pom(), version(root, "core"));
         if (verifyProducerOwnership) {
             var ownership = new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraryOwnership");
             require(ownership.path("sourceOwner").asText().equals("atf_j0")
@@ -90,9 +101,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         }
         var metadata = metadata();
         require(metadata.path("coordinate").asText().equals("atf.api:atf-" + artifact + ":" + version(root, artifact)), "LIB-PROVENANCE-COORDINATE");
-        require(hash(jar()).equalsIgnoreCase(metadata.path("binarySha256").asText()), "LIB-JAR-HASH");
-        Path publishedPom = jar().resolveSibling(jar().getFileName().toString().replaceAll("\\.jar$", ".pom"));
-        require(hash(publishedPom).equalsIgnoreCase(metadata.path("publishedPomSha256").asText()), "LIB-POM-HASH");
+        verifyPair(null);
         JsonNode inputs = metadata.path("producerInputs");
         require(digest(inputs.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))
                 .equalsIgnoreCase(metadata.path("producerInputsSha256").asText()), "LIB-INPUTS-HASH");
@@ -105,8 +114,6 @@ public record PlatformLibrarySurface(Path root, String artifact) {
                     && names.add(name) && row.path("sha256").asText().matches("[a-fA-F0-9]{64}"), "LIB-NATIVE-CATALOG");
         }
         try (var archive = new JarFile(jar().toFile())) {
-            var embedded = archive.getJarEntry("META-INF/maven/atf.api/atf-" + artifact + "/pom.xml");
-            require(embedded != null && java.util.Arrays.equals(archive.getInputStream(embedded).readAllBytes(), Files.readAllBytes(publishedPom)), "LIB-EMBEDDED-POM");
             String apiEntry = switch (artifact) {
                 case "console" -> "AtfConsoleReporter";
                 case "mock" -> "AtfMockTransport";
@@ -120,10 +127,28 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         assertFlatLayout(root);
     }
 
+    static void assertCoreVersion(String ownerPom, String selectedCore) throws Exception {
+        var owner = MavenProject.parse(ownerPom);
+        String declared = MavenDependencyRules.selectedVersion(owner, MavenProject.DependencyRegion.DIRECT, "atf.api", "atf-core");
+        try {
+            require(MavenDependencyRules.acceptsVersion(owner.groupId() + ':' + owner.artifactId() + ':' + owner.version(),
+                    "atf.api:atf-core:" + declared, "atf.api:atf-core:" + selectedCore, CORE_COMPATIBILITY), "LIB-CORE-VERSION");
+        } catch (IllegalArgumentException invalid) { throw new IllegalStateException("LIB-CORE-VERSION", invalid); }
+    }
+
     public void assertLoaded(Class<?> entry) throws Exception {
         if (source()) return;
         Path loaded = Path.of(entry.getProtectionDomain().getCodeSource().getLocation().toURI());
-        require(Files.isRegularFile(loaded) && loaded.getFileName().equals(jar().getFileName()) && hash(loaded).equals(hash(jar())), "LIB-CODESOURCE");
+        require(Files.isRegularFile(loaded) && loaded.getFileName().equals(jar().getFileName()), "LIB-CODESOURCE");
+        verifyPair(LibraryIdentity.loaded(entry));
+    }
+
+    private void verifyPair(LibraryIdentity loaded) throws Exception {
+        var metadata = metadata();
+        Path selected = jar();
+        PublicationPairAcceptance.verify(root, selected, selected.resolveSibling(selected.getFileName().toString().replaceAll("\\.jar$", ".pom")),
+                metadata.path("coordinate").asText(), metadata.path("binarySha256").asText(),
+                metadata.path("publishedPomSha256").asText(), loaded, PAIR_CODES);
     }
 
     public boolean owns(Path logical) throws Exception {
@@ -173,7 +198,7 @@ public record PlatformLibrarySurface(Path root, String artifact) {
         return new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("platformLibraries").path(artifact);
     }
     public static String hash(Path path) throws Exception { return digest(Files.readAllBytes(path)); }
-    private static String digest(byte[] bytes) throws Exception { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)); }
+    private static String digest(byte[] bytes) throws Exception { return PublishedLibrary.sha256(bytes); }
     private static Element xml(String source) throws Exception {
         return atf.governance.maven.MavenProject.parseDocument(source).getDocumentElement();
     }

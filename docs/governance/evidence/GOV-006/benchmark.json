@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "scope": "Exact exported native admitted inventories, including configured custom roots; neutral mechanism verdicts, fresh JVM per mode; local acceptance remains separate",
+  "jars": [
+    {
+      "name": "atf-governance-kit-1.0.0-g2.jar",
+      "sha256": "46aac3806af4afc3f545a5951753aef1e9d363744456caabba82086d8209c882"
+    },
+    {
+      "name": "atf-core-1.0.0-c6.jar",
+      "sha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+    }
+  ],
+  "benchmarkSha256": "340db590ad5653d68569e9300cbb7ad0525a74b30024e1b5580da96500971043",
+  "projects": [
+    {
+      "id": "j0",
+      "files": 1949,
+      "inputSha256": "9e1376e4fc722d171341d8233be422c6db5c8249a863cb8fd28bcfd7212da075",
+      "modes": [
+        {
+          "mode": "per-file",
+          "files": 1949,
+          "parserTasks": 1949,
+          "elapsedNanos": 75315508800,
+          "heapPoolPeakSumBytes": 152035512,
+          "factsSha256": "53ebc3520fafe69b8e80bd938647a323ef3abbf09ce5643ced3f7057070e8aa5",
+          "findingsSha256": "eed351b4dde705db581f149dd4bec941dc1ad21dba2c1b8023c0aaeeff9abe98"
+        },
+        {
+          "mode": "batch",
+          "files": 1949,
+          "parserTasks": 1,
+          "elapsedNanos": 17358163100,
+          "heapPoolPeakSumBytes": 322228376,
+          "factsSha256": "53ebc3520fafe69b8e80bd938647a323ef3abbf09ce5643ced3f7057070e8aa5",
+          "findingsSha256": "eed351b4dde705db581f149dd4bec941dc1ad21dba2c1b8023c0aaeeff9abe98"
+        }
+      ],
+      "equivalent": true,
+      "inputStable": true
+    },
+    {
+      "id": "j1",
+      "files": 626,
+      "inputSha256": "8e37e9ebb2773c99b15e333b82b7e7227b94b6f9bc2b486abc5a013fc448a371",
+      "modes": [
+        {
+          "mode": "per-file",
+          "files": 626,
+          "parserTasks": 626,
+          "elapsedNanos": 25948744200,
+          "heapPoolPeakSumBytes": 61713640,
+          "factsSha256": "622cadc29750385fe54f413c22832d07a8623aca71d596de023592a1f3d6e2c9",
+          "findingsSha256": "16bacf288df3aa1728c77c46df13ef7125610274c391e7d8043343775a8678f4"
+        },
+        {
+          "mode": "batch",
+          "files": 626,
+          "parserTasks": 1,
+          "elapsedNanos": 7056066300,
+          "heapPoolPeakSumBytes": 141074592,
+          "factsSha256": "622cadc29750385fe54f413c22832d07a8623aca71d596de023592a1f3d6e2c9",
+          "findingsSha256": "16bacf288df3aa1728c77c46df13ef7125610274c391e7d8043343775a8678f4"
+        }
+      ],
+      "equivalent": true,
+      "inputStable": true
+    },
+    {
+      "id": "j4",
+      "files": 1065,
+      "inputSha256": "34abdaa4b1a88dbdfd3378e6933df28ebd6809821d747b3ed2c09775aff4eea7",
+      "modes": [
+        {
+          "mode": "per-file",
+          "files": 1065,
+          "parserTasks": 1065,
+          "elapsedNanos": 40520765600,
+          "heapPoolPeakSumBytes": 103558320,
+          "factsSha256": "9541f980ccbaf9b203b7516ba8fff2a49c7cbc58fbca83581cd9735a236724b3",
+          "findingsSha256": "6d6d7ccec4b680914c28507b714d08db85988f800132aabdad9bbda21afff5a1"
+        },
+        {
+          "mode": "batch",
+          "files": 1065,
+          "parserTasks": 1,
+          "elapsedNanos": 17049150000,
+          "heapPoolPeakSumBytes": 240551680,
+          "factsSha256": "9541f980ccbaf9b203b7516ba8fff2a49c7cbc58fbca83581cd9735a236724b3",
+          "findingsSha256": "6d6d7ccec4b680914c28507b714d08db85988f800132aabdad9bbda21afff5a1"
+        }
+      ],
+      "equivalent": true,
+      "inputStable": true
+    },
+    {
+      "id": "j8",
+      "files": 123,
+      "inputSha256": "bd883e5c9af12ede74971ff55c9bc167bf6fb47329bef167561f022592a09b46",
+      "modes": [
+        {
+          "mode": "per-file",
+          "files": 123,
+          "parserTasks": 123,
+          "elapsedNanos": 6360218000,
+          "heapPoolPeakSumBytes": 45176472,
+          "factsSha256": "6ff4d439f4ebe658c76176d8374685f6cf1b1f3055ee15e34457bd1742bf2440",
+          "findingsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "mode": "batch",
+          "files": 123,
+          "parserTasks": 1,
+          "elapsedNanos": 6431889100,
+          "heapPoolPeakSumBytes": 46137344,
+          "factsSha256": "6ff4d439f4ebe658c76176d8374685f6cf1b1f3055ee15e34457bd1742bf2440",
+          "findingsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "equivalent": true,
+      "inputStable": true
+    },
+    {
+      "id": "ai",
+      "files": 643,
+      "inputSha256": "dd6d00dbfdcf4e995204e266d416264d787eecb0cec0c866b138986e9df6a273",
+      "modes": [
+        {
+          "mode": "per-file",
+          "files": 643,
+          "parserTasks": 643,
+          "elapsedNanos": 20378348000,
+          "heapPoolPeakSumBytes": 56308168,
+          "factsSha256": "5b1a1888178dff19afc5468ea28196c441f1eab93caaf6680899715719858762",
+          "findingsSha256": "694600d77f3249e33d9a330bfa65eef4189d1c05d438f8d623efceeb91cbb368"
+        },
+        {
+          "mode": "batch",
+          "files": 643,
+          "parserTasks": 1,
+          "elapsedNanos": 6233312300,
+          "heapPoolPeakSumBytes": 120896768,
+          "factsSha256": "5b1a1888178dff19afc5468ea28196c441f1eab93caaf6680899715719858762",
+          "findingsSha256": "694600d77f3249e33d9a330bfa65eef4189d1c05d438f8d623efceeb91cbb368"
+        }
+      ],
+      "equivalent": true,
+      "inputStable": true
+    }
+  ]
+}

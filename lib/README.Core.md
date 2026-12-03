@@ -16,6 +16,27 @@
 | Eliberarea resurselor în ordine inversă | `CleanupRegistry` |
 | Sincronizare selectivă cu verificarea baseline-ului | `AtfPromotionManifest`, `AtfPromotionGuard` |
 
+<a id="selected-publication"></a>
+## Publicația selectată
+
+| Proprietate | Valoare selectată |
+|---|---|
+| Coordonată | `atf.api:atf-core:1.0.0-c6` |
+| Pereche fizică | [JAR](atf-core-1.0.0-c6.jar) · [POM](atf-core-1.0.0-c6.pom) |
+| Calificare nativă a producătorului | 313 teste; 52 suite; 0 eșecuri/erori/omise |
+
+Consumatorul binar fără surse și recompilarea producției au fost verificate separat. Dovezile califică publicația Core; fiecare proiect își verifică integrarea. POM-urile Console c3 și Mock m3 păstrează Core c5, cu substituția c5→c6 permisă numai de profilul explicit de compatibilitate.
+
+<details>
+<summary>Identitate — hash-urile publicației Core c6</summary>
+
+```text
+JAR SHA-256: 77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6
+POM SHA-256: 8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba
+```
+
+</details>
+
 <a id="minimal-example"></a>
 <a id="exemplu-minim"></a>
 ## Exemplu minim
