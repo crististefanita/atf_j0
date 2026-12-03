@@ -10,19 +10,25 @@ import java.util.regex.Pattern;
 public record MermaidGraph(String type, String direction, Set<String> nodes, List<Edge> edges, List<String> styles, List<String> shapes, List<String> directions) {
     public record Edge(String from, String to, String label, String kind) { }
     public record NodeLabel(String id, String label, int line) { }
+    public record Statement(int line, String text) {
+        public Statement {
+            if (line < 1 || text == null || text.isBlank()) throw new IllegalArgumentException("A statement needs its physical line and content.");
+        }
+    }
     private record Quote(int start, int end, char delimiter) { }
     private record LexicalLine(String code, List<Quote> quotes) { }
+    private record SourceLine(int line, String text, String code) { }
     public MermaidGraph { nodes = Set.copyOf(nodes); edges = List.copyOf(edges); styles = List.copyOf(styles); shapes = List.copyOf(shapes); directions = List.copyOf(directions); }
     private static final Pattern RELATION = Pattern.compile("([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[[^]]*]|\\([^)]*\\)|\\{[^}]*})?\\s*(-->>|->>|-->|-\\.->|-\\.\\s+.+?\\s+\\.->|==>|---|~~~|->)\\s*(?:\\|([^|]*)\\|)?\\s*([A-Za-z_][A-Za-z0-9_-]*)");
     private static final Pattern NODE_PREFIX = Pattern.compile("(?<![A-Za-z0-9_-])([A-Za-z_][A-Za-z0-9_-]*)\\s*(?:\\[|\\(|\\{)");
     public static MermaidGraph parse(String source) {
         var nodes = new LinkedHashSet<String>(); var edges = new ArrayList<Edge>(); var styles = new ArrayList<String>(); var shapes = new ArrayList<String>(); var directions = new ArrayList<String>();
         String type = "", direction = "";
-        for (String raw : source.replace("\r\n", "\n").split("\n")) {
-            String line = raw.trim();
+        for (var projected : sourceLines(source)) {
+            String line = projected.text();
             if (line.startsWith("%%{") || line.startsWith("classDef ") || line.startsWith("class ") || line.startsWith("style ") || line.startsWith("linkStyle ")) { styles.add(line); continue; }
             String original = line;
-            line = withoutCommentAndQuotedContent(line);
+            line = projected.code();
             if (line.isBlank()) continue;
             if (type.isEmpty()) { String[] tokens = line.split("\\s+"); type = tokens[0]; if (tokens.length > 1) direction = tokens[1].replace(";", ""); }
             if (line.matches("direction\\s+\\w+;?")) directions.add(line.replaceFirst("direction\\s+", "").replace(";", ""));
@@ -79,7 +85,22 @@ public record MermaidGraph(String type, String direction, Set<String> nodes, Lis
         return List.copyOf(result);
     }
 
-    private static String withoutCommentAndQuotedContent(String line) { return lexicalLine(line).code(); }
+    /** Physical executable lines use the same quote/comment projection as graph parsing. */
+    public static List<Statement> statements(String source) {
+        return sourceLines(source).stream().filter(line -> !line.code().isBlank())
+                .map(line -> new Statement(line.line(), line.text().substring(0, line.code().length()).strip()))
+                .toList();
+    }
+
+    private static List<SourceLine> sourceLines(String source) {
+        var result = new ArrayList<SourceLine>();
+        var lines = source.replace("\r\n", "\n").split("\n", -1);
+        for (int index = 0; index < lines.length; index++) {
+            String text = lines[index].trim();
+            result.add(new SourceLine(index + 1, text, lexicalLine(text).code()));
+        }
+        return List.copyOf(result);
+    }
 
     private static LexicalLine lexicalLine(String line) {
         var result = new StringBuilder();
