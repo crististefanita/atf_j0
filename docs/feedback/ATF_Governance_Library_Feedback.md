@@ -11,6 +11,8 @@ Partea producătorului pentru M‑020 este livrată în [publicația de instrume
 - ATF_AI a furnizat cazurile pentru lansare, surse și identificarea testelor. Vezi [harta responsabilităților](../governance/Shared_Governance_Reuse_Map.md).
 - Proprietarul proiectului selectează cazurile obligatorii și verifică intrarea respinsă și remedierea.
 
+ATF_AI și Whist au furnizat configurațiile Checkstyle și PMD. [Profilul comun](../../atf-governance-kit/toolkit/README.md) le generează din aceleași reguli, cu pachetul de cuplare ales de proiect. Execuția analizoarelor se verifică prin rapoartele native ale fiecărui proiect.
+
 <details>
 <summary>Controlul modificărilor pentru instrumentele de calitate</summary>
 

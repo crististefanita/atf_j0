@@ -137,7 +137,7 @@ Prefix Java local: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/MarkdownDocumentationRules.java` | Sintaxă comună a referințelor și ID-uri HTML reale; inventar și destinații locale |
 | `tools/governance/governance-profile.mjs` | Subiectele locale ale celor 16 cazuri, namespace-uri istorice, lățimi și rute ale responsabililor |
 | `tools/testing/evidence.mjs` | Cititoare comune TAP/Surefire; selecția explicită a runnerului, contabilizarea invocărilor repetate și politica de verdict rămân locale |
-| `lib/atf-governance-kit-1.0.0-g2-t3-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
+| `lib/atf-governance-kit-1.0.0-g2-t4-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
 
 | Mediu de execuție | Cerință |
 | --- | --- |
@@ -165,6 +165,8 @@ Console c3 și Mock m3 declară Core c5. Profilurile de compatibilitate permit d
 | `NativeAnalyzerDocument` și `NativeTestDocument` citesc octeții originali ai raportului | Subiectele obligatorii, pragurile și rezultatele admisibile |
 
 Whist poate analiza o observație SpotBugs la nivel de clasă. Un audit atribuit unei surse cere o linie admisă. Ambii consumatori citesc aceeași observație și aplică propriile criterii pentru dovezi.
+
+ATF_AI și Whist folosesc aceleași opt verificări Checkstyle și cinci categorii PMD. [Profilul comun](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduce ambele configurații. ATF_AI selectează `com.atf.governance`, iar Whist selectează `atf.tests.quality` pentru regula de cuplare. Fiecare proiect păstrează controlul nativ asupra domeniului de analiză.
 
 ## Autoritatea și fixture-urile originale
 
