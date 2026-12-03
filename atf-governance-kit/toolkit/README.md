@@ -43,7 +43,7 @@ flowchart LR
 
 - **Runtime.** The manifest records the supported Node range and the qualified runtime, 24.22.3.
 - **Cache.** The loader extracts into `target/govtools` by version and archive digest. It rejects altered files and directories outside its ownership.
-- **Provenance.** Revision `1.0.0-g2-t3` has its own source inventory and native Node tests. The Java release has a separate binary and provenance record.
+- **Provenance.** Revision `1.0.0-g2-t4` has its own source inventory and native Node tests. The Java release has a separate binary and provenance record.
 
 <a id="profiluri-și-verificări-native"></a>
 ## Profiles and native checks
