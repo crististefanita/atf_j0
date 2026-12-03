@@ -166,7 +166,10 @@ Console c3 și Mock m3 declară Core c5. Profilurile de compatibilitate permit d
 
 Whist poate analiza o observație SpotBugs la nivel de clasă. Un audit atribuit unei surse cere o linie admisă. Ambii consumatori citesc aceeași observație și aplică propriile criterii pentru dovezi.
 
-ATF_AI și Whist folosesc aceleași opt verificări Checkstyle și cinci categorii PMD. [Profilul comun](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduce ambele configurații. ATF_AI selectează `com.atf.governance`, iar Whist selectează `atf.tests.quality` pentru regula de cuplare. Fiecare proiect păstrează controlul nativ asupra domeniului de analiză.
+[Profilul comun](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduce cele opt verificări Checkstyle și cele cinci categorii PMD. Fiecare proiect alege pachetul de cuplare și verifică domeniul în testele native.
+
+- ATF_AI selectează `com.atf.governance`.
+- Whist selectează `atf.tests.quality`.
 
 ## Autoritatea și fixture-urile originale
 

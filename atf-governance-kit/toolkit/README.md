@@ -78,7 +78,10 @@ Rulează comenzile din modulul producătorului. Directorul de ieșire trebuie s�
 
 ## Configurația comună pentru analiza Java
 
-[Profilul de calitate](bundle/tools/quality/rulesets.mjs) reproduce cele opt verificări Checkstyle și cele cinci categorii PMD din ATF_AI și Whist. Fiecare proiect alege pachetul Java pentru `LoosePackageCoupling`. Comanda `check` identifică primul rând diferit în fiecare fișier. `emit` creează un director nou pentru compararea configurațiilor.
+[Profilul de calitate](bundle/tools/quality/rulesets.mjs) reproduce cele opt verificări Checkstyle și cele cinci categorii PMD din ATF_AI și Whist. Fiecare proiect alege pachetul Java pentru `LoosePackageCoupling`.
+
+- `check` indică primul rând diferit în fiecare fișier.
+- `emit` generează ambele fișiere într-un director nou pentru comparație.
 
 <details>
 <summary>Comenzi pentru verificare și generare</summary>
