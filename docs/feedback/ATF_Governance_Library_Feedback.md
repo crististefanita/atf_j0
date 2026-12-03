@@ -4,14 +4,10 @@
 
 Portable algorithms and their distribution are maintained by the producer. The [library contract](../ATF_Governance_Library.md) retains delivered rules; the [verified baseline](../ATF_Test_Changes_Baseline.md) closes adoption control without duplicating resolved criteria.
 
-GOV-006 is closed in the [native acceptance register](../ATF_Test_Changes_Baseline.md#gov-006-native-acceptance). The [reuse map](../governance/Shared_Governance_Reuse_Map.md) identifies shared rules and each project’s responsibilities.
-
-M‑020’s producer scope is delivered in the [g2-t3 tools release](../../lib/README.Governance.md#publication-evidence). The [reader contract](../../atf-governance-kit/toolkit/README.md#profiles-and-native-checks) covers actual TAP outcomes, Surefire counter reconciliation and repeated TestNG invocations. Each consumer qualifies its own pinned adoption.
-
-- ATF_AI contributed launcher, source and test identity cases. See the [ownership map](../governance/Shared_Governance_Reuse_Map.md).
-- Each project selects its required cases and verifies the rejected input and its repair.
-
-ATF_AI and Whist contributed the Checkstyle and PMD configurations. The [shared profile](../../atf-governance-kit/toolkit/README.md) generates them from the same rules and the project-selected coupling package. Each project verifies analyzer execution against its own native reports.
+- **GOV-006.** The [acceptance register](../ATF_Test_Changes_Baseline.md#gov-006-native-acceptance) records closure. The [reuse map](../governance/Shared_Governance_Reuse_Map.md) identifies the owners.
+- **M‑020.** The [g2-t3 release](../../lib/README.Governance.md#publication-evidence) delivered [native readers](../../atf-governance-kit/toolkit/README.md#profiles-and-native-checks) for TAP outcomes, Surefire counters and repeated TestNG invocations. Each consumer qualifies its pinned version.
+- **Quality tools.** ATF_AI contributed launcher, source and test identity cases. ATF_AI and Whist use the [PMD and Checkstyle profile](../../atf-governance-kit/toolkit/README.md) with their own coupling packages.
+- **Consumer acceptance.** The project verifies rejected inputs, repairs and original analyzer reports.
 
 <details>
 <summary>Change control for the shared quality tools</summary>

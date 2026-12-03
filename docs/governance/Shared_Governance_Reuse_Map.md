@@ -166,7 +166,10 @@ Console c3 and Mock m3 declare Core c5. Their compatibility profiles admit only 
 
 A class-only SpotBugs observation can be reviewed in Whist. A source-bound audit requires an admitted source line. Both consumers read the same finding and apply their own evidence criteria.
 
-ATF_AI and Whist use the same eight Checkstyle checks and five PMD categories. The [shared profile](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduces both configurations. ATF_AI selects `com.atf.governance` and Whist selects `atf.tests.quality` for the coupling rule. Each project retains its native control over the analysis scope.
+The [shared profile](../../atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs) reproduces eight Checkstyle checks and five PMD categories. Each project selects its coupling package and verifies the scope through native tests.
+
+- ATF_AI selects `com.atf.governance`.
+- Whist selects `atf.tests.quality`.
 
 ## Original authority and fixtures
 

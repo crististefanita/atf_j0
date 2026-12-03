@@ -78,7 +78,10 @@ Run these commands from the producer module. The output directory must be new. P
 
 ## Shared configuration for Java analysis
 
-The [quality profile](bundle/tools/quality/rulesets.mjs) reproduces the eight Checkstyle checks and five PMD categories used by ATF_AI and Whist. Each project selects the Java package for `LoosePackageCoupling`. The `check` command identifies the first differing line in each file. Use `emit` to generate both files in a new directory for comparison.
+The [quality profile](bundle/tools/quality/rulesets.mjs) reproduces the eight Checkstyle checks and five PMD categories used by ATF_AI and Whist. Each project selects the Java package for `LoosePackageCoupling`.
+
+- `check` identifies the first differing line in each file.
+- `emit` generates both files in a new directory for comparison.
 
 <details>
 <summary>Commands for verification and generation</summary>
