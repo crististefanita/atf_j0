@@ -4911,3 +4911,86 @@ testChanges:
 ```
 
 </details>
+
+<a id="gov-006-native-acceptance"></a>
+## GOV-006 — Batch analysis and implementation ownership
+
+Batch analysis preserves the measured inventory and verdicts in all five projects. The [g2 benchmark](governance/evidence/GOV-006/README.md) records elapsed time and memory separately.
+
+| J0 acceptance | Result |
+|---|---|
+| GovKit g3 producer | 128 passing native tests, seven publisher checks and byte-identical independent rebuild |
+| Project native suite | 244 passing tests in 36 reports, zero skipped |
+
+The tests admit declared facades and reject copied implementations, including renamed copies. The [reuse map](governance/Shared_Governance_Reuse_Map.md) describes the detector boundary and each project’s retained policies.
+
+<details>
+<summary>Verified control — source, native fixtures and publication</summary>
+
+```yaml
+testChanges:
+  - id: GOV-SHARED-HARDENING-20261202
+    status: VERIFIED
+    base: 52541c6641504551cd14978d0e2d6e840f648f57
+    expires: 2026-12-16
+    reason: Share batch source admission, lexical mechanisms, Maven facts and publication validation while retaining producer and consumer native authority.
+    proof: mvn -B -ntp -pl atf-tests -am test -Dtest=WholeAtfGovernanceSuiteTest,PlatformLibraryIntegrityTest,PlatformLibraryContractTest,ConsumerAuditSourceGraphTest -Dsurefire.failIfNoSpecifiedTests=false
+    paths:
+      - atf-governance-kit/src/test/resources/atf/governance/legacy-method-spacing.java.fixture
+      - atf-governance-kit/src/test/resources/atf/governance/legacy-maven-rules.java.fixture
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryIntegrityTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - atf-core/src/test/java/atf/core/files/AtfJavaLexicalRegionsTest.java
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/BinaryConsumerTest.java
+      - atf-governance-kit/src/test/java/atf/governance/GovernanceKitTest.java
+      - atf-governance-kit/src/test/java/atf/governance/MavenDependencyRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/PublishedLibraryPairTest.java
+      - atf-governance-kit/src/test/java/atf/governance/SourceInventoryTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/html/EditionRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/DocumentationOwnerRegistryTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/readability/ReadabilityRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java
+      - atf-governance-kit/src/test/java/atf/governance/graph/DirectedGraphsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaLexicalFactsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceContextTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/JavaTestDeclarationsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/NamespaceOwnershipRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/layers/JavaLayerRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/jvm/references/JavaReferenceFactsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownCodeSpansTest.java
+      - atf-governance-kit/src/test/java/atf/governance/maven/MavenPolicyRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/ownership/LegacyImplementationRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeAnalyzerReportsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/xml/XmlDocumentsTest.java
+      - atf-tests/pom.xml
+      - atf-tests/src/test/java/atf/api/tests/governance/ArchitectureModuleBoundaryTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerModuleArchitectureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraph.java
+      - atf-tests/src/test/java/atf/api/tests/governance/consumers/ConsumerAuditSourceGraphTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/DeploymentFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeploymentTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/ReportingGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/BinaryCoreFixture.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/core/CoreGovernanceSurface.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/ConsumerSuiteCoverageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibraryContractTest.java
+      - atf-tests/src/test/java/atf/libraries/PlatformLibrarySurface.java
+      - atf-tests/src/test/java/atf/libraries/PublicationPairAcceptance.java
+      - pom.xml
+```
+
+</details>

@@ -67,7 +67,8 @@ The [atlas](../ATF_Context_Atlas.md) routes reusable contracts to their normativ
 <a id="cerințe-transferate-în-j1"></a>
 ## Requirements transferred to J1
 
-[J1 Registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) owns shared governance, AI design and consumer coordination. J0 owns Test Kit, consumed as a JAR in J1–J7 without parallel source. ID- identifiers and evidence are retained; moving the record does not complete the implementation.
+- The [workspace index](../workspaces/README.md) names J0 as the owner of Governance Kit, Test Kit and Debug UI. J1–J7 consume Test Kit as a JAR, and J1 is the first Debug UI consumer.
+- The [J1 registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) tracks AI design, consumer coordination and project adoption. Transferred requirements keep their identifiers and evidence until the owning project meets its acceptance criterion.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
