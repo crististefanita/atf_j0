@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Harta indică mecanismele, sursele și deciziile locale din J0, J1, J4, J8 și ATF_AI. Descrie candidați de integrare; recipisele native finale decid acceptanța. O delegare sau o versiune fixată nu declară singură execuția.
+Harta indică mecanismele, sursele și deciziile locale din J0, J1, J4, J5, J7, J8 și ATF_AI. Descrie candidați de integrare; recipisele native finale decid acceptanța. O delegare sau o versiune fixată nu declară singură execuția.
 
 Numele API folosesc namespace-ul `atf.governance`, dacă nu este numit Core. Căile sunt relative la proiectul fiecărei secțiuni, niciodată la o stație de lucru.
 
@@ -76,6 +76,7 @@ Prefix local: `atf-tests/src/test/java/atf/api/tests/governance/`.
 | Helper sau intrare locală | Traseu comun și politică păstrată |
 |---|---|
 | `layers/AtfJavaSourceInventory.java` | `SourceInventory`; opționalitatea rădăcinilor configurate este explicită |
+| `changes/evidence/EvidenceReports.java`, `quality/QualityReports.java` | Fapte native despre XML, suite și analiză. J1 verifică marcajul dovezii, cazurile selectate și lista claselor. |
 | `source/JavaMethodSpacing.java` | `JavaDeclarationSpacing`; profil `ANY_REAL_BLANK` și DTO local |
 | `ArchitectureModuleBoundaryTest.java` | Fapte în lot și predicate Maven; limitele modulelor/consolei rămân locale |
 | `layers/AtfTestLayerArchitectureTest.java` | Fapte comune de adnotări/tipuri într-un lot sintactic; politică nativă locală |
@@ -93,11 +94,20 @@ Prefix local: `atf-tests/src/main/java/atf/tests/`.
 |---|---|
 | `jvm/AtfJavaSourceInventory.java` | Descoperire Maven și fapte literale despre module |
 | `jvm/JvmSourceInventory.java` | Rădăcini canonice, suprapunere strictă și reactor; rădăcinile Gradle rămân date furnizate |
+| `quality/NativeQualityReports.java` | Fapte comune ale analizoarelor. Whist selectează sursele și clasele compilate, verifică grupurile duplicate și păstrează observațiile la nivel de clasă. |
 | `jvm/SourceQualityRules.java` | Fapte comune despre pachete/importuri/namespace-uri; vocabularul nivelurilor și diagnosticul rămân locale |
 | `jvm/JavaMethodSpacing.java` | Motor comun al declarațiilor; `BEFORE_LEADING_COMMENTS` păstrează regula revizuită |
 | `jvm/JvmArchitecture.java` | Fapte în lot și responsabilitate exactă a namespace-urilor; politica modulelor rămâne în configurația proprie |
 
 Subiectele Android, aserțiunile dispozitivelor și identitățile livrărilor rămân la responsabilul lor. Parsarea generică sau traversarea grafurilor nu devin reguli Android doar fiindcă acel proiect le-a folosit primul.
+
+### J5 — Rentz
+
+Adaptorul nativ verifică fișierele JAR și POM livrate și identitatea claselor încărcate. Admiterea surselor și analiza Java folosesc aceeași bibliotecă precum ceilalți consumatori. Rentz deține selecția suitelor, regulile dintre straturi și excepțiile aplicației.
+
+### J7 — Șah
+
+Adaptorul de documentație citește instrucțiunile Mermaid și observațiile despre legendă cu numerele de linie originale. Proiectul alege documentele analizate și explicația remedierii. Regulile Android și schema dovezilor pentru aserțiunile de șah aparțin proiectului.
 
 ### J8 — reguli profilate și revizia dovezilor
 
@@ -121,7 +131,7 @@ Prefix Java local: `atf-governance/src/main/java/com/atf/governance/`.
 |---|---|
 | `JavaSourceScanner.java`, `JavaTypeReferences.java` | Fapte lexicale/de referință comune; vocabular de compatibilitate păstrat |
 | `FrameworkArchitectureRules.java` | Loturi, XML și cicluri comune; graf, politică de runner și așteptări ale modulelor locale |
-| `QualityAuditReports.java` | Decodare comună a rapoartelor native; modulul, metodele așteptate, rezolvarea sursei și pragul duplicatelor rămân locale |
+| `QualityAuditReports.java` | Decodare comună a rapoartelor și identificarea sursei. Proiectul alege modulele, metodele și pragul pentru duplicări. |
 | `documentation/DocumentationEditionRules.java`, `DocumentationTranslationRules.java` | Proiecții comune de fișiere complete, HTML/proză și revizie; inventare, markeri, prag de 12 cuvinte și schemă locale |
 | `documentation/DocumentationReadabilityRules.java` | Model comun de lizibilitate; rolul documentului și politica strategiei de testare rămân locale |
 | `documentation/MarkdownDocumentationRules.java` | Sintaxă comună a referințelor și ID-uri HTML reale; inventar și destinații locale |
@@ -145,6 +155,17 @@ Console c3 și Mock m3 declară Core c5. Profilurile de compatibilitate permit d
 
 `Profile.withImmutableOwners` normalizează sfârșiturile de linie și verifică cele trei câmpuri. O implementare modificată declanșează `GOV-IMMUTABLE-OWNER` și verificările obișnuite ale copiilor istorice. Celelalte clase și căi rămân în perimetrul verificat.
 
+## Instrumente de calitate provenite din ATF_AI
+
+| Mecanism comun | Decizia păstrată de consumator |
+|---|---|
+| `MavenAuditBootstrap` păstrează argumentele Maven între procese | Obiective, durate maxime și păstrarea dovezilor |
+| `NativeSourceLocations` identifică fișierele prin căi exacte sau neambigue | Inventarul înghețat al surselor și claselor compilate |
+| `jvm.tests.ReviewedTestMethods` identifică și compară metodele adnotate | Semantica lansatorului și identitățile aprobate |
+| `NativeAnalyzerDocument` și `NativeTestDocument` citesc octeții originali ai raportului | Subiectele obligatorii, pragurile și rezultatele admisibile |
+
+Whist poate analiza o observație SpotBugs la nivel de clasă. Un audit atribuit unei surse cere o linie admisă. Ambii consumatori citesc aceeași observație și aplică propriile criterii pentru dovezi.
+
 ## Autoritatea și fixture-urile originale
 
 | Responsabil | Autoritate păstrată | Motivul păstrării locale |
@@ -153,6 +174,8 @@ Console c3 și Mock m3 declară Core c5. Profilurile de compatibilitate permit d
 | J0 | Suita nativă completă și căile protejate declarate în `changes/` | Reactorul cu surse verifică regulile consumatorului și modificările protejate |
 | J1 | Instantaneele surselor, selecția și rapoartele originale din `changes/evidence/` | Procedura leagă rulările acceptate și respinse de sursele revizuite |
 | J4 | Revizia `testchange/`, selectorii originali și recipisele | Modificările protejate și dovezile acceptate sunt autoritate de proiect |
+| J5 | `LibraryAdoptionTest` și `TestSourceInventoryTest` | Rentz verifică arhivele livrate și selecția testelor pentru aplicație. |
+| J7 | `SharedGovernanceAdoptionTest` și `TestChangeReceipt` | Șah păstrează regulile Android și informațiile obligatorii pentru fiecare caz. |
 | J8 | `review/ReviewContract.java` și admiterea rapoartelor native | Definește dovezile aplicației, nu mecanismele XML/hash |
 | ATF_AI | Fixture-uri Java/Node invalide/reparate și recipisele edițiilor | Păstrează verdictele independente și domeniul real al randării |
 

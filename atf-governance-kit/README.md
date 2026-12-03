@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g4`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Aceste versiuni nu declară o trecere nativă. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -31,7 +31,7 @@ flowchart LR
 <summary>Referințe — cod și harta adoptării</summary>
 
 - [Dependența selectată și contractul de build](pom.xml).
-- [Harta concretă a reutilizării în cinci proiecte](../docs/governance/Shared_Governance_Reuse_Map.md).
+- [Harta concretă a reutilizării în proiectele consumatoare](../docs/governance/Shared_Governance_Reuse_Map.md).
 - [Contractul de distribuire către consumatori](../docs/ATF_Governance_Library.md).
 
 </details>
@@ -51,6 +51,37 @@ flowchart LR
 | Dovezi | Fișiere canonice, cohorte, intrări fixate și publicații fizice | Cazuri așteptate, autoritate nativă și politica închiderii |
 
 [Harta reutilizării](../docs/governance/Shared_Governance_Reuse_Map.md) indică fișierele helper reale, delegările și golurile generice rămase. Un alt nume de pachet nu transformă o implementare în regulă specifică proiectului.
+
+## Calitatea codului și a testelor
+
+ATF_AI a furnizat reconcilierea originală a analizoarelor, inventarul metodelor și lansatorul Maven izolat. Consumatorul alege intrările și criteriile de acceptare. Biblioteca citește dovada o singură dată și întoarce datele necesare deciziei.
+
+| Întrebare | API comun | Ce furnizează consumatorul |
+|---|---|---|
+| Ce sursă descrie constatarea? | `NativeSourceLocations` și `NativeAnalyzerReports` | Sursele fixate ale modulului, amprentele și bytecode-ul inclus |
+| Ce a emis analizorul? | `NativeAnalyzerDocument` | Interpretarea locațiilor la nivel de clasă, a grupurilor duplicate și a suprimărilor |
+| Ce teste au rulat? | `NativeTestDocument` și `NativeTestReports` | Identitățile așteptate, proprietățile motorului și rezultatele acceptate |
+| Ce declarații s-au schimbat? | `ReviewedTestMethods` | Identitatea adnotării, convenția la nivel de clasă și inventarul revizuit |
+| Cum primește Maven căile originale? | `MavenAuditBootstrap` | Instalarea Maven, directorul etapei, obiectivele, bugetul JVM și cache-ul |
+
+- `NativeTestDocument` păstrează rezultatul original al suitei, inclusiv cazurile omise și suitele goale.
+- `requireIdentities` verifică selecția declarată de consumator.
+- SpotBugs poate identifica doar clasa. Un audit atribuit unei linii cere fișierul sursă și amprenta sa.
+
+<details>
+<summary>Exemplu — verificarea unei suite originale față de selecția ei</summary>
+
+```java
+var suite = NativeTestDocument.read(originalXml);
+suite.requireIdentities(expectedMethods);
+if (!suite.passed()) {
+    throw new IllegalStateException("Review the original failed or skipped cases: " + suite.cases());
+}
+```
+
+</details>
+
+O cerință comună pornește de la un test existent al consumatorului, o intrare reală, eșecul așteptat și remedierea lui. J0 califică mecanismul portabil, iar consumatorul rerulează propriul punct de intrare. Cerințele comune se înregistrează în [feedbackul bibliotecii](../docs/feedback/ATF_Governance_Library_Feedback.md).
 
 ## Tehnologii și runtime
 

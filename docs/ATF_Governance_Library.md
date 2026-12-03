@@ -4,7 +4,7 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g3` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g6` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -52,7 +52,7 @@ Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste
 
 ## Distribuire și portabilitate
 
-[Harta celor cinci proiecte](governance/Shared_Governance_Reuse_Map.md) identifică API-urile folosite, responsabilul fiecărei reguli și mecanismele rămase locale.
+[Harta celor șapte proiecte](governance/Shared_Governance_Reuse_Map.md) identifică API-urile folosite, responsabilul fiecărei reguli și mecanismele rămase locale.
 
 - Distribuie perechea JAR/POM din `lib/` pentru a păstra dependențele tranzitive.
 - Pornește din rădăcina proiectului cu căi relative.
