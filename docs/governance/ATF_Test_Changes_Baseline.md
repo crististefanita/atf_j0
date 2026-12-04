@@ -110,7 +110,7 @@ The short labels shall be kept as follows:
 ## Verified technical controls <a id="controale-tehnice-verificate"></a>
 
 <details>
-<summary><strong>Control tehnic — DOC-ROOT-OVERVIEW-20261121</strong></summary>
+<summary><strong>Technical control — DOC-ROOT-OVERVIEW-20261121</strong></summary>
 
 ```yaml
 testChanges:
@@ -1108,7 +1108,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control YAML — verdict terminal la baza revizuirii</strong></summary>
+<summary><strong>YAML control — terminal verdict at the review base</strong></summary>
 
 ```yaml
 testChanges:
@@ -1180,7 +1180,7 @@ testChanges:
 ## Determinism, readiness, and documentation contracts
 
 <details>
-<summary><strong>Control tehnic — CORE-CANCELLATION-TEST-51</strong></summary>
+<summary><strong>Technical control — CORE-CANCELLATION-TEST-51</strong></summary>
 
 ```yaml
 testChanges:
@@ -1197,7 +1197,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — DOC-FACTUAL-CONTRACT-35</strong></summary>
+<summary><strong>Technical control — DOC-FACTUAL-CONTRACT-35</strong></summary>
 
 ```yaml
 testChanges:
@@ -1219,7 +1219,7 @@ testChanges:
 ## Reporting JAR quality and failure navigation
 
 <details>
-<summary><strong>Control tehnic — REPORT-JAR-QUALITY-54</strong></summary>
+<summary><strong>Technical control — REPORT-JAR-QUALITY-54</strong></summary>
 
 ```yaml
 testChanges:
@@ -1273,7 +1273,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-METADATA-PLACEMENT-J3</strong></summary>
+<summary><strong>Technical control — REPORT-METADATA-PLACEMENT-J3</strong></summary>
 
 ```yaml
 testChanges:
@@ -1292,7 +1292,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-NAVIGATION-RECONCILIATION-47</strong></summary>
+<summary><strong>Technical control — REPORT-NAVIGATION-RECONCILIATION-47</strong></summary>
 
 ```yaml
 testChanges:
@@ -1312,7 +1312,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-ORIGINAL-ROW-ORDINAL-J4</strong></summary>
+<summary><strong>Technical control — REPORT-ORIGINAL-ROW-ORDINAL-J4</strong></summary>
 
 ```yaml
 testChanges:
@@ -1330,10 +1330,11 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — ATF-GOVERNANCE-PERIMETER-61
+<a id="control-tehnic-verificat--atf-governance-perimeter-61"></a>
+## Verified technical control — ATF-GOVERNANCE-PERIMETER-61
 
 <details>
-<summary><strong>YAML Control - same source suite and JAR</strong></summary>
+<summary><strong>YAML control — same source suite and JAR</strong></summary>
 
 ```yaml
 testChanges:
@@ -1352,7 +1353,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CONSUMER-ACCEPTANCE-SCOPE-58</strong></summary>
+<summary><strong>Technical control — CONSUMER-ACCEPTANCE-SCOPE-58</strong></summary>
 
 ```yaml
 testChanges:
@@ -1368,10 +1369,11 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — REPORT-UNIFIED-BODY-61
+<a id="control-tehnic-verificat--report-unified-body-61"></a>
+## Verified technical control — REPORT-UNIFIED-BODY-61
 
 <details>
-<summary><strong>YAML Control - body-only projection and regressions JAR</strong></summary>
+<summary><strong>YAML control — body-only projection and regressions JAR</strong></summary>
 
 ```yaml
 testChanges:
@@ -1392,10 +1394,11 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — REPORT-FLAT-CONSUMER-62
+<a id="control-tehnic-verificat--report-flat-consumer-62"></a>
+## Verified technical control — REPORT-FLAT-CONSUMER-62
 
 <details>
-<summary><strong>YAML Control - flat distribution governance</strong></summary>
+<summary><strong>YAML control — flat distribution governance</strong></summary>
 
 ```yaml
 testChanges:
@@ -1423,7 +1426,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — DOC-UI-GEOMETRY-62</strong></summary>
+<summary><strong>Technical control — DOC-UI-GEOMETRY-62</strong></summary>
 
 ```yaml
 testChanges:
@@ -1441,10 +1444,11 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — REPORT-FLOW-CONTEXT-65
+<a id="control-tehnic-verificat--report-flow-context-65"></a>
+## Verified technical control — REPORT-FLOW-CONTEXT-65
 
 <details>
-<summary><strong>Control verificat — REPORT-FLOW-CONTEXT-65</strong></summary>
+<summary><strong>Verified control — REPORT-FLOW-CONTEXT-65</strong></summary>
 
 ```yaml
 testChanges:
@@ -1468,10 +1472,11 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — J0-REFERENCE-GOVERNANCE-76
+<a id="control-tehnic-verificat--j0-reference-governance-76"></a>
+## Verified technical control — J0-REFERENCE-GOVERNANCE-76
 
 <details>
-<summary><strong>YAML Control - J0 reference keeps the minimum distribution</strong></summary>
+<summary><strong>YAML control — J0 reference keeps the minimum distribution</strong></summary>
 
 ```yaml
 testChanges:
@@ -1489,7 +1494,8 @@ testChanges:
 
 </details>
 
-## Control tehnic verificat — J0-CORE-CONSUMERS-SYNC-78
+<a id="control-tehnic-verificat--j0-core-consumers-sync-78"></a>
+## Verified technical control — J0-CORE-CONSUMERS-SYNC-78
 
 <details>
 <summary><strong>YAML control — reconciled Core and explicit foundation profile</strong></summary>
@@ -1518,7 +1524,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — DEBUG-URI-IMPLEMENTATION-81</strong></summary>
+<summary><strong>Technical control — DEBUG-URI-IMPLEMENTATION-81</strong></summary>
 
 ```yaml
 testChanges:
@@ -1535,7 +1541,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — GOV-SOURCE-INVENTORY-80</strong></summary>
+<summary><strong>Technical control — GOV-SOURCE-INVENTORY-80</strong></summary>
 
 ```yaml
 testChanges:
@@ -1553,7 +1559,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CORE-LIB-C1-J0</strong></summary>
+<summary><strong>Technical control — CORE-LIB-C1-J0</strong></summary>
 
 ```yaml
 testChanges:
@@ -1580,7 +1586,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CORE-DEADLINE-OWNERSHIP-C1</strong></summary>
+<summary><strong>Technical control — CORE-DEADLINE-OWNERSHIP-C1</strong></summary>
 
 ```yaml
 testChanges:
@@ -1598,7 +1604,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic verificat — REPORT-OBSERVATION-J7</strong></summary>
+<summary><strong>Verified technical control — REPORT-OBSERVATION-J7</strong></summary>
 
 ```yaml
 testChanges:
@@ -1619,7 +1625,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-PROFILE-LABELS-20261112</strong></summary>
+<summary><strong>Technical control — REPORT-PROFILE-LABELS-20261112</strong></summary>
 
 ```yaml
 testChanges:
@@ -1638,7 +1644,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control VERIFIED — disclosure API fallback</strong></summary>
+<summary><strong>Verified control — API fallback disclosure</strong></summary>
 
 ```yaml
 testChanges:
@@ -1681,7 +1687,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — KIT-BODY-J0</strong></summary>
+<summary><strong>Verified control — KIT-BODY-J0</strong></summary>
 
 ```yaml
 testChanges:
@@ -1699,7 +1705,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>VERIFIED Control - Core JSON and C2 regressions</strong></summary>
+<summary><strong>Verified control — Core JSON and C2 regressions</strong></summary>
 
 ```yaml
 testChanges:
@@ -1718,7 +1724,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control VERIFIED — MOCK-JSON-C2-CONTRACT</strong></summary>
+<summary><strong>Verified control — MOCK-JSON-C2-CONTRACT</strong></summary>
 
 ```yaml
 testChanges:
@@ -1737,7 +1743,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control VERIFIED — REPORT-JSON-J9-CONTRACT</strong></summary>
+<summary><strong>Verified control — REPORT-JSON-J9-CONTRACT</strong></summary>
 
 ```yaml
 testChanges:
@@ -1758,7 +1764,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control VERIFIED — Kit assertion requirement</strong></summary>
+<summary><strong>Verified control — Kit assertion requirement</strong></summary>
 
 ```yaml
 testChanges:
@@ -1852,7 +1858,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — CORE-C3-NATIVE-128</strong></summary>
+<summary><strong>Verified control — CORE-C3-NATIVE-128</strong></summary>
 
 ```yaml
 testChanges:
@@ -1872,7 +1878,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — CORE-C3-REPORTING-PROJECTION-129</strong></summary>
+<summary><strong>Verified control — CORE-C3-REPORTING-PROJECTION-129</strong></summary>
 
 ```yaml
 testChanges:
@@ -1889,7 +1895,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — Reporting J13</strong></summary>
+<summary><strong>Verified control — Reporting J13</strong></summary>
 
 ```yaml
 testChanges:
@@ -1915,7 +1921,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control verificat — Reporting J14</strong></summary>
+<summary><strong>Verified control — Reporting J14</strong></summary>
 
 ```yaml
 testChanges:
@@ -1937,7 +1943,7 @@ Source evidence / JAR and audit of the two renderings: Reporting J14 acceptance 
 </details>
 
 <details>
-<summary><strong>Control verificat — Reporting J15</strong></summary>
+<summary><strong>Verified control — Reporting J15</strong></summary>
 
 ```yaml
 testChanges:
@@ -1960,7 +1966,7 @@ Prohibitions and limits: Reporting J15 acceptance (historical execution record).
 </details>
 
 <details>
-<summary><strong>Control verificat — viewer Reporting J16</strong></summary>
+<summary><strong>Verified control — Reporting J16 viewer</strong></summary>
 
 ```yaml
 testChanges:
@@ -2176,7 +2182,7 @@ Examples are extracted from READMEs and verified on the physical JARs. The chang
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-UNIT-BASELINE-149-CONTROL</strong></summary>
+<summary><strong>Technical control — REPORT-UNIT-BASELINE-149-CONTROL</strong></summary>
 
 ```yaml
 testChanges:
@@ -2203,7 +2209,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — REPORT-149-LIVE-BASE-RECONCILIATION</strong></summary>
+<summary><strong>Technical control — REPORT-149-LIVE-BASE-RECONCILIATION</strong></summary>
 
 ```yaml
 testChanges:
@@ -2229,7 +2235,7 @@ testChanges:
 Maven profile and transferred paths are reviewed by REPORT-BROWSER-LIFECYCLE-154-CONTROL control; historical controls retain their actual bases.
 
 <details>
-<summary><strong>Control tehnic — REPORT-TEST-SETUP-153-CONTROL</strong></summary>
+<summary><strong>Technical control — REPORT-TEST-SETUP-153-CONTROL</strong></summary>
 
 ```yaml
 testChanges:
@@ -2248,7 +2254,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — CORE-API-LIFECYCLE-20261108</strong></summary>
+<summary><strong>Technical control — CORE-API-LIFECYCLE-20261108</strong></summary>
 
 ```yaml
 testChanges:
@@ -2265,7 +2271,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-TEST-LIFECYCLE-20261108</strong></summary>
+<summary><strong>Technical control — REPORT-TEST-LIFECYCLE-20261108</strong></summary>
 
 ```yaml
 testChanges:
@@ -2294,7 +2300,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — LIB-DISTRIBUTION-GUIDE-20261108</strong></summary>
+<summary><strong>Technical control — LIB-DISTRIBUTION-GUIDE-20261108</strong></summary>
 
 ```yaml
 testChanges:
@@ -2311,7 +2317,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — KIT-UNICODE-PREVIEW-20261108</strong></summary>
+<summary><strong>Technical control — KIT-UNICODE-PREVIEW-20261108</strong></summary>
 
 ```yaml
 testChanges:
@@ -2329,7 +2335,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-NAV-DRIVER-20261108</strong></summary>
+<summary><strong>Technical control — REPORT-NAV-DRIVER-20261108</strong></summary>
 
 ```yaml
 testChanges:
@@ -2360,7 +2366,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Control tehnic — REPORT-EVIDENCE-PORTABILITY-20261112</strong></summary>
+<summary><strong>Technical control — REPORT-EVIDENCE-PORTABILITY-20261112</strong></summary>
 
 ```yaml
 testChanges:
@@ -2389,7 +2395,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — ATF-WORKSPACE-MAINTENANCE-COLLECTION-CONTROL</strong></summary>
+<summary><strong>Technical control — ATF-WORKSPACE-MAINTENANCE-COLLECTION-CONTROL</strong></summary>
 
 ```yaml
 testChanges:
@@ -2417,7 +2423,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — KIT-PHASE-OBSERVATION-COMPONENT-CONTROL</strong></summary>
+<summary><strong>Technical control — KIT-PHASE-OBSERVATION-COMPONENT-CONTROL</strong></summary>
 
 ```yaml
 testChanges:
@@ -2437,7 +2443,7 @@ testChanges:
 
 
 <details>
-<summary><strong>Control tehnic — REPORT-OBSERVATION-DISCLOSURE-COMPONENT-CONTROL</strong></summary>
+<summary><strong>Technical control — REPORT-OBSERVATION-DISCLOSURE-COMPONENT-CONTROL</strong></summary>
 
 ```yaml
 testChanges:
@@ -2491,7 +2497,7 @@ testChanges:
 
 
 <details>
-<summary>Editorial governance control</summary>
+<summary><strong>Editorial governance control</strong></summary>
 
 ```yaml
 testChanges:
@@ -2508,7 +2514,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Documentation lifecycle governance control</summary>
+<summary><strong>Documentation lifecycle governance control</strong></summary>
 
 ```yaml
 testChanges:
@@ -2526,7 +2532,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Root overview and workspace navigation control</summary>
+<summary><strong>Root overview and workspace navigation control</strong></summary>
 
 ```yaml
 testChanges:
@@ -2646,7 +2652,7 @@ testChanges:
 Portable algorithms are supplied by the common library; wrappers, inventories and project rules remain local. Qualification retains negative controls and native identities.
 
 <details>
-<summary>Verified control — Git base and exact paths</summary>
+<summary><strong>Verified control — Git base and exact paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -2705,7 +2711,7 @@ Batch analysis preserves the measured inventory and verdicts in all five project
 The tests admit declared facades and reject copied implementations, including renamed copies. The [reuse map](Shared_Governance_Reuse_Map.md) describes the detector boundary and each project’s retained policies.
 
 <details>
-<summary>Verified control — source, native fixtures and publication</summary>
+<summary><strong>Verified control — source, native fixtures and publication</strong></summary>
 
 ```yaml
 testChanges:
@@ -2783,7 +2789,7 @@ testChanges:
 - Qualified J0 source commits — EN `bc80c1f26aba0fe20c000a0bafc4db93ad1ac176` · RO `0f4b1708d26c92c406308c74ae88c2043d67170a`.
 
 <details>
-<summary>Change control for the shared quality tools</summary>
+<summary><strong>Change control for the shared quality tools</strong></summary>
 
 ```yaml
 testChanges:

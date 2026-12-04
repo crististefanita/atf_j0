@@ -56,7 +56,7 @@ The [reuse map](../docs/governance/Shared_Governance_Reuse_Map.md) names the act
 
 Use strict Maven ownership for a direct reactor in which every module owns authored main and test Java. Projects with optional roots, nested reactors or custom source sets use the existing `SourceInventory` entry points.
 
-Evidence tables admit one occurrence of each required inline-code key in matched data rows. A source column identifies an owned local route. Use the document link validator for file existence and anchors.
+- Evidence tables admit one occurrence of each required inline-code key in matched data rows. A source column identifies an owned local route. Use the document link validator for file existence and anchors.
 
 ## Code and test quality
 
