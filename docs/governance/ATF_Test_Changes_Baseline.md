@@ -2990,3 +2990,72 @@ testChanges:
 ```
 
 </details>
+
+## Shared test-change gate
+
+<details>
+<summary><strong>Native evidence for both editions</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-010-G12-PUBLISHED-EN
+    status: VERIFIED
+    base: a9f9516cd5a826650705ba62c1dfa2a06d22ebe4
+    expires: 2027-01-03
+    reason: Integrate shared test-change admission and native receipts with the published selection-evidence producer.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    allowDelete: true
+    evidenceSha256: 18550459ce3fb8ce22d42488891b79c0ebeb5842c3112ed92dc202fd7d3aa92e
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/GitChangeSnapshot.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeControl.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/NativeChangeReportsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChanges.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChangesTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - docs/governance/test-change-roots.txt
+      - pom.xml
+  - id: GOV-010-G12-PUBLISHED-RO
+    status: VERIFIED
+    base: 37a2582d4b63dfda1325ae9f94bcc56c7b9dd49b
+    expires: 2027-01-03
+    reason: Integrate shared test-change admission and native receipts with the published selection-evidence producer.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    allowDelete: true
+    evidenceSha256: 8184b11954cc4500ede4fb5ef77150cbc916de0e5cb9665a12bd7794d6327f6e
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/GitChangeSnapshot.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeControl.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/NativeChangeReportsTest.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/FeedbackTestChangeRequests.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChanges.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChangesTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicy.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangePolicyTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeRequest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/WholeAtfGovernanceSuiteTest.java
+      - docs/governance/test-change-roots.txt
+      - pom.xml
+```
+
+</details>

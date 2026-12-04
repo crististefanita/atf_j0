@@ -15,9 +15,9 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 - **GOV-KIT-LAYER · Producer qualification.** [EvidenceTableRulesTest](../../atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java) is missing from the explicit standalone inventory.
   - **Acceptance.** Qualify the test as a standalone producer case. Verify the exact inventory and the single-layer rule in the whole J0 suite.
 
-## In qualification
+## Delivered
 
-- **GOV-010.** The g12 candidate combines Git admission and native test-change evidence with published selection evidence. Acceptance requires a sealed JAR/POM, native rejection and approval at the producer’s exact review base, and Java and .NET consumer qualification. [Test-change governance](../../atf-tests/README.md#test-change-governance) defines the local inputs.
+- **GOV-010.** Governance Kit 1.0.0-g12 combines Git admission and native test-change proof with published selection evidence. The [producer register](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) identifies the native refusal and approval in each edition. Java and .NET wrappers use the same release and own their protected paths and native selections.
   - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using [the J1 register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) and its source-bound execution proof as the calibration.
   - **Producer scope.** Resolve the immutable Git base and changed paths. Validate unique controls, scope, expiry and explicit delete or rename handling. Bind a verified control to the exact source and the selected original native report results. Reuse the published Git and report primitives.
   - **Acceptance.** Prove rejection and repair for a wrong or missing base, duplicate or expired control, unauthorized deletion and missing or stale proof. Qualify the JAR/POM. Demonstrate adoption with distinct J1 and J8 path profiles. Each consumer owns its test paths, acceptance cases and register history.
