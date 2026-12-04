@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g11`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g12`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -89,6 +89,37 @@ if (!suite.passed()) {
 </details>
 
 O cerință comună pornește de la un test existent al consumatorului, o intrare reală, eșecul așteptat și remedierea lui. J0 califică mecanismul portabil, iar consumatorul rerulează propriul punct de intrare. Cerințele comune se înregistrează în [feedbackul bibliotecii](../docs/feedback/ATF_Governance_Library_Feedback.md).
+
+<a id="test-change-controls"></a>
+## Controalele schimbărilor de teste
+
+Producătorul publică același control Git pentru Java și .NET. Proiectul declară fișierele și directoarele exacte, directorul de feedback al responsabililor și registrul de bază. O cale schimbată cere un singur control curent, legat de commitul imuabil al reviziei.
+
+| Etapă | Responsabilitate locală | Verificare comună |
+|---|---|---|
+| Admitere | ACTIVE în feedbackul responsabilului | Căi exacte, domeniu, termen și acord pentru ștergere |
+| Calificare | Rulări native admise și respinse | Aceeași sursă, amprentă a rulării și identitate a testului |
+| Închidere | VERIFIED în registrul de bază | Fișierele native originale și recipisa identificată prin digest |
+
+Controlul verifică schimbările din commituri, index, arborele de lucru și fișierele neurmărite. O redenumire cere atât calea veche, cât și pe cea nouă. Reconciliază conținutul din index și din arborele de lucru înainte de calificare.
+
+Proiecția sursei exclude doar documentele Markdown de feedback, registrul selectat și indicatoarele de publicare generate, declarate explicit. Recipisa leagă depozitul, baza imuabilă, arborele, diferențele și câmpurile neschimbate ale controlului. Commitul inițial al rulării trebuie să rămână în istoricul curent. Păstrează dovezile native în afara copiei de lucru.
+
+<details>
+<summary>API și comenzi — califică același control prin Maven sau .NET</summary>
+
+- Testele Java apelează [TestChangeGate.evaluate](src/main/java/atf/governance/changes/TestChangeGate.java). Rezultatul tipizat conține sursa, controalele aplicate și indicațiile de remediere.
+- Adaptoarele din afara JVM apelează [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) cu dependențele JVM fixate. Folosește JAR-ul bibliotecii și versiunile Jackson și SnakeYAML fixate de Core.
+- Fișierul de profil al proiectului conține pe fiecare linie un fișier exact, relativ la proiect, sau un director terminat cu `/`. Prefixul `!` declară un indicator generat de publicare, pe o cale exactă din afara domeniului protejat. Prefixul `~` indică un director cu rezultate generate. El exclude doar fișierele ignorate și neurmărite, astfel că fișierele urmărite sau neurmărite obișnuite cer aprobare.
+- Pentru `check`, folosește argumentele în această ordine. Indică rădăcina copiei de lucru, SHA-ul de bază, directorul relativ de feedback, registrul, fișierul profilului și arhiva externă, sau `-` în etapa ACTIVE.
+- `prepare` primește aceleași argumente, apoi ID-ul controlului și un fișier de domeniu extern, nou. Afișează amprenta rulării. Transmite-o către Surefire ca `-Datf.governance.testChanges.runStamp=<stamp>` și în ieșirea testului TRX ca `ATF_CHANGE_PROOF <stamp>`.
+- Rulează selecția nativă exactă din control. Maven declară clase complete prin `-Dtest=`. .NET declară metode cu un filtru exact `FullyQualifiedName=`. Păstrează rapoartele originale ale rulărilor reușite.
+- Elimină temporar controlul ACTIVE și rulează din nou testul de admitere. Păstrează raportul nativ al respingerii, cu calea controlată și baza. Restaurează controlul și sursa inițială înainte de înregistrare.
+- `record` primește argumentele `prepare`, urmate de rapoartele de admitere și respingere. Afișează digestul pentru `evidenceSha256`. Mută același control din feedback în registru, în starea VERIFIED.
+
+</details>
+
+Corectează intrarea indicată înainte de a repeta rularea. `TEST-CHANGE-REQUIRED` arată calea și baza de autorizat. `TEST-CHANGE-INDEX` indică versiuni diferite în index și în arborele de lucru. `TEST-PROOF-SOURCE` cere o nouă rulare nativă pentru sursa curentă.
 
 ## Tehnologii și runtime
 

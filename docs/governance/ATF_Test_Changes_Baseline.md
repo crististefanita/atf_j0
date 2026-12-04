@@ -55,12 +55,14 @@ Un rol poate fi îndeplinit de aceeași persoană; deciziile și dovezile rămâ
 |---|---|
 | Perimetru exact | un control acoperă numai path-urile declarate și baza Git rezolvată; ștergerile cer `allowDelete: true` |
 | Transfer unic | la trecerea în `VERIFIED`, mută intrarea din feedback-ul ownerului în acest baseline; păstrează ID-ul și evită dublarea ownerilor eligibili |
-| Dovadă separată | `proof` declară o comandă; gate-ul verifică schema și eligibilitatea, fără să execute comanda sau să certifice rezultatul ei |
+| Dovadă nativă | Rapoartele originale selectate trebuie să conțină refuzul și revizuirea acceptată. Controlul verificat indică amprenta lor externă. |
 | Stare locală | verificarea unui increment permite promovarea lui; cerința funcțională rămâne deschisă cât timp mai are criterii neîndeplinite |
 | Ieșire din registru | elimină controlul când diff-ul față de baza folosită de gate nu mai conține schimbările acoperite; un commit nou singur nu este suficient |
 | Reconciliere | expirarea sau un baseline diferit cer revizuirea controlului și a dovezii; nu se prelungește ori rebazează automat |
 
-Mutarea sau redenumirea unui test schimbă path-ul protejat: nu se înlocuiește automat vechea cale cu cea nouă și nu se adaugă wildcard-uri. Înregistrarea `VERIFIED` păstrează setul exact de path-uri aprobat pentru baza ei; noul path ori o ștergere necesită un control exact, activ și autorizat în feedback. Câmpul `proof` este o comandă de reproducere propusă, nu rezultatul unei execuții și nu o permisiune suplimentară.
+- Un control ACTIVE enumeră ambele căi ale unei redenumiri și permite ștergerea celei vechi.
+- Un control VERIFIED păstrează căile exacte și baza Git.
+- Comanda identifică selecția nativă. Amprenta leagă rapoartele originale de sursa revizuită.
 
 Schema câmpurilor și protecția exactă a fișierelor sunt definite o singură dată în [guvernanța schimbării testelor](../../atf-tests/README.md#guvernanța-schimbării-testelor). Parserul citește blocurile `testChanges` din toate documentele Markdown din `docs/feedback` și din acest baseline; controalele active rămân lângă feedback-ul ownerului, fără un registru separat.
 

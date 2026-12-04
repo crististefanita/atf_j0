@@ -523,7 +523,7 @@ Regulile detaliate despre OOP, fixtures, importuri, package cohesion și anti-du
 <a id="rulare-și-dovada-randată"></a>
 ## Rulare și dovada randată
 
-În comenzile whole-ATF, înlocuiți `<review-base>` cu SHA-ul/ref-ul real al revizuirii, prezent în istoricul stage-ului și aliniat controalelor Git. [Resolverul bazei](../../atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChanges.java) acceptă fallback `HEAD` numai local; CI cere explicit baza și refuză `HEAD`.
+Înlocuiește `<review-base>` cu SHA-ul complet al commitului strămoș folosit pentru revizuire. [Resolverul comun al bazei](../../atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java) acceptă `HEAD` ca valoare implicită locală. În CI, baza este un commit imuabil declarat explicit.
 
 | Scop | Comandă de bază |
 |---|---|

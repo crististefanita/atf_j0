@@ -245,18 +245,18 @@ Un test verde al grupării Core nu închide lacuna de selecție a guard-urilor M
 <a id="guvernanța-schimbării-testelor"></a>
 ## Guvernanța schimbării testelor
 
-Testele din modulele ATF se schimbă prin controale tehnice structurate, legate de cerința ownerului. Singura excepție este `atf-test-practice-shop`; limita de coeziune și celelalte reguli de arhitectură continuă să i se aplice.
+Modificările testelor producătorului urmează controale tehnice legate de cerința responsabilului. [Profilul producătorului](../docs/governance/test-change-roots.txt) enumeră rădăcinile Maven și căile sursă exacte. Modulele de aplicație își gestionează propriile politici de testare.
 
 | Control | Regulă |
 |---|---|
-| Domeniu | toate fișierele din `<modul>/src/test/`, inclusiv suport, resurse și suite; `pom.xml` rădăcină și POM-urile modulelor, cu excepția exactă Shop |
+| Domeniu | POM-urile și rădăcinile de test declarate includ suportul, resursele și suitele. Sursele bibliotecii și profilul local sunt și ele protejate. |
 | Cerere/control | bloc YAML `testChanges`, ID unic, `ACTIVE` în feedback-ul ownerului sau `VERIFIED` în baseline, motiv, comandă Maven de probă, expirare și SHA-ul baseline-ului |
 | Fișiere | căi relative exacte; fără wildcard, traversal sau owneri multipli pentru aceeași schimbare |
 | Ștergere / redenumire | `allowDelete: true` pentru vechea cale; redenumirea este evaluată ca ștergere + adăugare |
 | Diferență Git | committed față de baseline, staged, unstaged și fișiere noi; nici testele noi ignorate de Git nu sunt exceptate |
 | Eșec infrastructură | checkout sau baseline invalid, conflict ori YAML invalid produc FAIL, nu skip |
 
-`TestChangeGovernanceTest`, `TestChangePolicyTest` și `GitTestChangesTest` sunt incluse în `WholeAtfGovernanceSuiteTest`. Probe negative verifică cereri lipsă, închise, expirate, incomplete, cu baseline străin, duplicate și ștergeri neautorizate; fixture-ul Git real verifică și nume cu spații și redenumiri.
+`WholeAtfGovernanceSuiteTest` include testul local `TestChangeGovernanceTest`. [Probele din bibliotecă](../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) califică verificările comune cu modificări Git reale și rapoarte native originale.
 
 La lansare locală, inclusiv IntelliJ, baza implicită este `HEAD`. Pentru o ramură completă se setează `-Datf.governance.testChanges.baseRef=<review-base>`; CI cere explicit această proprietate sau `ATF_TEST_CHANGE_BASE_REF` și refuză valoarea literală `HEAD`. Baza trebuie să fie un strămoș al commitului curent; cererea fixează SHA-ul rezolvat, nu un ref mobil.
 
@@ -299,9 +299,10 @@ Parserul descoperă blocurile YAML în toate documentele Markdown din `docs/feed
 | `base` | SHA imutabil, egal cu baza rezolvată pentru rularea gate-ului |
 | `expires` | dată ISO; controlul este eligibil inclusiv în acea zi |
 | `reason` | text de minimum 20 de caractere care explică schimbarea |
-| `proof` | comandă Maven `test` sau `verify` declarată, executată separat de gate |
+| `proof` | Selecția Maven exactă a testelor native care verifică aprobarea |
 | `paths` | listă nevidă de căi protejate, relative exacte și distincte în control |
 | `allowDelete` | boolean opțional, implicit `false`; `true` pentru o ștergere |
+| `evidenceSha256` | Amprenta recipisei native externe pentru sursa și baza exacte. Este obligatorie când o intrare `VERIFIED` autorizează o modificare. |
 
 - Blocul YAML are o singură cheie `testChanges` și o listă nevidă; câmpurile
   necunoscute și cheile duplicate sunt respinse.
@@ -398,7 +399,7 @@ Guard-ul de structură rezolvă calea și fragmentul Markdown, pe fișierul surs
 <a id="verificare-rapidă"></a>
 ## Verificare rapidă
 
-În comenzile whole-ATF, înlocuiți `<review-base>` cu SHA-ul/ref-ul real al revizuirii, prezent în istoricul stage-ului și aliniat controalelor Git. [Resolverul bazei](src/test/java/atf/api/tests/governance/changes/GitTestChanges.java) acceptă fallback `HEAD` numai local; CI cere explicit baza și refuză `HEAD`.
+Înlocuiește `<review-base>` cu SHA-ul complet al commitului strămoș folosit pentru revizuire. [Resolverul comun al bazei](../atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java) acceptă `HEAD` ca valoare implicită locală. În CI, baza este un commit imuabil declarat explicit.
 
 | Decizie | Sursă și limită |
 |---|---|
