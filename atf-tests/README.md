@@ -236,18 +236,18 @@ The [inventory test](src/test/java/atf/api/tests/governance/AtfSourceReadability
 <a id="guvernanța-schimbării-testelor"></a>
 ## Test change governance
 
-Tests in ATF modules are changed through structured technical controls tied to the owner's requirement. The only exception is `atf-test-practice-shop`; the cohesion limit and other architecture rules continue to apply to it.
+Producer test changes follow technical controls tied to the owner’s requirement. The [producer profile](../docs/governance/test-change-roots.txt) lists the exact Maven and source roots. The application modules own their separate test policies.
 
 | Control | Rule |
 |---|---|
-| Domain | all files under `<module>/src/test/`, including support, resources, and suites; the root `pom.xml` and module POMs, with only Shop excluded |
+| Scope | The declared producer POMs and test roots include support, resources and suites. The kit source and its local profile are also protected. |
 | Request/control | YAML `testChanges` block, unique ID, `ACTIVE` in owner feedback or `VERIFIED` in the baseline, reason, Maven proof command, expiry, and baseline SHA |
 | Files | exact relative paths; no wildcard, traversal, or multiple owners for the same change |
 | Deletion / rename | `allowDelete: true` for the old path; a rename is evaluated as a deletion plus an addition |
 | Git diff | committed changes against the baseline, staged, unstaged, and new files; new tests ignored by Git are not exempt either |
 | Infrastructure failure | invalid checkout or baseline, conflict, or invalid YAML produces FAIL, not skip |
 
-`TestChangeGovernanceTest`, `TestChangePolicyTest`, and `GitTestChangesTest` are included in `WholeAtfGovernanceSuiteTest`. Negative checks cover missing, closed, expired, incomplete requests, requests with a foreign baseline, duplicates, and unauthorized deletions; the real Git fixture also checks names with spaces and renames.
+`WholeAtfGovernanceSuiteTest` includes the local `TestChangeGovernanceTest`. The [kit fixtures](../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) qualify the shared checks with real Git changes and original native reports.
 
 For local runs, including IntelliJ, the default base is `HEAD`. For a complete branch, set `-Datf.governance.testChanges.baseRef=<review-base>`; CI requires this property or `ATF_TEST_CHANGE_BASE_REF` explicitly and rejects the literal value `HEAD`. The base must be an ancestor of the current commit; the request pins the resolved SHA, not a moving ref.
 
@@ -290,9 +290,10 @@ The parser discovers YAML blocks in all Markdown documents under `docs/feedback`
 | `base` | immutable SHA, equal to the resolved base for the gate run |
 | `expires` | ISO date; the control remains eligible on that date |
 | `reason` | text of at least 20 characters explaining the change |
-| `proof` | declared Maven `test` or `verify` command, run separately from the gate |
+| `proof` | Exact Maven selector for the native tests used to verify the control |
 | `paths` | non-empty list of exact relative protected paths, distinct within the control |
 | `allowDelete` | optional boolean, `false` by default; `true` for a deletion |
+| `evidenceSha256` | Digest of the external native receipt for the exact source and base. Required when a `VERIFIED` record authorizes a change. |
 
 - The YAML block has one `testChanges` key and a non-empty list; unknown fields
   and duplicate keys are rejected.
@@ -389,7 +390,7 @@ The structure guard resolves Markdown paths and fragments, in the source file or
 <a id="verificare-rapidă"></a>
 ## Quick check
 
-In the commands of the Hole-ATF, replace `<review-base>` with SHA-ul / actual reagent of the review, present in the status history and aligned with Git controls. [Base Resolver](src/test/java/atf/api/tests/governance/changes/GitTestChanges.java) accepts `HEAD` fallback only locally; CI explicitly requests the basis and refuses `HEAD`.
+Replace `<review-base>` with the full ancestor commit used for the review. The [shared base resolver](../atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java) accepts `HEAD` as the local default. CI requires an explicit immutable commit.
 
 | Decision | Source and limit |
 |---|---|

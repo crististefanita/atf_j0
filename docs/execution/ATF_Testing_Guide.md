@@ -479,7 +479,7 @@ Detailed rules on OOP, fixtures, imports, packaging cohesion and anti-duplicatio
 <a id="rulare-și-dovada-randată"></a>
 ## Execution and rendered proof
 
-In the commands of the Hole-ATF, replace `<review-base>` with SHA-ul / actual reagent of the review, present in the status history and aligned with Git controls. [Base Resolver](../../atf-tests/src/test/java/atf/api/tests/governance/changes/GitTestChanges.java) accepts `HEAD` fallback only locally; CI explicitly requests the basis and refuses `HEAD`.
+Replace `<review-base>` with the full ancestor commit used for the review. The [shared base resolver](../../atf-governance-kit/src/main/java/atf/governance/changes/TestChangeGate.java) accepts `HEAD` as the local default. CI requires an explicit immutable commit.
 
 | Purpose | Base command |
 |---|---|

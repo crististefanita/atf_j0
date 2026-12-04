@@ -1,7 +1,6 @@
 package atf.api.tests.governance;
 import atf.api.tests.governance.changes.TestChangeGovernanceTest;
-import atf.api.tests.governance.changes.TestChangePolicyTest;
-import atf.api.tests.governance.changes.GitTestChangesTest;
+
 import atf.api.tests.governance.console.ConsoleDefaultsGovernanceTest;
 import atf.api.tests.governance.maintenance.AtfMaintenanceProcessDocumentationGovernanceTest;
 import atf.api.tests.governance.source.SourceLanguageGovernanceTest;
@@ -38,8 +37,7 @@ import org.junit.platform.suite.api.Suite;
         ReportingGovernanceSurfaceTest.class,
         ReportingHarnessOwnershipTest.class,
         TestChangeGovernanceTest.class,
-        TestChangePolicyTest.class,
-        GitTestChangesTest.class,
+
         ConsoleDefaultsGovernanceTest.class,
         ArchitectureModuleBoundaryTest.class,
         ArchitectureOwnershipBoundaryTest.class,

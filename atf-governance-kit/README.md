@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g11`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g12`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -89,6 +89,37 @@ if (!suite.passed()) {
 </details>
 
 New shared behavior starts with an existing consumer test, a real input, its expected failure and its repair. J0 qualifies the portable mechanism; the consumer reruns its own original entry point. Record cross-project needs in the [library feedback](../docs/feedback/ATF_Governance_Library_Feedback.md).
+
+<a id="controalele-schimbarilor-de-teste"></a>
+## Test-change controls
+
+The producer publishes one Git gate for Java and .NET. A project declares exact file and directory roots, an owner-feedback directory and a baseline register. A changed path requires one current control against the immutable review-base commit.
+
+| Phase | Local authority | Shared check |
+|---|---|---|
+| Admit | ACTIVE in owner feedback | Exact paths, scope, expiry and deletion consent |
+| Qualify | Passing and rejected native runs | Same source, invocation stamp and native case identity |
+| Close | VERIFIED in the baseline | Original report bytes and the content-addressed receipt |
+
+The gate checks committed, staged, working-tree and untracked changes. A rename requires its old and new paths. Reconcile conflicting staged and working bytes before qualifying a change.
+
+The proposed source projection excludes only feedback Markdown, the selected baseline and explicitly declared generated publication pointers. The receipt binds the repository, immutable base, tree, diff and unchanged control fields. Its original head must remain in the current history. Store native evidence outside the checkout.
+
+<details>
+<summary>API and commands — qualify the same control with Maven or .NET</summary>
+
+- Java tests call [TestChangeGate.evaluate](src/main/java/atf/governance/changes/TestChangeGate.java). The typed result reports the source, applied controls and repair hints.
+- Non-JVM wrappers call [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) on the pinned JVM classpath. Use the kit JAR and Core's locked Jackson and SnakeYAML runtime.
+- An owned profile file contains one exact project-relative file or a directory ending in `/` per line. A leading `!` declares an exact generated publication pointer outside the protected scope. A leading `~` identifies a generated output directory. It excludes only ignored untracked outputs, so tracked or ordinary untracked files still require approval.
+- For `check`, use these arguments in order. Supply the checkout, base SHA, relative feedback directory, baseline file, profile file and external archive, or `-` while working with ACTIVE controls.
+- `prepare` takes the same arguments followed by the control ID and a new external scope file. It prints the invocation stamp. Use it in Surefire as `-Datf.governance.testChanges.runStamp=<stamp>` and in TRX test output as `ATF_CHANGE_PROOF <stamp>`.
+- Run the exact native selection in the control. Maven names complete classes with `-Dtest=`. .NET names methods with an exact `FullyQualifiedName=` filter. Keep the original passing reports.
+- Temporarily remove the ACTIVE row and rerun the gate test. Keep its original native failure showing the controlled path and base. Restore the row and original source before recording.
+- `record` takes the `prepare` arguments followed by the passing and rejected reports. It prints the digest for `evidenceSha256`. Move the same control from feedback to the baseline as VERIFIED.
+
+</details>
+
+Fix the named input before rerunning a refusal. `TEST-CHANGE-REQUIRED` identifies the path and base to authorize. `TEST-CHANGE-INDEX` identifies competing staged and working bytes. `TEST-PROOF-SOURCE` asks for a fresh native run on the current reviewed source.
 
 ## Technology and runtime
 

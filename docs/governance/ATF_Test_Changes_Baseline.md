@@ -55,12 +55,14 @@ A single person may fill several roles; decisions and evidence remain distinct. 
 |---|---|
 | Exact scope | a control covers only declared paths and the resolved Git base; deletions require allowDelete: true |
 | Single transfer | when moving to VERIFIED, move the entry from owner feedback into this baseline; keep its ID and avoid duplicate eligible owners |
-| Separate evidence | proof declares a command; the gate checks schema and eligibility without running the command or certifying its result |
+| Native evidence | The selected original reports must contain the refusal and the accepted review. The verified control points to their external digest. |
 | Local status | verifying an increment allows its promotion; the functional requirement remains open while any criteria are unmet |
 | Removal from register | remove the control when the diff against the gate base no longer contains the covered changes; a new commit alone is insufficient |
 | Reconciliation | expiry or a different baseline requires review of the control and evidence; do not extend or rebase it automatically |
 
-Moving or renaming a test changes its protected path: do not automatically replace the old path with the new one or add wildcards. A VERIFIED entry retains the exact path set approved for its base; a new path or deletion requires an exact, active control authorized in feedback. The proof field is a proposed reproduction command, not evidence of execution and not additional permission.
+- An ACTIVE control lists both paths for a rename and permits deletion of the old path.
+- A VERIFIED control keeps the exact paths and Git base.
+- The command identifies the native selection. The digest binds the original reports to the reviewed source.
 
 The field schema and exact file protection are defined once in [test change governance](../../atf-tests/README.md#test-change-governance). The parser reads testChanges blocks from every Markdown document in docs/feedback and this baseline; active controls stay with the owner feedback rather than in a separate register.
 
