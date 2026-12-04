@@ -189,7 +189,7 @@ The acceptance of J2 Eventuate and the limit of the host are in [proof of consum
 <a id="j2-fără-module-browser--perimetru-distinct"></a>
 ## J2 without browser modules - distinct perimeter
 
-J2 declares five source modules: the platform, SQL, Setup, Eventuate and governance; Core and Reporting are external libraries. [Scope-ul J2](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Scope.md) delimits the contract without UI / Debug or Playwright; withdrawal is implemented in J2 checkout. J2 does not consume Debug UI in this delivery.
+J2 declares five source modules: the platform, SQL, Setup, Eventuate and governance; Core and Reporting are external libraries. [J2 scope](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Scope.md) delimits the contract without UI / Debug or Playwright; withdrawal is implemented in J2 checkout. J2 does not consume Debug UI in this delivery.
 
 Do not restore browser modules via sync. Atlas, README and feedback remain adapted to the domain of each deployment; joint contracts are selectively reconciled and the Reporting and web backlog remain with the J0 / J1 owners.
 

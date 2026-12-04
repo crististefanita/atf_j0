@@ -42,3 +42,11 @@ The [source-language rule](../practices/README_Atf_CodeBestPractices.md#source-l
 - Add the gate to each module's normal governance suite with negative source examples and positive localized-data examples.
 
 Close per consumer only after its source inventory, diagnostics, suite enrollment, and documentation governance pass.
+
+## DOC-DIAGRAM-BOLD-LEGEND — canonical summary markup
+
+The Governance Kit diagram rule reads a plain legend title. Whist uses a compatibility adapter while it consumes the pinned kit.
+
+- Accept one `<strong>` wrapper around a valid `Legend` or `Legendă` title.
+- Keep rejecting missing titles, unmatched tags, misplaced legends and bodies without list items.
+- Add positive and negative fixtures at the library boundary. Remove the Whist adapter after it consumes the verified library.
