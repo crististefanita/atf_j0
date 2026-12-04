@@ -42,3 +42,11 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 - Include gate-ul în suita obișnuită de guvernanță a fiecărui modul, cu exemple negative de cod și exemple pozitive de date localizate.
 
 Închide per consumer numai după trecerea inventarului surselor, diagnosticelor, includerii în suită și guvernanței documentației.
+
+## DOC-DIAGRAM-BOLD-LEGEND — marcajul standard al legendei
+
+Regula pentru diagrame din Governance Kit citește titlul legendei ca text simplu. Whist folosește un adaptor de compatibilitate cu versiunea fixată a bibliotecii.
+
+- Acceptă o singură pereche de taguri `<strong>` în jurul unui titlu valid `Legendă` sau `Legend`.
+- Respinge titlurile lipsă, tagurile fără pereche, legendele plasate incorect și conținutul fără elemente de listă.
+- Adaugă cazuri pozitive și negative în testele bibliotecii. Elimină adaptorul Whist după adoptarea bibliotecii verificate.

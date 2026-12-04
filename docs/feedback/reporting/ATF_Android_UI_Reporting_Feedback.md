@@ -37,7 +37,7 @@ J0 deține publicarea neutră și testele permanente sursă/JAR. J1 coordonează
 
 J4 păstrează temporar corpurile TEXT native cu body limit explicit pentru valorile complete. Adopția și proba aplicației rămân în [handoff-ul consumerului](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md), fără assertions PASS artificiale.
 
-J4 deține calificarea aplicației și a accesului ADB pe dispozitiv; probele neutre Reporting nu folosesc dispozitivul. Consultați [contractul de captură și responsabilitățile din J4](https://github.com/crististefanita/whist/blob/main_RO/docs/reporting/ATF_Android.md#capturi-și-proprietate).
+J4 deține calificarea aplicației și a accesului ADB pe dispozitiv; probele neutre Reporting nu folosesc dispozitivul. Consultați [contractul de captură și responsabilitățile din J4](https://github.com/crististefanita/whist/blob/main_RO/docs/testing/reporting/ATF_Android.md#capturi-și-proprietate).
 
 <a id="observation-routes-and-large-publication-follow-up"></a>
 <a id="rute-de-observație-și-urmărirea-publicațiilor-mari"></a>
@@ -45,7 +45,7 @@ J4 deține calificarea aplicației și a accesului ADB pe dispozitiv; probele ne
 
 - [ ] Caracterizați THEN fără comparații față de media explicită, inclusiv INDIVIDUAL/UNIFIED_FLOW și intrări numai OBSERVE-. Documentați comportamentul intenționat bazat doar pe rezultat sau refuzul capturilor nesusținute; nu recomandați aserțiuni inventate.
 
-[J4 audit contract](https://github.com/crististefanita/whist/blob/HEAD/docs/reporting/ATF_Audit.md) deține calificarea de volum specifică producătorului și acceptanța HTML detașată. Rezultatul vechi de memorie J13 se aplică numai fixture-ului limitat; nu promite capacitate nelimitată.
+[J4 audit contract](https://github.com/crististefanita/whist/blob/HEAD/docs/testing/reporting/ATF_Audit.md) deține calificarea de volum specifică producătorului și acceptanța HTML detașată. Rezultatul vechi de memorie J13 se aplică numai fixture-ului limitat; nu promite capacitate nelimitată.
 
 <details>
 <summary><strong>Contracte încheiate și rute istorice de predare</strong></summary>
