@@ -69,7 +69,7 @@ flowchart LR
 | Semantic contract is kept? | [integration matrix](#matricea-de-integrare-și-limitele-verificate) | independent browser models, causes and projections |
 | Can the user audit the artifact? | [tables and responders](#tabele-publicate-și-inventar-independent) | exact comparisons, screenshots, keyboard and backlink |
 
-The inventory below indicates their samples and boundary; the acceptance of a paper requires execution of the affected coats and audit of the new artifact. [Test residues](../docs/feedback/ATF_Reporting_Tests_Feedback.md) separates the obsolete oracle, binary fixture and reproducible rendering defect.
+The inventory below indicates their samples and boundary; the acceptance of a paper requires execution of the affected coats and audit of the new artifact. [Test residues](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) separates the obsolete oracle, binary fixture and reproducible rendering defect.
 
 Consumer tests keep independent and negative controls. A HTML containing the text of a rule does not demonstrate that the user can reach its proof in the correct scenario, phase and order.
 
@@ -144,7 +144,7 @@ The historical publication verdict is displayed separately; only `VERIFIED` retu
   check the fallback and isolation of a brother-screenplay;
 - The renderer redacts locator targets; without an explicit cause, it derives one from a FAIL action or rejects input lacking a diagnostic.
 - browser contract keeps timeout in current scenario and excludes it from
-  Sibling scenarios; stable rule is in [reporting contract](../docs/ATF_Reporting_Contract.md#fails-și-legături).
+  Sibling scenarios; stable rule is in [reporting contract](../docs/reporting/ATF_Reporting_Contract.md#fails-și-legături).
 
 The backlinks' oracles shall retain the identity:
 
@@ -153,7 +153,7 @@ The backlinks' oracles shall retain the identity:
   additional and reload encoding shall retain the same destination.
 - `PublishedFailureNavigationEdgeComponentTest` checks two identically named UI groups with one FAIL each, triggering derived summaries; its oracle selects the original validation comparison using literal causes, reload, reverse order and preview 18/240 rather than copying the production selector.
 
-The stable contract for the visible hierarchy, layout, responsive view, disclosures and browser evidence is [ATF Reporting - Display contract and layout](../docs/ATF_Reporting_Display_Contract.md). This README holds the matrix of evidence and the responsibilities of the suite; does not redefine visual rules in feedback or fixtures.
+The stable contract for the visible hierarchy, layout, responsive view, disclosures and browser evidence is [ATF Reporting - Display contract and layout](../docs/reporting/ATF_Reporting_Display_Contract.md). This README holds the matrix of evidence and the responsibilities of the suite; does not redefine visual rules in feedback or fixtures.
 
 `ReportUiEnvironmentTest` protects the common UI vocabulary, resolved policies and uncredited origins. `ReportGherkinSequenceTest` protects the anchors, sequels and isolations of scenarios; AutoEx / Shop wirings remain proven in the consumption modules.
 
@@ -197,7 +197,7 @@ The projection of the context UI is checked by the component:
 
 The browser fixture is local and deterministic; does not require a new purchase in Practice Shop. The timed ratio is evidence of component, and the FAIL / WARNING states are deliberate fixture data.
 
-The inventory calls the contracts pursued; it does not automatically certify all the evidence. The reliability of the evidence of each scenario has a [independent audit criterion](../docs/feedback/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu). A focus gate past does not replace the result of the canon suite.
+The inventory calls the contracts pursued; it does not automatically certify all the evidence. The reliability of the evidence of each scenario has a [independent audit criterion](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu). A focus gate past does not replace the result of the canon suite.
 
 Maven `reporting-release` profile maintains the complete unit suite as a precondition for delivery, along with the browser samples for the tables / hash / keyboard, idempotent initialization, the required-phase-duration association, the original viewports and captures. With the reactor dependencies installed in the private cachet of the staging-:
 
@@ -362,8 +362,8 @@ The contract is checked on two seams:
 - Replay retains separately quoted shell arguments; parity tests assume no header order and do not turn absence into a JSON pane.
 - `ReportTransportTimingTest` and `ApiExchangeParityComponentTest` check
   Reporting projection and `ShopApiMethodFidelityTest` protects the consumer adapter;
-- semantics is in [`ATF_Reporting_Contract.md`](../docs/ATF_Reporting_Contract.md),
-  and the visible shape is in [`ATF_Reporting_Display_Contract.md`](../docs/ATF_Reporting_Display_Contract.md).
+- semantics is in [`ATF_Reporting_Contract.md`](../docs/reporting/ATF_Reporting_Contract.md),
+  and the visible shape is in [`ATF_Reporting_Display_Contract.md`](../docs/reporting/ATF_Reporting_Display_Contract.md).
 
 <a id="common-duration-in-tests-and-overview"></a>
 <a id="durata-comună-în-tests-și-overview"></a>
@@ -472,7 +472,7 @@ These probes complement each other: the manifest checks projection, the resolver
 <details>
 <summary><strong>Detailed contracts and evidence of the owners - Generic capture - support checked before the consumer module</strong></summary>
 
-The cross-cutting contract for flow mode, screening policy and capture source is in [`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md). This module probes it through deterministic fixtures; does not move policy into a consumer and does not require Shop Practice for testing the support.
+The cross-cutting contract for flow mode, screening policy and capture source is in [`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md). This module probes it through deterministic fixtures; does not move policy into a consumer and does not require Shop Practice for testing the support.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-10px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10}}}%%
@@ -706,7 +706,7 @@ mvn -pl atf-reporting-tests -am "-Dtest=AtfReportingComponentSuite" "-Dsurefire.
 
 `ExtentReportingE2eSuite` is the canonical launcher; `AtfReportingUiAuditSuite` is its deprecated compatibility alias. Both select the same JUnit definitions and must not be counted as independent gates.
 
-[ReportingUiLauncherSelectionTest](src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java) compares method/template identities and UI metadata through discovery. It does not start a browser; rendering and parameterized invocations are verified during execution. [Open criteria](../docs/feedback/ATF_Reporting_Tests_Feedback.md) concern oracles and browser acceptance, separately from the implemented launcher selection.
+[ReportingUiLauncherSelectionTest](src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java) compares method/template identities and UI metadata through discovery. It does not start a browser; rendering and parameterized invocations are verified during execution. [Open criteria](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) concern oracles and browser acceptance, separately from the implemented launcher selection.
 
 The output anchors are:
 
@@ -722,7 +722,7 @@ The output anchors are:
 | Unit samples | default/E2E directories retained; empty, absolute or traversal values rejected |
 
 - API implemented, precedent and limits are in
-  [documentation of annotations](../docs/ATF_Test_Infrastructure_Annotations.md);
+  [documentation of annotations](../docs/execution/ATF_Test_Infrastructure_Annotations.md);
 - checking IntelliJ of the project-relative output when the resolver changes
   or the composition IDE is documented in [Extent Suite Guide](src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij);
 - import `pom.xml` root as Maven project and use **Reload all Maven projects** before the first run or after changes in modules;
@@ -740,7 +740,7 @@ The output anchors are:
 <summary><strong>Detailed owner contracts — consumer application responsibilities</strong></summary>
 
 
-[common rule of ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies: this README describes the Reporting boundary without moving the consumer tests.
+[common rule of ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies: this README describes the Reporting boundary without moving the consumer tests.
 
 `atf-reporting-tests` owns reusable library probes rather than application adapters:
 
@@ -796,7 +796,7 @@ atf-test-practice-shop/src/test/atf/shop/tests/
 - Before deleting a probe, compare input, public path, verdict and negative cases; fill neutral gaps here without Shop/AutoEx imports.
 - Replace local markup checks with typed results/snapshots only when actual adapter invocation and data policy remain verified.
 - Additional reduction of live runs for evidence profiles
-  [separate criteria](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); these neutral samples do not justify changing the E2E selection on their own.
+  [separate criteria](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); these neutral samples do not justify changing the E2E selection on their own.
 
 </details>
 - Generic JUnit hooks are tested in their owner (`atf-test-kit`); Reporting session/publication tests belong to `atf-reporting-tests`.
@@ -926,7 +926,7 @@ Consular samples keep the actual wirling: configuration, API contract, individua
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven. Chromium Playwright must be available locally; the fixture does not navigate Shop or AutoEx.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven. Chromium Playwright must be available locally; the fixture does not navigate Shop or AutoEx.
 
 ```powershell
 mvn -B -pl atf-reporting-tests -am "-Dtest=NarrowEvidenceReadabilityComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -1051,7 +1051,7 @@ The synthetic canary is rejected throughout HTML, including hidden attributes an
 <a id="dovezi-inline-fără-artifacte-externe"></a>
 ## Inline evidence without external artifacts
 
-[Generic contract](../docs/ATF_Inline_Audit_Contract.md) has neutral fixture, with synthetic data and oracle independent of the renderer.
+[Generic contract](../docs/reporting/ATF_Inline_Audit_Contract.md) has neutral fixture, with synthetic data and oracle independent of the renderer.
 
 | Test | Cover |
 |---|---|
@@ -1073,15 +1073,15 @@ These probes run no Android code and do not close J4’s business oracle. Distin
 | interaction | mouse, Enter, Space, fit/original-size, close/Escape and return focus |
 | fidelity | 45 checkpoint images, exact bytes and escaped caption literals; no external files or real device |
 
-The [inline audit contract](../docs/ATF_Inline_Audit_Contract.md) defines source/JAR regression boundaries; dated acceptance remains with the package. These neutral regressions do not certify Android rules or capture dimensions.
+The [inline audit contract](../docs/reporting/ATF_Inline_Audit_Contract.md) defines source/JAR regression boundaries; dated acceptance remains with the package. These neutral regressions do not certify Android rules or capture dimensions.
 
 <a id="large-report-navigation"></a>
 <a id="navigarea-rapoartelor-mari"></a>
 ## Large-report navigation
 
-The [incremental navigation contract](../docs/ATF_Large_Report_Navigation.md) retains all assertions and original PNGs with preview 240; hidden-table processing is deferred, DOM updates are batched and execution-marker lookup is cached only within one aggregation pass.
+The [incremental navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) retains all assertions and original PNGs with preview 240; hidden-table processing is deferred, DOM updates are batched and execution-marker lookup is cached only within one aggregation pass.
 
-[navigation contract](../docs/ATF_Large_Report_Navigation.md) distinguishes browser acceptance from fresh business/device execution; neutral permanent regressions remain in Reporting Tests.
+[navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) distinguishes browser acceptance from fresh business/device execution; neutral permanent regressions remain in Reporting Tests.
 
 <a id="cold-startup-and-readiness"></a>
 <a id="pornire-la-rece-și-readiness"></a>
@@ -1089,7 +1089,7 @@ The [incremental navigation contract](../docs/ATF_Large_Report_Navigation.md) re
 
 Bootstrap applies the requested view once, independently of load timing. Successful normalization publishes readiness; failure does not mark it ready, while observers and explicit navigation remain active.
 
-[The cold-start contract](../docs/ATF_Large_Report_Navigation.md) retains fresh-browser 10 s readiness/action and 45 s navigation bounds, canonical PNG payloads, comparisons and preview 240. Bulk acceptance selects at most two source owners.
+[The cold-start contract](../docs/reporting/ATF_Large_Report_Navigation.md) retains fresh-browser 10 s readiness/action and 45 s navigation bounds, canonical PNG payloads, comparisons and preview 240. Bulk acceptance selects at most two source owners.
 
 <a id="native-timeline-label-fidelity"></a>
 <a id="fidelitatea-etichetelor-native-ale-cronologiei"></a>

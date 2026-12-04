@@ -568,7 +568,7 @@ are reporting contracts, not CSS in `atf-ui`.
 
 The generic separation of flow mode, screenshot policy, and capture source is
 documented in
-[`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md).
+[`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md).
 `atf-ui` is the browser provider, not the owner of the policy, consumer YAML,
 or HTML publisher.
 
@@ -768,7 +768,7 @@ identical/distinct causes, and retained callbacks.
 ## Network inspector — generic responsibility boundary
 
 The cross-module flow and setup/causal baseline have one owner in the
-[architecture diagram](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection).
+[architecture diagram](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection).
 
 `UiNetworkInspector` is opt-in and restricted to configured hosts:
 
@@ -994,7 +994,7 @@ Build and audit:
 - do not use the real Windows browser.
 
 For synchronization and safety, see
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md);
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md);
 for the visual contract, see
 [Reporting JAR atlas](../atf-reporting/README.md).
 
@@ -1011,7 +1011,7 @@ for the visual contract, see
 <details>
 <summary><strong>Command for a local check</strong></summary>
 
-Run from the root of [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-ui -am "-Dtest=UiNetworkInspectorComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

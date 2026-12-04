@@ -2,7 +2,9 @@
 
 ## At a glance
 
-The producer owns portable algorithms and their distribution. Record the observed failure, the smallest repair and the native proof needed to close it. The [library contract](../ATF_Governance_Library.md) documents delivered rules. The [verified baseline](../ATF_Test_Changes_Baseline.md) records qualification.
+The producer owns the shared algorithms and their distribution. Record each failure, the smallest repair and the native test that will close it.
+
+The [library contract](../governance/ATF_Governance_Library.md) documents delivered rules. The [verified baseline](../governance/ATF_Test_Changes_Baseline.md) records qualification.
 
 - **GOV-008 · Chess legends.** J0's [strict g6 profile](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) rejects a wrapped bullet that starts its next line with `View` in the Chess web guide.
   - **Acceptance.** Accept the inline code span and its following link. Reject detached text after a blank line and report a real block fence at its original line.

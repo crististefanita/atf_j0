@@ -28,7 +28,8 @@ class EditionParityRulesTest {
         String dottedEn = en.replace("B --> C", "B -. inspects .-> C");
         String dottedRo = ro.replace("B --> C", "B -. inspectează .-> C");
         Assertions.assertTrue(inspectPair(dottedEn, dottedRo).isEmpty());
-        assertRule(dottedEn, dottedRo.replace("B -. inspectează .-> C", "C -. inspectează .-> B"), "DOC-PAIR-GRAPH");
+        String reversedDottedRo = dottedRo.replace("B -. inspectează .-> C", "C -. inspectează .-> B");
+        assertRule(dottedEn, reversedDottedRo, "DOC-PAIR-GRAPH");
         assertRule(en, ro.replace("flowchart LR", "flowchart RL"), "DOC-PAIR-GRAPH");
         assertRule(en, ro.replace("B{", "Decision{"), "DOC-PAIR-GRAPH");
         String style = "%%{init: {\"theme\":\"dark\"}}%%\n";
@@ -40,8 +41,10 @@ class EditionParityRulesTest {
         String ro = en.replace("Contract", "Contractul").replace("Inputs", "Intrări").replace("Key", "Cheie").replace("Meaning", "Sens").replace("Choice", "Alegere");
         Assertions.assertTrue(inspectPair(en, ro).isEmpty());
         assertRule(en, ro.replace("# Contractul", "## Contractul"), "DOC-PAIR-STRUCTURE");
-        assertRule(en, ro.replace("| `a|b` | Alegere |\n", ""), "DOC-PAIR-STRUCTURE");
-        assertRule(en + "\n| Rating | 97 |", ro + "\n| Notă | 98 |", "DOC-PAIR-STRUCTURE");
+        String missingChoiceRo = ro.replace("| `a|b` | Alegere |\n", "");
+        assertRule(en, missingChoiceRo, "DOC-PAIR-STRUCTURE");
+        String changedRatingRo = ro + "\n| Notă | 98 |";
+        assertRule(en + "\n| Rating | 97 |", changedRatingRo, "DOC-PAIR-STRUCTURE");
     }
 
     @Test public void commentedMaterialIsNotAnExecutableExampleButFencedLiteralsAre() {

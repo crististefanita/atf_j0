@@ -61,6 +61,6 @@ and application outcomes retain their own acceptance tests.
 
 ## Guides
 
-- [Common-library contract](../../../../../../../../../docs/ATF_Governance_Library.md)
+- [Common-library contract](../../../../../../../../../docs/governance/ATF_Governance_Library.md)
 - [Selected publication](../../../../../../../../../lib/README.Governance.md)
 - [Governance module](../../../../../../../../README.md)

@@ -51,7 +51,7 @@ flowchart LR
 
 An intact structural gate certifies the rules it implements. A statement's accuracy, a report verdict, and an application outcome also require the owning proof; YAML `proof` commands are run separately.
 
-For IntelliJ and Maven, use the same [staging with real Git](../docs/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance). The [Java source roots](#shared-java-source-inventory) map explains consumer layouts before moving any tests.
+For IntelliJ and Maven, use the same [staging with real Git](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance). The [Java source roots](#shared-java-source-inventory) map explains consumer layouts before moving any tests.
 
 <a id="maintenance-of-the-j0--j1-pair"></a>
 <a id="mentenanța-perechii-j0j1"></a>
@@ -77,7 +77,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
   "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-`AtfMaintenanceWorkspacePairSuite` selects only the pair gate. A changed binary contract additionally requires the consumer's native suites. See the [workspace protocol](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
+`AtfMaintenanceWorkspacePairSuite` selects only the pair gate. A changed binary contract additionally requires the consumer's native suites. See the [workspace protocol](../docs/execution/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
 
 <a id="government-of-source-or-binary-deployment"></a>
 <a id="guvernanța-deployment-ului-sursă-sau-binar"></a>
@@ -171,7 +171,7 @@ class ReportingReadmeGovernanceTest {
 
 The targeted test calls the same validators as the whole-ATF suite: structure, style, prose, diagrams, relocatability, and artifact names.
 
-The repeatable `DocumentationTarget` declaration belongs to `atf.testkit.documentation`; the target list and validators remain here. The [annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) explains ownership and composition limits.
+The repeatable `DocumentationTarget` declaration belongs to `atf.testkit.documentation`; the target list and validators remain here. The [annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) explains ownership and composition limits.
 
 `atf-reporting-tests` no longer has checks that inspect the entire repository; it keeps only the API / UI boundary of its own reporting composition.
 
@@ -275,10 +275,10 @@ The numeric guard checks configured intent and the layout model, not screenshot 
 |---|---|---|
 | Functional requirement | [owner feedback](../docs/feedback/README.md) | observable gap, owner, criterion, and missing evidence |
 | Active technical control | owner's feedback document in [`docs/feedback`](../docs/feedback/README.md) | only `ACTIVE` entries for in-progress diffs, alongside the requirement they authorize |
-| Verified technical control | [verified register](../docs/ATF_Test_Changes_Baseline.md) | business context, roles, lifecycle, and collapsed `VERIFIED` entries |
+| Verified technical control | [verified register](../docs/governance/ATF_Test_Changes_Baseline.md) | business context, roles, lifecycle, and collapsed `VERIFIED` entries |
 | Stable behavior | owner's README or contract | implemented and demonstrated rule |
 
-The parser discovers YAML blocks in all Markdown documents under `docs/feedback` and in `docs/ATF_Test_Changes_Baseline.md`. Project procedure keeps `ACTIVE` controls with the owner's feedback and `VERIFIED` controls in the baseline; a separate active register is not needed.
+The parser discovers YAML blocks in all Markdown documents under `docs/feedback` and in `docs/governance/ATF_Test_Changes_Baseline.md`. Project procedure keeps `ACTIVE` controls with the owner's feedback and `VERIFIED` controls in the baseline; a separate active register is not needed.
 
 <details>
 <summary><strong>Control schema and field effects</strong></summary>
@@ -309,7 +309,7 @@ The parser discovers YAML blocks in all Markdown documents under `docs/feedback`
 
 1. Inspect live sources, the functional criterion, and the diff against the review base.
 2. Record the `ACTIVE` control in the owner's feedback, with exact paths, before making the protected change.
-3. Run the relevant proof and gate in [external staging with real Git](../docs/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance); the renderer also requires a rendering check.
+3. Run the relevant proof and gate in [external staging with real Git](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance); the renderer also requires a rendering check.
 4. Promote the demonstrated contract to its owner; remove only the fulfilled criterion from feedback.
 5. Move the control to the `VERIFIED` baseline if the diff still requires it, retaining its ID and removing the `ACTIVE` block from feedback.
 6. Remove the control when the base used by the gate no longer reports the covered changes; recheck the diff-to-control mapping.
@@ -361,7 +361,7 @@ mvn -pl atf-tests -am "-Dtest=ConsumerModuleArchitectureGovernanceTest" "-Dsuref
 
 Business commands are in [Shop](../atf-test-practice-shop/README.md#quick-verification) and [AutoEx](../atf-test-auto-ex/README.md#run-selection), with their own opt-ins.
 
-Builds run in external staging (`${ATF_STAGING_ROOT}/...`), without stopping active executions. Synchronize only approved files, after rereading live state and reconciling parallel changes; do not copy `target`, `artifacts`, or caches over live content. The normative procedure is [`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md).
+Builds run in external staging (`${ATF_STAGING_ROOT}/...`), without stopping active executions. Synchronize only approved files, after rereading live state and reconciling parallel changes; do not copy `target`, `artifacts`, or caches over live content. The normative procedure is [`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md).
 
 <a id="ownership-rule"></a>
 <a id="regula-responsabilităților"></a>
@@ -374,7 +374,7 @@ reporting contracts / Extent composition → atf-reporting-tests
 renderer / HTML / CSS / public reporting API → atf-reporting
 ```
 
-General OOP, locator boundary, and layering rules are in [`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md), and the migration status is in [`docs/feedback/README.md`](../docs/feedback/README.md).
+General OOP, locator boundary, and layering rules are in [`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md), and the migration status is in [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 <a id="readme-links-to-sections"></a>
 <a id="linkuri-readme-către-secțiuni"></a>
@@ -400,7 +400,7 @@ In the commands of the Hole-ATF, replace `<review-base>` with SHA-ul / actual re
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.governance.testChanges.baseRef=<review-base>" test
@@ -422,7 +422,7 @@ The general cohesion limit remains eight. The exact inventory for the model allo
 
 ### Documentation lifecycle
 
-`DocumentationLifecycleGovernanceTest`, selected by `WholeAtfGovernanceSuiteTest`, protects the [feedback promotion rule](../docs/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): reusable contracts remain at their owner; delivery receipts and completed backlog entries do not enter maintained docs. Negative controls cover wrapped prose, tables, bilingual status markers and closed checklists; literal fenced examples, active criteria and the executable change-control baseline remain valid.
+`DocumentationLifecycleGovernanceTest`, selected by `WholeAtfGovernanceSuiteTest`, protects the [feedback promotion rule](../docs/practices/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): reusable contracts remain at their owner; delivery receipts and completed backlog entries do not enter maintained docs. Negative controls cover wrapped prose, tables, bilingual status markers and closed checklists; literal fenced examples, active criteria and the executable change-control baseline remain valid.
 
 Owned GitHub document links are also checked against adjacent source checkouts by `WorkspaceDocumentationLinks`: published repository names, paths and Markdown fragments. This offline guard does not certify remote reachability or a consumer test run.
 
@@ -434,7 +434,7 @@ selection remain explicit consumer responsibilities.
 
 | Responsibility | Contract |
 |---|---|
-| shared algorithms and diagnostics | [governance library](../docs/ATF_Governance_Library.md) |
+| shared algorithms and diagnostics | [governance library](../docs/governance/ATF_Governance_Library.md) |
 | local extensions and repair hints | [wrapper policy](src/test/java/atf/api/tests/governance/library/README.md) |
 | publication identity | [JAR/POM guide](../lib/README.Governance.md) |
 

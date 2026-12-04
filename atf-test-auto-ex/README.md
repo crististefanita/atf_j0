@@ -20,7 +20,7 @@
 | failure, cleanup, and healthy neighbor | [explicit acceptance](#business-failure-acceptance) | negative E2E fixtures, outside canonical selection |
 
 **Local guide:** [runtime](src/main/java/atf/autoex/runtime/README.md). Run the commands below from an
-[external staging area](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+[external staging area](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -413,7 +413,7 @@ one, or delay the flow to provoke it.
   requires a local proof of the annotation through publication.
 - The class is used by `AutoExEvidenceProfileComponentTest`, and suite selection
   is protected by governance; criteria are in the
-  [business acceptance contract](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
+  [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
 
 These three selections use the same `AutoExPurchaseJourney`; adding purchase
 variants for capture or layout combinations would not demonstrate more business.
@@ -433,7 +433,7 @@ single-flow selections, without overlapping suites.
 
 `AutoExComponentSuite` verifies locally without opening the public site:
 
-Apply the [shared ownership rule](../docs/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
+Apply the [shared ownership rule](../docs/execution/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
 the points below describe only what Automation Exercise-specific tests assert.
 
 - selects component tests from `atf.autoex.tests.component`;
@@ -461,10 +461,10 @@ the points below describe only what Automation Exercise-specific tests assert.
 - neutral factories and rollback are implemented and tested in Test Kit;
   AutoEx retains browser selection, scenario creation, and FAIL marking.
   Governance checks use of the shared primitive and absence of a local copy;
-- cross-consumer ownership is defined in [ATF architecture](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection)
-  and the [testing guide](../docs/ATF_Testing_Guide.md);
+- cross-consumer ownership is defined in [ATF architecture](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection)
+  and the [testing guide](../docs/execution/ATF_Testing_Guide.md);
 - the limit of eight classes per package is defined in
-  [code best practices](../docs/README_Atf_CodeBestPractices.md#package-cohesion--eight-class-threshold).
+  [code best practices](../docs/practices/README_Atf_CodeBestPractices.md#package-cohesion--eight-class-threshold).
 Generic browser and renderer contracts are described in the
 [`atf-ui` README](../atf-ui/README.md) and the
 [Reporting integration atlas](../atf-reporting/README.md).
@@ -501,14 +501,14 @@ separately by whole-ATF governance, while `AutoExCatalogApiPrecondition` and
 its test are now included in their respective owner packages. Component tests
 are split into thematic subpackages; the cohesion threshold is the shared ATF
 rule in
-[bunele practici de cod](../docs/README_Atf_CodeBestPractices.md#package-cohesion--eight-class-threshold),
+[bunele practici de cod](../docs/practices/README_Atf_CodeBestPractices.md#package-cohesion--eight-class-threshold),
 not a class count duplicated here.
 
 Routes, payloads, browser handlers, trace, and purchase journey remain specific
 to AutoEx. Shared primitives are promoted only after proving the same contract
 in relevant consumers and retaining a neutral API; the Test Kit boundary is
 described in the [owner README](../lib/README.TestKit.md#scope-and-integration)
-and in [ATF architecture](../docs/ATF_Architecture.md).
+and in [ATF architecture](../docs/architecture/ATF_Architecture.md).
 
 <a id="public-service-availability-limit"></a>
 <a id="limita-disponibilității-serviciului-public"></a>
@@ -1351,7 +1351,7 @@ not expose the browser or API log. The main runtime composes `AutoExCatalogSearc
   PNG dimensions, fixture URL and trusted activation remain auditable comparisons.
 - Preparation does not grant time to the document produced by Search; that
   transition still shares the original action deadline. The runner inherits the
-  SDK-selected Node runtime by default; the [build and execution contract](../docs/ATF_Build_And_Execution_Safety.md)
+  SDK-selected Node runtime by default; the [build and execution contract](../docs/execution/ATF_Build_And_Execution_Safety.md)
   owns runtime selection and explicit override rules.
 
 The same composition is used in UI and UI+API. The inspector remains passive;
@@ -1392,7 +1392,7 @@ The short labels have the following meanings:
 ### Causal boundary for `UI_API`
 
 The shared diagram for capture, baseline, and publishing is in
-[ATF Architecture](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection).
+[ATF Architecture](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection).
 
 - `AutoExCatalogApiPrecondition` executes and publishes a single
   `GET /api/productsList` precondition before marking the browser-traffic baseline.
@@ -1486,7 +1486,7 @@ A loopback GET returns 500 for failure and 200 for the next scenario; the real
 E2E extension preserves the cause, capture, and one HTML report per launch.
 
 Verdict markers are checked in markup, without scripts/styles, according to the
-[shared testing rule](../docs/ATF_Testing_Guide.md#consumer-component-audit).
+[shared testing rule](../docs/execution/ATF_Testing_Guide.md#consumer-component-audit).
 The presence of the FAIL selector at runtime does not replace published evidence.
 
 | Evidence | Contract and limit |
@@ -1786,7 +1786,7 @@ opens that artifact.
 </details>
 
 Generate a suite report and run actual-report acceptance in separate fresh
-staging areas, as required by the [build procedure](../docs/ATF_Build_And_Execution_Safety.md):
+staging areas, as required by the [build procedure](../docs/execution/ATF_Build_And_Execution_Safety.md):
 
 ```powershell
 mvn -B -ntp -pl atf-test-auto-ex -am "-Dtest=AutoExBackendRecoveryComponentTest" "-Datf.autoex.component.report-directory=target/recovery-suite-report" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -2000,7 +2000,7 @@ actions, and a real capture; this is not execution of the remote site.
 
   for evidence first requires adapter tests for success and failure.
 
-The rest of the migration follows the [testing guide](../docs/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations),
+The rest of the migration follows the [testing guide](../docs/execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations),
 preserving order confirmation, invoice, and account cleanup.
 
 <a id="readiness-before-checkout"></a>
@@ -2055,7 +2055,7 @@ from this table.
 <details>
 <summary><strong>Command for the local test</strong></summary>
 
-Run from the root of an [external staging area](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of an [external staging area](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-test-auto-ex -am "-Dtest=AutoExPurchaseBusinessComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

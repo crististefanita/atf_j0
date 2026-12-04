@@ -35,7 +35,7 @@ final class FeedbackTestChangeRequests {
             documents.addAll(files.filter(Files::isRegularFile)
                     .filter(path -> path.toString().endsWith(".md")).toList());
         }
-        Path baseline = feedback.resolveSibling("ATF_Test_Changes_Baseline.md");
+        Path baseline = feedback.resolveSibling("governance").resolve("ATF_Test_Changes_Baseline.md");
         if (Files.isRegularFile(baseline)) documents.add(baseline);
         documents.sort(Path::compareTo);
         for (Path file : documents) {

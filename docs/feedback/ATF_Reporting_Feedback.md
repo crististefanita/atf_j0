@@ -15,7 +15,7 @@ Reporting holds neutral publication, safe summary, typed query and projection of
 
 <a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
 
-[The autonomy contract](../ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) describes the inspector's qualification; the collection and delivery of Android remains at the consumer.
+[The autonomy contract](../reporting/ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) describes the inspector's qualification; the collection and delivery of Android remains at the consumer.
 
 <a id="remaining-criteria-for-consolidation"></a>
 <a id="criterii-rămase-pentru-consolidare"></a>
@@ -25,7 +25,7 @@ Reporting holds neutral publication, safe summary, typed query and projection of
 |---:|---|---|
 | 1 | ports declare their capabilities and their sustained compatibility; no evidence required disappears in a default without effect | JAR consumer and neutral contracts |
 | 2 | the flower keeps owner, causes, timing and ordinary forward / over phases | Semantic comparison, Extent / fallback and negative controls |
-| 3 | distribution declares API and the Java / supported vendor matrix | release gates and [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
+| 3 | distribution declares API and the Java / supported vendor matrix | release gates and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
 | 4 | profile can declare and check UI screenshot with owner and explicit action | source / JAR, Extent / fallback and negative controls |
 
 The refused builder releases the publication, and the renderer lifecycle is at [contract of the session](../../atf-reporting/README.md#publicare-și-ieșire). Assesses respect the executive inventory; these samples do not automatically close the external release.
@@ -70,9 +70,9 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — existing criterion | full UI values captured before caller preview; source/JAR owner and redaction proof remain separate |
+| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — existing criterion | full UI values captured before caller preview; source/JAR owner and redaction proof remain separate |
 | `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API supported, compatibility and adaptor capabilities are not sufficiently delimited |
-| [Reporting Tests](ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | separate criterion of consumption: oracle per scenario and container fallback |
+| [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | separate criterion of consumption: oracle per scenario and container fallback |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | a consumer's elapsed scenario time and displayed step aggregate need an explicit distinction |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | Runtime / vendor matrix, repeater and external metadata are not yet a complete policy |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profile declares generic observations, but not UI validation with screen shot and identity PNG |
@@ -156,7 +156,7 @@ The library inventory verifies JAR / POM distributed, hash and provenance; the e
 - [ ] Automated to the owner a removable gate release: two clean buildings
       The operator maintained in the owner shall resume the native and source samples / JAR and verify the built-in POM and the identity of the entries, independently of the TMP scripts.
 - [ ] When restarting the package qualification, check the identity of the toolchain and
-      The components refuse the receipt produced with another runtime or other classpath and accept the same evidence being moved between two external directors.[Relocation check](../ATF_Build_And_Execution_Safety.md)
+      The components refuse the receipt produced with another runtime or other classpath and accept the same evidence being moved between two external directors.[Relocation check](../execution/ATF_Build_And_Execution_Safety.md)
 - [ ] Decide the Sources / JavaDoc distribution and SCM metadata / license without a
       deduct a license; solve POM published in an external consumer before promoting the version.
 
@@ -196,13 +196,13 @@ The distribution gate checks Extent and fallback evidence after the move and ref
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
 
-[Recovery observations](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) retain INFO separately from assertions and verdict. Deferred IntelliJ acceptance stays with the [consumer owner](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Reporting_Feedback.md); the neutral browser matrix remains an independent [Reporting Tests criterion](ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu).
+[Recovery observations](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) retain INFO separately from assertions and verdict. Deferred IntelliJ acceptance stays with the [consumer owner](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Reporting_Feedback.md); the neutral browser matrix remains an independent [Reporting Tests criterion](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu).
 
 <a id="existing-contracts"></a>
 <a id="contracte-existente"></a>
 ## Contract owners
 
-[Reporting](../../atf-reporting/README.md) owns runtime contracts and [Reporting Tests](../../atf-reporting-tests/README.md) owns generic regression procedures. Refactoring preserves those contracts and follows the [resource-owner probe rule](../ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); this backlog retains only the remaining criteria.
+[Reporting](../../atf-reporting/README.md) owns runtime contracts and [Reporting Tests](../../atf-reporting-tests/README.md) owns generic regression procedures. Refactoring preserves those contracts and follows the [resource-owner probe rule](../execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); this backlog retains only the remaining criteria.
 
 <a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
 <a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
@@ -238,7 +238,7 @@ J8 revalidation keeps 101 criterion open: on the medium-warning ratio J2, TAB MC
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
 ## REPORT-SQL-STEPS-116 - queries and auditorials
 
-**Priority: 88/100** = impact 35 + gap 26 + feasibility 18 + documentation 9. **Owner:** Reporting own the neutral contract and both renderers; Reporting Tests owns [evidence](ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). This is a requested increment, without a delivered implementation or JAR version.
+**Priority: 88/100** = impact 35 + gap 26 + feasibility 18 + documentation 9. **Owner:** Reporting own the neutral contract and both renderers; Reporting Tests owns [evidence](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). This is a requested increment, without a delivered implementation or JAR version.
 
 J2 now has eight source modules, by explicitly adding the required atf-sql JDK-ally library: template, binds typed, orderly metadata and cells captured from the same execution. The old SqlEffectsSnapshot projection remains separate; the new public adapter for the time being JSON observations without the SQL semantic table.
 
@@ -318,7 +318,7 @@ The [J2 SQL contract](https://github.com/crististefanita/atf_j2/blob/HEAD/atf-sq
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 ## Diagnostic bound al assertions - criterion separate from verdict
 
-The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) preserves the original verdict and preview 240. A bounded caller value cannot reconstruct a missing suffix; [criterion 133](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the remaining capture/disclosure boundary.
+The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) preserves the original verdict and preview 240. A bounded caller value cannot reconstruct a missing suffix; [criterion 133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the remaining capture/disclosure boundary.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>
@@ -371,4 +371,4 @@ First check whether a newer qualified JAR already distinguishes elapsed time fro
 <a id="report-screenshot-return-137--png-reutilizat-schimbă-ownerul-și-pierde-expandările"></a>
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
 
-[Literal profile labels](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [explicit inspection](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) and [screenshot return behavior](../ATF_Inline_Audit_Contract.md#full-image-viewer-target) are documented at their owners.
+[Literal profile labels](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [explicit inspection](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) and [screenshot return behavior](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target) are documented at their owners.

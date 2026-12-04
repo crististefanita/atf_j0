@@ -27,7 +27,7 @@ flowchart LR
 <summary>References — implementation and distribution</summary>
 
 - [Producer guide](../../atf-governance-kit/README.md).
-- [Library distribution contract](../ATF_Governance_Library.md).
+- [Library distribution contract](ATF_Governance_Library.md).
 - [Pinned binary guide](../../lib/README.Governance.md).
 
 </details>

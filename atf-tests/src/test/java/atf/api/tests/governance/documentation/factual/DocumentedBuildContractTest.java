@@ -28,7 +28,7 @@ public class DocumentedBuildContractTest {
         assertNotEquals(source, changed);
         var failures = DocumentedBuildContracts.inspect(root, changed);
         assertEquals(1, failures.size()); assertTrue(failures.getFirst().contains("declared=" + (observed + 1) + "; observed=" + observed + "; source=pom.xml"));
-        assertTrue(failures.getFirst().startsWith("DOC-FACT docs/ATF_Architecture.md:"));
+        assertTrue(failures.getFirst().startsWith("DOC-FACT docs/architecture/ATF_Architecture.md:"));
         assertArrayEquals(pom, Files.readAllBytes(root.resolve("pom.xml")));
     }
     @ParameterizedTest @ValueSource(strings={"Shop", "AutoEx"})
@@ -76,5 +76,5 @@ public class DocumentedBuildContractTest {
                     "declared=" + (count + 1) + "; observed=" + count + "; source=pom.xml"));
         }
     }
-    private static String architecture(Path root) throws Exception { return Files.readString(root.resolve("docs/ATF_Architecture.md")); }
+    private static String architecture(Path root) throws Exception { return Files.readString(root.resolve("docs/architecture/ATF_Architecture.md")); }
 }

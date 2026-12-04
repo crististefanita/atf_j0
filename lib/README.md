@@ -30,8 +30,8 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance K
 |---|---|---|
 | Core | [atf-core](../atf-core/README.md) | [Feedback](../docs/feedback/ATF_Core_Feedback.md) |
 | Reporting | [atf-reporting](../atf-reporting/README.md) | [Feedback](../docs/feedback/ATF_Reporting_Feedback.md) |
-| Console | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
-| Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/ATF_Console_Mock_Feedback.md) |
+| Console | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/libraries/ATF_Console_Mock_Feedback.md) |
+| Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/libraries/ATF_Console_Mock_Feedback.md) |
 | Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/ATF_Common_Test_Support_Feedback.md) |
 | Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Feedback index](../docs/feedback/README.md#biblioteci-comune) |
@@ -83,10 +83,10 @@ flowchart LR
 | Dependencies | Immutable Console c3 and Mock m3 retain Core c5 in their POMs. Local governance admits only their reviewed c5→c6 substitution; changing a publication still requires a new JAR/POM pair, never editing its POM alone. |
 | Identity | POM coordinates, hashes and root provenance agree; the embedded POM matches the published pair. |
 | Loading | CodeSource identifies the physical JAR; parallel library source and the native harness stay outside the consumer. |
-| Tests | [Executable JAR/POM examples](../docs/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) in J0; local consumer acceptance. |
+| Tests | [Executable JAR/POM examples](../docs/architecture/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) in J0; local consumer acceptance. |
 | Reporting | Default preview of 240 characters, auditable collapsible assertions and complete frames; a mock/component probe does not qualify a real device, broker or ASR. |
 
-This directory indexes library maintenance; source modules own implementation and build outputs stay in TMP. The [technical contract](../docs/ATF_Platform_Libraries.md) and [workspace protocol](../docs/ATF_Workspace_Synchronization.md) describe publication.
+This directory indexes library maintenance; source modules own implementation and build outputs stay in TMP. The [technical contract](../docs/architecture/ATF_Platform_Libraries.md) and [workspace protocol](../docs/execution/ATF_Workspace_Synchronization.md) describe publication.
 
 Project entry points are collected in the [workspace index](../docs/workspaces/README.md).
 

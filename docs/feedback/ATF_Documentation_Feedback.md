@@ -14,12 +14,12 @@ J0 owns documentation for its source libraries and Reporting regressions. [Share
 | Boundary | Owner and authority |
 |---|---|
 | source-library prose and examples | module README, code and native tests in J0 |
-| house style and edition parity | [documentation standard](../README_Atf_DocumentationBestPractices.md#technical-prose-review), documentation governance and the commit-pinned edition comparator |
+| house style and edition parity | [documentation standard](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), documentation governance and the commit-pinned edition comparator |
 | consumer scenarios and shared nonlibrary criteria | J1; independent acceptance remains with each consumer |
 
 ## DOC-GUIDE-PROSE — remaining maintenance terminology
 
-**Status: Open.** Review launcher/scope terminology in [active Test Kit feedback](ATF_Common_Test_Support_Feedback.md) and consumer/synchronization wording in the [workspace protocol](../ATF_Workspace_Synchronization.md) against Romanian peers and live owners.
+**Status: Open.** Review launcher/scope terminology in [active Test Kit feedback](ATF_Common_Test_Support_Feedback.md) and consumer/synchronization wording in the [workspace protocol](../execution/ATF_Workspace_Synchronization.md) against Romanian peers and live owners.
 
 - Preserve unresolved criteria, executable commands and original test-change bases; remove closed-result narration rather than translating it.
 - Close after the selected passages read naturally, preserve the same contract in both editions and pass documentation governance.
@@ -29,7 +29,7 @@ J0 owns documentation for its source libraries and Reporting regressions. [Share
 <a id="source-language-en-2026-11-24--sursă-și-comentarii-în-engleză"></a>
 ## Source-language contract
 
-The [source-language rule](../README_Atf_CodeBestPractices.md#source-language-rule) defines the maintained contract and scanner ownership.
+The [source-language rule](../practices/README_Atf_CodeBestPractices.md#source-language-rule) defines the maintained contract and scanner ownership.
 
 <a id="source-language-adoption-2026-11-24"></a>
 ## SOURCE-LANGUAGE-ADOPTION-2026-11-24 — remaining ATF consumers

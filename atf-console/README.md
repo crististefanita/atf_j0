@@ -10,7 +10,7 @@
 
 **Quick links:** [Configuration](#configurație-yaml) · [JUnit integration](#integrare) · [Dynamic children](#testare) · [Local sample](#verificare-rapidă)
 
-`AtfConsoleTestExtension` applies Test Kit's `@AtfConsoleMessages` policy over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper; JUnit Platform probes cover concurrency and lifecycle. The [annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) defines precedence.
+`AtfConsoleTestExtension` applies Test Kit's `@AtfConsoleMessages` policy over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper; JUnit Platform probes cover concurrency and lifecycle. The [annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) defines precedence.
 
 | Input | Output | Boundary |
 |---|---|---|
@@ -23,7 +23,7 @@ Report-path notification is opt-in and independent of test details:
 
 - `REPORT_PUBLISHED` carries the confirmed Extent artifact's absolute path; `AtfConsoleReporter` displays it only with explicit path opt-in.
 - Standard factories and `configuredStdout()` leave path notification off; `reporting.console.enabled: false` suppresses it.
-- `@AtfConsoleMessages` controls details, not path notification. Shared reports aggregate the implemented owner policy; see the [Test Kit annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `@AtfConsoleMessages` controls details, not path notification. Shared reports aggregate the implemented owner policy; see the [Test Kit annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 | Symptom | Check first | Boundary |
 |---|---|---|
@@ -241,7 +241,7 @@ The test is divided according to responsibility:
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-console -am "-Dtest=AtfConsoleReporterTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -256,7 +256,7 @@ The command selects the sample called and builds the dependencies; does not decl
 
 J0 keeps this implementation and its complete native test catalog. J1–J6 use the same published JAR and parentless POM directly in lib, with no shadow source module.
 
-[Platform library consumption](../docs/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
+[Platform library consumption](../docs/architecture/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
 
 <a id="configuration-layout"></a>
 ## Configuration file discovery

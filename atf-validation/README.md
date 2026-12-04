@@ -22,7 +22,7 @@
 
 The diagram shows data flow and runtime collaboration; it is not the Maven
 dependency graph. The module graph and arrow directions are in the root README
-and `docs/ATF_Architecture.md`.
+and `docs/architecture/ATF_Architecture.md`.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
@@ -318,8 +318,8 @@ governance protects the package inventory and eight-class limit.
 Implementation limits remain explicit:
 
 - `AMBIGUOUS` exists in the enum, but the evaluator does not produce it.
-- Run ledger, lifecycle, review/state, reporting, and regression delta remain in [AI feedback](../docs/feedback/README_AI_Evaluation.md).
-- Target models and boundary decisions are in the [AI design](../docs/ATF_AI_Evaluation_Design.md); proposed schemas are not additional signatures of the implemented API.
+- Run ledger, lifecycle, review/state, reporting, and regression delta remain in [AI feedback](../docs/feedback/libraries/README_AI_Evaluation.md).
+- Target models and boundary decisions are in the [AI design](../docs/architecture/ATF_AI_Evaluation_Design.md); proposed schemas are not additional signatures of the implemented API.
 - `REGEX_RESTRICTED` requires a matcher with bounded execution; the existing technical score is not yet a per-case configurable business rubric.
 
 <a id="jar-usage"></a>
@@ -353,7 +353,7 @@ pulling the renderer or HTML assets onto the classpath of a contract consumer.
 <details>
 <summary><strong>Command for a local check</strong></summary>
 
-Run from the root of [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-validation -am "-Dtest=ResponseContractTest,ValidationPreviewRedactionTest,AiEvaluationEvaluatorTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

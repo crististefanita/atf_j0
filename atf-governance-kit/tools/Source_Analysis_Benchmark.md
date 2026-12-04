@@ -21,3 +21,5 @@ SourceAnalysisBenchmark batch <project> <inventory.txt>
 ```
 
 This measurement supplements native syntax-error, admission, filename, offset and fresh-invocation controls. It does not replace project acceptance or claim a fixed speedup on other machines.
+
+The [original JSON receipt](evidence/benchmark.json) preserves the measurements, source digests and qualification boundary for the g2 r2 publication.

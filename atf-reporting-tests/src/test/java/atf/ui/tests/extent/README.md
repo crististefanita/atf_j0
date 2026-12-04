@@ -60,7 +60,7 @@ The rule is purposely strict:
 
 A complete audit journey belongs to `e2e`; an isolated browser component verifies only the local fixture and declared boundary. A flow, locator, fixture, inspector or dynamic engine belongs to `support`. `component` is not allowed to become a helper-e deposit.
 
-The level, channel and output are declared via [TestKit annotations](../../../../../../../../docs/ATF_Test_Infrastructure_Annotations.md).
+The level, channel and output are declared via [TestKit annotations](../../../../../../../../docs/execution/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="api-preparation-against-ui-validation"></a>
 <a id="pregătirea-prin-api-față-de-validarea-ui"></a>
@@ -394,7 +394,7 @@ For each execution check:
 <a id="limitele-de-responsabilitate-pentru-dovezile-ui-și-furnizorii-de-raportare"></a>
 ## Liability limits for UI evidence and reporting providers
 
-The cross-cutting rule for configurable capture belongs in the [dedicated document](../../../../../../../../docs/ATF_Evidence_Capture_Contract.md). This README owns browser audit and observable artifact contracts; it does not own a consumer’s flow mode or YAML mapping.
+The cross-cutting rule for configurable capture belongs in the [dedicated document](../../../../../../../../docs/reporting/ATF_Evidence_Capture_Contract.md). This README owns browser audit and observable artifact contracts; it does not own a consumer’s flow mode or YAML mapping.
 
 | Contract | Owner | What's left in the test |
 |---|---|---|
@@ -753,6 +753,6 @@ A gate shall be accepted only when:
 |---|---|---|
 | Local browser component | [NarrowEvidenceReadabilityComponentTest](component/readability/NarrowEvidenceReadabilityComponentTest.java) | Extent fixture / fallback; no Journey on public website |
 | E2E of the artifact | [specialised contracts](#contracte-e2e-specializate) and [IntelliJ](#rulare-directă-din-intellij) | validate the report, not the Shop / AutoEx business |
-| Actions / Audit / Assert tables | [Display contract](../../../../../../../../docs/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor) | measured columns in Extent / fallback including resize and modified values |
+| Actions / Audit / Assert tables | [Display contract](../../../../../../../../docs/reporting/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor) | measured columns in Extent / fallback including resize and modified values |
 
 The local command and precondition Chromium are at [README module](../../../../../../../README.md#verificare-rapidă). Native policies, output and verdict remain with existing owners; the support package does not become the mode or runtime of the product.

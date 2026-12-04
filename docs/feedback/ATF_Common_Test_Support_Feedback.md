@@ -6,11 +6,11 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 maintains their integration and oracles; consumes the verified pair from the lib, without parallel sources or native Kit. [Library contract](../ATF_Test_Kit_Library.md) describes the distinct distribution and acceptances.
+J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 maintains their integration and oracles; consumes the verified pair from the lib, without parallel sources or native Kit. [Library contract](../architecture/ATF_Test_Kit_Library.md) describes the distinct distribution and acceptances.
 
 <a id="kit-library-151--distribuție-unică-fără-surse-paralele"></a>
 
-[Library contract](../ATF_Test_Kit_Library.md) maintains distribution, goals, local guide and independent acceptances. Code, natives and government of implementation remain in J0; consumers check their own binary and oracles.
+[Library contract](../architecture/ATF_Test_Kit_Library.md) maintains distribution, goals, local guide and independent acceptances. Code, natives and government of implementation remain in J0; consumers check their own binary and oracles.
 
 <a id="kit-assertion-overloads--compatibilitatea-capturii-cu-aserțiunea-originală"></a>
 
@@ -32,7 +32,7 @@ J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 ma
 
 `RecordedAssertions` stores limited projection and receives a `AssertionValueDisplay` with optional observer for fully redacted `Projection` values. A catch error keeps the cause and verdict on stage. `ValidationTable` and consumer retention policy have distinct criteria.
 
-- [ ] [Full proof Reporting](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) coordinates: secure catch before truncation, explicit full limits, without double comparison and without modification of the 240 preview.Negative control has identical previews and a different suffix.
+- [ ] [Full proof Reporting](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) coordinates: secure catch before truncation, explicit full limits, without double comparison and without modification of the 240 preview.Negative control has identical previews and a different suffix.
 
 <a id="kit-phase-observation---facts-per-phase-independent-verdict"></a>
 <a id="kit-phase-observation--fapte-pe-fază-verdict-independent"></a>

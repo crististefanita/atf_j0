@@ -100,8 +100,8 @@ A packaging change updates the catalog, proof and both deployment modes together
 
 `atf.core.version` explicitly selects external Core; a missing directory cannot narrow the catalog. Consumers reject parallel Core sources, including directories without a POM, and unexpected files in `lib/`.
 
-J0 continues checking the style and implementation of Core source. J1–J6 inspect POM and published classes, bytecode dependencies and the CodeSource hash; [Core contract](../../../../../../../../../docs/ATF_Core_Consumer.md) separates those checks.
+J0 continues checking the style and implementation of Core source. J1–J6 inspect POM and published classes, bytecode dependencies and the CodeSource hash; [Core contract](../../../../../../../../../docs/architecture/ATF_Core_Consumer.md) separates those checks.
 
 ## Governance Kit — integration and limits
 
-The source producer has 13 modules. Binary profiles exclude Governance Kit sources and explicitly declare `atf.governancekit.version`; a missing directory cannot select a smaller profile. The [library contract](../../../../../../../../../docs/ATF_Governance_Library.md) describes distribution, native wrappers and distinct evidence.
+The source producer has 13 modules. Binary profiles exclude Governance Kit sources and explicitly declare `atf.governancekit.version`; a missing directory cannot select a smaller profile. The [library contract](../../../../../../../../../docs/governance/ATF_Governance_Library.md) describes distribution, native wrappers and distinct evidence.

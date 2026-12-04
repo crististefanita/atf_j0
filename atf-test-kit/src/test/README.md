@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 qualifies the primitive Kit separately from the application rules and renderer. [Kit contract](../../README.md) holds API; [joint strategy](../../../docs/ATF_Testing_Guide.md) delimits levels and responsibilities.
+J0 qualifies the primitive Kit separately from the application rules and renderer. [Kit contract](../../README.md) holds API; [joint strategy](../../../docs/execution/ATF_Testing_Guide.md) delimits levels and responsibilities.
 
 <a id="meal-and-other-articles-of-animal-hair"></a>
 <a id="familii-și-oracole"></a>
@@ -25,7 +25,7 @@ J0 qualifies the primitive Kit separately from the application rules and rendere
 <a id="execuție-și-limite"></a>
 ## Implementation and limits
 
-[TMP copy of its own](../../../docs/ATF_Build_And_Execution_Safety.md), JDK 21 and Maven run POM without parent. Intent-failure fastening keys are launched by their tests; they are not directly selected.
+[TMP copy of its own](../../../docs/execution/ATF_Build_And_Execution_Safety.md), JDK 21 and Maven run POM without parent. Intent-failure fastening keys are launched by their tests; they are not directly selected.
 
 - `KitUnitSuite` and `KitComponentSuite` select separately the tags united and component by Jupiter engineer with explicit suites. Use `mvn -Dtest=KitUnitSuite,KitComponentSuite test` in J0 staging; the natives do not distribute to the consumers.
 - Units qualify local policy; cycle components use actual Jupiter. [Feedback-ul Kit](../../../docs/feedback/ATF_Common_Test_Support_Feedback.md) maintains competition and retention limits; binary acceptance is distinct per consumer.

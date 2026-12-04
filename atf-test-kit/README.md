@@ -2,7 +2,7 @@
 
 `atf-test-kit` supplies neutral JUnit classification, lifecycle and comparisons. J0 owns its code and native tests; J1–J7 consume the JAR/POM pair in `lib`.
 
-Consumers own execution, business oracles and publication. Use Kit in `test` scope; main-scope test support requires justified `compile`, and Console retains `optional compile`. The [library contract](../docs/ATF_Test_Kit_Library.md) defines distribution and independent acceptance.
+Consumers own execution, business oracles and publication. Use Kit in `test` scope; main-scope test support requires justified `compile`, and Console retains `optional compile`. The [library contract](../docs/architecture/ATF_Test_Kit_Library.md) defines distribution and independent acceptance.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -23,7 +23,7 @@ flowchart LR
 
 - Annotations declare four executable layers: unit, component, integration and E2E. Support is auxiliary code.
 - Kit resolves declarations without creating resources, executing business logic or rendering reports.
-- The dotted edge excludes Kit from business runtime. Console's JUnit adapter uses `optional compile` without default transitive propagation; [architecture](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) and its POM define the exception.
+- The dotted edge excludes Kit from business runtime. Console's JUnit adapter uses `optional compile` without default transitive propagation; [architecture](../docs/architecture/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) and its POM define the exception.
 
 </details>
 
@@ -131,7 +131,7 @@ The scanner supplies lexical checks; each consumer owns the inventory and gate.
 | Scoped acceptance | `ScopedAcceptanceRun` applies an override only around a synchronous callback, restores the prior value even after `Error`, then collects caller-selected files; `ScopedAcceptanceRunTest` verifies the original cause, filter and collection failure. |
 | Integration | The whole- ATF governance checks Shop / AutoEx limits; the kit does not read YAML and does not start the browser. |
 
-- API, precedent and evidence: [infrastructure annotations](../docs/ATF_Test_Infrastructure_Annotations.md).
+- API, precedent and evidence: [infrastructure annotations](../docs/execution/ATF_Test_Infrastructure_Annotations.md).
 - Manual IntelliJ check for output project-relative:
   [Extent Suite Guide](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij).
 
@@ -179,7 +179,7 @@ flowchart LR
 
 </details>
 
-The runtime contract is at [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); the examples are in [annotation guide](../docs/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
+The runtime contract is at [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); the examples are in [annotation guide](../docs/execution/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
 
 <a id="comparison-junit-with-neutral-evidence"></a>
 <a id="comparații-junit-cu-dovadă-neutră"></a>
@@ -295,7 +295,7 @@ flowchart LR
 - Policy belongs to Jupiter class, including when launching a method; annotation
   `@Suite` is not inherited by the selected classes.
 
-The above precedence is `AtfReportPath` specific. The full contract is in [annotation guide](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+The above precedence is `AtfReportPath` specific. The full contract is in [annotation guide](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 <a id="wealth-values-per-class-or-execution"></a>
 <a id="valori-cu-ownership-per-clasă-sau-execuție"></a>
@@ -352,7 +352,7 @@ No new UI module is created and no consumption harnesses are moved as such.
 | Application specific configuration, catch and mapping without JUnit / Kit | `src/main` consumer runtime; generic browser remains in UI, renderer in Reporting |
 | Lifecycle or JUnit UI extension | continue to be local until both consumers demonstrate the same contract; `atf-ui` already consumes Test Kit in the scope test, so reverse dependence would create cycle |
 | Shop scope for Test Kit | Maven imports and dependence are in `test` scopes; verified by `ConsumerModuleArchitectureGovernanceTest` of `atf-tests` |
-| Classification, record and installation | `@AtfE2eTest` and `@AtfTestChannel` classify the test; `@AtfUiEvidence` declares the form of proof; extension and resources remain in the consumer. The contract of annotations is in [documentation of the test infrastructure](../docs/ATF_Test_Infrastructure_Annotations.md) and the choice of layer in [test guide](../docs/ATF_Testing_Guide.md). |
+| Classification, record and installation | `@AtfE2eTest` and `@AtfTestChannel` classify the test; `@AtfUiEvidence` declares the form of proof; extension and resources remain in the consumer. The contract of annotations is in [documentation of the test infrastructure](../docs/execution/ATF_Test_Infrastructure_Annotations.md) and the choice of layer in [test guide](../docs/execution/ATF_Testing_Guide.md). |
 | E2E activation | `AtfE2eActivationPolicy` solves signals already collected by the consumer extension; does not read YAML or system properties and does not start the browser |
 
 <a id="re-use-without-a-new-support-module"></a>
@@ -372,7 +372,7 @@ The target is to remove the infrastructure duplicated from the consumers, not to
 - `@AtfUiEvidence` declares intent, does not guarantee that the adapter reads a key
   YAML per axle; actual status is documented by the consumer.
 
-The decisions about existing primitives and ownership are in [atlas](../docs/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [business acceptance of consumers](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) describes business evidence and the limits of their interpretation.
+The decisions about existing primitives and ownership are in [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [business acceptance of consumers](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) describes business evidence and the limits of their interpretation.
 
 <a id="dependencies"></a>
 <a id="dependențe"></a>
@@ -392,7 +392,7 @@ Modules remain the semantic owners of their tests. The Kitten only normalizes vo
 <a id="regula-de-promovare-a-testelor-reutilizabile"></a>
 ### Rule for promoting reusable tests
 
-[Common rule of ownership of tests](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies; this section delimits API and specific samples Test Kit.
+[Common rule of ownership of tests](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies; this section delimits API and specific samples Test Kit.
 
 | Test contract | Owner | Stays outside the host |
 |---|---|---|
@@ -430,7 +430,7 @@ AutoEx previously validated API report directories locally without checking repa
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-test-kit -am "-Dtest=ComponentAuditExtensionComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

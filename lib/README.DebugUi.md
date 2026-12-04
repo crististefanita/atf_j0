@@ -63,4 +63,4 @@ The launcher prints the effective URL. Open that exact URL in the permitted insp
 | Launcher configuration or local inspection flow | Adopting consumer feedback and acceptance |
 | Extent HTML structure, assertions, or rendering | Reporting owner and reporting-test module |
 
-J0 owns the shared contract; each consumer owns its integration. See the [library index](README.md) and [workspace synchronization protocol](../docs/ATF_Workspace_Synchronization.md).
+J0 owns the shared contract; each consumer owns its integration. See the [library index](README.md) and [workspace synchronization protocol](../docs/execution/ATF_Workspace_Synchronization.md).

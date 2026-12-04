@@ -61,8 +61,8 @@ flowchart LR
 | what can I run on the site? | [E2E variants](#e2e-variants) | account, profile, and browser follow the annotations |
 | how do I verify failure → success? | [business acceptance](#business-failure-acceptance) | explicit negative case and opposite-profile neighbor |
 
-Run commands from [external staging](../docs/ATF_Build_And_Execution_Safety.md),
-with JDK 21 and Maven. The [shared guide](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+Run commands from [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md),
+with JDK 21 and Maven. The [shared guide](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
 defines acceptance; this README retains only application policy.
 
 <a id="module-ownership"></a>
@@ -390,7 +390,7 @@ The details that define the consumer contract are:
   statement, without a second step with a duplicate title.
 
 The generic visual form is in the
-[Reporting contract](../docs/ATF_Reporting_Contract.md#request-evidence).
+[Reporting contract](../docs/reporting/ATF_Reporting_Contract.md#request-evidence).
 
 </details>
 
@@ -640,7 +640,7 @@ opens that artifact.
 </details>
 
 Generate a suite report and run actual-report acceptance in separate fresh
-staging areas, as required by the [build procedure](../docs/ATF_Build_And_Execution_Safety.md):
+staging areas, as required by the [build procedure](../docs/execution/ATF_Build_And_Execution_Safety.md):
 
 ```powershell
 mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBackendRecoveryComponentTest" "-Datf.practice.api-report-directory=target/recovery-suite-report" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -909,7 +909,7 @@ the channel does not change the checkout fixture.
 
 Rendering contracts, tables, disclosures, screenshots, and the Extent model
 are owned by [`atf-reporting`](../atf-reporting/README.md) and the
-[reporting contract](../docs/ATF_Reporting_Contract.md). The inspector, CSS
+[reporting contract](../docs/reporting/ATF_Reporting_Contract.md). The inspector, CSS
 locators, and generic browser lifecycle are owned by [`atf-ui`](../atf-ui/README.md).
 This README covers only how the consumer configures them and binds them to
 Practice Shop checkpoints.
@@ -1214,7 +1214,7 @@ preserving the primary cause and other observed exchanges.
 - Component assertions remain in the standard collapsed step, with redaction
   before the 240-character limit. Controlled transport remains distinct from a live verdict.
 
-The producer and availability are in [Core library guide](../docs/ATF_Core_Consumer.md),
+The producer and availability are in [Core library guide](../docs/architecture/ATF_Core_Consumer.md),
 and rendering is in [Reporting](../atf-reporting/README.md#dovezi-api-atașate-unui-pas-ui).
 
 <a id="why-the-api-report-differs-from-the-ui-report"></a>
@@ -1431,7 +1431,7 @@ separate from HTTP success and Shop mapping.
 <a id="limita-dintre-testele-shop-și-biblioteca-reporting"></a>
 ### Boundary between Shop tests and the Reporting library
 
-Apply the [shared ownership rule](../docs/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
+Apply the [shared ownership rule](../docs/execution/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
 the section below defines only Shop-specific examples and boundaries. The owner
 is determined by the asserted invariant, not by whether the test publishes a report.
 
@@ -1489,7 +1489,7 @@ mvn -pl atf-test-practice-shop -am "-Dtest=ShopE2eSuite" "-Dsurefire.failIfNoSpe
 - `ShopUiOnlySingleFlowPurchaseE2eTest` repeats the guest UI-only journey with a
   different evidence grouping; it is not a new business case.
 - The suite retains this variant for now; criteria for reducing its live run are in the
-  [business acceptance contract](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
+  [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
 
 Authenticated E2E with an existing account requires the local fixture
 described above. `ShopNewAccountPurchaseE2eTest` and `ShopE2eSuite` can create
@@ -1540,23 +1540,23 @@ API login does not automatically prove UI authentication for the same account.
   and their closure criteria.
 
 For cross-cutting test and code conventions, see the
-[ATF code best practices](../docs/README_Atf_CodeBestPractices.md); they are
+[ATF code best practices](../docs/practices/README_Atf_CodeBestPractices.md); they are
 not copied here as parallel rules.
 
 <a id="owner-documentation"></a>
 <a id="documentație-owner"></a>
 ## Owner documentation
 
-- [ATF architecture](../docs/ATF_Architecture.md) — module boundaries and ownership;
-- [ATF testing guide](../docs/ATF_Testing_Guide.md) — verification levels and canonical path;
-- [Annotation contract](../docs/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
-- [Capture contract](../docs/ATF_Evidence_Capture_Contract.md) — generic axes for flow, actions, and screenshots;
-- [Core library guide](../docs/ATF_Core_Consumer.md) — neutral contracts and transport;
+- [ATF architecture](../docs/architecture/ATF_Architecture.md) — module boundaries and ownership;
+- [ATF testing guide](../docs/execution/ATF_Testing_Guide.md) — verification levels and canonical path;
+- [Annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
+- [Capture contract](../docs/reporting/ATF_Evidence_Capture_Contract.md) — generic axes for flow, actions, and screenshots;
+- [Core library guide](../docs/architecture/ATF_Core_Consumer.md) — neutral contracts and transport;
 - [Console library guide](../lib/README.Console.md) — diagnostic policy and report path display;
 - [`atf-ui`](../atf-ui/README.md) — browser, locator, and inspector contracts;
 - [`atf-reporting`](../atf-reporting/README.md) — report model and rendering;
 - [`atf-test-kit`](../lib/README.TestKit.md#scope-and-integration) — annotations and test selection;
-- [Documentation best practices](../docs/README_Atf_DocumentationBestPractices.md) — structure and README governance;
+- [Documentation best practices](../docs/practices/README_Atf_DocumentationBestPractices.md) — structure and README governance;
 - [Feedback register](../docs/feedback/README.md) — active gaps only.
 
 <a id="business-failure-acceptance"></a>
@@ -1623,7 +1623,7 @@ with loopback HTTP 500/200 and a real browser. Individual failure and failure
 followed by success in the opposite profile retain the cause, capture, and one
 HTML report per launch.
 Verdict markers are checked in markup, without scripts/styles, according to the
-  [shared test rule](../docs/ATF_Testing_Guide.md#consumer-component-audit).
+  [shared test rule](../docs/execution/ATF_Testing_Guide.md#consumer-component-audit).
 
 | Axis | Verified contract |
 |---|---|
@@ -1676,12 +1676,12 @@ main. The source sets in the table above describe the current implementation.
 - The three gates remain complete until equivalence tests are proven; screenshot
   policy does not justify a second business story.
 
-The [business acceptance contract](../docs/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+The [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
 describes the required evidence and separate review before reducing the selection.
 
 The catalog/checkout stages in `ShopPurchaseFlow` are implemented; separating
 business → UI flow → composed actions → Playwright remains a design target.
-The [testing guide](../docs/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations)
+The [testing guide](../docs/execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations)
 defines the boundaries and component proof for the first increment.
 
 <a id="report-directory-root"></a>
@@ -1759,7 +1759,7 @@ from this table.
 <details>
 <summary><strong>Command for the local test</strong></summary>
 
-Run from the root of an [external staging area](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of an [external staging area](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-test-practice-shop -am "-Dtest=ShopOrderEvidenceComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

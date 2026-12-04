@@ -89,6 +89,6 @@ final class DocumentedBuildContracts {
     }
     private static int line(String document, int offset) { return (int) document.substring(0, offset).chars().filter(value -> value == '\n').count() + 1; }
     private static String diagnostic(int line, String claim, String declared, String actual, String source) {
-        return "DOC-FACT docs/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
+        return "DOC-FACT docs/architecture/ATF_Architecture.md:" + line + " " + claim + ": declared=" + declared + "; observed=" + actual + "; source=" + source;
     }
 }

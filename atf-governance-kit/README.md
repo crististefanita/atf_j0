@@ -32,7 +32,7 @@ flowchart LR
 
 - [Selected dependency and build contract](pom.xml).
 - [Concrete reuse map across the consuming projects](../docs/governance/Shared_Governance_Reuse_Map.md).
-- [Consumer distribution contract](../docs/ATF_Governance_Library.md).
+- [Consumer distribution contract](../docs/governance/ATF_Governance_Library.md).
 
 </details>
 

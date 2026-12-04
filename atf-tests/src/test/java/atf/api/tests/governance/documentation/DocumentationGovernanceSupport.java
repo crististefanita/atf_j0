@@ -60,12 +60,15 @@ public final class DocumentationGovernanceSupport {
             if (IGNORED_DIRECTORY_NAMES.contains(part.toString())) return false;
         }
         Path docsRoot = root.resolve("docs").toAbsolutePath().normalize();
+        Path relative = projectRoot.relativize(normalized);
+        boolean moduleDocs = relative.getNameCount() >= 3 && relative.getName(1).toString().equals("docs")
+                && Files.isRegularFile(projectRoot.resolve(relative.getName(0)).resolve("pom.xml"));
         return isReadme(path)
                 || (Files.isRegularFile(normalized) && normalized.getParent().equals(projectRoot.resolve("lib"))
                 && List.of("README.Core.md", "README.Reporting.md", "README.Console.md", "README.Mock.md", "README.TestKit.md", "README.DebugUi.md", "README.Governance.md")
                 .contains(normalized.getFileName().toString()))
                 || (Files.isRegularFile(normalized)
-                && normalized.startsWith(docsRoot)
+                && (normalized.startsWith(docsRoot) || moduleDocs)
                 && normalized.getFileName().toString().toLowerCase().endsWith(".md"));
     }
 

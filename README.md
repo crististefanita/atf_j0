@@ -10,7 +10,7 @@ ATF Java is a Java 21/Maven framework for API and browser testing with auditable
 <a id="pe-scurt"></a>
 ## At a glance
 
-[Workspace rules](docs/ATF_Workspace_Rules.md) define source ownership, feedback and isolated execution.
+[Workspace rules](docs/execution/ATF_Workspace_Rules.md) define source ownership, feedback and isolated execution.
 
 Shared configuration lives in [config/atf.yaml](config/atf.yaml); direct IntelliJ runs discover it from the reactor or module directory.
 
@@ -40,7 +40,7 @@ The 13-module reactor separates execution, verdicts, publication and verificatio
 | Jsoup | Static HTML inspection and report contracts | [Reporting](atf-reporting/pom.xml) |
 | HTML / CSS / JavaScript | Embedded report views, tables and evidence viewers | [Reporting assets](atf-reporting/src/main/resources/atf/reporting) |
 | Playwright for Java | Browser actions, screenshots and rendered-report checks | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
-| Markdown / Mermaid | Guides, architecture diagrams and legends | [Documentation standard](docs/README_Atf_DocumentationBestPractices.md) |
+| Markdown / Mermaid | Guides, architecture diagrams and legends | [Documentation standard](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Node.js | Documentation edition checks and regression tests | [Comparator](atf-tests/tools/documentation-editions.mjs), [tests](atf-tests/tools/documentation-editions.test.mjs) |
 
 Reporting renders supplied evidence; UI integration and browser checks use Playwright. The linked POMs declare dependency versions and scopes.
@@ -51,7 +51,7 @@ Reporting renders supplied evidence; UI integration and browser checks use Playw
 <a id="verificare"></a>
 ## Verify
 
-With JDK 21 and Maven, prepare an owned TMP checkout using the [safe execution protocol](docs/ATF_Build_And_Execution_Safety.md). Start with reactor governance, then select the relevant module tests:
+With JDK 21 and Maven, prepare an owned TMP checkout using the [safe execution protocol](docs/execution/ATF_Build_And_Execution_Safety.md). Start with reactor governance, then select the relevant module tests:
 
 ```powershell
 mvn -B -ntp -N validate
@@ -100,7 +100,7 @@ flowchart LR
 <a id="harta-modulelor"></a>
 ## Module map
 
-The consumption view shows application composition; the verification view separates the Reporting harness from reactor governance. Arrows describe these roles; [architecture](docs/ATF_Architecture.md) and POMs define dependencies.
+The consumption view shows application composition; the verification view separates the Reporting harness from reactor governance. Arrows describe these roles; [architecture](docs/architecture/ATF_Architecture.md) and POMs define dependencies.
 
 <a id="consumption"></a>
 <a id="consum"></a>
@@ -269,7 +269,7 @@ sequenceDiagram
 - Core executes the selected transport; Mock returns a deterministic response and provenance.
 - Validation returns a verdict and evidence to the consumer; Core does not invoke it.
 - Reporting renders the supplied semantic snapshot. Browser acceptance checks the resulting DOM, tables, filters, disclosures and captures.
-- Bodies, headers, sections, screenshots, CSS and tables follow the [Reporting contract](docs/ATF_Reporting_Contract.md); the Reporting harness verifies their rendering.
+- Bodies, headers, sections, screenshots, CSS and tables follow the [Reporting contract](docs/reporting/ATF_Reporting_Contract.md); the Reporting harness verifies their rendering.
 
 </details>
 
@@ -308,7 +308,7 @@ flowchart LR
 - **Failure and feedback:** investigate the gap; keep assertions intact. Update, narrow or close feedback only when code and tests justify it; stable rules belong in the owner's documentation.
 - **Review and documentation:** verify the change, inspect new HTML/UI evidence when applicable, then reconcile owner documentation and feedback before selective promotion.
 
-The [execution protocol](docs/ATF_Build_And_Execution_Safety.md) owns staging, active-process protection and drift checks.
+The [execution protocol](docs/execution/ATF_Build_And_Execution_Safety.md) owns staging, active-process protection and drift checks.
 
 </details>
 
@@ -323,7 +323,7 @@ Use the owning README for API and execution details; [the documentation index](d
 
 | Area | Owning document | Reader's question |
 |---|---|---|
-| Test declarations | [Test Kit](atf-test-kit/README.md), [annotations](docs/ATF_Test_Infrastructure_Annotations.md) | How are layer, channel, output and setup declared? |
+| Test declarations | [Test Kit](atf-test-kit/README.md), [annotations](docs/execution/ATF_Test_Infrastructure_Annotations.md) | How are layer, channel, output and setup declared? |
 | Foundation | [Core](atf-core/README.md) | Which models, lifecycle and ports are neutral? |
 | Deterministic transport | [Mock](atf-mock/README.md) | How are API exchanges reproduced? |
 | Semantic verdict | [Validation](atf-validation/README.md) | How is a response checked? |
@@ -344,11 +344,11 @@ Use the owning README for API and execution details; [the documentation index](d
 
 | Topic | Owner |
 |---|---|
-| Architecture and dependencies | [Architecture](docs/ATF_Architecture.md) |
-| Reporting, evidence and rendering | [Reporting contract](docs/ATF_Reporting_Contract.md), [display contract](docs/ATF_Reporting_Display_Contract.md) |
-| Build, staging and MCP inspection | [Safe execution](docs/ATF_Build_And_Execution_Safety.md) |
-| OOP, naming and test layers | [Best practices](docs/README_Atf_BestPractices.md) |
-| READMEs and diagrams | [Documentation standard](docs/README_Atf_DocumentationBestPractices.md) |
+| Architecture and dependencies | [Architecture](docs/architecture/ATF_Architecture.md) |
+| Reporting, evidence and rendering | [Reporting contract](docs/reporting/ATF_Reporting_Contract.md), [display contract](docs/reporting/ATF_Reporting_Display_Contract.md) |
+| Build, staging and MCP inspection | [Safe execution](docs/execution/ATF_Build_And_Execution_Safety.md) |
+| OOP, naming and test layers | [Best practices](docs/practices/README_Atf_BestPractices.md) |
+| READMEs and diagrams | [Documentation standard](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Active gaps and closure criteria | [Feedback](docs/feedback/README.md) |
 
 Internal lifecycle, complete YAML schemas, class contracts, CSS and run evidence remain with their owners.
@@ -357,7 +357,7 @@ Internal lifecycle, complete YAML schemas, class contracts, CSS and run evidence
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core as library — owner and deployment
 
-Core source and native tests remain in J0. The [consumer contract](docs/ATF_Core_Consumer.md) separates publication from each consumer's independent acceptance.
+Core source and native tests remain in J0. The [consumer contract](docs/architecture/ATF_Core_Consumer.md) separates publication from each consumer's independent acceptance.
 
 <a id="reporting-library-and-audit-contracts"></a>
 <a id="biblioteca-reporting-și-contractele-de-audit"></a>
@@ -368,15 +368,15 @@ J0 owns Reporting source and permanent mock, contract and browser regressions.
 | Topic | Owner contract |
 |---|---|
 | Neutral ACTION/OBSERVE, failures and assertions | [Reporting API](atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
-| Complete PNGs, redacted inline evidence and 240-character previews | [Inline audit](docs/ATF_Inline_Audit_Contract.md) |
-| Incremental navigation, cold readiness and original deadlines | [Navigation](docs/ATF_Large_Report_Navigation.md) |
-| Latest verification note beside its producer package | [Evidence retention](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
+| Complete PNGs, redacted inline evidence and 240-character previews | [Inline audit](docs/reporting/ATF_Inline_Audit_Contract.md) |
+| Incremental navigation, cold readiness and original deadlines | [Navigation](docs/reporting/ATF_Large_Report_Navigation.md) |
+| Latest verification note beside its producer package | [Evidence retention](docs/execution/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
 Library acceptance does not establish a new business, device, broker or acoustic ASR execution. Release notes stay beside the package, outside project documentation and consumer `lib`.
 
 ## Reusable governance
 
-The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
+The [library contract](docs/governance/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
 
 <a id="atf-java--executive-overview"></a>
 <a id="atf-java--prezentare-executivă"></a>

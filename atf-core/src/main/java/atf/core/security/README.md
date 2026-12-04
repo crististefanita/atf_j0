@@ -102,7 +102,7 @@ Redaction recognizes documented syntax, rather than arbitrary formats or encodin
 <a id="probe-și-context"></a>
 ## Tests and related contracts
 
-[RedactionStrategiesTest](../../../../../test/java/atf/core/security/RedactionStrategiesTest.java) and [CoreContractTest](../../../../../test/java/atf/core/CoreContractTest.java) protect prefixes, nonsensitive neighbors, special masks, structured JSON and fallback, with PII and local paths opt-in. Continue with the [Core README](../../../../../../README.md) and [ATF atlas](../../../../../../../docs/ATF_Context_Atlas.md).
+[RedactionStrategiesTest](../../../../../test/java/atf/core/security/RedactionStrategiesTest.java) and [CoreContractTest](../../../../../test/java/atf/core/CoreContractTest.java) protect prefixes, nonsensitive neighbors, special masks, structured JSON and fallback, with PII and local paths opt-in. Continue with the [Core README](../../../../../../README.md) and [ATF atlas](../../../../../../../docs/architecture/ATF_Context_Atlas.md).
 
 <a id="public-stringings-and-consoles"></a>
 <a id="string-uri-publice-și-canale-console"></a>

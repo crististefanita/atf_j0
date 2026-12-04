@@ -89,7 +89,7 @@ public final class ReportExample {
 
 </details>
 
-The JAR can be consumed outside this reactor. [Release criteria](../docs/feedback/ATF_Reporting_Feedback.md) still govern the supported public API, qualification gate and portable distribution documentation; [Reporting Tests](../docs/feedback/ATF_Reporting_Tests_Feedback.md) owns independent JAR/browser oracles.
+The JAR can be consumed outside this reactor. [Release criteria](../docs/feedback/ATF_Reporting_Feedback.md) still govern the supported public API, qualification gate and portable distribution documentation; [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) owns independent JAR/browser oracles.
 
 <a id="choose-adoption-route"></a>
 <a id="alege-traseul-de-adopție"></a>
@@ -276,7 +276,7 @@ The code keeps two models of immutable with distinct local responsibilities link
 - `ReportingTimestampComponentTest` in `atf-reporting-tests`,
   checks midnight, lunch, after-lunch hours and canonical session. It is `@AtfComponentTest` sample; the standalone library remains independent of Test Kit; the browser sample does not enter the final inventory of standalone tests.
 - The file name policy is separate from the time displayed; its options are in
-  [Output contract](../docs/ATF_Reporting_Contract.md#numele-raportului-și-diferențierea-rulărilor).
+  [Output contract](../docs/reporting/ATF_Reporting_Contract.md#numele-raportului-și-diferențierea-rulărilor).
 
 <a id="zoom-for-overview--system"></a>
 <a id="instantaneu-tipizat-pentru-overviewsystem"></a>
@@ -384,7 +384,7 @@ flowchart LR
 
 `UiFailurePublicationComponentTest` independently probes the failure publisher directly and through the facade: ports without cascading cleanup, partial acquisition, body/complete/close and identical `RuntimeException`/`Error` instances. The reported business cause remains separate from publication failure; comparisons are not reevaluated.
 
-The common rule of verification is in [test guide](../docs/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
+The common rule of verification is in [test guide](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
 
 <a id="contract-of-the-report"></a>
 <a id="contractul-raportului"></a>
@@ -393,7 +393,7 @@ The common rule of verification is in [test guide](../docs/ATF_Testing_Guide.md#
 <details>
 <summary><strong>Report contract</strong></summary>
 
-The [display and layout contract](../docs/ATF_Reporting_Display_Contract.md) owns visible hierarchy, inline glyphs, disclosures, viewport behavior, responsive layout and browser verification. This section owns semantic behavior and implementation-specific library boundaries.
+The [display and layout contract](../docs/reporting/ATF_Reporting_Display_Contract.md) owns visible hierarchy, inline glyphs, disclosures, viewport behavior, responsive layout and browser verification. This section owns semantic behavior and implementation-specific library boundaries.
 
 ```text
 TestCase
@@ -917,7 +917,7 @@ flowchart LR
 
 `ReportScreenshotPolicy` is the public UI screenshot publication policy. Publishers receive an enum rather than arbitrary booleans/strings; a flow declaring a final state supplies an explicit capture point:
 
-The [cross-module capture contract](../docs/ATF_Evidence_Capture_Contract.md) distinguishes flow mode, screenshot policy, capture source and publisher. This README owns the publication-policy enum, target validation and artifact projection.
+The [cross-module capture contract](../docs/reporting/ATF_Evidence_Capture_Contract.md) distinguishes flow mode, screenshot policy, capture source and publisher. This README owns the publication-policy enum, target validation and artifact projection.
 
 | YAML / API value | `CapturePoint` published | Use |
 |---|---|---|
@@ -1203,10 +1203,10 @@ The checklist here is just a quick map. The regulatory checklist, with mandatory
 <a id="contracte-și-feedback"></a>
 ## Contracts and feedback
 
-- contract semantic: [`docs/ATF_Reporting_Contract.md`](../docs/ATF_Reporting_Contract.md);
-- contract display/layout: [`docs/ATF_Reporting_Display_Contract.md`](../docs/ATF_Reporting_Display_Contract.md);
-- Architecture: [`docs/ATF_Architecture.md`](../docs/ATF_Architecture.md);
-- Good practices: [`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md);
+- contract semantic: [`docs/reporting/ATF_Reporting_Contract.md`](../docs/reporting/ATF_Reporting_Contract.md);
+- contract display/layout: [`docs/reporting/ATF_Reporting_Display_Contract.md`](../docs/reporting/ATF_Reporting_Display_Contract.md);
+- Architecture: [`docs/architecture/ATF_Architecture.md`](../docs/architecture/ATF_Architecture.md);
+- Good practices: [`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md);
 - feedback activ: [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 README maintains validated contracts, limits and test criteria; the condition of the gaping remains in [feedback registry](../docs/feedback/README.md). A rule enters here only after it is confirmed by the code and live tests; until then there is auditable feedback, not stable documentation.
@@ -1578,7 +1578,7 @@ flowchart LR
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-reporting -am "-Dtest=ReportingStandaloneVerdictComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -1760,7 +1760,7 @@ INCLUDED_COLLAPSED retains complete expected/observed values in the same cell, a
 | phase observations | UiPhase.observation(ReportObservation) delegates to the neutral port; supportsObservations() exposes the capability |
 | lifecycle | rejected after completion; publication excluded from measured timing; no fabricated requests/assertions |
 
-Assertions values have separate contracts: the already reduced text of the caller cannot be rebuilt. [The remaining criterion](../docs/feedback/ATF_Android_UI_Reporting_Feedback.md) delimits that family.
+Assertions values have separate contracts: the already reduced text of the caller cannot be rebuilt. [The remaining criterion](../docs/feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) delimits that family.
 
 <a id="fitness-of-the-ui-line-and-drafting-policy"></a>
 <a id="fidelitatea-rândului-ui-și-politica-de-redactare"></a>
@@ -1782,7 +1782,7 @@ A custom replacement is checked precisely, including when it is not idempotent. 
 <a id="dovezi-complete-în-același-html"></a>
 ### Full evidence in the same HTML
 
-[Inline contract](../docs/ATF_Inline_Audit_Contract.md) separates the captured data, the evaluated comparisons and the rendering.
+[Inline contract](../docs/reporting/ATF_Inline_Audit_Contract.md) separates the captured data, the evaluated comparisons and the rendering.
 
 | Composition | Publication rule |
 |---|---|
@@ -1803,15 +1803,15 @@ A shared Extent/fallback viewer displays PNG evidence within the available viewp
 - Mouse, Enter and Space open the same viewer; resizing recalculates fit, and controls remain keyboard-accessible without browser/OS fullscreen.
 - The producer supplies test purpose, effective setup/inputs, independent expectations and clear evidence limits; hashes and raw dumps establish no business correctness.
 
-The [inline contract](../docs/ATF_Inline_Audit_Contract.md) separates primary audit content from optional technical provenance. Permanent neutral [reference contracts](../atf-reporting-tests/src/test/java/atf/reporting/observation/ScreenshotReferenceComponentTest.java) and [browser paths](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/screenshot/ScreenshotViewerBrowserComponentTest.java) cover viewport and return behavior; Android capture/oracles stay with the consumer.
+The [inline contract](../docs/reporting/ATF_Inline_Audit_Contract.md) separates primary audit content from optional technical provenance. Permanent neutral [reference contracts](../atf-reporting-tests/src/test/java/atf/reporting/observation/ScreenshotReferenceComponentTest.java) and [browser paths](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/screenshot/ScreenshotViewerBrowserComponentTest.java) cover viewport and return behavior; Android capture/oracles stay with the consumer.
 
 <a id="large-report-navigation"></a>
 <a id="navigarea-rapoartelor-mari"></a>
 ## Large-report navigation
 
-[The incremental navigation contract](../docs/ATF_Large_Report_Navigation.md) keeps all assertions and original PNG with preview 240. The processing of hidden tables is delayed, DOM updates are aggregated, and the search for execution markers is cache- only for a aggregation pass.
+[The incremental navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) keeps all assertions and original PNG with preview 240. The processing of hidden tables is delayed, DOM updates are aggregated, and the search for execution markers is cache- only for a aggregation pass.
 
-[navigation contract](../docs/ATF_Large_Report_Navigation.md) distinguishes browser acceptance from fresh business/device execution; neutral permanent regressions remain in Reporting Tests.
+[navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) distinguishes browser acceptance from fresh business/device execution; neutral permanent regressions remain in Reporting Tests.
 
 Tests, Category, Fails and Overview share one navigation contract: the selected view, the sole accessible current link and the URL fragment identify the same pane. `NavigationSelectionBrowserComponentTest` exercises all four transitions in Chromium.
 
@@ -1821,7 +1821,7 @@ Tests, Category, Fails and Overview share one navigation contract: the selected 
 
 The navigation bootstrap honors the requested view once across DOMContentLoaded and load. Load timing updates independently; successful normalization publishes readiness, while an error leaves the cycle unready. Dynamic-content observers and explicit view switches remain active.
 
-[The cold-start contract](../docs/ATF_Large_Report_Navigation.md) retains fresh-browser 10 s readiness/action and 45 s navigation bounds, canonical PNG payloads, comparisons and preview 240. Bulk acceptance selects at most two source owners.
+[The cold-start contract](../docs/reporting/ATF_Large_Report_Navigation.md) retains fresh-browser 10 s readiness/action and 45 s navigation bounds, canonical PNG payloads, comparisons and preview 240. Bulk acceptance selects at most two source owners.
 
 <a id="native-timeline-labels"></a>
 <a id="etichete-native-pentru-timeline"></a>
@@ -1829,7 +1829,7 @@ The navigation bootstrap honors the requested view once across DOMContentLoaded 
 
 The Spark presentation adapter encodes timeline keys as JSON strings while preserving full caller labels and captured duration values. The pinned vendor expression is checked before publication; a changed template fails explicitly.
 
-The [native timeline contract](../docs/ATF_Large_Report_Navigation.md#native-timeline-labels) covers quoted and multiline JSON, backslashes and Unicode, alongside the unchanged 24-hour clock.
+The [native timeline contract](../docs/reporting/ATF_Large_Report_Navigation.md#native-timeline-labels) covers quoted and multiline JSON, backslashes and Unicode, alongside the unchanged 24-hour clock.
 
 <a id="neutral-ui-attribution-and-failure-ownership"></a>
 <a id="atribuire-ui-neutră-și-ownership-ul-eșecurilor"></a>

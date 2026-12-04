@@ -22,7 +22,7 @@ J0 holds the execution of shipments, cancellation, redaction and promotion of fi
 | URLConnection | Subscription body, virtual worker and connection held by the same operation; late body cannot start a disconnect after cancellation or deadline |
 | Deadline | Collecting the body, connecting and reading use the original budget; [regression](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionDeadlineTest.java) keeps 250 ms; [JVM isolation](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionDeadlineIsolationTest.java) proposes progress when a virtual carrier is blocked |
 | Miscellaneous errors and races | [Controlled and loopback Publisher](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionCancellationTest.java): original case, suppressed, competitive completion and lack of a later disconnect |
-| Distribution | [Consumery contract](../ATF_Core_Consumer.md): native source / JAR, POM embedded identical and consistent dependent pairs |
+| Distribution | [Consumery contract](../architecture/ATF_Core_Consumer.md): native source / JAR, POM embedded identical and consistent dependent pairs |
 
 Cancellation of an already deployed operation does not confirm rollback and does not authorise replica. Core samples do not know the application, broker, device or ASR-ul consumerul.
 
@@ -31,6 +31,6 @@ Cancellation of an already deployed operation does not confirm rollback and does
 ## Where the following gap is recorded
 
 - Trigger, coordinated / hash, minimum reproduction, expected / observed and negative criterion; one transport problem does not generalise in the other.
-- [Reporting](ATF_Reporting_Feedback.md) holds the renderer; [Reporting Tests](ATF_Reporting_Tests_Feedback.md) holds neutral rendering oracles.
+- [Reporting](ATF_Reporting_Feedback.md) holds the renderer; [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) holds neutral rendering oracles.
 - [J1 Registry](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md) coordinates common non-library criteria; consumers retain the acceptance of the domain.
-- [Baseline-ul tehnic](../ATF_Test_Changes_Baseline.md) shall keep the Git controls separate from the backlog.
+- [Baseline-ul tehnic](../governance/ATF_Test_Changes_Baseline.md) shall keep the Git controls separate from the backlog.

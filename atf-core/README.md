@@ -269,7 +269,7 @@ consumer annotation
 | generic loader for `atf.yaml` | `config.source` of core |
 | specific catalogue, YAML mok, JUnit and orchestration | consumption modules |
 
-The service catalogue is product composition, not generic platform. The annotation contract is in [infrastructure documentation](../docs/ATF_Test_Infrastructure_Annotations.md); Core main does not depend on TestKit.
+The service catalogue is product composition, not generic platform. The annotation contract is in [infrastructure documentation](../docs/execution/ATF_Test_Infrastructure_Annotations.md); Core main does not depend on TestKit.
 
 `RecordingApiTransport` is a reusable observation decorator:
 
@@ -466,7 +466,7 @@ The competing contract keeps [Distinguishing number of the country which has gra
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-core -am "-Dtest=ApiTerminalExecutionEvidenceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -495,7 +495,7 @@ The command selects the sample called and builds the dependencies; does not decl
 
 J0 retains source and all native tests. The Core POM is parentless, targets Java 21 and declares Jackson runtime dependencies explicitly. Test Kit and JUnit are test-only dependencies and do not enter production transitives.
 
-J1–J6 consume the same Core JAR/POM pair directly in lib, alongside the independently versioned Reporting pair. The [publication and consumption contract](../docs/ATF_Core_Consumer.md) defines Maven/IntelliJ bootstrap, provenance and acceptance without Core source.
+J1–J6 consume the same Core JAR/POM pair directly in lib, alongside the independently versioned Reporting pair. The [publication and consumption contract](../docs/architecture/ATF_Core_Consumer.md) defines Maven/IntelliJ bootstrap, provenance and acceptance without Core source.
 
 <a id="timeout-and-ownership-in-native-samples"></a>
 <a id="timeout-și-ownership-în-probele-native"></a>

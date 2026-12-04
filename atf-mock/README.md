@@ -316,8 +316,8 @@ This delimitation keeps `atf-mock` compilable and reusable without drawing the r
 - [`atf-reporting`](../atf-reporting/README.md) - Standalone library;
 - [`atf-reporting-tests`](../atf-reporting-tests/README.md) - consumer and
   composition root for reporting contracts;
-- [`ATF Architecture`](../docs/ATF_Architecture.md) - reactor boundary;
-- [`Bune practici de cod`](../docs/README_Atf_CodeBestPractices.md) — ownership,
+- [`ATF Architecture`](../docs/architecture/ATF_Architecture.md) - reactor boundary;
+- [`Bune practici de cod`](../docs/practices/README_Atf_CodeBestPractices.md) — ownership,
   test models and stratification.
 
 <a id="quick-check"></a>
@@ -333,7 +333,7 @@ This delimitation keeps `atf-mock` compilable and reusable without drawing the r
 <details>
 <summary><strong>Command for local sample</strong></summary>
 
-Run from the root of a [external staging](../docs/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
 
 ```powershell
 mvn -B -pl atf-mock -am "-Dtest=AtfMockTransportTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -374,4 +374,4 @@ Catalogue and requests are complete documents. Trailing content, multiple roots 
 
 J0 keeps this implementation and its complete native test catalog. J1–J6 use the same published JAR and parentless POM directly in lib, with no shadow source module.
 
-[Platform library consumption](../docs/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
+[Platform library consumption](../docs/architecture/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
