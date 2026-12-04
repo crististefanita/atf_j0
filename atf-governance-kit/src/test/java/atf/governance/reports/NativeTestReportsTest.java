@@ -50,4 +50,41 @@ class NativeTestReportsTest {
             assertEquals("FAILED", NativeTestReports.read(report(xml), Set.of("Example#works")).get("status"));
         }
     }
+
+    @Test void receiptBindsTheNativeSelectionAndPublishedBytes() throws Exception {
+        String run = "75bb9239-a11c-467f-aed0-9b5b13e2b2e8", source = "a".repeat(40);
+        var selection = new SelectionEvidence.Selection(run, source, "consumer", "example.Example", 0);
+        String xml = """
+                <testsuite tests="1" failures="0" errors="0" skipped="0"><properties>
+                <property name="atf.evidence.runId" value="%s"/>
+                <property name="atf.evidence.source" value="%s"/>
+                <property name="test" value="example.Example"/>
+                </properties><testcase classname="example.Example" name="works[1]"/></testsuite>
+                """.formatted(run, source);
+        String html = "<style data-atf-inline=\"spark-style.css\"></style>";
+        Path published = Files.writeString(root.resolve("report.html"), html);
+        String launch = "ATF evidence launch " + run + "\nExtent report: /owned/report.html\n";
+        Files.writeString(root.resolve("launch.log"), launch);
+        report(xml);
+        var junit = java.util.List.of("native.xml");
+        var extent = java.util.List.of("report.html");
+
+        var receipt = SelectionEvidence.bind(root, selection, "launch.log", junit, extent);
+        assertTrue(receipt.passed());
+        assertEquals("example.Example#works[1]", receipt.invocations().getFirst().identity());
+        SelectionEvidence.verify(root, receipt);
+        Files.writeString(published, html + "<p>changed</p>");
+        assertThrows(java.io.IOException.class, () -> SelectionEvidence.verify(root, receipt));
+        Files.writeString(published, "<html>Fallback</html>");
+        assertThrows(java.io.IOException.class, () -> SelectionEvidence.bind(root, selection, "launch.log", junit, extent));
+        Files.writeString(published, html);
+        Files.writeString(root.resolve("launch.log"), launch.replace("report.html", "other.html"));
+        assertThrows(java.io.IOException.class, () -> SelectionEvidence.bind(root, selection, "launch.log", junit, extent));
+        Files.writeString(root.resolve("launch.log"), launch);
+        report(xml.replace(run, "b01c9a13-be8c-4959-b7ec-9daec3202b45"));
+        assertThrows(java.io.IOException.class, () -> SelectionEvidence.bind(root, selection, "launch.log", junit, extent));
+        report(xml);
+        assertThrows(java.io.IOException.class, () -> SelectionEvidence.bind(root, selection, "launch.log", junit, java.util.List.of()));
+        SelectionEvidence.verify(root, receipt);
+    }
 }

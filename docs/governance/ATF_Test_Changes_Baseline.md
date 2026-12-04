@@ -1330,6 +1330,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--atf-governance-perimeter-61"></a>
 ## Control tehnic verificat — ATF-GOVERNANCE-PERIMETER-61
 
 <details>
@@ -1368,6 +1369,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--report-unified-body-61"></a>
 ## Control tehnic verificat — REPORT-UNIFIED-BODY-61
 
 <details>
@@ -1392,6 +1394,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--report-flat-consumer-62"></a>
 ## Control tehnic verificat — REPORT-FLAT-CONSUMER-62
 
 <details>
@@ -1441,6 +1444,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--report-flow-context-65"></a>
 ## Control tehnic verificat — REPORT-FLOW-CONTEXT-65
 
 <details>
@@ -1468,6 +1472,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--j0-reference-governance-76"></a>
 ## Control tehnic verificat — J0-REFERENCE-GOVERNANCE-76
 
 <details>
@@ -1489,6 +1494,7 @@ testChanges:
 
 </details>
 
+<a id="verified-technical-control--j0-core-consumers-sync-78"></a>
 ## Control tehnic verificat — J0-CORE-CONSUMERS-SYNC-78
 
 <details>
@@ -2933,3 +2939,23 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java
       - pom.xml
 ```
+
+
+<details>
+<summary><strong>Control verificat — calificarea dovezilor selecției</strong></summary>
+
+```yaml
+testChanges:
+  - id: J0-SELECTION-EVIDENCE-20261204
+    status: VERIFIED
+    base: 233dc352ac3a5be596afc93f2ed37423b726342e
+    expires: 2026-12-31
+    reason: Califică fișa reutilizabilă a selecției prin identitatea Surefire originală, octeții Extent publicați și controalele negative reparate.
+    proof: mvn -o -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+```
+
+</details>

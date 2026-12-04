@@ -1,12 +1,12 @@
 {
   "governanceLibrary": {
-    "coordinate": "atf.api:atf-governance-kit:1.0.0-g10",
-    "jar": "lib/atf-governance-kit-1.0.0-g10.jar",
-    "pom": "lib/atf-governance-kit-1.0.0-g10.pom",
-    "jarSha256": "c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4",
-    "pomSha256": "d87e631ec42247dd2dd0f6c36a2a1ae71ec7303692eb8fcda44998ad25bff171",
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g11",
+    "jar": "lib/atf-governance-kit-1.0.0-g11.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g11.pom",
+    "jarSha256": "6fed2674b15cad0685febc7351486ebbe3c1b1a37d825622f1b7338fa893ce74",
+    "pomSha256": "3b78abc1c096fda2db6cd3e3fdf02e3facc5bc3c92a011edda34ba81d5b6fc13",
     "producerModule": "atf-governance-kit",
-    "producerSourceInputsSha256": "49d631d909f93dabfd7e97ad02695d2399295562ab9bfda631dc5181dde289fe",
+    "producerSourceInputsSha256": "9786a9dfb2716db4783d983ccdf2f0c7662d4d49d1e8727bddb1b7e0472f469a",
     "producerInputFiles": [
       {
         "path": ".gitattributes",
@@ -14,11 +14,11 @@
       },
       {
         "path": "README.md",
-        "sha256": "3e090c26c5c33e5f5a4a56267957c90c09bab039f63f88774bc8077054104fe7"
+        "sha256": "c2a6f8bd7f169f575eb32cca7e5679d7381fbe91b5ae76570cb381a8d09f749b"
       },
       {
         "path": "pom.xml",
-        "sha256": "d87e631ec42247dd2dd0f6c36a2a1ae71ec7303692eb8fcda44998ad25bff171"
+        "sha256": "3b78abc1c096fda2db6cd3e3fdf02e3facc5bc3c92a011edda34ba81d5b6fc13"
       },
       {
         "path": "src/main/java/atf/governance/Admission.java",
@@ -317,6 +317,14 @@
         "sha256": "3ec38f58eda625645d5d1d93fba81826f83061f1504ea29acba26bdddb149169"
       },
       {
+        "path": "src/main/java/atf/governance/reports/SelectionEvidence.java",
+        "sha256": "8d0c4bd57edb907f378c2a61106297db8722f97999173de1aa39cea4aaff3d0c"
+      },
+      {
+        "path": "src/main/java/atf/governance/reports/SelectionEvidenceCli.java",
+        "sha256": "5273e76998fa69c92b84f1880f9deb30a99d7d989effcf340f0760a95742a0be"
+      },
+      {
         "path": "src/main/java/atf/governance/sources/MavenSourceOwnership.java",
         "sha256": "4ecd8706e6caa6efebe7dfef47d4a566c56820a61a769326171d9319c750677e"
       },
@@ -470,7 +478,7 @@
       },
       {
         "path": "src/test/java/atf/governance/reports/NativeTestReportsTest.java",
-        "sha256": "7bbb1d68ad093dfe80c53eab6163f70a315e5789b46044e6c5be105ba7550422"
+        "sha256": "c89a01205d0a658e4695ef4be269153dd7c6fd0220c7eb5893997884a58c0e8e"
       },
       {
         "path": "src/test/java/atf/governance/reports/QualityEvidenceContractsTest.java",
@@ -682,7 +690,7 @@
       }
     ],
     "nativeQualification": {
-      "tests": 169,
+      "tests": 170,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
@@ -881,6 +889,7 @@
         "atf.governance.reports.NativeAnalyzerReportsTest#spotbugsCannotHideProcessingOrSummaryMismatch",
         "atf.governance.reports.NativeTestReportsTest#exactIdentityAndCounterReconciliationRejectsFalseGreenThenAllowsRepair",
         "atf.governance.reports.NativeTestReportsTest#failuresAndSkipsRemainActualOutcomes",
+        "atf.governance.reports.NativeTestReportsTest#receiptBindsTheNativeSelectionAndPublishedBytes",
         "atf.governance.reports.NativeTestReportsTest#reportSelectionRejectsNestedCasesAndContradictoryOutcomes",
         "atf.governance.reports.QualityEvidenceContractsTest#frozenSourceLookupRejectsForeignOrAmbiguousLocations",
         "atf.governance.reports.QualityEvidenceContractsTest#isolatedLauncherPreservesOriginalArgumentsAndRejectsAmbiguousBoots",
@@ -895,230 +904,10 @@
         "atf.governance.xml.XmlDocumentsTest#internalEntitiesAndMalformedXmlCannotBecomeEmptySuccess",
         "atf.governance.xml.XmlDocumentsTest#strictDocumentsRejectDoctypeAndRepairToOrdinaryXml"
       ],
-      "sealedAt": "2026-12-04T12:21:37.894Z"
+      "sealedAt": "2026-12-04T16:56:53.129Z"
     },
     "sourceIncluded": false,
-    "policySchema": 1,
-    "dependencies": [
-      {
-        "coordinate": "atf.api:atf-core:1.0.0-c6",
-        "jar": "lib/atf-core-1.0.0-c6.jar",
-        "pom": "lib/atf-core-1.0.0-c6.pom",
-        "jarSha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6",
-        "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba",
-        "role": "Qualified neutral lexical dependency; 313 producer native tests, independent byte-identical production rebuild, no removed c5 protected/public signatures."
-      }
-    ],
-    "tools": {
-      "api": 1,
-      "version": "1.0.0-g2-t4",
-      "classifier": "tools",
-      "archive": "lib/atf-governance-kit-1.0.0-g2-t4-tools.zip",
-      "archiveSha256": "1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25",
-      "loader": "lib/atf-governance-kit-1.0.0-g2-t4-tools-loader.mjs",
-      "loaderSha256": "adf1bb12f8a4eba253b05e4eb1897a411449c5143e8a3d315648f004fb79fc28",
-      "manifestSha256": "ebaab73d5f0415c5feb84698178263bb4f319f5d8615c36626d2cf2771c97e16",
-      "nodeRequirement": ">=24.22.3 <25",
-      "qualifiedRuntime": "v24.22.3",
-      "sourceEnvelope": {
-        "schema": 1,
-        "scope": "OPTIONAL_NODE_TOOLS_CURRENT_SOURCE; JAVA_BINARY_RELEASE_REFERENCE",
-        "version": "1.0.0-g2-t4",
-        "producerCommit": "d2798dfbbdbe792dbdec0ee4feb87414cd5f4542",
-        "sourceInputsSha256": "94cf26dc5668c8cbc1beb246b538e6db1d3091f649079714984ae72dc955d4ca",
-        "sourceInputFiles": [
-          {
-            "path": "atf-governance-kit/toolkit/README.md",
-            "sha256": "5523dd264764204475db676149b8bb0f5c21c13a6d17fe3daff0b4535d53dd98"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/Report_Contract.md",
-            "sha256": "a76d4b8478a92a3e96062a41ff4efa41f1e416e1e58755ec5f2b2f22f769ba31"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/assets/atlas.css",
-            "sha256": "37205956ec71a5a5570e120c68d7920c5ab7f31303a267c18cf77e32c50e9707"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/assets/construction-extent.css",
-            "sha256": "81e841c06cdf90019e2585adb58f83a8325606ee82bf9a31664a6305792d8037"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/diagrams/diagram-density.mjs",
-            "sha256": "05794bc5cd2019b830076f3a86be75d84bfafaca47d7fb06f1074430dbb0264a"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/diagrams/diagram-layout.mjs",
-            "sha256": "b85d64bdf68ccbfeae5e8f017bf72fe51ff8b24e55f2a57b64900d140f473bce"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/diagrams/diagram-routing.mjs",
-            "sha256": "0a51bb2f14622ce6c3d12f1314438ff72ae21c90a3747d744b5870c7c2a31224"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/diagrams/diagram-style.mjs",
-            "sha256": "07fbf7a4a38e7009c06d51d2174cf4b48597246ffd6647541da620e943f33862"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/evidence/extent.mjs",
-            "sha256": "3d0347abcf085f3ae17550cfb0163c21b4bbde125a6bce95209330c40b62e0c1"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/evidence/questions.mjs",
-            "sha256": "a815e770f3bca2e87ff85ec1740f38ac6bebe538938ec83149c15fb86c6b09af"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/evidence/reading.mjs",
-            "sha256": "dc917562b5aa90394ff4b2c4126f2f57c0d3dfe6b14e16e071e41c429dd355ed"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/governance/evidence/trace.mjs",
-            "sha256": "5c8c5745dba905ac1404ba61e2e29cf8e0dac56534c4c1b5aefe79930e099771"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-atlas/knowledge/atlas-contracts.json",
-            "sha256": "74e58a8e42c0a2ebd5df445cd51e167b82635f579b9cadf9e46cc4f96ace2a7c"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/atf-governance/tools/readme-rendering.mjs",
-            "sha256": "b5d8d259e4afab661f227c7748df9ad49827e95b95cc43adb08d9e453ee0e1d4"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/runtime/context.mjs",
-            "sha256": "9b584dc510da1caf6a51c001bb1c5afb2c06d1da6b78152231c5a9d99cf6b811"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/analysis/atlas-behavior.mjs",
-            "sha256": "cd43496bc5013021ab6904ef6a0997259f3ebe7bca08d66fe87ef0729d2f92b9"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/analysis/atlas-knowledge.mjs",
-            "sha256": "854535bd100b582354f3a57bbe925179159165b518ed82069e59d910be24291d"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/analysis/atlas-semantics.mjs",
-            "sha256": "9544b5893d2271ae4a47ffc2d94dd73e9b420f02141b9ced84e78264e5af6267"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/analysis/atlas-understanding.mjs",
-            "sha256": "68597f482521d1d667a4b4eec62e1df98b1adde17a90a9dec64585713187b489"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/calibration/atlas-calibration.mjs",
-            "sha256": "c68108fbe57f2a2a76983900614fac23e58b312ab5f03b3f15213e75266073ba"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/calibration/atlas-reference.mjs",
-            "sha256": "e25cc700dd0f07aa111abd888199db38e1e3b92defe897261036bee25c64ff5f"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/publication/atlas-bundle.mjs",
-            "sha256": "9cf3f48a99e8b19fea6eb36a8467e576110cd5fbc1bb66142f5a91a44d23c83b"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/publication/atlas-diagnostics.mjs",
-            "sha256": "32813ae776c296ac696d1b87e77370507c0c884aba0c9b2baaadcc0951fe2ce7"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/publication/atlas-execution.mjs",
-            "sha256": "50fa0e0a9e974b44f76b332d85ff978dc9a05f5fa7695ca291b279a0c31609ea"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/publication/atlas-report.mjs",
-            "sha256": "ad49214a6c5046399f5a8df0f18316dd0a830c47b344e22685190c335f733e49"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/reader/atlas-presentation.mjs",
-            "sha256": "60cc9ba4ba82e1e11ccadae77ddcd074f59603fb0acfd63d9622ca40665084e8"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/reader/atlas-reader-graphs.mjs",
-            "sha256": "435a6ce8e8736fbceb06735e92c889ee1c0dc554f51695408284bd7cb33d4d94"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/atlas/reader/atlas-reader.mjs",
-            "sha256": "c92bae1dd57950633c076867eb2579ea1b78515d50679e3aedb7e727e47810f2"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/collect-artifacts.mjs",
-            "sha256": "e606f77f0e43fe5ead94d113890e1131a5163730b80bfd8f1f5f800e0cc5bb7f"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/evidence/native-test-reports.mjs",
-            "sha256": "d5db58e76843451bbe89bfba79bdd51d6d6cb86795eb2ec64e6cfb60a673f854"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/publication/extent-publication.mjs",
-            "sha256": "92763b132429d5545efdbeda390832c22f7d144214cd4777afa7ff6ca74dd2c9"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/quality/profiles/checkstyle.xml",
-            "sha256": "a686ef1830c15d4b12e0d58220b79ca7423d846e8b8486de777f0338558aad1e"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/quality/profiles/pmd.xml.template",
-            "sha256": "040490d66b1ef8b9e612421a69115d69f7b4817adbfc6a5913a45f45b4278659"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs",
-            "sha256": "afca4ea7d31b287e35673843cc80d51f49dd25170d188f7323847803c28d01d1"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/verify-atlas.mjs",
-            "sha256": "1e0602faaa589ff4df6460aeae5469d566b13c597b43340e775b9894eb391378"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/bundle/tools/verify-ui-e2e-audit.mjs",
-            "sha256": "7964daf18ab8182109049dde8bd4f6b848eb8548175e8a7980e30fda4142e339"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/native-test-reports.test.mjs",
-            "sha256": "62a68eba29100105be08b2185f4f4b2daa1c3dcd412d6a90034f54dc68eb4362"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/pack-toolkit.mjs",
-            "sha256": "729bdeaa12e0b3953f7c2d190eb4152665bce424c10ea034554aff8913e3a6ab"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/quality-profile.test.mjs",
-            "sha256": "76a7cc2ca4e9cc5d0c940a1efb6653b26a45af6ff8879874aecd4133956e61cd"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/toolkit.test.mjs",
-            "sha256": "35309a0c9e686d5709ae243d2fffdea522359d1877401b99e154e2cf332b7ecd"
-          },
-          {
-            "path": "atf-governance-kit/toolkit/tools-loader.mjs",
-            "sha256": "adf1bb12f8a4eba253b05e4eb1897a411449c5143e8a3d315648f004fb79fc28"
-          }
-        ],
-        "reviewedRomanianSource": {
-          "producerCommit": "8ec4e40947a978c3d34e6d14e3ad0d2e1a181f7b",
-          "sourceInputsSha256": "6fede211eb569593d5378a8be40bd05b0e8a3e43e5aeab5f5d105a52c7ce30b7"
-        },
-        "javaRelease": {
-          "coordinate": "atf.api:atf-governance-kit:1.0.0-g6",
-          "jarSha256": "e23f5d10fa11ff5433957e9e23134d74bc89d13f01029069ad8608f00809039c",
-          "pomSha256": "0acdb79db57a85a17c6d2d002702e1474973d76b344a6037155819ef3c862f9c",
-          "historicalProducerSourceInputsSha256": "a1f7940959a8408d12b3642c5edc10c68046fe70c812abe67a2655650580bd64"
-        }
-      },
-      "qualification": {
-        "producerTests": 21,
-        "failures": 0,
-        "errors": 0,
-        "skipped": 0,
-        "nativeSha256": "1410b2140c9558b6e1ac90cbb4b476b04aea318fb3d705e227cc84165a1523fc",
-        "romanian": {
-          "producerTests": 21,
-          "failures": 0,
-          "errors": 0,
-          "skipped": 0,
-          "nativeSha256": "b8cefa3138478b829c51da0a65e187de73b57ed3bef80f2fe83d13ad14ca1804"
-        },
-        "scope": "Native toolkit components in both producer editions. Consumer rule sets and analyzer execution have independent evidence."
-      }
-    }
+    "policySchema": 1
   },
   "governanceLibraryHistory": [
     {

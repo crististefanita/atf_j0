@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g10`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g11`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -151,3 +151,11 @@ Recipisa publicării enumeră identitățile cazurilor citite din XML-ul Surefir
 - Modul XML `INERT` acceptă o declarație fără încărcarea DTD-urilor externe sau extinderea entităților; `REJECT` refuză declarațiile.
 - Structura Markdown nu este randare în browser. Acceptanța vizuală își păstrează dovezile originale.
 - Fixture-urile cu legături existente sunt doar citite și declarate explicit; recipisele disting o ramură executată de un fixture indisponibil.
+
+## Dovezile selecției
+
+Fișa selecției leagă UUID-ul lansării, commitul sursă, modulul și selectorul de cazurile Surefire originale și fișierele Extent publicate. Lansatorul capturează evenimentele de publicare în checkout-ul propriu. Biblioteca respinge identități native neconcordante, cazuri duplicate, HTML de rezervă și octeți modificați.
+
+- Producătorul deține verificatorul fișei și cazurile negative și reparate.
+- Consumatorul alege și execută suita, colectează fișierele originale și furnizează profilul documentar regulii reutilizabile pentru tabele de dovezi.
+- Fișa păstrează rezultatele care nu au trecut. Acceptanța randării interactive rămâne o observație separată.
