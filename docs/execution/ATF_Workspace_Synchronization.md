@@ -3,26 +3,28 @@
 <a id="atf--j0-reference-and-consumer-synchronization"></a>
 # ATF — referința J0 și sincronizarea consumerilor
 
-[Owner, feedback și sincronizare](../../lib/README.md) descrie contractul celor șase biblioteci; această pagină păstrează protocolul workspace-urilor.
+[Owner, feedback și sincronizare](../../lib/README.md) descrie contractul bibliotecilor comune; această pagină păstrează protocolul workspace-urilor.
 
+<a id="workspace-map"></a>
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-`atf_j0` deține codul, testele și feedback-ul Core, Reporting, Console, Mock, Test Kit și Debug UI; `demo2` rămâne istoric. Implementările și testele native ale celor șase biblioteci rămân aici; fiecare destinație primește și verifică livrarea potrivită propriului deployment.
+J0 întreține Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit. Fiecare consumator răspunde de adaptoarele, configurația și acceptanța sa.
 
-| Workspace | Rol | Suprafață existentă |
+| Workspace | Rol | Documentație |
 |---|---|---|
-| `atf_j0` | sursă Core/Reporting/Console/Mock/Test Kit/Debug UI, teste native și `atf-reporting-tests`; referință pentru contractele comune | 12 module sursă; producător și guvernanță comună |
-| `atf_j1` | testarea AutoEx și Shop; consumer al celor șase biblioteci selectate | 5 module locale; șase perechi JAR/POM în `lib`; prima adopție Debug UI și acceptanță proprie |
-| `atf_j2` | WIP: framework și teste Kafka/mesagerie, fără module browser ori Shop/AutoEx | 5 module sursă, inclusiv SQL; Core/Reporting/Console/Mock/Test Kit JAR; componente Eventuate MOCK; Kafka remote și clientul Java de infrastructură validate în incrementul J2; clientul/observerul framework-ului rămâne WIP |
-| `atf_j4` | consumer Android/ADB, trei module; Core/Reporting/Console/Mock/Test Kit JAR | independent binary adoption, with complete captured PNG evidence; E2E device rămâne la J4 |
-| `atf_j3` | consumer speech, patru module sursă; Core/Reporting/Console/Mock/Test Kit prin JAR | Core/Reporting in lib și acceptanță proprie, fără module web ori mesagerie |
-| `atf_j5` | Rentz Lab, cu motor local și suită Maven | cinci perechi JAR/POM în `lib`. Calificarea motorului și a aplicației Android aparține J5. |
-| `atf_j6` | Hold’em Lab, cu motor, AI, arenă și aplicație Android | bootstrap Maven din `lib`. Evaluarea offline și calificarea APK-ului aparțin J6. |
-| `atf_j7` | Chess Lab, consumator al celor cinci biblioteci | bootstrap Maven din perechile JAR/POM din `lib` și calificare proprie a motorului, a rapoartelor și a APK-ului |
-| `atf_j8` | framework UI TestNG cu adaptoare locale `com.atf` | 8 module locale; doar perechea JAR/POM standalone Reporting, cu acceptanță proprie |
-| `demo2` | historical source workspace | nu mai este destinație activă de mentenanță sau sync |
+| J0 | Biblioteci comune, teste native și guvernanța producătorului | [Atlasul sursei](../architecture/ATF_Context_Atlas.md) |
+| J1 | Acceptanța web Shop și AutoEx | [Documentația proiectului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/README.md) |
+| J2 | Contracte de mesagerie Kafka și Eventuate | [Documentația proiectului](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
+| J3 | Transcriere audio în engleză și acceptanță | [Documentația proiectului](https://github.com/crististefanita/atf_j3/blob/main/docs/architecture/ATF_Speech_Architecture.md) |
+| J4 | Whist Lab și acceptanță Android | [Documentația proiectului](https://github.com/crististefanita/whist/blob/main_RO/docs/README.md) |
+| J5 | Rentz Lab și testele motorului local de joc | [Documentația proiectului](https://github.com/crististefanita/rentz/blob/main/README.md) |
+| J6 | Hold’em Lab, evaluare offline și calificare APK | [Documentația proiectului](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
+| J7 | Chess Lab, teste de motor și calificare APK | [Documentația proiectului](https://github.com/crististefanita/chess/blob/main_RO/README.md) |
+| J8 | Adaptoare UI JUnit și acceptanța furnizorilor | [Documentația proiectului](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
+
+Fiecare proiect documentează reactorul, catalogul de biblioteci și dovezile de acceptanță. Mesageria din J2 este în lucru. `demo2` este un workspace istoric.
 
 J1 poate avea schimbări comune în lucru. Referința J0 nu autorizează suprascrierea lor: reconcilierea compară baza, diferența și proba fiecărui owner.
 
@@ -33,15 +35,15 @@ J1 poate avea schimbări comune în lucru. Referința J0 nu autorizează suprasc
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Source["J0<br/>cele șase biblioteci"] -->|verifică| Candidate["Candidat unic<br/>JAR + POM + dovadă"]
+    Source["J0<br/>Biblioteci comune"] -->|verifică| Candidate["Candidat unic<br/>JAR + POM + dovadă"]
     Candidate -->|livrează| J1["J1<br/>consumer existent"]
     Candidate -->|livrează| J2["J2<br/>consumer inițializat"]
     Candidate -->|livrează| J3["J3<br/>consumer speech"]
     Candidate -->|livrează| J4["J4<br/>consumer Android"]
-    Candidate -->|livrează| J5["J5 WIP<br/>consumer Rentz"]
-    Candidate -->|livrează| J6["J6 WIP<br/>consumer Hold’em"]
+    Candidate -->|livrează| J5["J5<br/>consumer Rentz"]
+    Candidate -->|livrează| J6["J6<br/>consumer Hold’em"]
     Candidate -->|livrează| J7["J7<br/>consumer Chess Lab"]
-    Candidate -->|Reporting| J8["J8<br/>Reporting only"]
+    Candidate -->|livrează| J8["J8<br/>JUnit UI"]
 ```
 
 <details>
@@ -78,7 +80,7 @@ J2 este WIP: trei componente verifică oracole MOCK, iar Setup configurează Kaf
 | Schimbare în referință | Livrare către fiecare consumer | Dovadă necesară |
 |---|---|---|
 | Reporting Java, assets, API sau POM | versiune nouă, JAR/POM și proveniență; documentele de adopție | native, regresii permanente și gate pe JAR-ul fizic |
-| Core Java, API sau POM | versiune Core nouă, pereche JAR/POM și proveniență; sursa și nativele rămân în J0 | native și contracte pe JAR, guvernanță și acceptanță distinctă în fiecare consumer afectat J1–J7 |
+| Core Java, API sau POM | versiune nouă, pereche JAR/POM și proveniență | Verificări native, pe JAR fizic și de acceptanță la fiecare consumator afectat |
 | numai regresii Reporting | testele rămân în J0; se verifică relevanța pentru versiunea consumată | reproducere negativă și acceptanță pe binarul afectat; fără copierea harness-ului în live |
 | Test Kit, Console sau Mock | versiune nouă și pereche JAR/POM numai în consumerii care o adoptă explicit; sursa și nativele rămân în J0 | native, contracte pe JAR și acceptanța fiecărui consumer |
 | Debug UI | J0 deține modulul, testele native și feedback-ul comun; J1 adoptă primul perechea standalone | teste de pachet sursă J0, apoi JAR/POM fizic, proveniență, scope și acceptanța documentată în J1 |
@@ -89,8 +91,9 @@ J2 este WIP: trei componente verifică oracole MOCK, iar Setup configurează Kaf
   Hash-urile și catalogul native sunt în `library-provenance.json`, la rădăcină.
 - POM-urile reactorului, `.git`, bazele `testChanges`, configurațiile locale,
   cache-urile, output-urile și rapoartele nu se copiază prin mirror.
-- Feedback-ul Core/Reporting/Console/Mock/Test Kit/Debug UI are owner în J0; cerințele comune nonbibliotecă sunt coordonate în J1. Test Kit rămâne distribuit conform cataloagelor fiecărui consumer; Debug UI se livrează numai consumerilor numiți în increment. Sursa și testele native rămân în J0. Feedback-ul unei implementări comune
-  se închide în alt deployment numai după sincronizarea și proba codului său.
+- J0 gestionează feedback-ul bibliotecilor comune. J1 coordonează cerințele comune din afara bibliotecilor.
+  Fiecare livrare numește consumatorii, iar sursa și testele native rămân în J0.
+  Consumatorul închide feedback-ul după ce verifică local codul sincronizat.
 
 <a id="maintenance-increment-protocol"></a>
 
@@ -197,7 +200,7 @@ Nu restaurați modulele browser prin sync. Atlasele, README-urile și feedback-u
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-J0 păstrează sursa și testele native Core; reactorul sursă are în continuare 12 module. [Contractul Core](../architecture/ATF_Core_Consumer.md) separă sursa și publicarea de acceptanța independentă a fiecărui consumator J1–J7. Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
+[Contractul Core](../architecture/ATF_Core_Consumer.md) descrie sursa și testele native ale producătorului, precum și acceptanța independentă pe binar la fiecare consumator.
 
 <a id="release-evidence-retention"></a>
 <a id="păstrarea-dovezilor-de-release"></a>
@@ -205,7 +208,7 @@ J0 păstrează sursa și testele native Core; reactorul sursă are în continuar
 
 - Fișierele README, atlasele și `docs` descriu contracte și ownership curente; nu acumulează narațiuni de îmbunătățire sau note de verificare per release.
 - Păstrează o notă curentă per bibliotecă în staging-ul de împachetare al producătorului, lângă POM efectiv. Build-urile, logurile și dovezile HTML rămân în TMP propriu.
-- `library-provenance.json` al consumerului înregistrează coordonatele curente, hash-urile, `buildStage` original și locația `currentAcceptance.evidence`. J1 păstrează șase perechi JAR/POM în `lib`; ceilalți consumeri păstrează catalogul propriu și README-ul local, fără note de release.
+- Fiecare consumator consemnează coordonatele, hash-urile, `buildStage` și `currentAcceptance.evidence` în `library-provenance.json`. [Ghidul bibliotecilor](../../lib/README.md#consumer-guides) indică perechile selectate.
 - Notele depășite sunt retrase după reconcilierea contractelor durabile. Faptele istorice și căile originale ale dovezilor rămân proveniență, marcate ca retrase; nu sunt ținte curente sau acceptanță nouă.
 
 Fiecare notă curentă rămâne lângă pachetul corespunzător; coordonata și hash-urile JAR/POM trebuie să corespundă perechii distribuite. Mentenanța documentară singură nu reconstruiește biblioteca și nu repetă testele înregistrate.

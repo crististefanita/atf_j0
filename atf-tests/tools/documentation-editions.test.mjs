@@ -81,7 +81,7 @@ function documentationRepository(t) {
   return {root, git, write, commit};
 }
 
-const consumerLinkDocuments = ['docs/feedback/README.md', 'docs/workspaces/README.md',
+const consumerLinkDocuments = ['docs/feedback/README.md', 'docs/execution/ATF_Workspace_Synchronization.md',
   'lib/README.DebugUi.md', 'lib/README.md'];
 
 function writeConsumerLinks(write, branch) {

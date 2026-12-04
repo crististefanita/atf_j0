@@ -8,7 +8,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/Shop. J2 este WIP pentru framework și teste Kafka/mesagerie, cu Setup PowerShell în Podman; [harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md) separă infrastructura copiată de contractele și acceptanța mesageriei.
+Consultă [harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) pentru proiect și dovezile sale de acceptanță.
 
 Atlasul reduce contextul inițial pentru un cititor sau un AI: alegi boundary-ul, identifici contractul și proba, apoi deschizi numai sursa relevantă și callerul său. Codul, POM-ul și testele live rămân autoritatea pentru ceea ce există.
 
@@ -93,8 +93,8 @@ Muchiile sunt pași de lectură și întreținere, nu dependențe Maven. Atlasul
 
 | Decizie inițială | Sursa de adevăr | Limita ei |
 |---|---|---|
-| ce reactor folosesc? | [workspace-uri](../execution/ATF_Workspace_Synchronization.md), apoi POM-ul și README-ul țintei | J0 deține sursa; rolurile și modulele J1–J7 se citesc din proiectul live, nu se deduc din directoare absente |
-| schimbare Reporting? | [atlasul sursei J0](../../atf-reporting/src/main/java/atf/reporting/README.md) și [regresiile permanente](../../atf-reporting-tests/README.md) | fiecare consumator J1–J7 are acceptanță proprie; documentația sursei nu certifică automat JAR-ul consumat |
+| Reactorul proiectului | [Harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map), apoi POM-ul proiectului | Citește modulele și responsabilitățile din documentația proiectului. |
+| Schimbare Reporting | [Atlasul sursei](../../atf-reporting/src/main/java/atf/reporting/README.md) și [regresii](../../atf-reporting-tests/README.md) | Fiecare consumator își verifică independent JAR-ul. |
 | schimbare de aplicație? | [Shop](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-practice-shop/README.md) sau [AutoEx](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-auto-ex/README.md) | expected, captură și selecție business rămân în consumer |
 | schimbare Kafka/Podman? | [atlasul J2](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md), apoi Setup și configurația | trei componente MOCK și scripturi existente; clientul Java/brokerul real sunt WIP |
 
@@ -286,7 +286,7 @@ Feedback-ul indică lipsa și criteriul de închidere, README-ul ownerului descr
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-J0 păstrează sursa și testele native Core; reactorul sursă are în continuare 12 module. [Contractul Core](ATF_Core_Consumer.md) separă sursa și publicarea de acceptanța independentă a fiecărui consumator J1–J7. Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
+[Contractul Core](ATF_Core_Consumer.md) indică testele producătorului, verificarea JAR-ului fizic și acceptanța locală.
 
 <a id="reporting-inspector-and-time-sources"></a>
 <a id="inspectorul-și-sursele-de-timp-reporting"></a>
@@ -311,4 +311,4 @@ Consumerii care păstrează apelul legacy al inspectorului primesc în continuar
 <a id="bibliotecile-comune-ale-platformei"></a>
 ## Bibliotecile comune ale platformei
 
-Reactorul J0 are 12 module sursă. [Contractul bibliotecilor](ATF_Platform_Libraries.md) definește cei cinci owneri, distribuția plată, bootstrap-ul Maven/IntelliJ și acceptanța independentă a consumerilor. Testele native Console/Mock rămân în J0; adaptoarele și cataloagele rămân locale.
+[Contractul platformei](ATF_Platform_Libraries.md) descrie distribuția plată, inițializarea în Maven și IntelliJ și acceptanța independentă a consumatorilor.

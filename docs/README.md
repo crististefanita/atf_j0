@@ -16,7 +16,6 @@ J0 deține bibliotecile comune și regresiile lor de producător. Indexurile tem
 | Practici de inginerie | [README.md](practices/README.md) |
 | Guvernanță și modificarea testelor | [README.md](governance/README.md) |
 | Feedback activ | [README.md](feedback/README.md) |
-| Catalogul proiectelor | [README.md](workspaces/README.md) |
 
 Fiecare grup are cel mult opt intrări directe, inclusiv indexul, documentele și subgrupurile.
 
@@ -24,7 +23,7 @@ Fiecare grup are cel mult opt intrări directe, inclusiv indexul, documentele ș
 
 | Pentru | Citește întâi |
 |---|---|
-| orientare între proiecte | [README-ul proiectului](../README.md), apoi [indexul workspace-urilor](workspaces/README.md) |
+| orientare între proiecte | [README-ul proiectului](../README.md), apoi [harta workspace-urilor](execution/ATF_Workspace_Synchronization.md#workspace-map) |
 | tehnologii folosite | [tabelul tehnologiilor](../README.md#technology-stack), apoi POM-ul ownerului |
 | contract și owner | [arhitectură](architecture/ATF_Architecture.md), POM și README-ul modulului |
 | problemă încă deschisă | [registrul feedback-urilor](feedback/README.md); contractele livrate rămân la owner |
@@ -256,7 +255,7 @@ Validitatea linkurilor nu certifică semantica unui contract. Comanda gate-ului 
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-J0 păstrează sursa și testele native Core; reactorul sursă are în continuare 12 module. [Contractul Core](architecture/ATF_Core_Consumer.md) separă sursa și publicarea de acceptanța independentă a fiecărui consumator J1–J7. Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
+[Contractul Core](architecture/ATF_Core_Consumer.md) descrie sursa și testele native ale producătorului, precum și acceptanța independentă pe binar la fiecare consumator.
 
 ## Library distribution contracts
 

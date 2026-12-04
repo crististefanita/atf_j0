@@ -384,4 +384,5 @@ Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozit
 <a id="legături-între-workspace-uri"></a>
 ## Legături între workspace-uri
 
-[Indexul workspace-urilor](docs/workspaces/README.md) direcționează producătorii și consumatorii către documentația lor; [mentenanța bibliotecilor](lib/README.md) definește publicarea și ownership-ul feedback-ului.
+[Harta workspace-urilor](docs/execution/ATF_Workspace_Synchronization.md#workspace-map) indică documentația fiecărui proiect.
+[Mentenanța bibliotecilor](lib/README.md) stabilește responsabilitățile pentru publicare și feedback.

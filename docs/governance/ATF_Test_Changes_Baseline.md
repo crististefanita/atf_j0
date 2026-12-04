@@ -2959,3 +2959,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic — guvernanța hărții workspace-urilor</strong></summary>
+
+```yaml
+testChanges:
+  - id: J0-WORKSPACE-MAP-20261204-EN
+    status: VERIFIED
+    base: 4500aee7d39da079a2e95926347c1f1a6d33c55e
+    expires: 2026-12-31
+    reason: Mută navigarea din README și guvernanța documentației pe harta de sincronizare. Fiecare proiect până la J8 păstrează o rută publicată către documentația sa.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.governance.testChanges.baseRef=4500aee7d39da079a2e95926347c1f1a6d33c55e test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/WorkspaceDocumentationLinks.java
+  - id: J0-WORKSPACE-MAP-20261204-RO
+    status: VERIFIED
+    base: 4927b2e2f93820216c9de94c2b20790b62d4ecea
+    expires: 2026-12-31
+    reason: Mută navigarea din README și guvernanța documentației pe harta de sincronizare. Fiecare proiect până la J8 păstrează o rută publicată către documentația sa.
+    proof: mvn -o -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.governance.testChanges.baseRef=4927b2e2f93820216c9de94c2b20790b62d4ecea test
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/links/WorkspaceDocumentationLinks.java
+```
+
+</details>

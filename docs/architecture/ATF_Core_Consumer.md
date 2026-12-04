@@ -33,6 +33,7 @@ mvn -B "-Dmaven.repo.local=${ATF_STAGING_ROOT}/m2" -pl atf-tests -am "-Dtest=${A
 - O lansare doar a modulului, fără bootstrap-ul rădăcinii, cere instalarea aceleiași perechi în prealabil.
 - Rulează `-pl atf-core` numai în J0; consumerii selectează versiunea Core prin proprietatea POM proprie.
 
+<a id="core-delivery-map"></a>
 <a id="publication-and-independent-verification"></a>
 <a id="publicare-și-verificare-independentă"></a>
 ## Publicare și verificare independentă
@@ -43,39 +44,16 @@ mvn -B "-Dmaven.repo.local=${ATF_STAGING_ROOT}/m2" -pl atf-tests -am "-Dtest=${A
 4. Verifică independent compilarea fiecărui consumer, contractele afectate, guvernanța, CodeSource/hash-ul și dovezile relevante ale raportului.
 5. Promovează selectiv perechea și proveniența verificate, apoi retrage perechea anterioară după recitirea live.
 
-| Gate | Required evidence |
+| Verificare | Dovezi necesare |
 |---|---|
-| source | teste native și intrări brute ale producătorului |
+| sursă | teste native și intrări brute ale producătorului |
 | JAR | CodeSource/hash încărcat, POM încorporat și tranzitive declarate; refuză coordonate lipsă, surse paralele, fișiere suplimentare/imbricate și metadate alterate |
-| consumerul | its reactor, configuration, adapters and independent business oracles |
+| consumator | reactor, configurație, adaptoare și oracole de business independente |
 | împachetare | o singură înregistrare curentă lângă pachetul corespunzător; fără cronologie de release în contractele oficiale |
 
-[protocol de sincronizare](../execution/ATF_Workspace_Synchronization.md) și [proces de build izolat](../execution/ATF_Build_And_Execution_Safety.md) guvernează livrarea. Publicarea sau un fixture mock nu certifică aplicația reală, brokerul, dispozitivul sau execuția acustică ASR.
-
-## Core delivery map
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Owner["J0<br/>source + native tests"] -->|verifică| Binary["Core<br/>JAR + POM"]
-    Binary -->|adopts| J1["J1<br/>web consumer"]
-    Binary -->|adopts| J2["J2 WIP<br/>messaging"]
-    Binary -->|adopts| J3["J3<br/>speech"]
-    Binary -->|adopts| J4["J4<br/>Android"]
-    Binary -->|adopts| J5["J5 WIP<br/>Rentz"]
-    Binary -->|adopts| J6["J6 WIP<br/>Hold’em"]
-    Binary -->|adopts| J7["J7<br/>Chess Lab"]
-```
-
-<details>
-<summary><strong>Legendă — un binar, acceptanță independentă</strong></summary>
-
-- Muchiile descriu livrarea și adopția, nu dependențe Maven între workspace-uri.
-- J0 păstrează sursa și testele native; harness-urile JAR temporare nu devin module ale consumerului.
-- Fiecare consumer primește aceeași pereche și își probează propria integrare; acceptanța sursei nu se moștenește.
-- Reporting are versionare/proveniență independentă; niciuna dintre biblioteci nu are dependență de producție către cealaltă.
-
-</details>
+- [Harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) indică dovezile de adopție ale fiecărui proiect.
+- J0 rulează probele Core în TMP și urmează [procesul de build izolat](../execution/ATF_Build_And_Execution_Safety.md) pentru publicare.
+- Reporting păstrează versiune și proveniență proprii. Fiecare consumator verifică aplicația reală, brokerul sau dispozitivul.
 
 <a id="json-and-evidence-fidelity"></a>
 <a id="json-și-fidelitatea-dovezilor"></a>
@@ -110,4 +88,4 @@ flowchart LR
 <a id="bibliotecile-comune-ale-platformei"></a>
 ## Bibliotecile comune ale platformei
 
-Reactorul curent are 12 module sursă. [Consumul bibliotecilor platformei](ATF_Platform_Libraries.md) definește cei cinci owneri ai bibliotecilor, distribuția plată, bootstrap-ul Maven/IntelliJ și acceptanța independentă. Testele native Console/Mock rămân în J0; adaptoarele și cataloagele consumerilor rămân locale.
+[Consumul bibliotecilor platformei](ATF_Platform_Libraries.md) descrie distribuția plată și integrarea în Maven și IntelliJ.

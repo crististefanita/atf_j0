@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 
 /** Checks J0's owned GitHub routes against the explicitly adjacent source checkouts, without network access. */
 public final class WorkspaceDocumentationLinks {
+    public static final String WORKSPACE_GUIDE = "docs/execution/ATF_Workspace_Synchronization.md";
+    public static final String WORKSPACE_MAP = WORKSPACE_GUIDE + "#workspace-map";
     private static final Pattern LINK = Pattern.compile("\\]\\(([^)]+)\\)");
     private static final Map<String, String> REPOSITORIES = Map.of(
             "atf_j0", "atf_j0", "atf_j1", "atf_j1", "atf_j2", "atf_j2", "atf_j3", "atf_j3",
@@ -87,6 +89,6 @@ public final class WorkspaceDocumentationLinks {
         violations.add(DocumentationGovernanceSupport.violation(code, root, source, line,
                 reason + ": " + destination,
                 "owned cross-repository links use published GitHub names and current document paths/fragments",
-                "correct the GitHub route from docs/workspaces/README.md or restore its actual owner target"));
+                "correct the GitHub route in the source document or restore its actual owner target"));
     }
 }

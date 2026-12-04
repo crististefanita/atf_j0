@@ -196,7 +196,7 @@ Ordinea nu este o explicație despre „cum să citești” proiectul; este o re
 5. **Aprofundare** — contracte, excepții și referințe, colapsate sau legate;
 6. **Criteriu de verificare** — test, guard sau procedură reproductibilă.
 
-README-ul rădăcină prezintă întâi scopul, modulele și fluxul dovezilor acestui proiect. Catalogul între workspace-uri aparține [indexului dedicat](../workspaces/README.md), accesibil printr-un singur link în ultima secțiune a rădăcinii; nu înlocuiește orientarea locală.
+README-ul rădăcină prezintă scopul, modulele și fluxul dovezilor proiectului. Ultima secțiune trimite o singură dată la [harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) din ghidul de sincronizare.
 
 Reguli de spațiere și lizibilitate:
 

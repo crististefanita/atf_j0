@@ -8,21 +8,11 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-- J0 deține sursa, testele native, împachetarea și feedback-ul comun pentru Core, Reporting, Console, Mock, Test Kit și Debug UI.
+- J0 deține sursa, testele native, împachetarea și feedback-ul pentru [bibliotecile comune](../../lib/README.md#maintenance-and-feedback).
 - Consumerii selectează perechi JAR/POM versionate dintr-un catalog plat `lib`. Adaptoarele aplicației, configurația și acceptanța rămân la fiecare consumer.
-- J1 este primul consumer Debug UI. Adoptarea nu schimbă cataloagele J2–J7.
+- J1 este primul consumator Debug UI. Fiecare proiect adoptă perechea prin catalogul și verificările sale.
 
-| Proiect | Module sursă | Domeniu |
-|---|---|---|
-| J0 | 12 | Producător și contracte native ale bibliotecilor |
-| J1 | 5 module locale + 6 perechi de biblioteci | Fluxuri browser/API pentru Shop și AutoEx; primul consumer binar Debug UI |
-| J2 | 5 | SQL, setup și mesagerie Eventuate WIP; fără module browser |
-| J3 | 4 | Framework de vorbire și acceptanță |
-| J4 | 3 | Framework Android și acceptanță |
-| J5 | 2 | Rentz WIP și acceptanță independentă a bibliotecilor |
-| J6 | 5 | Hold’em WIP; adoptare doar în scope-ul de test al holdem-app, fără surse producătoare sau harness |
-| J7 | 1 | Chess Lab. Reactorul Maven califică motorul, rapoartele și perechile din lib prin atf-tests. |
-| J8 | 8 | TestNG cu adaptoare locale Playwright/Selenium; Reporting J0 este singura bibliotecă ATF adoptată. |
+Consultă [harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) pentru rolul proiectelor. Ghidurile din [lib](../../lib/README.md#consumer-guides) indică bibliotecile selectate de fiecare consumator.
 
 <a id="debug-ui-ownership-and-acceptance"></a>
 ## Ownership și acceptanța Debug UI
@@ -55,7 +45,7 @@ Console și Mock nu depind de Reporting, Validation sau modulele aplicațiilor. 
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Source["J0<br/>sursă + teste native"] -->|publică| Pair["Un candidat<br/>JAR + POM autonom"]
-    Pair -->|adoptă| Lib["J1–J7<br/>lib plat"]
+    Pair -->|adoptă| Lib["Consumator<br/>Catalog lib plat"]
     Lib -->|validează| Acceptance["Per consumator<br/>contracte + componente"]
 ```
 
@@ -64,7 +54,7 @@ flowchart LR
 
 - Săgețile arată publicarea și acceptanța, nu module Maven suplimentare.
 - J0 păstrează toate clasele de teste native; acceptanța binară le reutilizează numai într-un harness TMP deținut, fără surse de producție în classpath.
-- Fiecare consumator își păstrează baza Git și domeniul propriu; un gate verde în J1 nu este dovadă pentru J2–J7.
+- Fiecare consumator își păstrează baza Git și rulează propriile verificări de acceptanță.
 - Proprietățile POM-ului rădăcină selectează coordonatele curente. POM-ul publicat fixează dependența Core testată; versiunea sa este independentă de versiunea reactorului consumator.
 - La schimbarea versiunii Core, se republică și perechile Console/Mock dependente; nu rescrieți doar POM-ul alăturat unui JAR existent.
 
@@ -81,7 +71,7 @@ mvn -B -ntp -N validate
 mvn -B -ntp -DskipTests test-compile
 ```
 
-- Faza `validate` din POM-ul rădăcină al J1 instalează cele șase perechi POM/JAR selectate în repository-ul Maven configurat, inclusiv `atf.debugui.version`.
+- Faza `validate` din POM-ul rădăcină al J1 instalează perechile POM/JAR selectate în repository-ul Maven configurat, inclusiv `atf.debugui.version`.
 - Folosiți aceleași setări și același repository local Maven în IntelliJ, apoi reîncărcați POM-ul rădăcină.
 - J1 declară Debug UI numai în scope-ul de test `atf-tests`. Nu restaurați modulul sursă pentru a rezolva importurile.
 
@@ -91,9 +81,9 @@ Comenzile native ale bibliotecilor rulează numai în J0. Acceptanța pe un JAR 
 <a id="integritate-și-mentenanță"></a>
 ## Integritate și mentenanță
 
-- `lib` din J1 conține douăsprezece artefacte binare, indexul și șase ghiduri de utilizare: șase perechi JAR/POM, fără repository imbricat, versiuni vechi, arbori de surse sau note de release.
+- Consumatorul păstrează câte o pereche JAR/POM pentru fiecare bibliotecă selectată și ghidul de utilizare direct în `lib`.
 - La schimbarea versiunii unei biblioteci, promovați mai întâi noua pereche și proveniența prin guard; apoi retrageți vechiul JAR/POM printr-o curățare explicită a celor două fișiere, după verificarea hash-urilor. Guard-ul nu șterge artifacte.
-- `library-provenance.json` păstrează proveniența Core/Reporting și adaugă `platformLibraries.console`, `platformLibraries.mock` și `platformLibraries.test-kit`: coordonate, hash-uri binar/POM, digest-ul intrărilor producătorului, catalog nativ și dovada pachetului curent.
+- Consumatorul înregistrează fiecare pereche selectată în `library-provenance.json`, cu coordonatele, hash-urile JAR și POM, intrările producătorului și acceptanța proprie.
 - POM-ul încorporat în JAR trebuie să fie identic octet cu octet cu POM-ul publicat alăturat. Guvernanța consumatorului verifică JAR-ul fizic, respingerea surselor paralele, limita dependențelor și inventarul plat.
 - Build-urile, cache-urile, copiile de recuperare și ultima notă de verificare a pachetului rămân în staging-ul TMP al producătorului. Documentația oficială descrie contracte, nu istoricul incrementelor.
 - Modificările bibliotecilor se implementează și se califică în J0, apoi fiecare consumer afectat le acceptă separat.
