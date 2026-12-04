@@ -11,7 +11,7 @@ J0 întreține cele șapte biblioteci enumerate mai jos. Fiecare proiect documen
 | J0 | 13 module sursă pentru Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit | [Atlasul sursei](../architecture/ATF_Context_Atlas.md) |
 | J1 | 5 module locale pentru Shop/AutoEx, cu șapte perechi de biblioteci | [Documentația proiectului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/README.md) |
 | J2 · WIP | 5 module; cozi și mesaje Kafka/Eventuate, fără UI/Debug UI | [Documentația proiectului](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
-| J3 | 4 module; transcriere audio în engleză | [Documentația proiectului](https://github.com/crististefanita/atf_j3/blob/main/docs/ATF_Speech_Architecture.md) |
+| J3 | 4 module; transcriere audio în engleză | [Documentația proiectului](https://github.com/crististefanita/atf_j3/blob/main/docs/architecture/ATF_Speech_Architecture.md) |
 | J4 | 4 module Maven în configurația implicită pentru Whist Lab și testarea Android | [Documentația proiectului](https://github.com/crististefanita/whist/blob/main_RO/docs/README.md) |
 | J5 | 2 module; Rentz Lab și teste offline | [Documentația proiectului](https://github.com/crististefanita/rentz/blob/main/README.md) |
 | J6 | 5 module; Hold’em Lab | [Documentația proiectului](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
