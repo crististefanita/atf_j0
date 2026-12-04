@@ -56,7 +56,7 @@ flowchart LR
 
 Folosește proprietatea strictă pentru un reactor direct în care fiecare modul are surse Java și teste proprii. Proiectele cu rădăcini opționale, reactoare imbricate sau surse configurate folosesc punctele de intrare existente din `SourceInventory`.
 
-Tabelele de dovezi admit o singură apariție a fiecărei chei obligatorii scrise ca fragment de cod în rândurile selectate. O coloană de sursă indică o cale locală cu proprietar. Validatorul de linkuri verifică existența fișierelor și ancorele.
+- Tabelele de dovezi admit o singură apariție a fiecărei chei obligatorii scrise ca fragment de cod în rândurile selectate. O coloană de sursă indică o cale locală cu proprietar. Validatorul de linkuri verifică existența fișierelor și ancorele.
 
 ## Calitatea codului și a testelor
 

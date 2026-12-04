@@ -1982,7 +1982,7 @@ Reporting J16 acceptance (historical execution record).
 </details>
 
 <details>
-<summary><strong>Verified control — Reporting J17 navigation</strong></summary>
+<summary><strong>Control verificat — Reporting J17 navigation</strong></summary>
 
 ```yaml
 testChanges:
@@ -2006,7 +2006,7 @@ Reporting J17 acceptance (historical execution record).
 </details>
 
 <details>
-<summary><strong>Verified control — Reporting J18 cold startup</strong></summary>
+<summary><strong>Control verificat — Reporting J18 cold startup</strong></summary>
 
 ```yaml
 testChanges:
@@ -2044,7 +2044,7 @@ Reporting J18 acceptance (historical execution record).
 </details>
 
 <details>
-<summary><strong>Verified control — REPORT-NEUTRAL-UI-ACTIONS-20261104</strong></summary>
+<summary><strong>Control verificat — REPORT-NEUTRAL-UI-ACTIONS-20261104</strong></summary>
 
 ```yaml
 testChanges:
@@ -2078,7 +2078,7 @@ Acceptarea Reporting J20 (înregistrare istorică a execuției).
 </details>
 
 <details>
-<summary><strong>Verified control — library contract documentation in the governance namespace</strong></summary>
+<summary><strong>Control verificat — library contract documentation in the governance namespace</strong></summary>
 
 ```yaml
 testChanges:
@@ -2491,7 +2491,7 @@ testChanges:
 
 
 <details>
-<summary>Control de guvernanță editorială</summary>
+<summary><strong>Control de guvernanță editorială</strong></summary>
 
 ```yaml
 testChanges:
@@ -2508,7 +2508,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control pentru guvernanța ciclului documentației</summary>
+<summary><strong>Control pentru guvernanța ciclului documentației</strong></summary>
 
 ```yaml
 testChanges:
@@ -2526,7 +2526,7 @@ testChanges:
 </details>
 
 <details>
-<summary>Control pentru prezentarea locală și navigarea între workspace-uri</summary>
+<summary><strong>Control pentru prezentarea locală și navigarea între workspace-uri</strong></summary>
 
 ```yaml
 testChanges:
@@ -2646,7 +2646,7 @@ testChanges:
 Algoritmii portabili sunt furnizați de biblioteca comună; wrapper-ele, inventarele și regulile proiectului rămân locale. Verificarea păstrează controalele negative și identitățile native.
 
 <details>
-<summary>Control verificat — baza Git și căile exacte</summary>
+<summary><strong>Control verificat — baza Git și căile exacte</strong></summary>
 
 ```yaml
 testChanges:
@@ -2705,7 +2705,7 @@ Analiza în lot păstrează inventarul și verdictele măsurate în cele cinci p
 Testele acceptă fațadele declarate și resping implementările copiate, inclusiv după redenumire. [Harta reutilizării](Shared_Governance_Reuse_Map.md) descrie limitele detectorului și regulile păstrate la fiecare proiect.
 
 <details>
-<summary>Control — surse, fixture-uri native și publicare</summary>
+<summary><strong>Control — surse, fixture-uri native și publicare</strong></summary>
 
 ```yaml
 testChanges:
@@ -2783,7 +2783,7 @@ testChanges:
 - Commituri J0 calificate — EN `bc80c1f26aba0fe20c000a0bafc4db93ad1ac176` · RO `0f4b1708d26c92c406308c74ae88c2043d67170a`.
 
 <details>
-<summary>Controlul modificărilor pentru instrumentele de calitate</summary>
+<summary><strong>Controlul modificărilor pentru instrumentele de calitate</strong></summary>
 
 ```yaml
 testChanges:
