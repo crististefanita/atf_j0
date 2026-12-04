@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g9`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g10`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -45,6 +45,7 @@ flowchart LR
 | Java rules | Spacing, imports, namespace and executable facts | Gap profile, forbidden layers and reviewed adapters |
 | Ownership | Legacy identity, structural copies and facade delegation | Exact approved facade paths and targets |
 | Documentation | Markdown, diagrams, tables, language and parity facts | Required story, dictionaries, owners and calibrated profiles |
+| Evidence tables | `EvidenceTableRules` checks visible rows, key coverage and source ownership with physical line numbers | Accepted headings, required fields and allowed roots for each evidence column |
 | HTML and editions | Styles/routes, protected facts and source-bound review | Self-containment, language markers and review schema |
 | Test layers | Composed annotation/type graphs and source reachability | Layer terminals, reporting markers and forbidden references |
 | Native reports | Analyzer schemas and exact test counters | Expected methods, input files, thresholds and receipt authority |
@@ -54,6 +55,8 @@ flowchart LR
 The [reuse map](../docs/governance/Shared_Governance_Reuse_Map.md) names the actual helper paths, delegates and remaining generic gaps. A different package name does not make an implementation project-specific.
 
 Use strict Maven ownership for a direct reactor in which every module owns authored main and test Java. Projects with optional roots, nested reactors or custom source sets use the existing `SourceInventory` entry points.
+
+Evidence tables admit one occurrence of each required inline-code key in matched data rows. A source column identifies an owned local route. Use the document link validator for file existence and anchors.
 
 ## Code and test quality
 

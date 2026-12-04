@@ -2917,3 +2917,19 @@ testChanges:
 ```
 
 </details>
+
+## Markdown evidence tables
+
+```yaml
+testChanges:
+  - id: GOV-009-20261204
+    status: VERIFIED
+    base: 7b3b5bfa1125788c540aefd80e5ab9ef266d66fa
+    expires: 2026-12-18
+    reason: Qualify shared checks for table rows and evidence sources. The consumer retains its inventory and table policy.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java
+      - pom.xml
+```
