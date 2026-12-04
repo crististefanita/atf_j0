@@ -5065,3 +5065,19 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java
       - pom.xml
 ```
+
+## Java source ownership in the Maven reactor
+
+```yaml
+testChanges:
+  - id: GOV-MAVEN-SOURCES-20261204
+    status: VERIFIED
+    base: dd52cd8ac5e9c3129c1489f0e64ce82ff2bc979e
+    expires: 2026-12-18
+    reason: Move the required Java roots and their refusal and repair probe from J8. J8 retains module selection and package checks.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/sources/MavenSourceOwnershipTest.java
+      - pom.xml
+```

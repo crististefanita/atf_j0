@@ -120,6 +120,7 @@ Local prefix: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/` facades | Profiled diagram, parity, feedback and identity rules; project dictionaries and required owners stay local |
 | `review/EvidenceFiles.java`, `ExecutionInputs.java` | Shared canonical files, tree inventory and pinned/cohort facts |
 | `review/QualityReview.java`, `SelectionEvidenceRules.java` | Shared citation and ledger checks. J8 supplies review axes, report identity projection and timing budgets. |
+| `ProjectGovernanceTest` | `MavenSourceOwnership` admits Java from the declared modules. J8 selects the modules, exclusions and SDK and package boundaries. |
 | `review/BundleReview.java` | Shared XML interpretation; original engine, method, event and evidence authority remain local |
 
 The report contract defines expected comparisons and admission. A generic XML parser, digest or complete-file comparison still belongs in the shared mechanism, rather than inside that contract implementation.

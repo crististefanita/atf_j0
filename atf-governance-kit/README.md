@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g8`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g9`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -41,6 +41,7 @@ flowchart LR
 | Shared surface | Mechanism | Retained local decision |
 |---|---|---|
 | Sources | Literal roots, canonical admission and one syntax batch | Module inventory, additional roots and required scope |
+| Strict Maven ownership | `MavenSourceOwnership.requireJava` checks conventional Java roots and rejects unowned sources | Ordered direct modules and excluded directory names |
 | Java rules | Spacing, imports, namespace and executable facts | Gap profile, forbidden layers and reviewed adapters |
 | Ownership | Legacy identity, structural copies and facade delegation | Exact approved facade paths and targets |
 | Documentation | Markdown, diagrams, tables, language and parity facts | Required story, dictionaries, owners and calibrated profiles |
@@ -51,6 +52,8 @@ flowchart LR
 | Evidence | Canonical files, cohorts, pinned inputs and physical publications | Expected cases, native authority and closure policy |
 
 The [reuse map](../docs/governance/Shared_Governance_Reuse_Map.md) names the actual helper paths, delegates and remaining generic gaps. A different package name does not make an implementation project-specific.
+
+Use strict Maven ownership for a direct reactor in which every module owns authored main and test Java. Projects with optional roots, nested reactors or custom source sets use the existing `SourceInventory` entry points.
 
 ## Code and test quality
 

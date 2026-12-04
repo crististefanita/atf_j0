@@ -4,12 +4,13 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g8` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g9` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 | Layer | Shared | Local |
 |---|---|---|
 | Documentation | Structure, style, prose, diagrams and links | Language, inventory and approved exceptions |
 | Sources | Literal roots, lexical views and batch structural facts | Module graph, exclusions and application rules |
+| Strict Maven ownership | Ordered module admission, required Java roots and files outside the declared owners | Module list and excluded directory names |
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
