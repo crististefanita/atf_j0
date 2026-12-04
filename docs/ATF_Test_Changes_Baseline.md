@@ -5065,3 +5065,19 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/jvm/JavaSourceRulesTest.java
       - pom.xml
 ```
+
+## Proprietatea surselor Java în reactorul Maven
+
+```yaml
+testChanges:
+  - id: GOV-MAVEN-SOURCES-20261204
+    status: VERIFIED
+    base: f8832908fc29f4e5644a3bd02b5e6e9cbae4d83b
+    expires: 2026-12-18
+    reason: Mută din J8 verificarea rădăcinilor Java obligatorii și proba de refuz și remediere. Păstrează în J8 lista modulelor și controalele pachetelor.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/sources/MavenSourceOwnershipTest.java
+      - pom.xml
+```
