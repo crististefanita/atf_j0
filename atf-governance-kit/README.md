@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g9`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g10`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -45,6 +45,7 @@ flowchart LR
 | Reguli Java | Spațiere, importuri, namespace-uri și fapte executabile | Profil de separare, niveluri interzise și adaptoare revizuite |
 | Responsabilitate | Identitate istorică, copii structurale și delegarea fațadelor | Căile exacte ale fațadelor aprobate și țintele lor |
 | Documentație | Fapte despre Markdown, diagrame, tabele, limbă și paritate | Poveste obligatorie, dicționare, responsabili și profiluri calibrate |
+| Tabele de dovezi | `EvidenceTableRules` verifică rândurile vizibile, acoperirea cheilor și proprietatea surselor, cu linii fizice | Antetele acceptate, câmpurile obligatorii și rădăcinile permise în fiecare coloană |
 | HTML și ediții | Stiluri/rute, fapte protejate și revizie legată de surse | Autonomie, markeri de limbă și schema reviziei |
 | Niveluri de teste | Grafuri de adnotări/tipuri și accesibilitatea surselor | Niveluri terminale, markeri reporting și referințe interzise |
 | Rapoarte native | Schemele analizoarelor și contoare exacte de teste | Metode, fișiere, praguri și autoritatea recipiselor |
@@ -54,6 +55,8 @@ flowchart LR
 [Harta reutilizării](../docs/governance/Shared_Governance_Reuse_Map.md) indică fișierele helper reale, delegările și golurile generice rămase. Un alt nume de pachet nu transformă o implementare în regulă specifică proiectului.
 
 Folosește proprietatea strictă pentru un reactor direct în care fiecare modul are surse Java și teste proprii. Proiectele cu rădăcini opționale, reactoare imbricate sau surse configurate folosesc punctele de intrare existente din `SourceInventory`.
+
+Tabelele de dovezi admit o singură apariție a fiecărei chei obligatorii scrise ca fragment de cod în rândurile selectate. O coloană de sursă indică o cale locală cu proprietar. Validatorul de linkuri verifică existența fișierelor și ancorele.
 
 ## Calitatea codului și a testelor
 

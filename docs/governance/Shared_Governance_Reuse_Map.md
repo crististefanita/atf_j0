@@ -121,6 +121,7 @@ Prefix local: `atf-governance/src/main/java/com/atf/governance/`.
 | `review/EvidenceFiles.java`, `ExecutionInputs.java` | Fișiere canonice, inventar de arbore și fapte fixate/de cohortă |
 | `review/QualityReview.java`, `SelectionEvidenceRules.java` | Verificări comune pentru citări și registre. J8 furnizează axele de revizie, proiecția identităților și bugetele de durată. |
 | `ProjectGovernanceTest` | `MavenSourceOwnership` admite Java din modulele declarate. J8 alege modulele, excluderile și granițele SDK și de pachete. |
+| `documentation/TestingDocumentationRules.java` | `EvidenceTableRules` admite rândurile vizibile, acoperirea cheilor și proprietatea surselor. J8 furnizează inventarul operațiilor UI și rădăcinile surselor de componentă și Shop. |
 | `review/BundleReview.java` | Interpretare XML comună; motorul, metoda, evenimentele și autoritatea dovezilor rămân locale |
 
 Contractul raportului definește comparațiile așteptate și admiterea. Un parser XML, un hash sau o comparație completă de fișiere aparțin în continuare mecanismului comun, nu implementării contractului.

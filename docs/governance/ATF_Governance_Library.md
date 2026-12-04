@@ -4,11 +4,12 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g9` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g10` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
 | Nivel | Comun | Local |
 |---|---|---|
 | Documentație | Structură, stil, proză, diagrame și legături | Limbă, inventar și excepții aprobate |
+| Tabele de dovezi | Rânduri vizibile, acoperire unică a cheilor și admiterea surselor pe coloană | Antete acceptate, chei așteptate și proprietarii surselor |
 | Surse | Rădăcini literale, proiecții lexicale și fapte structurale în lot | Graful modulelor, excluderi și regulile aplicației |
 | Proprietate strictă în Maven | Admiterea ordonată a modulelor, rădăcini Java obligatorii și fișiere în afara proprietarilor declarați | Lista modulelor și numele directoarelor excluse |
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |

@@ -2917,3 +2917,19 @@ testChanges:
 ```
 
 </details>
+
+## Tabele Markdown cu dovezi
+
+```yaml
+testChanges:
+  - id: GOV-009-20261204
+    status: VERIFIED
+    base: 7422d07bcef15fc648d1a8959ed432e9ba19e45c
+    expires: 2026-12-18
+    reason: Califică validarea comună a rândurilor și a surselor de dovezi. Consumatorul păstrează inventarul și politica tabelelor.
+    proof: mvn -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java
+      - pom.xml
+```
