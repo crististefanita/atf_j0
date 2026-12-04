@@ -2,6 +2,7 @@ package atf.api.tests.governance.documentation;
 
 import atf.api.tests.governance.documentation.links.DocumentationLocalLinks;
 import atf.api.tests.governance.documentation.links.MarkdownAnchorIndex;
+import atf.api.tests.governance.documentation.links.WorkspaceDocumentationLinks;
 
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
@@ -24,11 +25,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class DocumentationReadmeStructureGovernanceTest {
     private static final Pattern H2_ORIENTATION = Pattern.compile("^##\\s+(?:Overview|At a glance|Pe scurt)\\b.*$",
             Pattern.CASE_INSENSITIVE);
-    private static final String WORKSPACE_INDEX = "docs/workspaces/README.md";
     private static final Pattern EXECUTIVE_OVERVIEW = Pattern.compile(
             "^##\\s+ATF Java\\s+—\\s+(?:prezentare executivă|executive overview)\\s*$", Pattern.CASE_INSENSITIVE);
-    private static final Pattern WORKSPACE_ROW = Pattern.compile("^\\|\\s*J[0-7](?:\\s|\\s*·).*");
-    private static final Pattern INDEX_LINK = Pattern.compile("\\[[^\\]]+]\\(" + Pattern.quote(WORKSPACE_INDEX) + "\\)");
+    private static final Pattern WORKSPACE_ROW = Pattern.compile("^\\|\\s*J[0-8](?:\\s|\\s*·).*");
+    private static final Pattern MAP_LINK = Pattern.compile("\\[[^\\]]+]\\(" + Pattern.quote(WorkspaceDocumentationLinks.WORKSPACE_MAP) + "\\)");
 
     @Test
     void ownerReadmesKeepAReadableStableShape() throws Exception {
@@ -42,14 +42,24 @@ public class DocumentationReadmeStructureGovernanceTest {
     }
 
     @Test
-    void dedicatedIndexRoutesEveryWorkspacePromisedByTheLibraryIndex() throws Exception {
-        Path root = locateProjectRoot();
-        List<String> lines = Files.readAllLines(root.resolve(WORKSPACE_INDEX));
-        for (int workspace = 0; workspace <= 7; workspace++) {
-            String rowPrefix = "| J" + workspace;
-            assertEquals(1, lines.stream().filter(line -> line.startsWith(rowPrefix + " |")
-                            || line.startsWith(rowPrefix + " ·")).count(),
-                    "The dedicated workspace index must have one row for J" + workspace);
+    void synchronizationMapRoutesEveryWorkspace() throws Exception {
+        Path guide = locateProjectRoot().resolve(WorkspaceDocumentationLinks.WORKSPACE_GUIDE);
+        List<String> lines = MarkdownAnchorIndex.withoutFences(Files.readAllLines(guide));
+        int anchor = lines.indexOf("<a id=\"workspace-map\"></a>");
+        assertTrue(anchor >= 0, "The synchronization guide must expose the workspace map anchor");
+
+        List<String> table = lines.subList(anchor + 1, lines.size()).stream()
+                .dropWhile(line -> !line.startsWith("|"))
+                .takeWhile(line -> line.startsWith("|"))
+                .toList();
+        assertEquals(9, table.stream().filter(WORKSPACE_ROW.asPredicate()).count(),
+                "The map must list J0 through J8 once");
+        for (int workspace = 0; workspace <= 8; workspace++) {
+            String prefix = "| J" + workspace + " |";
+            List<String> rows = table.stream().filter(line -> line.startsWith(prefix)).toList();
+            assertEquals(1, rows.size(), "The workspace map must have one row for J" + workspace);
+            assertTrue(rows.getFirst().matches(".*\\|\\s*\\[[^]]+]\\([^)]+\\)\\s*\\|\\s*$"),
+                    "The workspace map must link to the documentation of J" + workspace);
         }
     }
 
@@ -72,7 +82,7 @@ public class DocumentationReadmeStructureGovernanceTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"## ATF Java — executive overview", "## ATF Java — prezentare executivă",
-            "| J1 | consumer |"})
+            "| J1 | consumer |", "| J8 | consumer |"})
     void rejectsWorkspaceCatalogContentInTheProjectOverview(String catalog, @TempDir Path root) throws Exception {
         Path readme = writeRoot(root, "## At a glance\n\nPurpose.\n\n" + catalog);
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
@@ -81,12 +91,17 @@ public class DocumentationReadmeStructureGovernanceTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"early", "duplicate"})
+    @ValueSource(strings = {"early", "duplicate", "wrong fragment"})
     void indexNavigationMustBeUniqueAndInTheFinalSection(String mutation, @TempDir Path root) throws Exception {
         Path readme = writeRoot(root, "## At a glance\n\nPurpose.");
         String source = Files.readString(readme);
-        source = mutation.equals("early") ? source + "\n## Later section\n\nDetails.\n"
-                : source + "\n[Duplicate](" + WORKSPACE_INDEX + ")\n";
+        source = switch (mutation) {
+            case "early" -> source + "\n## Later section\n\nDetails.\n";
+            case "duplicate" -> source + "\n[Duplicate](" + WorkspaceDocumentationLinks.WORKSPACE_MAP + ")\n";
+            case "wrong fragment" -> source.replace(WorkspaceDocumentationLinks.WORKSPACE_MAP,
+                    WorkspaceDocumentationLinks.WORKSPACE_GUIDE + "#another-section");
+            default -> throw new IllegalArgumentException(mutation);
+        };
         Files.writeString(readme, source);
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
         validate(readme, root, violations);
@@ -104,19 +119,19 @@ public class DocumentationReadmeStructureGovernanceTest {
     @Test
     void fencedCatalogExamplesDoNotBecomeRootContent(@TempDir Path root) throws Exception {
         Path readme = writeRoot(root, "## At a glance\n\nPurpose.\n\n~~~markdown\n"
-                + "## ATF Java — executive overview\n| J1 | consumer |\n[Index](" + WORKSPACE_INDEX + ")\n~~~");
+                + "## ATF Java — executive overview\n| J1 | consumer |\n[Index](" + WorkspaceDocumentationLinks.WORKSPACE_MAP + ")\n~~~");
         var violations = new ArrayList<DocumentationGovernanceSupport.Violation>();
         validate(readme, root, violations);
         DocumentationGovernanceSupport.assertNoViolations("Literal catalog example", violations);
     }
 
     private static Path writeRoot(Path root, String content) throws Exception {
-        Path index = root.resolve(WORKSPACE_INDEX);
+        Path index = root.resolve(WorkspaceDocumentationLinks.WORKSPACE_GUIDE);
         Files.createDirectories(index.getParent());
-        Files.writeString(index, "# Workspace index\n\n## At a glance\n\nProject routes.\n");
+        Files.writeString(index, "# Synchronization\n\n<a id=\"workspace-map\"></a>\n## At a glance\n\nProject routes.\n");
         Path readme = root.resolve("README.md");
         Files.writeString(readme, "# ATF\n\n" + content
-                + "\n\n## Workspace connections\n\n[Index](" + WORKSPACE_INDEX + ")\n");
+                + "\n\n## Workspace connections\n\n[Index](" + WorkspaceDocumentationLinks.WORKSPACE_MAP + ")\n");
         return readme;
     }
 
@@ -179,16 +194,16 @@ public class DocumentationReadmeStructureGovernanceTest {
                 violations.add(DocumentationGovernanceSupport.violation("DOC-README-WORKSPACE-CATALOG", root, path,
                         index + 1, "cross-workspace overview in the project README",
                         "the root explains its own project; workspace routes have a dedicated owner",
-                        "move the catalog to " + WORKSPACE_INDEX + " and retain its final navigation link"));
+                        "keep the catalog in " + WorkspaceDocumentationLinks.WORKSPACE_MAP + " and link to it from the final section"));
             }
-            var matcher = INDEX_LINK.matcher(line);
+            var matcher = MAP_LINK.matcher(line);
             while (matcher.find()) links.add(index + 1);
         }
         if (links.size() != 1 || sections.isEmpty() || links.getFirst() <= sections.getLast()) {
             violations.add(DocumentationGovernanceSupport.violation("DOC-README-WORKSPACE-ROUTE", root, path,
                     links.isEmpty() ? 1 : links.getFirst(), "workspace index is missing, duplicated or outside the final section",
                     "one final root link routes cross-workspace readers to the dedicated index",
-                    "link once to " + WORKSPACE_INDEX + " in the final level-two section"));
+                    "link once to " + WorkspaceDocumentationLinks.WORKSPACE_MAP + " in the final level-two section"));
         }
     }
 

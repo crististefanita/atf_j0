@@ -5,24 +5,26 @@
 
 [Ownership, feedback and synchronization](../../lib/README.md) describes the shared-library contract; this page owns the workspace protocol.
 
+<a id="workspace-map"></a>
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-`atf_j0` owns Core, Reporting, Console, Mock, Test Kit and Debug UI code, tests and feedback; `demo2` remains historical. Their implementations and native tests stay here. Each destination receives and verifies a delivery suited to its own deployment.
+J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit. Each consumer owns its adapters, configuration and acceptance.
 
-| Workspace | Role | Existing area |
+| Workspace | Role | Project documentation |
 |---|---|---|
-| `atf_j0` | Core/Reporting/Console/Mock/Test Kit/Debug UI source, native tests and `atf-reporting-tests`; reference for shared contracts | 12 source modules; producer and shared governance |
-| `atf_j1` | AutoEx/Shop testing; binary consumer of six selected libraries | 5 local modules; six JAR/POM pairs in `lib`; first Debug UI adoption and independent acceptance |
-| `atf_j2` | WIP: framework and Kafka / messaging tests, without browser modules or Shop / AutoEx | 5 source modules, including SQL; Core/Reporting/Console/Mock/Test Kit JAR; Eventuate MOCK components; remote Kafka and the Java infrastructure client verified in the J2 increment; the framework client/observer remains WIP |
-| `atf_j4` | Android/ADB consumer, three modules; Core/Reporting/Console/Mock/Test Kit JAR | independent binary adoption with complete captured PNG evidence; E2E device remains at J4 |
-| `atf_j3` | Speech consumer, four source modules; Core / Reporting / Console / Mock / Test Kit by JAR | Core / Reporting in lib and its own acceptance, without web or messaging modules |
-| `atf_j5` | Rentz Lab with a local engine and Maven suite | Five JAR/POM pairs in `lib`; J5 owns engine and Android application qualification |
-| `atf_j6` | Hold’em Lab with engine, AI, arena and Android application | Maven bootstrap from `lib`; J6 owns offline evaluation and APK qualification |
-| `atf_j7` | Chess Lab, consumer of the five libraries | Maven bootstrap from JAR/POM pairs in `lib`; independent engine, report and APK qualification |
-| `atf_j8` | TestNG UI framework with local `com.atf` adapters | 8 local modules; standalone Reporting JAR/POM only, with independent acceptance |
-| `demo2` | historical source workspace | is no longer an active maintenance destination or sync |
+| J0 | Shared libraries, native tests and producer governance | [Source atlas](../architecture/ATF_Context_Atlas.md) |
+| J1 | Shop and AutoEx web acceptance | [Project documentation](https://github.com/crististefanita/atf_j1/blob/main/docs/README.md) |
+| J2 | Kafka and Eventuate messaging contracts | [Project documentation](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
+| J3 | English speech transcription and acceptance | [Project documentation](https://github.com/crististefanita/atf_j3/blob/main/docs/architecture/ATF_Speech_Architecture.md) |
+| J4 | Whist Lab and Android acceptance | [Project documentation](https://github.com/crististefanita/whist/blob/main/docs/README.md) |
+| J5 | Rentz Lab and local game-engine tests | [Project documentation](https://github.com/crististefanita/rentz/blob/main/README.md) |
+| J6 | Hold’em Lab, offline evaluation and APK qualification | [Project documentation](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
+| J7 | Chess Lab, engine tests and APK qualification | [Project documentation](https://github.com/crististefanita/chess/blob/main/README.md) |
+| J8 | JUnit UI adapters and provider acceptance | [Project documentation](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
+
+Each project documents its reactor, library catalog and acceptance evidence. J2 remains in progress for messaging. `demo2` is a historical workspace.
 
 J1 may have shared changes in progress. J0 reference ownership does not authorize overwriting them: reconciliation compares each owner’s base, delta and probe.
 
@@ -33,15 +35,15 @@ J1 may have shared changes in progress. J0 reference ownership does not authoriz
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Source["J0<br/>six libraries"] -->|verifies| Candidate["Candidate<br/>JAR + POM + proof"]
+    Source["J0<br/>Shared libraries"] -->|verifies| Candidate["Candidate<br/>JAR + POM + proof"]
     Candidate -->|deliver| J1["J1 <br/>consumer"]
     Candidate -->|deliver| J2["J2 <br/>consumer initialized"]
     Candidate -->|deliver| J3["J3<br/>consumer speech"]
     Candidate -->|deliver| J4["J4<br/>consumer Android"]
-    Candidate -->|deliver| J5["J5 WIP<br/>consumer Rentz"]
-    Candidate -->|deliver| J6["J6 WIP<br/>consumer Hold’em"]
+    Candidate -->|deliver| J5["J5<br/>consumer Rentz"]
+    Candidate -->|deliver| J6["J6<br/>consumer Hold’em"]
     Candidate -->|deliver| J7["J7<br/>consumer Chess Lab"]
-    Candidate -->|Reporting| J8["J8<br/>Reporting only"]
+    Candidate -->|deliver| J8["J8<br/>JUnit UI"]
 ```
 
 <details>
@@ -78,7 +80,7 @@ J2 is WIP: three components check MOCK oracles, and Setup configures Kafka in Po
 | Change in reference | Delivery to each consumer | Required evidence |
 |---|---|---|
 | Reporting Java, assets, API or POM | new version, JAR / POM and provenance; adoption documents | native, permanent regressions and gate on physical JAR |
-| Core Java, API or POM | new Core version, JAR / POM pair and provenance; source and natives remain in J0 | native and contracts on JAR, separate governance and acceptance in each consumer affected J1-J7 |
+| Core Java, API or POM | new version, JAR/POM pair and provenance | Native, physical JAR and local acceptance checks for each affected consumer |
 | Reporting regression only | tests remain in J0; check relevance for the consumed version | negative reproduction and acceptance on affected binary; without copying the harness live |
 | Test Kit, Console or Mock | new version and JAR/POM pair only in explicitly adopting consumers; source and native tests remain in J0 | native, contracts on JAR and the acceptance of each consumer |
 | Debug UI | J0 owns module, native tests and shared feedback; J1 first adopts the standalone pair | J0 source package tests, then J1 physical JAR/POM, provenance, scope and documentation acceptance |
@@ -89,8 +91,9 @@ J2 is WIP: three components check MOCK oracles, and Setup configures Kafka in Po
   The native hashes and catalogue are in `library-provenance.json`, at the root.
 - POM reactor, `.git`, `testChanges` bases, local configurations,
   caches, outputs and reports are not copied by mirror.
-- J0 owns Core/Reporting/Console/Mock/Test Kit/Debug UI feedback; J1 coordinates shared nonlibrary criteria. A library is distributed only to the consumers named in its delivery; source and native tests remain in J0. Feedback on a shared implementation
-  be closed in another deployment only after synchronisation and testing its code.
+- J0 owns shared library feedback. J1 coordinates requirements shared outside the libraries.
+  Each delivery names its consumers, and source and native tests stay in J0.
+  The consumer closes shared feedback after verifying the synchronized code locally.
 
 <a id="maintenance-increment-protocol"></a>
 
@@ -197,7 +200,7 @@ Do not restore browser modules via sync. Atlas, README and feedback remain adapt
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core as library - owner and deployment
 
-J0 retains Core source and native tests; the source reactor still has 12 modules. [Core contract](../architecture/ATF_Core_Consumer.md) separates source ownership and publication from each J1–J7 consumer's independent acceptance. Native tests remain in J0; binary acceptance runs in TMP.
+The [Core contract](../architecture/ATF_Core_Consumer.md) records the producer’s source and native tests, plus the independent binary acceptance in each consumer.
 
 <a id="release-evidence-retention"></a>
 <a id="păstrarea-dovezilor-de-release"></a>
@@ -205,7 +208,7 @@ J0 retains Core source and native tests; the source reactor still has 12 modules
 
 - Project README files, atlases and `docs` describe current contracts and ownership; they do not accumulate per-release library improvement narratives or verification notes.
 - Keep one current verification note per library in its producer packaging stage, beside the effective publication POM. Builds, logs and HTML evidence stay in owned TMP.
-- The consumer’s `library-provenance.json` records the current coordinate, hashes, original `buildStage` and `currentAcceptance.evidence` location. `lib` retains the latest Core, Reporting, Console, Mock and Test Kit JAR/POM pairs and its own README; release notes stay outside it.
+- Each consumer records coordinates, hashes, `buildStage` and `currentAcceptance.evidence` in `library-provenance.json`. Its [library guide](../../lib/README.md#consumer-guides) identifies the selected pairs.
 - Superseded notes are retired after their durable contracts have been reconciled. Historical build/test facts and original evidence paths remain provenance, explicitly marked as retired; they are not current document targets or fresh acceptance.
 
 Each current note is retained with its matching package; its coordinate and JAR/POM hashes must match the distributed pair. Documentation maintenance alone neither rebuilds a library nor repeats its recorded tests.

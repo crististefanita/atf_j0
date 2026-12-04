@@ -33,6 +33,7 @@ mvn -B "-Dmaven.repo.local=${ATF_STAGING_ROOT}/m2" -pl atf-tests -am "-Dtest=${A
 - A module-only launch that omits root bootstrap requires the same pair to be installed first.
 - Run `-pl atf-core` only in J0; consumers select their Core version through their POM property.
 
+<a id="core-delivery-map"></a>
 <a id="publication-and-independent-verification"></a>
 <a id="publicare-și-verificare-independentă"></a>
 ## Publication and independent verification
@@ -50,32 +51,9 @@ mvn -B "-Dmaven.repo.local=${ATF_STAGING_ROOT}/m2" -pl atf-tests -am "-Dtest=${A
 | consumer | its reactor, configuration, adapters and independent business oracles |
 | packaging | one current record beside the matching package; no release chronology in official contracts |
 
-The [synchronization protocol](../execution/ATF_Workspace_Synchronization.md) and [isolated build process](../execution/ATF_Build_And_Execution_Safety.md) govern delivery. Publication or a mock fixture does not certify a real application, broker, device or acoustic ASR execution.
-
-## Core delivery map
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Owner["J0<br/>source + native tests"] -->|verifies| Binary["Core<br/>JAR + POM"]
-    Binary -->|adopts| J1["J1<br/>web consumer"]
-    Binary -->|adopts| J2["J2 WIP<br/>messaging"]
-    Binary -->|adopts| J3["J3<br/>speech"]
-    Binary -->|adopts| J4["J4<br/>Android"]
-    Binary -->|adopts| J5["J5 WIP<br/>Rentz"]
-    Binary -->|adopts| J6["J6 WIP<br/>Hold’em"]
-    Binary -->|adopts| J7["J7<br/>Chess Lab"]
-```
-
-<details>
-<summary><strong>Legend — one binary, independent acceptance</strong></summary>
-
-- Edges describe delivery and adoption, not Maven dependencies between workspaces.
-- J0 retains source/native tests; temporary JAR harnesses do not become consumer modules.
-- Every consumer receives the same pair and proves its own integration; source acceptance is not inherited.
-- Reporting has independent versioning/provenance; neither library has a production dependency on the other.
-
-</details>
+- The [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) routes readers to each project’s adoption evidence.
+- J0 runs the Core harness in TMP and follows the [isolated build process](../execution/ATF_Build_And_Execution_Safety.md) for publication.
+- Reporting maintains its own version and provenance. Each consumer verifies real application, broker or device behavior.
 
 <a id="json-and-evidence-fidelity"></a>
 <a id="json-și-fidelitatea-dovezilor"></a>
@@ -110,4 +88,4 @@ The [Core lifecycle contract](../../atf-core/README.md#ciclu-de-viață-generic-
 <a id="bibliotecile-comune-ale-platformei"></a>
 ## Shared platform libraries
 
-The current reactor has 12 source modules. [Platform library consumption](ATF_Platform_Libraries.md) defines the five library owners, flat distribution, Maven/IntelliJ bootstrap and independent consumer acceptance. Console/Mock native tests stay in J0; consumer adapters and catalogs stay local.
+[Platform library consumption](ATF_Platform_Libraries.md) covers flat distribution and Maven and IntelliJ integration.

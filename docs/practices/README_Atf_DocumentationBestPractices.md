@@ -181,7 +181,7 @@ This order is not an explanation of “how to read” the project; it is a compo
 5. **Further detail** — contracts, exceptions, and references, collapsed or linked;
 6. **Verification criterion** — test, guard, or reproducible procedure.
 
-The root README presents this project’s purpose, modules and evidence flow first. A cross-workspace catalog belongs in its [dedicated index](../workspaces/README.md), reached through one link in the final root section; it does not replace local orientation.
+The root README introduces the project’s purpose, modules and evidence flow. Its final section links once to the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) in the synchronization guide.
 
 Spacing and readability rules:
 

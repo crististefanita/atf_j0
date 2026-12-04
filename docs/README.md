@@ -16,7 +16,6 @@ J0 owns the shared libraries and their producer regressions. Use the group index
 | Engineering practices | [README.md](practices/README.md) |
 | Governance and test changes | [README.md](governance/README.md) |
 | Active feedback | [README.md](feedback/README.md) |
-| Workspace catalog | [README.md](workspaces/README.md) |
 
 Each group has at most eight immediate entries, including its index, documents and child groups.
 
@@ -24,7 +23,7 @@ Each group has at most eight immediate entries, including its index, documents a
 
 | For | Read first |
 |---|---|
-| project orientation | [project README](../README.md), then [workspace index](workspaces/README.md) |
+| project orientation | [project README](../README.md), then [workspace map](execution/ATF_Workspace_Synchronization.md#workspace-map) |
 | technology choices | [technology stack](../README.md#technology-stack), then the owning POM |
 | contract and owner | [architecture](architecture/ATF_Architecture.md), the POM and module README |
 | still open problem | [feedback registry](feedback/README.md); contracts delivered remain at the owner |
@@ -255,7 +254,7 @@ The validity of the links does not certify the semantics of a contract. The gate
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core as library - owner and deployment
 
-J0 retains Core source and native tests; the source reactor still has 12 modules. [Core contract](architecture/ATF_Core_Consumer.md) separates source ownership and publication from each J1–J7 consumer's independent acceptance. Native tests remain in J0; binary acceptance runs in TMP.
+The [Core contract](architecture/ATF_Core_Consumer.md) records the producer’s source and native tests, plus the independent binary acceptance in each consumer.
 
 ## Library distribution contracts
 

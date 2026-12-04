@@ -8,7 +8,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 has Reporting implementation and regressions; J1 holds AutoEx / Shop scenarios. J2 is WIP for framework and Kafka / messaging tests, with PowerShell Setup in Podman; [map of workspaces](../execution/ATF_Workspace_Synchronization.md) separates the infrastructure copied from the contracts and the acceptance of the message.
+Use the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) to locate a project and its acceptance evidence.
 
 The Atlas reduces the initial context for a reader or AI: choose the boundary, identify the contract and the sample, then open only the relevant source and its caller. Code, POM and live tests remain the authority for what exists.
 
@@ -93,8 +93,8 @@ The edges are reading and maintenance steps, not Maven dependencies. Atlas start
 
 | Initial decision | Source of truth | Her limit |
 |---|---|---|
-| What reactor do they use? | [workspace-uri](../execution/ATF_Workspace_Synchronization.md), then POM and README target | J0 owns the source; read J1–J7 roles and modules from each live project, without inferring them from absent directories |
-| Reporting change? | [J0 source atlas](../../atf-reporting/src/main/java/atf/reporting/README.md) and [permanent regression](../../atf-reporting-tests/README.md) | Each J1-J7 consumer has its own acceptance; the source documentation does not automatically certify the JAR consumed |
+| Project reactor | [Workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map), then the project POM | Read the declared modules and owner at the source. |
+| Reporting change | [Source atlas](../../atf-reporting/src/main/java/atf/reporting/README.md) and [regressions](../../atf-reporting-tests/README.md) | Each consumer verifies its JAR independently. |
 | app change? | [Shop](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-practice-shop/README.md) or [AutoEx](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-auto-ex/README.md) | Expected, catch and business selection remain in the consumer |
 | Kafka / Podman change? | [J2 atlas](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md), then Setup and configuration | three MOCK components and existing scripts; Java client / actual broker are WIP |
 
@@ -286,7 +286,7 @@ The feedback indicates the lack and the closing criterion, README describes the 
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core as library - owner and deployment
 
-J0 retains Core source and native tests; the source reactor still has 12 modules. [Core contract](ATF_Core_Consumer.md) separates source ownership and publication from each J1–J7 consumer's independent acceptance. Native tests remain in J0; binary acceptance runs in TMP.
+The [Core contract](ATF_Core_Consumer.md) routes producer tests, physical JAR verification and local consumer acceptance.
 
 <a id="reporting-inspector-and-time-sources"></a>
 <a id="inspectorul-și-sursele-de-timp-reporting"></a>
@@ -311,4 +311,4 @@ Consumers who maintain the inspector's legal appeal continue to receive the stri
 <a id="bibliotecile-comune-ale-platformei"></a>
 ## Shared platform libraries
 
-J0 reactor has 12 source modules. [Library contract](ATF_Platform_Libraries.md) defines the five owners, flat distribution, Maven / IntelliJ bootstrap and independent acceptance of consumers. Console / Mock native tests remain in J0; adapters and catalogs remain local.
+The [platform contract](ATF_Platform_Libraries.md) covers flat distribution, Maven and IntelliJ bootstrap, and independent consumer acceptance.

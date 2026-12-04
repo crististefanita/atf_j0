@@ -384,4 +384,5 @@ The [library contract](docs/governance/ATF_Governance_Library.md) and [integrati
 <a id="legături-între-workspace-uri"></a>
 ## Workspace connections
 
-The [workspace index](docs/workspaces/README.md) routes producers and consumers to their documentation; [library maintenance](lib/README.md) defines publication and feedback ownership.
+The [workspace map](docs/execution/ATF_Workspace_Synchronization.md#workspace-map) leads to each project’s documentation.
+[Library maintenance](lib/README.md) defines publication and feedback ownership.

@@ -8,21 +8,11 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-- J0 owns the source, native tests, packaging and shared feedback for Core, Reporting, Console, Mock, Test Kit and Debug UI.
+- J0 owns the source, native tests, packaging and shared feedback for the [common libraries](../../lib/README.md#maintenance-and-feedback).
 - Consumers select versioned JAR/POM pairs from a flat `lib` catalog. Application adapters, configuration and acceptance remain with each consumer.
-- J1 is the first Debug UI consumer. J2–J7 catalogs are unchanged by this adoption.
+- J1 is the first Debug UI consumer. Every project adopts a pair through its own catalog and checks.
 
-| Project | Source plugins | Domain |
-|---|---|---|
-| J0 | 12 | Producer and native contracts of libraries |
-| J1 | 5 local modules + 6 library pairs | Browser / API flows for Shop and AutoEx; first Debug UI binary consumer |
-| J2 | 5 | SQL, setup and messaging Eventuate WIP; without browser modules |
-| J3 | 4 | Speech and acceptance framework |
-| J4 | 3 | Framework Android and acceptance |
-| J5 | 2 | Rentz WIP and independent acceptance of libraries |
-| J6 | 5 | Hold'em WIP; adoption only in the holder-app test scope without producing or harness |
-| J7 | 1 | Chess Lab. Maven Reactor qualifies the engine, reports and pairs of lib via atf-tests. |
-| J8 | 8 | TestNG with local Playwright/Selenium adapters; J0 Reporting is the only adopted ATF library. |
+Use the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) for project roles. The adoption guides in [lib](../../lib/README.md#consumer-guides) point to each consumer’s selected libraries.
 
 <a id="debug-ui-ownership-and-acceptance"></a>
 ## Debug UI ownership and acceptance
@@ -55,7 +45,7 @@ Console and Mock do not depend on Reporting, Validation or application modules. 
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Source["J0 <br/>source + native tests"] -->|publishes| Pair["An applicant <br/> JAR + POM autonomic"]
-    Pair -->|adopt| Lib["J1 Q-J7 <br/>lib flat"]
+    Pair -->|adopt| Lib["Consumer<br/>Flat lib catalog"]
     Lib -->|validate| Acceptance["Per Consumer <br/>contracts + Components"]
 ```
 
@@ -64,7 +54,7 @@ flowchart LR
 
 - The arrows show publication and acceptance, not additional Maven modules.
 - J0 maintains all native test classes; binary acceptance only reuses them in a owned TMP harness without production sources in the classSPath.
-- Each consumer retains its Git base and its own domain; a green gate in J1 is not evidence for J2 Q-J7.
+- Each consumer retains its Git base and runs its own acceptance checks.
 - POM root properties select current coordinates. POM published fixes the Core dependency tested; its version is independent of the consumer reactor version.
 - When changing Core version, the Console / Mock pairs are also republished; do not just rewrite POM with an existing JAR.
 
@@ -81,7 +71,7 @@ mvn -B -ntp -N validate
 mvn -B -ntp -DskipTests test-compile
 ```
 
-- The J1 root POM's `validate` phase installs the six selected POM/JAR pairs into the configured Maven repository, including `atf.debugui.version`.
+- The J1 root POM's `validate` phase installs the selected POM/JAR pairs into the configured Maven repository, including `atf.debugui.version`.
 - Use the same settings and local repository in IntelliJ, then reload the root POM.
 - J1 declares Debug UI only in `atf-tests` test scope. Do not restore its source module to resolve imports.
 
@@ -91,9 +81,9 @@ The native library controls run only in J0. Acceptance on a published JAR compil
 <a id="integritate-și-mentenanță"></a>
 ## Integrity and maintenance
 
-- J1 `lib` contains twelve binary artifacts, the index and six usage guides: six JAR / POM pairs, without nested repositories, old versions, source trees or release notes.
+- The consumer keeps one JAR/POM pair per selected library and its usage guide directly in `lib`.
 - When changing the version of a library, first promote the new pair and the provenance through the guard; then withdraw the old JAR / POM by explicitly cleaning the two files after checking the hashes. The guard does not delete artifacts.
-- J1 `library-provenance.json` records all six consumed pairs. `platformLibraries.debug-ui` records the selected coordinate, binary and POM hashes, producer inputs, native test catalog, package stage, and J0 ownership; J1 records its independent physical-JAR acceptance.
+- The consumer records each selected pair in `library-provenance.json`, with its coordinates, JAR and POM hashes, producer inputs and independent acceptance.
 - POM incorporated into JAR must be octet-octet with the next published POM. Consumer governance checks JAR physically, rejection of parallel sources, limit of dependence and flat inventory.
 - The manufacturer's building, cachets, recovery copies and final check note remain in the manufacturer's TMP staging. The official documentation describes contracts, not the history of increments.
 - Library changes are implemented and qualified in J0, then accepted independently by each affected consumer.

@@ -1,6 +1,7 @@
 package atf.api.tests.governance.documentation;
 
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
+import atf.api.tests.governance.documentation.links.WorkspaceDocumentationLinks;
 
 import atf.testkit.documentation.DocumentationTarget;
 import atf.api.tests.governance.distribution.GovernanceDeployment;
@@ -39,7 +40,7 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("docs/practices/README_Atf_CodeBestPractices.md")
 @DocumentationTarget("docs/practices/README_Atf_DocumentationBestPractices.md")
 @DocumentationTarget("docs/README.md")
-@DocumentationTarget("docs/workspaces/README.md")
+@DocumentationTarget(WorkspaceDocumentationLinks.WORKSPACE_GUIDE)
 @DocumentationTarget("docs/feedback/ATF_Reporting_Feedback.md")
 @DocumentationTarget("docs/feedback/README.md")
 @DocumentationTarget("docs/feedback/libraries/README_AI_Evaluation.md")
