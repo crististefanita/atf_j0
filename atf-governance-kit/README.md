@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g10`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g11`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -151,3 +151,11 @@ The [source-analysis comparison](tools/Source_Analysis_Benchmark.md) records ide
 - XML `INERT` mode accepts a declaration without loading external DTDs or expanding entities; `REJECT` refuses declarations.
 - Markdown structure is not browser rendering. Visual acceptance keeps its own original evidence.
 - Existing-link fixtures are read-only and explicit; receipts distinguish an exercised branch from an unavailable fixture.
+
+## Selection evidence
+
+The selection receipt binds the launch UUID, source commit, module and selector to the original Surefire cases and published Extent files. The runner captures publication events inside its owned checkout. The library rejects mismatched native stamps, duplicate cases, fallback HTML and changed bytes.
+
+- The producer owns the receipt verifier and its negative and repaired cases.
+- A consumer chooses and executes the suite, collects the original files and supplies its documentation profile to the reusable evidence table rule.
+- The receipt preserves non-passing results. Interactive rendering acceptance remains a separate observation.

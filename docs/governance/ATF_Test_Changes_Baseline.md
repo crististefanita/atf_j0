@@ -2939,3 +2939,23 @@ testChanges:
       - atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java
       - pom.xml
 ```
+
+
+<details>
+<summary><strong>Verified control — selection evidence qualification</strong></summary>
+
+```yaml
+testChanges:
+  - id: J0-SELECTION-EVIDENCE-20261204
+    status: VERIFIED
+    base: 4978f2def4a8bbcf0426e2e085af2e793cd2b3e5
+    expires: 2026-12-31
+    reason: Qualify the reusable selection receipt through original Surefire identity, published Extent bytes and repaired negative controls.
+    proof: mvn -o -B -ntp -f atf-governance-kit/pom.xml clean verify
+    paths:
+      - pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+```
+
+</details>

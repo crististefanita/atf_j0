@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g10` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g11` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 | Layer | Shared | Local |
 |---|---|---|
