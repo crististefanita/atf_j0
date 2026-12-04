@@ -8,3 +8,7 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 
 - **GOV-008 · Legende Chess.** [Profilul strict g6](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) din J0 respinge un punct din ghidul web Chess care începe pe rândul următor cu `View`.
   - **Acceptanță.** Acceptă fragmentul de cod inline și linkul care urmează. Respinge textul separat printr-un rând gol și semnalează delimitatorul real al unui bloc la linia lui din sursă.
+
+- **GOV-010 · Controale comune pentru schimbarea testelor.** J0 și J1 admit modificările Git și citesc registrul în propriile module de teste. Publică mecanismul comun în Governance Kit, calibrat după [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) și dovada de execuție legată de surse.
+  - **Domeniul producătorului.** Rezolvă baza Git imuabilă și căile modificate. Validează unicitatea controalelor, domeniul, expirarea și tratarea explicită a ștergerii sau redenumirii. Leagă controlul verificat de sursa exactă și rezultatele native originale pentru selecția rulată. Refolosește mecanismele Git și de raportare publicate.
+  - **Acceptanță.** Demonstrează respingerea și remedierea pentru o bază greșită sau lipsă, un control duplicat sau expirat, o ștergere neautorizată și o dovadă lipsă sau depășită. Califică perechea JAR/POM. Demonstrează adoptarea cu profiluri de căi distincte în J1 și J8. Fiecare consumator răspunde de căile testelor, cazurile de acceptanță și istoricul registrului.
