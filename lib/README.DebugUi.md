@@ -63,4 +63,4 @@ Launcherul afișează URL-ul efectiv. Deschideți exact acel URL în browserul d
 | Configurația launcherului sau fluxul local de inspectare | Feedback-ul și acceptanța consumerului care adoptă biblioteca |
 | Structura HTML Extent, aserțiunile sau randarea | Ownerul Reporting și modulul de teste Reporting |
 
-J0 deține contractul comun; fiecare consumer deține integrarea sa. Consultați [indexul bibliotecilor](README.md) și [protocolul de sincronizare a workspace-urilor](../docs/ATF_Workspace_Synchronization.md).
+J0 deține contractul comun; fiecare consumer deține integrarea sa. Consultați [indexul bibliotecilor](README.md) și [protocolul de sincronizare a workspace-urilor](../docs/execution/ATF_Workspace_Synchronization.md).

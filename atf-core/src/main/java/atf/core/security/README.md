@@ -102,7 +102,7 @@ Redactarea recunoaște sintaxele documentate; nu este parser universal pentru fo
 <a id="probe-și-context"></a>
 ## Probe și context
 
-[RedactionStrategiesTest](../../../../../test/java/atf/core/security/RedactionStrategiesTest.java) și [CoreContractTest](../../../../../test/java/atf/core/CoreContractTest.java) protejează prefixele, vecinii nesensibili, măștile speciale, JSON-ul structural și fallback-ul, cu PII și căi locale opt-in. Continuă cu [README-ul Core](../../../../../../README.md) și [atlasul ATF](../../../../../../../docs/ATF_Context_Atlas.md).
+[RedactionStrategiesTest](../../../../../test/java/atf/core/security/RedactionStrategiesTest.java) și [CoreContractTest](../../../../../test/java/atf/core/CoreContractTest.java) protejează prefixele, vecinii nesensibili, măștile speciale, JSON-ul structural și fallback-ul, cu PII și căi locale opt-in. Continuă cu [README-ul Core](../../../../../../README.md) și [atlasul ATF](../../../../../../../docs/architecture/ATF_Context_Atlas.md).
 
 <a id="public-stringings-and-consoles"></a>
 <a id="string-uri-publice-și-canale-console"></a>

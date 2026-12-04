@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 califică primitivele Kit separat de regulile aplicațiilor și de renderer. [Contractul Kit](../../README.md) deține API-ul; [strategia comună](../../../docs/ATF_Testing_Guide.md) delimitează nivelurile și responsabilitățile.
+J0 califică primitivele Kit separat de regulile aplicațiilor și de renderer. [Contractul Kit](../../README.md) deține API-ul; [strategia comună](../../../docs/execution/ATF_Testing_Guide.md) delimitează nivelurile și responsabilitățile.
 
 <a id="meal-and-other-articles-of-animal-hair"></a>
 <a id="familii-și-oracole"></a>
@@ -25,7 +25,7 @@ J0 califică primitivele Kit separat de regulile aplicațiilor și de renderer. 
 <a id="execuție-și-limite"></a>
 ## Execuție și limite
 
-Într-o [copie TMP proprie](../../../docs/ATF_Build_And_Execution_Safety.md), JDK 21 și Maven rulează POM-ul fără parent. Clasele-fixture cu eșec intenționat sunt lansate de testele lor; nu se selectează direct.
+Într-o [copie TMP proprie](../../../docs/execution/ATF_Build_And_Execution_Safety.md), JDK 21 și Maven rulează POM-ul fără parent. Clasele-fixture cu eșec intenționat sunt lansate de testele lor; nu se selectează direct.
 
 - `KitUnitSuite` și `KitComponentSuite` selectează separat tag-urile unit și component prin engine-ul Jupiter, cu scope explicit de suită. Folosiți `mvn -Dtest=KitUnitSuite,KitComponentSuite test` în staging-ul J0; nativele nu se distribuie consumerilor.
 - Unitățile califică politica locală; componentele ciclului folosesc Jupiter real. [Feedback-ul Kit](../../../docs/feedback/ATF_Common_Test_Support_Feedback.md) păstrează limitele concurenței și ale retenției; acceptanța binară este distinctă per consumer.

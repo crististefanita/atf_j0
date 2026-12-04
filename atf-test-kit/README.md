@@ -2,7 +2,7 @@
 
 `atf-test-kit` oferă clasificare JUnit, lifecycle și comparații neutre. J0 deține codul și testele native; J1–J7 consumă perechea JAR/POM din `lib`.
 
-Consumatorii dețin execuția, oracolele de business și publicarea. Kit se folosește în scope `test`; suportul de test din main necesită `compile` justificat, iar Console păstrează `optional compile`. [Contractul bibliotecii](../docs/ATF_Test_Kit_Library.md) definește distribuirea și acceptanța independentă.
+Consumatorii dețin execuția, oracolele de business și publicarea. Kit se folosește în scope `test`; suportul de test din main necesită `compile` justificat, iar Console păstrează `optional compile`. [Contractul bibliotecii](../docs/architecture/ATF_Test_Kit_Library.md) definește distribuirea și acceptanța independentă.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
@@ -23,7 +23,7 @@ flowchart LR
 
 - Adnotările declară patru niveluri executabile: unit, componentă, integrare și E2E. Suportul este cod auxiliar.
 - Kit rezolvă declarațiile fără resurse, execuție de business sau randare de rapoarte.
-- Muchia punctată exclude Kit din runtime-ul de business. Adaptorul JUnit Console folosește `optional compile` fără propagare tranzitivă implicită; [arhitectura](../docs/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) și POM-ul său definesc excepția.
+- Muchia punctată exclude Kit din runtime-ul de business. Adaptorul JUnit Console folosește `optional compile` fără propagare tranzitivă implicită; [arhitectura](../docs/architecture/ATF_Architecture.md#harta-modulelor-platformă-și-consumatori) și POM-ul său definesc excepția.
 
 </details>
 
@@ -131,7 +131,7 @@ Scannerul oferă verificarea lexicală; fiecare consumer deține inventarul și 
 | Acceptanță scoped | `ScopedAcceptanceRun` aplică override-ul numai callback-ului sincron, restaurează valoarea anterioară inclusiv la `Error`, apoi colectează fișierele selectate de caller; `ScopedAcceptanceRunTest` probează cauza identică, filtrul și eroarea colectării. |
 | Integrare | Guvernanța whole-ATF verifică limitele Shop/AutoEx; kit-ul nu citește YAML și nu pornește browserul. |
 
-- API, precedență și probe: [adnotările de infrastructură](../docs/ATF_Test_Infrastructure_Annotations.md).
+- API, precedență și probe: [adnotările de infrastructură](../docs/execution/ATF_Test_Infrastructure_Annotations.md).
 - Verificarea manuală IntelliJ pentru output project-relative:
   [ghidul suitei Extent](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij).
 
@@ -179,7 +179,7 @@ flowchart LR
 
 </details>
 
-Contractul runtime este la [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); exemplele sunt în [ghidul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
+Contractul runtime este la [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); exemplele sunt în [ghidul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
 
 <a id="comparison-junit-with-neutral-evidence"></a>
 <a id="comparații-junit-cu-dovadă-neutră"></a>
@@ -295,7 +295,7 @@ flowchart LR
 - Politica aparține clasei Jupiter, inclusiv la lansarea unei metode; adnotarea
   pe `@Suite` nu se moștenește de către clasele selectate.
 
-Precedența de mai sus este specifică `AtfReportPath`. Contractul complet este în [ghidul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+Precedența de mai sus este specifică `AtfReportPath`. Contractul complet este în [ghidul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 <a id="wealth-values-per-class-or-execution"></a>
 <a id="valori-cu-ownership-per-clasă-sau-execuție"></a>
@@ -352,7 +352,7 @@ Nu se creează un modul UI nou și nu se mută harness-urile consumerilor ca ata
 | Configurație, captură și mapping specifice aplicației fără JUnit/Kit | runtime-ul `src/main` al consumerului; browserul generic rămâne în UI, rendererul în Reporting |
 | Lifecycle-ul sau extensia JUnit UI | rămân locale până când ambele consumatoare demonstrează același contract; `atf-ui` consumă deja Test Kit în test scope, deci dependența inversă ar crea ciclu |
 | Scope-ul Shop pentru Test Kit | importurile și dependența Maven sunt în `test` scope; verificat de `ConsumerModuleArchitectureGovernanceTest` din `atf-tests` |
-| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/ATF_Testing_Guide.md). |
+| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/execution/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md). |
 | Activare E2E | `AtfE2eActivationPolicy` rezolvă semnalele deja colectate de extensia consumerului; nu citește YAML sau proprietăți de sistem și nu pornește browserul |
 
 <a id="re-use-without-a-new-support-module"></a>
@@ -372,7 +372,7 @@ Nu se creează un modul UI nou și nu se mută harness-urile consumerilor ca ata
 - `@AtfUiEvidence` declară intenția, nu garantează că adaptorul citește o cheie
   YAML pentru fiecare axă; starea efectivă este documentată de consumer.
 
-Deciziile despre primitivele existente și ownership sunt în [atlas](../docs/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [acceptanța business a consumerilor](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) descrie probele business și limitele interpretării lor.
+Deciziile despre primitivele existente și ownership sunt în [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [acceptanța business a consumerilor](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) descrie probele business și limitele interpretării lor.
 
 <a id="dependencies"></a>
 <a id="dependențe"></a>
@@ -392,7 +392,7 @@ Modulele rămân ownerii semantic ai testelor lor. Kit-ul doar normalizează voc
 <a id="regula-de-promovare-a-testelor-reutilizabile"></a>
 ### Regula de promovare a testelor reutilizabile
 
-Se aplică [regula comună de ownership a testelor](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură); această secțiune delimitează API-urile și probele specifice Test Kit.
+Se aplică [regula comună de ownership a testelor](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură); această secțiune delimitează API-urile și probele specifice Test Kit.
 
 | Contractul testat | Responsabil | Rămâne în afara ownerului |
 |---|---|---|
@@ -430,7 +430,7 @@ AutoEx avea o validare locală a directoarelor API raport, fără verificare a r
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-test-kit -am "-Dtest=ComponentAuditExtensionComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

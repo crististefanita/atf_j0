@@ -68,7 +68,7 @@ class AtfMaintenanceWorkspacePairGovernanceTest {
             }
         }
         assertTrue(findings.isEmpty(), "consumer documentation must describe libraries without naming other ATF workspaces: " + findings);
-        libraryCatalog.append(Files.readString(j1.resolve("docs/ATF_Workspace_Synchronization.md")));
+        libraryCatalog.append(Files.readString(j1.resolve("docs/execution/ATF_Workspace_Synchronization.md")));
         for (String artifact : List.of("core", "reporting", "console", "mock", "test-kit", "debug-ui")) {
             String version = PlatformLibrarySurface.version(j1, artifact);
             assertTrue(libraryCatalog.toString().contains("atf.api:atf-" + artifact + ":" + version),

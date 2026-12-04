@@ -14,12 +14,12 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 | Limită | Owner și autoritate |
 |---|---|
 | proză și exemple ale bibliotecilor sursă | README-ul modulului, codul și testele native din J0 |
-| stil comun și paritatea edițiilor | [standardul documentar](../README_Atf_DocumentationBestPractices.md#technical-prose-review), guvernanța documentației și comparatorul edițiilor fixate pe commit |
+| stil comun și paritatea edițiilor | [standardul documentar](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), guvernanța documentației și comparatorul edițiilor fixate pe commit |
 | scenarii ale consumerilor și criterii comune din afara bibliotecilor | J1; acceptanța independentă rămâne la fiecare consumer |
 
 ## DOC-GUIDE-PROSE — terminologia rămasă a mentenanței
 
-**Status: Deschis.** Revizuiește terminologia launcherelor/scope-urilor din [feedback-ul activ Test Kit](ATF_Common_Test_Support_Feedback.md) și formulările despre consumeri/sincronizare din [protocolul workspace-urilor](../ATF_Workspace_Synchronization.md), după ediția română și ownerii live.
+**Status: Deschis.** Revizuiește terminologia launcherelor/scope-urilor din [feedback-ul activ Test Kit](ATF_Common_Test_Support_Feedback.md) și formulările despre consumeri/sincronizare din [protocolul workspace-urilor](../execution/ATF_Workspace_Synchronization.md), după ediția română și ownerii live.
 
 - Păstrează criteriile nerezolvate, comenzile executabile și bazele originale ale controalelor de teste; elimină narațiunea rezultatelor închise în loc să o traduci.
 - Închide după ce pasajele selectate au proză naturală, păstrează același contract în ambele ediții și trec guvernanța documentației.
@@ -29,7 +29,7 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 <a id="source-language-en-2026-11-24--sursă-și-comentarii-în-engleză"></a>
 ## Contractul limbii sursei
 
-[Regula limbii sursei](../README_Atf_CodeBestPractices.md#source-language-rule) definește contractul întreținut și ownership-ul scannerului.
+[Regula limbii sursei](../practices/README_Atf_CodeBestPractices.md#source-language-rule) definește contractul întreținut și ownership-ul scannerului.
 
 <a id="source-language-adoption-2026-11-24"></a>
 ## SOURCE-LANGUAGE-ADOPTION-2026-11-24 — ceilalți consumatori ATF

@@ -20,7 +20,7 @@
 | failure, cleanup și vecin sănătos | [acceptanță explicită](#acceptanța-failure-urilor-business) | fixture-uri E2E negative, în afara selecției canonice |
 
 **Ghid local:** [runtime](src/main/java/atf/autoex/runtime/README.md). Comenzile de mai jos pornesc dintr-un
-[staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+[staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
@@ -413,7 +413,7 @@ pentru a-l provoca.
   live cere proba locală a adnotării până la publicare.
 - Clasa este folosită de `AutoExEvidenceProfileComponentTest`, iar selecția
   suitei este protejată de guvernanță; criteriile sunt în
-  [contractul acceptanței business](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
+  [contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
 
 Aceste trei selecții folosesc aceeași implementare `AutoExPurchaseJourney`;
 variantele de purchase pentru combinații de captură sau layout nu ar demonstra
@@ -433,7 +433,7 @@ Clasele concrete rămân selecția pentru un singur flow, fără suite suprapuse
 
 `AutoExComponentSuite` verifică local fără a deschide site-ul public:
 
-Aplică [regula comună de ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
+Aplică [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
 punctele următoare descriu numai ce afirmă testele specifice Automation Exercise.
 
 - selectează testele componente din `atf.autoex.tests.component`;
@@ -461,10 +461,10 @@ punctele următoare descriu numai ce afirmă testele specifice Automation Exerci
 - factory-urile și rollback-ul neutru sunt implementate și probate în Test Kit;
   AutoEx păstrează alegerea browserului, crearea scenariului și marcarea FAIL.
   Guvernanța verifică folosirea primitivei comune și absența copiei locale;
-- ownership-ul cross-consumer este definit în [arhitectura ATF](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection)
-  și în [ghidul de testare](../docs/ATF_Testing_Guide.md);
+- ownership-ul cross-consumer este definit în [arhitectura ATF](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection)
+  și în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md);
 - limita de opt clase per pachet este definită în
-  [bunele practici de cod](../docs/README_Atf_CodeBestPractices.md#coeziunea-pachetelor--pragul-de-opt-clase).
+  [bunele practici de cod](../docs/practices/README_Atf_CodeBestPractices.md#coeziunea-pachetelor--pragul-de-opt-clase).
 Contractele generice pentru browser și renderer sunt descrise în
 [README-ul `atf-ui`](../atf-ui/README.md) și
 [atlasul integrării Reporting](../atf-reporting/README.md).
@@ -501,14 +501,14 @@ de guvernanța whole-ATF, iar
 `AutoExCatalogApiPrecondition` și proba sa sunt acum incluse în package-urile
 owner corespunzătoare. Testele componente sunt împărțite pe subpachete tematice;
 pragul de coeziune este regula ATF comună din
-[bunele practici de cod](../docs/README_Atf_CodeBestPractices.md#coeziunea-pachetelor--pragul-de-opt-clase),
+[bunele practici de cod](../docs/practices/README_Atf_CodeBestPractices.md#coeziunea-pachetelor--pragul-de-opt-clase),
 nu un număr de clase duplicat aici.
 
 Rutele, payload-urile, browser handlers, trace-ul și purchase journey-ul rămân
 specifice AutoEx. Primitivele comune se promovează numai după demonstrarea
 aceluiași contract în consumatorii relevanți și păstrarea unui API neutru;
 boundary-ul Test Kit este descris în [README-ul ownerului](../lib/README.TestKit.md#scope-și-integrare)
-și în [arhitectura ATF](../docs/ATF_Architecture.md).
+și în [arhitectura ATF](../docs/architecture/ATF_Architecture.md).
 
 <a id="public-service-availability-limit"></a>
 <a id="limita-disponibilității-serviciului-public"></a>
@@ -1346,7 +1346,7 @@ browserul sau jurnalul API. Runtime-ul main compune `AutoExCatalogSearch`.
 - Pregătirea nu acordă timp suplimentar documentului produs de Search; tranziția
   păstrează același deadline al acțiunii. Runner-ul moștenește implicit runtime-ul
   Node selectat de SDK; regulile de configurare și override sunt în
-  [siguranța build-ului și execuției](../docs/ATF_Build_And_Execution_Safety.md).
+  [siguranța build-ului și execuției](../docs/execution/ATF_Build_And_Execution_Safety.md).
 
 Aceeași compoziție este folosită în UI și UI+API. Inspectorul rămâne pasiv;
 postcondiția DOM nu inventează un răspuns HTTP și nu rescrie un FAIL deja publicat.
@@ -1386,7 +1386,7 @@ Etichetele scurte păstrează următorul sens:
 ### Boundary-ul cauzal pentru `UI_API`
 
 Diagrama comună pentru captură, baseline și publicare este în
-[arhitectura ATF](../docs/ATF_Architecture.md#capturarea-și-selecția-traficului-ui).
+[arhitectura ATF](../docs/architecture/ATF_Architecture.md#capturarea-și-selecția-traficului-ui).
 
 - `AutoExCatalogApiPrecondition` execută și publică o singură precondiție
   `GET /api/productsList` înainte să marcheze baseline-ul traficului browserului.
@@ -1478,7 +1478,7 @@ Un GET loopback răspunde 500 pentru failure și 200 pentru scenariul următor;
 extensia E2E reală păstrează cauza, captura și un HTML per lansare.
 
 Markerii verdictului se verifică în markup, fără scripturi/stiluri, conform
-[regulii comune a probelor](../docs/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+[regulii comune a probelor](../docs/execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
 Prezența selectorului FAIL în runtime nu substituie dovada publicată.
 
 | Probă | Contract și limită |
@@ -1768,7 +1768,7 @@ acceptanța opt-in deschide artefactul.
 </details>
 
 Generează raportul suitei și rulează acceptanța raportului real în două zone de
-staging proaspete, conform [procedurii de build](../docs/ATF_Build_And_Execution_Safety.md):
+staging proaspete, conform [procedurii de build](../docs/execution/ATF_Build_And_Execution_Safety.md):
 
 ```powershell
 mvn -B -ntp -pl atf-test-auto-ex -am "-Dtest=AutoExBackendRecoveryComponentTest" "-Datf.autoex.component.report-directory=target/recovery-suite-report" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -1982,7 +1982,7 @@ aceasta nu este o execuție a site-ului remote.
 
   repetate pentru evidence cere întâi probe de adaptor pe succes și failure.
 
-Restul migrării urmează [ghidul de testare](../docs/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor),
+Restul migrării urmează [ghidul de testare](../docs/execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor),
 păstrând confirmarea comenzii, factura și cleanup-ul contului.
 
 <a id="readiness-before-checkout"></a>
@@ -2036,7 +2036,7 @@ publică configurația efectivă a rulării, inclusiv când ea diferă de acest 
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-test-auto-ex -am "-Dtest=AutoExPurchaseBusinessComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

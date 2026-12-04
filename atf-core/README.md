@@ -271,7 +271,7 @@ consumer annotation
 | loader generic pentru `atf.yaml` | `config.source` din core |
 | catalog concret, YAML mock, JUnit și orchestration | modulele consumatoare |
 
-Catalogul de servicii este compoziție de produs, nu platformă generică. Contractul adnotărilor este în [documentația de infrastructură](../docs/ATF_Test_Infrastructure_Annotations.md); Core main nu depinde de TestKit.
+Catalogul de servicii este compoziție de produs, nu platformă generică. Contractul adnotărilor este în [documentația de infrastructură](../docs/execution/ATF_Test_Infrastructure_Annotations.md); Core main nu depinde de TestKit.
 
 `RecordingApiTransport` este decoratorul generic pentru evidence:
 
@@ -469,7 +469,7 @@ Contractul concurent păstrează [distincția înainte/după dispatch](#determin
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-core -am "-Dtest=ApiTerminalExecutionEvidenceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -498,7 +498,7 @@ Comanda selectează proba numită și construiește dependențele; nu declară t
 
 J0 păstrează sursa și toate testele native. POM-ul Core este parentless, cu Java 21 și dependențe runtime Jackson explicite; Test Kit și JUnit sunt doar pentru teste și nu intră în tranzitivele de producție.
 
-J1–J6 consumă aceeași pereche Core JAR/POM direct în lib, lângă perechea Reporting versionată independent. [contract de publicare și consum](../docs/ATF_Core_Consumer.md) definește bootstrap-ul Maven/IntelliJ, proveniența și acceptanța fără sursa Core.
+J1–J6 consumă aceeași pereche Core JAR/POM direct în lib, lângă perechea Reporting versionată independent. [contract de publicare și consum](../docs/architecture/ATF_Core_Consumer.md) definește bootstrap-ul Maven/IntelliJ, proveniența și acceptanța fără sursa Core.
 
 <a id="timeout-and-ownership-in-native-samples"></a>
 <a id="timeout-și-ownership-în-probele-native"></a>

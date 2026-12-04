@@ -316,8 +316,8 @@ Această delimitare păstrează `atf-mock` compilabil și reutilizabil fără s�
 - [`atf-reporting`](../atf-reporting/README.md) — biblioteca standalone;
 - [`atf-reporting-tests`](../atf-reporting-tests/README.md) — consumer și
   composition root pentru contractele de reporting;
-- [`ATF Architecture`](../docs/ATF_Architecture.md) — boundary-urile reactorului;
-- [`Bune practici de cod`](../docs/README_Atf_CodeBestPractices.md) — ownership,
+- [`ATF Architecture`](../docs/architecture/ATF_Architecture.md) — boundary-urile reactorului;
+- [`Bune practici de cod`](../docs/practices/README_Atf_CodeBestPractices.md) — ownership,
   modele și stratificarea testelor.
 
 <a id="quick-check"></a>
@@ -333,7 +333,7 @@ Această delimitare păstrează `atf-mock` compilabil și reutilizabil fără s�
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-mock -am "-Dtest=AtfMockTransportTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -374,4 +374,4 @@ Catalogul și request-ul sunt documente complete. Trailing content, rădăcini m
 
 J0 păstrează implementarea și catalogul complet de teste native. J1–J6 folosesc același JAR publicat și POM fără părinte direct în lib, fără modul sursă paralel.
 
-[Consumul bibliotecilor platformei](../docs/ATF_Platform_Libraries.md) definește fixarea versiunii Core, puntea Kit opțională Console, bootstrap-ul Maven/IntelliJ și acceptanța JAR fizică. Dovezile pachetului rămân lângă artefactul producătorului în TMP propriu.
+[Consumul bibliotecilor platformei](../docs/architecture/ATF_Platform_Libraries.md) definește fixarea versiunii Core, puntea Kit opțională Console, bootstrap-ul Maven/IntelliJ și acceptanța JAR fizică. Dovezile pachetului rămân lângă artefactul producătorului în TMP propriu.

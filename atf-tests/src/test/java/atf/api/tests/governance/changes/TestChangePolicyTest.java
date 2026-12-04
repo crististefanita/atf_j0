@@ -122,10 +122,11 @@ public class TestChangePolicyTest {
             throws Exception {
         Path feedback = Files.createDirectories(temp.resolve("docs/feedback"));
         Path active = feedback.resolve("ATF_Reporting_Feedback.md");
-        Path baseline = feedback.resolveSibling("ATF_Test_Changes_Baseline.md");
+        Path baseline = feedback.resolveSibling("governance").resolve("ATF_Test_Changes_Baseline.md");
         String verified = markdown(PATH).replace("CHECK-01", "VERIFIED-01")
                 .replace("status: ACTIVE", "status: VERIFIED");
         Files.writeString(active, markdown(PATH));
+        Files.createDirectories(baseline.getParent());
         Files.writeString(baseline, "<details>\n<summary>Verified controls</summary>\n\n"
                 + verified + "\n</details>\n");
         Files.writeString(feedback.resolve("ATF_Unrelated_Feedback.md"), "# Other gaps\n");
@@ -133,7 +134,7 @@ public class TestChangePolicyTest {
         var controls = FeedbackTestChangeRequests.read(feedback);
         assertEquals(Set.of("CHECK-01", "VERIFIED-01"), controls.stream()
                 .map(TestChangeRequest::id).collect(toSet()));
-        assertEquals(Set.of("feedback/ATF_Reporting_Feedback.md", "ATF_Test_Changes_Baseline.md"),
+        assertEquals(Set.of("feedback/ATF_Reporting_Feedback.md", "governance/ATF_Test_Changes_Baseline.md"),
                 controls.stream().map(TestChangeRequest::source)
                         .collect(toSet()));
         assertEquals(Set.of("ACTIVE", "VERIFIED"), controls.stream()

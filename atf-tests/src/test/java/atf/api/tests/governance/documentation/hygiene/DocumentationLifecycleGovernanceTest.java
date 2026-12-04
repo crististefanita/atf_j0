@@ -32,7 +32,7 @@ public class DocumentationLifecycleGovernanceTest {
     private static final Pattern CLOSED_STATUS = Pattern.compile(
             "(?iu)\\b(?:status|stare)\\s*:\\s*(?:done|closed|resolved|completed|verified|rezolvat|închis|încheiat|verificat)\\b");
     private static final Pattern COMPLETED_TASK = Pattern.compile("(?i)^\\s*[-+*]\\s+\\[x]\\s+.*");
-    private static final String BASELINE = "docs/ATF_Test_Changes_Baseline.md";
+    private static final String BASELINE = "docs/governance/ATF_Test_Changes_Baseline.md";
 
     @Test
     void maintainedDocumentsKeepContractsAndActiveGapsInsteadOfDeliveryReceipts() throws Exception {

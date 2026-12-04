@@ -6,11 +6,11 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit. J1–J7 păstrează integrarea și oracolele lor; consumă perechea verificată din lib, fără surse ori native Kit paralele. [Contractul bibliotecii](../ATF_Test_Kit_Library.md) descrie distribuția și acceptanțele distincte.
+J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit. J1–J7 păstrează integrarea și oracolele lor; consumă perechea verificată din lib, fără surse ori native Kit paralele. [Contractul bibliotecii](../architecture/ATF_Test_Kit_Library.md) descrie distribuția și acceptanțele distincte.
 
 <a id="kit-library-151--distribuție-unică-fără-surse-paralele"></a>
 
-[Contractul bibliotecii](../ATF_Test_Kit_Library.md) păstrează distribuția, scope-urile, ghidul local și acceptanțele independente. Codul, nativele și guvernanța implementării rămân în J0; consumerii verifică binarul și oracolele proprii.
+[Contractul bibliotecii](../architecture/ATF_Test_Kit_Library.md) păstrează distribuția, scope-urile, ghidul local și acceptanțele independente. Codul, nativele și guvernanța implementării rămân în J0; consumerii verifică binarul și oracolele proprii.
 
 <a id="kit-assertion-overloads--compatibilitatea-capturii-cu-aserțiunea-originală"></a>
 
@@ -32,7 +32,7 @@ J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit
 
 `RecordedAssertions` stochează proiecția limitată și primește un `AssertionValueDisplay` cu observer opțional pentru valorile `Projection` redactate integral. O eroare de captură păstrează cauza și verdictul pe fază. `ValidationTable` și politica de retenție a consumerului au criterii distincte.
 
-- [ ] Coordonați [dovada integrală Reporting](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview): captură sigură înaintea trunchierii, limite integrale explicite, fără comparație dublă și fără modificarea preview-ului 240. Controlul negativ are preview-uri identice și un sufix diferit.
+- [ ] Coordonați [dovada integrală Reporting](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview): captură sigură înaintea trunchierii, limite integrale explicite, fără comparație dublă și fără modificarea preview-ului 240. Controlul negativ are preview-uri identice și un sufix diferit.
 
 <a id="kit-phase-observation---facts-per-phase-independent-verdict"></a>
 <a id="kit-phase-observation--fapte-pe-fază-verdict-independent"></a>

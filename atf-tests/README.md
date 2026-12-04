@@ -51,7 +51,7 @@ flowchart LR
 
 Un gate structural verde certifică regulile pe care le implementează. Fidelitatea unei propoziții, verdictul unui raport și rezultatul aplicației cer și proba ownerului; comenzile `proof` din YAML se execută separat.
 
-Pentru IntelliJ și Maven folosește același [staging cu Git real](../docs/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor). Harta de [rădăcini Java](#inventarul-comun-al-surselor-java) explică layout-urile consumerilor înaintea oricărei mutări de teste.
+Pentru IntelliJ și Maven folosește același [staging cu Git real](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor). Harta de [rădăcini Java](#inventarul-comun-al-surselor-java) explică layout-urile consumerilor înaintea oricărei mutări de teste.
 
 <a id="maintenance-of-the-j0--j1-pair"></a>
 <a id="mentenanța-perechii-j0j1"></a>
@@ -77,7 +77,7 @@ mvn -B -pl atf-tests -am "-Dtest=AtfWorkspaceMaintenanceSuite" `
   "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-`AtfMaintenanceWorkspacePairSuite` selectează numai controlul perechii. Un contract binar modificat necesită suplimentar suitele native ale consumatorului. Vezi [protocolul workspace-ului](../docs/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
+`AtfMaintenanceWorkspacePairSuite` selectează numai controlul perechii. Un contract binar modificat necesită suplimentar suitele native ale consumatorului. Vezi [protocolul workspace-ului](../docs/execution/ATF_Workspace_Synchronization.md#protocolul-fiecărui-increment).
 
 <a id="government-of-source-or-binary-deployment"></a>
 <a id="guvernanța-deployment-ului-sursă-sau-binar"></a>
@@ -179,7 +179,7 @@ class ReportingReadmeGovernanceTest {
 
 Testul țintit apelează aceleași validatoare ca suita whole-ATF: structură, stil, proză, diagrame, relocatabilitate și nume de artifacte.
 
-Declarația repeatable `DocumentationTarget` aparține `atf.testkit.documentation`; lista țintelor și validatorii rămân aici. [Contractul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md) explică ownership-ul și limitele de compoziție.
+Declarația repeatable `DocumentationTarget` aparține `atf.testkit.documentation`; lista țintelor și validatorii rămân aici. [Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) explică ownership-ul și limitele de compoziție.
 
 Astfel, `atf-reporting-tests` nu mai deține verificări care inspectează întregul repository; păstrează doar boundary-ul API/UI propriu compoziției reporting.
 
@@ -284,10 +284,10 @@ Guard-ul numeric verifică intenția configurată și modelul de layout, nu pixe
 |---|---|---|
 | Cerință funcțională | [feedback-ul ownerului](../docs/feedback/README.md) | lacună observabilă, responsabil, criteriu și dovadă lipsă |
 | Control tehnic activ | documentul feedback al ownerului din [`docs/feedback`](../docs/feedback/README.md) | numai intrări `ACTIVE` pentru diff-uri în lucru, alături de cerința pe care o autorizează |
-| Control tehnic verificat | [Registrul verificat](../docs/ATF_Test_Changes_Baseline.md) | context business, roluri, lifecycle și intrări `VERIFIED` colapsate |
+| Control tehnic verificat | [Registrul verificat](../docs/governance/ATF_Test_Changes_Baseline.md) | context business, roluri, lifecycle și intrări `VERIFIED` colapsate |
 | Comportament stabil | README-ul sau contractul ownerului | regula implementată și demonstrată |
 
-Parserul descoperă blocurile YAML în toate documentele Markdown din `docs/feedback` și în `docs/ATF_Test_Changes_Baseline.md`. Procedura proiectului ține controalele `ACTIVE` lângă feedback-ul ownerului și controalele `VERIFIED` în baseline; nu este necesar un registru activ separat.
+Parserul descoperă blocurile YAML în toate documentele Markdown din `docs/feedback` și în `docs/governance/ATF_Test_Changes_Baseline.md`. Procedura proiectului ține controalele `ACTIVE` lângă feedback-ul ownerului și controalele `VERIFIED` în baseline; nu este necesar un registru activ separat.
 
 <details>
 <summary><strong>Schema controlului și efectul câmpurilor</strong></summary>
@@ -318,7 +318,7 @@ Parserul descoperă blocurile YAML în toate documentele Markdown din `docs/feed
 
 1. Inspectează sursele live, criteriul funcțional și diferența față de baza revizuirii.
 2. Înregistrează controlul `ACTIVE` în feedback-ul ownerului, cu path-uri exacte, înaintea modificării protejate.
-3. Rulează proba relevantă și gate-ul în [staging extern cu Git real](../docs/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor); rendererul cere și verificarea randării.
+3. Rulează proba relevantă și gate-ul în [staging extern cu Git real](../docs/execution/ATF_Build_And_Execution_Safety.md#staging-pentru-guvernanța-schimbării-testelor); rendererul cere și verificarea randării.
 4. Promovează contractul demonstrat la owner; elimină din feedback numai criteriul îndeplinit.
 5. Mută controlul în baseline-ul `VERIFIED` dacă diff-ul încă îl cere, păstrând ID-ul și eliminând blocul `ACTIVE` din feedback.
 6. Elimină controlul când baza folosită de gate nu mai raportează schimbările acoperite; verifică din nou corespondența diff–control.
@@ -370,7 +370,7 @@ mvn -pl atf-tests -am "-Dtest=ConsumerModuleArchitectureGovernanceTest" "-Dsuref
 
 Comenzile de business sunt la [Shop](../atf-test-practice-shop/README.md#cum-se-verifică-modulul) și [AutoEx](../atf-test-auto-ex/README.md#rulare), cu opt-in-urile proprii.
 
-Build-urile se fac într-un staging extern (`${ATF_STAGING_ROOT}/...`), fără a opri execuții active. Se sincronizează numai fișierele aprobate, după recitirea live și reconcilierea modificărilor paralele; nu se copiază `target`, `artifacts` sau cache-uri peste live. Procedura normativă este [`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md).
+Build-urile se fac într-un staging extern (`${ATF_STAGING_ROOT}/...`), fără a opri execuții active. Se sincronizează numai fișierele aprobate, după recitirea live și reconcilierea modificărilor paralele; nu se copiază `target`, `artifacts` sau cache-uri peste live. Procedura normativă este [`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md).
 
 <a id="ownership-rule"></a>
 <a id="regula-responsabilităților"></a>
@@ -383,7 +383,7 @@ reporting contracts / Extent composition → atf-reporting-tests
 renderer / HTML / CSS / public reporting API → atf-reporting
 ```
 
-Regulile generale OOP, locator boundary și layering sunt în [`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md), iar statusul mutării este în [`docs/feedback/README.md`](../docs/feedback/README.md).
+Regulile generale OOP, locator boundary și layering sunt în [`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md), iar statusul mutării este în [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 <a id="readme-links-to-sections"></a>
 <a id="linkuri-readme-către-secțiuni"></a>
@@ -409,7 +409,7 @@ Guard-ul de structură rezolvă calea și fragmentul Markdown, pe fișierul surs
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-tests -am "-Dtest=WholeAtfGovernanceSuiteTest,DocumentationAnchorGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" "-Datf.governance.testChanges.baseRef=<review-base>" test
@@ -431,7 +431,7 @@ Pragul general de coeziune rămâne opt. Inventarul exact pentru model admite op
 
 ### Ciclul documentației
 
-`DocumentationLifecycleGovernanceTest`, selectat de `WholeAtfGovernanceSuiteTest`, protejează [regula promovării feedback-ului](../docs/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): contractele reutilizabile rămân la owner; dovezile livrării și intrările închise din backlog nu intră în documentația întreținută. Controalele negative acoperă proza pe mai multe linii, tabelele, marcajele bilingve de stare și checklist-urile încheiate; exemplele literale în blocuri de cod, criteriile active și baseline-ul executabil al controalelor rămân valide.
+`DocumentationLifecycleGovernanceTest`, selectat de `WholeAtfGovernanceSuiteTest`, protejează [regula promovării feedback-ului](../docs/practices/README_Atf_DocumentationBestPractices.md#retaining-and-deleting-feedback): contractele reutilizabile rămân la owner; dovezile livrării și intrările închise din backlog nu intră în documentația întreținută. Controalele negative acoperă proza pe mai multe linii, tabelele, marcajele bilingve de stare și checklist-urile încheiate; exemplele literale în blocuri de cod, criteriile active și baseline-ul executabil al controalelor rămân valide.
 
 Linkurile documentare GitHub deținute sunt verificate și față de checkout-urile sursă adiacente prin `WorkspaceDocumentationLinks`: numele publicate ale repository-urilor, căile și fragmentele Markdown. Acest guard offline nu certifică accesibilitatea remote sau o rulare de teste a consumerului.
 
@@ -443,7 +443,7 @@ selecția JUnit rămân explicite la consumer.
 
 | Responsabilitate | Contract |
 |---|---|
-| algoritmi și mesaje comune | [librăria de guvernanță](../docs/ATF_Governance_Library.md) |
+| algoritmi și mesaje comune | [librăria de guvernanță](../docs/governance/ATF_Governance_Library.md) |
 | extensii locale și remedii | [politica wrapper-elor](src/test/java/atf/api/tests/governance/library/README.md) |
 | identitatea publicației | [ghidul JAR/POM](../lib/README.Governance.md) |
 

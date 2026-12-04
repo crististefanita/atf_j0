@@ -14,6 +14,7 @@ import atf.api.tests.governance.distribution.ReportingHarnessOwnershipTest;
 import atf.api.tests.governance.documentation.DocumentationDiagramGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationProseGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest;
+import atf.api.tests.governance.documentation.structure.DocumentationOrganizationGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationStyleGovernanceTest;
 import atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest;
 import atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest;
@@ -51,6 +52,7 @@ import org.junit.platform.suite.api.Suite;
         DocumentationDiagramGovernanceTest.class,
         DocumentationProseGovernanceTest.class,
         DocumentationReadmeStructureGovernanceTest.class,
+        DocumentationOrganizationGovernanceTest.class,
         DocumentationStyleGovernanceTest.class,
         atf.api.tests.governance.documentation.hygiene.DocumentationLifecycleGovernanceTest.class,
         DocumentationTargetGovernanceTest.class,

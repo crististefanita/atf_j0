@@ -61,8 +61,8 @@ flowchart LR
 | ce rulez pe site? | [variante E2E](#variantele-e2e) | cont, profil și browser conform adnotărilor |
 | cum verific failure → succes? | [acceptanță business](#acceptanța-failure-urilor-business) | negative explicite și vecin în profil opus |
 
-Comenzile pornesc dintr-un [staging extern](../docs/ATF_Build_And_Execution_Safety.md),
-cu JDK 21 și Maven. [Ghidul comun](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+Comenzile pornesc dintr-un [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md),
+cu JDK 21 și Maven. [Ghidul comun](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
 definește acceptanța; README-ul de aici păstrează numai politica aplicației.
 
 <a id="module-ownership"></a>
@@ -384,7 +384,7 @@ Detaliile care definesc contractul consumerului sunt:
   doilea pas cu titlu duplicat.
 
 Forma vizuală generică este în
-[contractul Reporting](../docs/ATF_Reporting_Contract.md#dovezile-unei-cereri).
+[contractul Reporting](../docs/reporting/ATF_Reporting_Contract.md#dovezile-unei-cereri).
 
 </details>
 
@@ -632,7 +632,7 @@ acceptanța opt-in deschide artefactul.
 </details>
 
 Generează raportul suitei și rulează acceptanța raportului real în două zone de
-staging proaspete, conform [procedurii de build](../docs/ATF_Build_And_Execution_Safety.md):
+staging proaspete, conform [procedurii de build](../docs/execution/ATF_Build_And_Execution_Safety.md):
 
 ```powershell
 mvn -B -ntp -pl atf-test-practice-shop -am "-Dtest=ShopBackendRecoveryComponentTest" "-Datf.practice.api-report-directory=target/recovery-suite-report" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -899,7 +899,7 @@ de canalul UI/UI_API; schimbarea canalului nu schimbă fixture-ul checkout.
 
 Contractele de randare, tabele, disclosure, capturi și modelul Extent sunt
 deținute de [`atf-reporting`](../atf-reporting/README.md) și de
-[contractul de raportare](../docs/ATF_Reporting_Contract.md). Inspectorul,
+[contractul de raportare](../docs/reporting/ATF_Reporting_Contract.md). Inspectorul,
 locatori CSS și lifecycle-ul browserului generic sunt deținute de
 [`atf-ui`](../atf-ui/README.md). Acest README păstrează doar modul în care
 consumerul le configurează și le leagă de checkpoint-urile Practice Shop.
@@ -1194,7 +1194,7 @@ raportului, păstrând cauza primară și celelalte exchange-uri observate.
 - Aserțiunile componente rămân în pasul standard colapsat, cu redactare înaintea
   plafonului 240. Transportul controlat rămâne distinct de verdictul live.
 
-Producerul și disponibilitatea sunt la [Core](../docs/ATF_Core_Consumer.md),
+Producerul și disponibilitatea sunt la [Core](../docs/architecture/ATF_Core_Consumer.md),
 iar randarea este la [Reporting](../atf-reporting/README.md#dovezi-api-atașate-unui-pas-ui).
 
 <a id="why-the-api-report-differs-from-the-ui-report"></a>
@@ -1403,7 +1403,7 @@ Reporting, separat de succesul HTTP și de mapping-ul Shop.
 <a id="limita-dintre-testele-shop-și-biblioteca-reporting"></a>
 ### Limita dintre testele Shop și biblioteca Reporting
 
-Aplicăm [regula comună de ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
+Aplicăm [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
 secțiunea de mai jos fixează numai exemplele și limitele specifice Shop. Owner-ul
 se stabilește după invariantul afirmat, nu după faptul că testul publică un raport.
 
@@ -1463,7 +1463,7 @@ mvn -pl atf-test-practice-shop -am "-Dtest=ShopE2eSuite" "-Dsurefire.failIfNoSpe
   grupare a evidence-ului; nu reprezintă un caz business nou.
 - Suita păstrează deocamdată această variantă; criteriile pentru reducerea
   rulării sale live sunt în
-  [Contractul acceptanței business](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
+  [Contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
 
 E2E autentificat cu cont existent necesită fixture-ul local descris mai sus.
 `ShopNewAccountPurchaseE2eTest` și `ShopE2eSuite` pot crea conturi în demo-ul
@@ -1516,23 +1516,23 @@ Login-ul API nu dovedește automat autentificarea UI a aceluiași cont.
   încă deschis și criteriul său de închidere.
 
 Pentru convențiile transversale de test și cod vezi
-[bunele practici de cod ATF](../docs/README_Atf_CodeBestPractices.md); nu sunt
+[bunele practici de cod ATF](../docs/practices/README_Atf_CodeBestPractices.md); nu sunt
 copiate aici ca reguli paralele.
 
 <a id="owner-documentation"></a>
 <a id="documentație-owner"></a>
 ## Documentație owner
 
-- [Arhitectura ATF](../docs/ATF_Architecture.md) — limite între module și ownership;
-- [Ghidul de testare ATF](../docs/ATF_Testing_Guide.md) — niveluri de verificare și traseul canonic;
-- [Contractul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md) — declarațiile de nivel, canal, fixture și output;
-- [Contractul de captură](../docs/ATF_Evidence_Capture_Contract.md) — axele generice pentru flow, acțiuni și screenshot;
-- [`atf-core`](../docs/ATF_Core_Consumer.md) — contracte neutre și transport;
+- [Arhitectura ATF](../docs/architecture/ATF_Architecture.md) — limite între module și ownership;
+- [Ghidul de testare ATF](../docs/execution/ATF_Testing_Guide.md) — niveluri de verificare și traseul canonic;
+- [Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) — declarațiile de nivel, canal, fixture și output;
+- [Contractul de captură](../docs/reporting/ATF_Evidence_Capture_Contract.md) — axele generice pentru flow, acțiuni și screenshot;
+- [`atf-core`](../docs/architecture/ATF_Core_Consumer.md) — contracte neutre și transport;
 - [`atf-console`](../lib/README.Console.md) — politica diagnosticelor și afișarea căii raportului;
 - [`atf-ui`](../atf-ui/README.md) — contractul browserului, locatorilor și inspectorului;
 - [`atf-reporting`](../atf-reporting/README.md) — modelul și randarea raportului;
 - [`atf-test-kit`](../lib/README.TestKit.md#scope-și-integrare) — adnotările și selecția testelor;
-- [Bune practici de documentație](../docs/README_Atf_DocumentationBestPractices.md) — structură și guvernanța README-urilor;
+- [Bune practici de documentație](../docs/practices/README_Atf_DocumentationBestPractices.md) — structură și guvernanța README-urilor;
 - [Registrul feedback-ului](../docs/feedback/README.md) — numai gap-urile active.
 
 <a id="business-failure-acceptance"></a>
@@ -1598,7 +1598,7 @@ Izolarea UI/UI_API are [probă prin harness-ul E2E real](src/test/atf/shop/tests
 cu HTTP loopback 500/200 și browser real. Failure-ul individual și failure-ul
 urmat de succes în profil opus păstrează cauza, captura și un HTML per lansare.
 Markerii verdictului se verifică în markup, fără scripturi/stiluri, conform
-[regulii comune a probelor](../docs/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+[regulii comune a probelor](../docs/execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
 
 | Axă | Contract verificat |
 |---|---|
@@ -1650,12 +1650,12 @@ main. Source-set-urile din tabelul de mai sus descriu implementarea curentă.
 - Cele trei gate-uri rămân complete până la probele de echivalență; politica
   capturilor nu justifică o a doua poveste business.
 
-[Contractul acceptanței business](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+[Contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
 descrie dovada cerută și review-ul separat înaintea reducerii selecției.
 
 Etapele catalog/checkout din `ShopPurchaseFlow` sunt implementate; separarea
 business → flow UI → acțiuni compuse → Playwright este încă țintă de design.
-[Ghidul de testare](../docs/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor)
+[Ghidul de testare](../docs/execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor)
 definește boundary-urile și proba de componentă pentru primul increment.
 
 <a id="report-directory-root"></a>
@@ -1731,7 +1731,7 @@ publică configurația efectivă a rulării, inclusiv când ea diferă de acest 
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-test-practice-shop -am "-Dtest=ShopOrderEvidenceComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

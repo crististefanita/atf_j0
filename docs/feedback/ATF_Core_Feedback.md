@@ -22,7 +22,7 @@ J0 deține execuția transporturilor, anularea, redactarea și promovarea fișie
 | URLConnection | Subscription body, worker virtual și conexiune deținute de aceeași operație; body-ul întârziat nu poate începe un dispatch după anulare sau deadline |
 | Deadline | Colectarea body-ului, connect și read folosesc bugetul original; [regresiile](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionDeadlineTest.java) păstrează 250 ms; [izolarea JVM](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionDeadlineIsolationTest.java) probează progresul când un carrier virtual este blocat |
 | Erori și curse | [Publisher controlat și loopback](../../atf-core/src/test/java/atf/core/http/transport/UrlConnectionCancellationTest.java): cauză originală, suppressed, finalizare concurentă și lipsa unui dispatch ulterior |
-| Distribuție | [Contractul consumerului](../ATF_Core_Consumer.md): native sursă/JAR, POM încorporat identic și perechi dependente coerente |
+| Distribuție | [Contractul consumerului](../architecture/ATF_Core_Consumer.md): native sursă/JAR, POM încorporat identic și perechi dependente coerente |
 
 Anularea unei operații deja expediate nu confirmă rollback și nu autorizează replay. Probele Core nu certifică aplicația, brokerul, dispozitivul ori ASR-ul consumerului.
 
@@ -31,6 +31,6 @@ Anularea unei operații deja expediate nu confirmă rollback și nu autorizează
 ## Unde se înregistrează următoarea lacună
 
 - Trigger, coordonată/hash, reproducere minimă, așteptat/observat și criteriu negativ; o problemă a unui transport nu se generalizează la celălalt.
-- [Reporting](ATF_Reporting_Feedback.md) deține rendererul; [Reporting Tests](ATF_Reporting_Tests_Feedback.md) deține oracolele neutre de randare.
+- [Reporting](ATF_Reporting_Feedback.md) deține rendererul; [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) deține oracolele neutre de randare.
 - [Registrul J1](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md) coordonează criteriile comune nonbibliotecă; consumerii păstrează acceptanța domeniului.
-- [Baseline-ul tehnic](../ATF_Test_Changes_Baseline.md) păstrează controalele Git separat de backlog.
+- [Baseline-ul tehnic](../governance/ATF_Test_Changes_Baseline.md) păstrează controalele Git separat de backlog.

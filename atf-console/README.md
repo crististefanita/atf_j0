@@ -10,7 +10,7 @@
 
 **Trasee rapide:** [Configurare](#configurație-yaml) · [Integrare JUnit](#integrare) · [Copii dinamici](#testare) · [Probă locală](#verificare-rapidă)
 
-`AtfConsoleTestExtension` aplică politica Test Kit `@AtfConsoleMessages` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit; probele JUnit Platform acoperă concurența și lifecycle-ul. [Contractul adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md) definește precedența.
+`AtfConsoleTestExtension` aplică politica Test Kit `@AtfConsoleMessages` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit; probele JUnit Platform acoperă concurența și lifecycle-ul. [Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) definește precedența.
 
 | Intrare | Ieșire | Graniță |
 |---|---|---|
@@ -23,7 +23,7 @@ Notificarea căii raportului este opt-in și independentă de detaliile testului
 
 - `REPORT_PUBLISHED` poartă calea absolută a artifactului Extent confirmat; `AtfConsoleReporter` o afișează numai cu opt-in explicit pentru cale.
 - Fabricile standard și `configuredStdout()` lasă notificarea căii oprită; `reporting.console.enabled: false` o suprimă.
-- `@AtfConsoleMessages` controlează detaliile, nu notificarea căii. Rapoartele comune agregă politica implementată a ownerilor; vezi [contractul adnotărilor Test Kit](../docs/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `@AtfConsoleMessages` controlează detaliile, nu notificarea căii. Rapoartele comune agregă politica implementată a ownerilor; vezi [contractul adnotărilor Test Kit](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 | Simptom | Verifică întâi | Graniță |
 |---|---|---|
@@ -241,7 +241,7 @@ Testarea este împărțită după responsabilitate:
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-console -am "-Dtest=AtfConsoleReporterTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -256,7 +256,7 @@ Comanda selectează proba numită și construiește dependențele; nu declară t
 
 J0 păstrează implementarea și catalogul complet de teste native. J1–J6 folosesc același JAR publicat și POM fără părinte direct în lib, fără modul sursă paralel.
 
-[Consumul bibliotecilor platformei](../docs/ATF_Platform_Libraries.md) definește fixarea versiunii Core, puntea Kit opțională Console, bootstrap-ul Maven/IntelliJ și acceptanța JAR fizică. Dovezile pachetului rămân lângă artefactul producătorului în TMP propriu.
+[Consumul bibliotecilor platformei](../docs/architecture/ATF_Platform_Libraries.md) definește fixarea versiunii Core, puntea Kit opțională Console, bootstrap-ul Maven/IntelliJ și acceptanța JAR fizică. Dovezile pachetului rămân lângă artefactul producătorului în TMP propriu.
 
 <a id="configuration-layout"></a>
 ## Descoperirea fișierului de configurare

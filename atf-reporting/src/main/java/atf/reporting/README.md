@@ -8,7 +8,7 @@
 
 Biblioteca primește observații și verdicte typed și le publică prin Extent sau fallback HTML. Atlasul leagă responsabilitățile de intrări, probe și contracte; citirea unei zone începe cu README-ul ei, apoi cu sursele schimbării concrete.
 
-[Adopție și contractul modulului](../../../../../README.md) · [Context portabil JAR](../../../../../docs/README.md) · [Atlas ATF](../../../../../../docs/ATF_Context_Atlas.md) · [Criterii active de consolidare](../../../../../../docs/feedback/ATF_Reporting_Feedback.md)
+[Adopție și contractul modulului](../../../../../README.md) · [Context portabil JAR](../../../../../docs/README.md) · [Atlas ATF](../../../../../../docs/architecture/ATF_Context_Atlas.md) · [Criterii active de consolidare](../../../../../../docs/feedback/ATF_Reporting_Feedback.md)
 
 | Schimbare urmărită | Context local | Intrarea principală |
 |---|---|---|

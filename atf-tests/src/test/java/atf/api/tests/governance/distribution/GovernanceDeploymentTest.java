@@ -183,7 +183,7 @@ public class GovernanceDeploymentTest {
 
     @Test void foundationDocumentationTargetsItsOwnContractAndPreservesUnknownTargetRefusal() throws Exception {
         foundation(false); var deployment = GovernanceDeployment.read(root);
-        assertEquals(List.of("docs/ATF_Reporting_Consumer.md", "docs/ATF_Workspace_Synchronization.md"),
+        assertEquals(List.of("docs/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md"),
                 deployment.documentationTargets("atf-test-practice-shop/README.md"));
         assertEquals(List.of("missing.md"), deployment.documentationTargets("missing.md"));
     }

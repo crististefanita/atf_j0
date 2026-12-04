@@ -61,6 +61,6 @@ sau un flux al aplicației.
 
 ## Ghiduri
 
-- [Contractul librăriei comune](../../../../../../../../../docs/ATF_Governance_Library.md)
+- [Contractul librăriei comune](../../../../../../../../../docs/governance/ATF_Governance_Library.md)
 - [Publicația selectată](../../../../../../../../../lib/README.Governance.md)
 - [Modulul de guvernanță](../../../../../../../../README.md)

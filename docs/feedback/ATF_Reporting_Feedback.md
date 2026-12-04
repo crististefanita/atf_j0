@@ -15,7 +15,7 @@ Reporting deține publicarea neutră, sumarul sigur, query-ul typed și proiecț
 
 <a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
 
-[Contractul de autonomie](../ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) descrie calificarea inspectorului; colectarea și livrarea Android rămân la consumer.
+[Contractul de autonomie](../reporting/ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) descrie calificarea inspectorului; colectarea și livrarea Android rămân la consumer.
 
 <a id="remaining-criteria-for-consolidation"></a>
 <a id="criterii-rămase-pentru-consolidare"></a>
@@ -25,7 +25,7 @@ Reporting deține publicarea neutră, sumarul sigur, query-ul typed și proiecț
 |---:|---|---|
 | 1 | porturile declară capabilitățile și compatibilitatea susținută; nicio dovadă cerută nu dispare într-un default fără efect | consumer JAR și contracte neutre |
 | 2 | flow-ul păstrează owner, cauze, timing și ordinal înainte/peste faze | comparație semantică, Extent/fallback și controale negative |
-| 3 | distribuția declară API-ul și matricea Java/vendor susținută | gate de release și [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
+| 3 | distribuția declară API-ul și matricea Java/vendor susținută | gate de release și [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
 | 4 | profilul poate declara și verifica screenshot-ul UI cu owner și acțiune explicite | source/JAR, Extent/fallback și controale negative |
 
 Constructorul refuzat eliberează publicația, iar lifecycle-ul rendererelor este la [contractul sesiunii](../../atf-reporting/README.md#publicare-și-ieșire). Assets respectă inventarul executabil; aceste probe nu închid automat release-ul extern.
@@ -70,9 +70,9 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — criteriu existent | valori UI complete capturate înaintea preview-ului callerului; ownership-ul sursă/JAR și proba redactării rămân separate |
+| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — criteriu existent | valori UI complete capturate înaintea preview-ului callerului; ownership-ul sursă/JAR și proba redactării rămân separate |
 | `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API-ul susținut, compatibilitatea și capabilitățile adaptoarelor nu sunt delimitate suficient |
-| [Reporting Tests](ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | criteriu separat al consumerului: oracol per scenariu și containment fallback |
+| [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | criteriu separat al consumerului: oracol per scenariu și containment fallback |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | timpul total al scenariului consumerului și suma afișată a pașilor necesită o distincție explicită |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | matricea runtime/vendor, operatorul repetabil și metadatele externe nu sunt încă o politică completă |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
@@ -156,7 +156,7 @@ Inventarul bibliotecilor verifică JAR/POM-ul distribuit, hash-ul și provenien�
 - [ ] Automatizați la owner un release gate repetabil: două build-uri curate
       din intrări identice, toolchain declarată, byte identity și proveniență. Operatorul menținut la owner reia probele native și sursă/JAR și verifică POM-ul încorporat și identitatea intrărilor, independent de scripturile TMP.
 - [ ] La reluarea calificării pachetului, verificați identitatea toolchain-ului și
-      classpath-ul probei care a produs dovada. Componentele refuză receipt-ul produs cu alt runtime sau alt classpath și acceptă mutarea aceleiași dovezi între două directoare externe. [Verificarea relocării](../ATF_Build_And_Execution_Safety.md)
+      classpath-ul probei care a produs dovada. Componentele refuză receipt-ul produs cu alt runtime sau alt classpath și acceptă mutarea aceleiași dovezi între două directoare externe. [Verificarea relocării](../execution/ATF_Build_And_Execution_Safety.md)
 - [ ] Decideți distribuția Sources/JavaDoc și metadatele SCM/licență fără a
       deduce o licență; rezolvați POM-ul publicat într-un consumer extern înainte de a promova versiunea.
 
@@ -196,13 +196,13 @@ Extragerea `ApiEvidencePublisher` și conservarea cauzei sunt livrate. `UiEviden
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
 
-[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la [ownerul consumerului](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Reporting_Feedback.md); matricea neutră în browser rămâne un [criteriu Reporting Tests](ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) independent.
+[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la [ownerul consumerului](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Reporting_Feedback.md); matricea neutră în browser rămâne un [criteriu Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) independent.
 
 <a id="existing-contracts"></a>
 <a id="contracte-existente"></a>
 ## Ownerii contractelor
 
-[Reporting](../../atf-reporting/README.md) deține contractele runtime, iar [Reporting Tests](../../atf-reporting-tests/README.md) deține procedurile regresiilor generice. Refactorizarea păstrează aceste contracte și respectă [regula probei ownerului de resurse](../ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); acest backlog păstrează numai criteriile rămase.
+[Reporting](../../atf-reporting/README.md) deține contractele runtime, iar [Reporting Tests](../../atf-reporting-tests/README.md) deține procedurile regresiilor generice. Refactorizarea păstrează aceste contracte și respectă [regula probei ownerului de resurse](../execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); acest backlog păstrează numai criteriile rămase.
 
 <a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
 <a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
@@ -238,7 +238,7 @@ Revalidarea J8 păstrează criteriul 101 deschis: pe raportul media-warning J2, 
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
 ## REPORT-SQL-STEPS-116 — query-uri și rezultate auditabile
 
-**Prioritate: 88/100** = impact 35 + lacună 26 + lucrabil 18 + documentare 9. **Owner:** Reporting pentru contractul neutru și ambele renderere; Reporting Tests pentru [probele dedicate](ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). Acesta este un increment cerut, fără implementare sau versiune JAR livrată.
+**Prioritate: 88/100** = impact 35 + lacună 26 + lucrabil 18 + documentare 9. **Owner:** Reporting pentru contractul neutru și ambele renderere; Reporting Tests pentru [probele dedicate](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). Acesta este un increment cerut, fără implementare sau versiune JAR livrată.
 
 J2 are acum opt module sursă, prin adăugarea explicit cerută a bibliotecii atf-sql JDK-only: template, binds typed, metadata ordonată și celule capturate din aceeași execuție. Proiecția veche SqlEffectsSnapshot rămâne separată; noul adaptor publică deocamdată observations JSON, fără tabel SQL semantic.
 
@@ -318,7 +318,7 @@ Valorile următoare sunt defaults propuse pentru noul contract, nu proprietăți
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 ## Diagnostic bounded al assertions — criteriu separat de verdict
 
-[safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) deține limita de captură/disclosure rămasă.
+[safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) deține limita de captură/disclosure rămasă.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>
@@ -371,4 +371,4 @@ Verificați mai întâi dacă un JAR calificat mai nou distinge deja timpul tota
 <a id="report-screenshot-return-137--png-reutilizat-schimbă-ownerul-și-pierde-expandările"></a>
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
 
-[Etichetele literale ale profilului](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [inspecția explicită](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) și [revenirea din viewerul capturii](../ATF_Inline_Audit_Contract.md#full-image-viewer-target) sunt documentate la owneri.
+[Etichetele literale ale profilului](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [inspecția explicită](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) și [revenirea din viewerul capturii](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target) sunt documentate la owneri.

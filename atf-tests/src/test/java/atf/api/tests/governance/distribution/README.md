@@ -100,8 +100,8 @@ O schimbare de packaging actualizează catalogul, dovada și ambele deployment-u
 
 `atf.core.version` selectează explicit Core extern; simpla dispariție a directorului nu poate micșora catalogul. Consumerii refuză orice director Core shadow, inclusiv fără POM, și orice fișier suplimentar în lib.
 
-J0 verifică în continuare stilul și implementarea sursei Core. J1–J6 verifică POM-ul și clasele publicate, dependențele bytecode și hash-ul CodeSource; [Core contract](../../../../../../../../../docs/ATF_Core_Consumer.md) separă aceste probe.
+J0 verifică în continuare stilul și implementarea sursei Core. J1–J6 verifică POM-ul și clasele publicate, dependențele bytecode și hash-ul CodeSource; [Core contract](../../../../../../../../../docs/architecture/ATF_Core_Consumer.md) separă aceste probe.
 
 ## Governance Kit — integrare și limite
 
-Producătorul sursă are 13 module. Profilele binare exclud sursele Governance Kit și declară explicit `atf.governancekit.version`; lipsa unui director nu poate selecta un profil mai mic. [Contractul bibliotecii](../../../../../../../../../docs/ATF_Governance_Library.md) descrie distribuirea, wrapper-ele native și dovezile distincte.
+Producătorul sursă are 13 module. Profilele binare exclud sursele Governance Kit și declară explicit `atf.governancekit.version`; lipsa unui director nu poate selecta un profil mai mic. [Contractul bibliotecii](../../../../../../../../../docs/governance/ATF_Governance_Library.md) descrie distribuirea, wrapper-ele native și dovezile distincte.

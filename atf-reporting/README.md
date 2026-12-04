@@ -88,7 +88,7 @@ public final class ReportExample {
 
 </details>
 
-JAR-ul fizic poate fi consumat separat de reactor. Pregătirea pentru release are [criterii active de consolidare](../docs/feedback/ATF_Reporting_Feedback.md) pentru API susținut, release și portabilitatea documentelor. Oracolele și integrarea JAR/browser au [owner distinct în Reporting Tests](../docs/feedback/ATF_Reporting_Tests_Feedback.md).
+JAR-ul fizic poate fi consumat separat de reactor. Pregătirea pentru release are [criterii active de consolidare](../docs/feedback/ATF_Reporting_Feedback.md) pentru API susținut, release și portabilitatea documentelor. Oracolele și integrarea JAR/browser au [owner distinct în Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md).
 
 <a id="choose-adoption-route"></a>
 <a id="alege-traseul-de-adopție"></a>
@@ -277,7 +277,7 @@ Codul păstrează două modele immutable cu responsabilități locale distincte,
 - `ReportingTimestampComponentTest`, în `atf-reporting-tests`,
   verifică miezul nopții, prânzul, orele de după prânz și sesiunea canonică. Este probă `@AtfComponentTest`; biblioteca standalone rămâne independentă de Test Kit; proba browser nu intră în inventarul finit al testelor standalone.
 - Politica numelui fișierului este separată de ora afișată; opțiunile sale sunt în
-  [contractul de output](../docs/ATF_Reporting_Contract.md#numele-raportului-și-diferențierea-rulărilor).
+  [contractul de output](../docs/reporting/ATF_Reporting_Contract.md#numele-raportului-și-diferențierea-rulărilor).
 
 <a id="zoom-for-overview--system"></a>
 <a id="instantaneu-tipizat-pentru-overviewsystem"></a>
@@ -392,7 +392,7 @@ Proba `UiPublicationFailureComponentTest` injectează erori prin fațada public�
 
 `UiFailurePublicationComponentTest` probează independent publisherul de failure, direct și prin fațadă: porturi fără cleanup în cascadă, achiziție parțială, body/complete/close și aceeași instanță `RuntimeException`/`Error`. Cauza business raportată rămâne separată de eroarea de publicare; comparațiile nu se reevaluează.
 
-Regula comună de verificare este în [ghidul de testare](../docs/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
+Regula comună de verificare este în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
 
 <a id="contract-of-the-report"></a>
 <a id="contractul-raportului"></a>
@@ -401,7 +401,7 @@ Regula comună de verificare este în [ghidul de testare](../docs/ATF_Testing_Gu
 <details>
 <summary><strong>Contractul raportului</strong></summary>
 
-Regulile canonice pentru ierarhia vizibilă, glyph-ul inline, disclosure-uri, viewport, responsive layout și verificarea browser sunt în [Contractul de display și layout](../docs/ATF_Reporting_Display_Contract.md). Secțiunea de mai jos păstrează numai contractul semantic și limitele specifice implementării librăriei.
+Regulile canonice pentru ierarhia vizibilă, glyph-ul inline, disclosure-uri, viewport, responsive layout și verificarea browser sunt în [Contractul de display și layout](../docs/reporting/ATF_Reporting_Display_Contract.md). Secțiunea de mai jos păstrează numai contractul semantic și limitele specifice implementării librăriei.
 
 ```text
 TestCase
@@ -992,7 +992,7 @@ Pentru body-uri și assertions, `null` rămâne diferit de string gol; redaction
 
 `ReportScreenshotPolicy` este contractul public pentru politica de publicare a capturilor UI. Nu se pasează booleene sau string-uri arbitrare prin publisher; se alege o valoare enum, iar punctul de captură este explicit atunci când un flow marchează o stare finală:
 
-Contractul transversal — inclusiv diferența dintre flow mode, screenshot policy, capture source și publisher — este în [`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md). Acest README păstrează numai partea deținută de `atf-reporting`: enum-ul de publication policy, validarea target-ului și proiecția în artifact.
+Contractul transversal — inclusiv diferența dintre flow mode, screenshot policy, capture source și publisher — este în [`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md). Acest README păstrează numai partea deținută de `atf-reporting`: enum-ul de publication policy, validarea target-ului și proiecția în artifact.
 
 | Valoare YAML/API | `CapturePoint` publicat | Utilizare |
 |---|---|---|
@@ -1309,10 +1309,10 @@ Checklist-ul de aici este doar harta rapidă. Checklist-ul normativ, cu reguli o
 <a id="contracte-și-feedback"></a>
 ## Contracte și feedback
 
-- contract semantic: [`docs/ATF_Reporting_Contract.md`](../docs/ATF_Reporting_Contract.md);
-- contract display/layout: [`docs/ATF_Reporting_Display_Contract.md`](../docs/ATF_Reporting_Display_Contract.md);
-- arhitectură: [`docs/ATF_Architecture.md`](../docs/ATF_Architecture.md);
-- bune practici: [`docs/README_Atf_BestPractices.md`](../docs/README_Atf_BestPractices.md);
+- contract semantic: [`docs/reporting/ATF_Reporting_Contract.md`](../docs/reporting/ATF_Reporting_Contract.md);
+- contract display/layout: [`docs/reporting/ATF_Reporting_Display_Contract.md`](../docs/reporting/ATF_Reporting_Display_Contract.md);
+- arhitectură: [`docs/architecture/ATF_Architecture.md`](../docs/architecture/ATF_Architecture.md);
+- bune practici: [`docs/practices/README_Atf_BestPractices.md`](../docs/practices/README_Atf_BestPractices.md);
 - feedback activ: [`docs/feedback/README.md`](../docs/feedback/README.md).
 
 README-ul păstrează contractele validate, limitele și criteriile de testare; starea gap-urilor rămâne în [registrul de feedback](../docs/feedback/README.md). O regulă intră aici numai după ce este confirmată de codul și testele live; până atunci rămâne feedback auditabil, nu documentație stabilă.
@@ -1732,7 +1732,7 @@ flowchart LR
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-reporting -am "-Dtest=ReportingStandaloneVerdictComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -1914,7 +1914,7 @@ INCLUDED_COLLAPSED păstrează expected/observed integral, redactat și cu escap
 | observații pe fază | UiPhase.observation(ReportObservation) deleagă portului neutru; supportsObservations() expune capabilitatea |
 | lifecycle | refuz după completare și publicare exclusă din timing-ul măsurat; zero request-uri sau assertions inventate |
 
-Valorile assertions au contract separat: textul deja redus de caller nu poate fi reconstruit. [Criteriul rămas](../docs/feedback/ATF_Android_UI_Reporting_Feedback.md) delimitează acea familie.
+Valorile assertions au contract separat: textul deja redus de caller nu poate fi reconstruit. [Criteriul rămas](../docs/feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) delimitează acea familie.
 
 <a id="fitness-of-the-ui-line-and-drafting-policy"></a>
 <a id="fidelitatea-rândului-ui-și-politica-de-redactare"></a>
@@ -1936,7 +1936,7 @@ Un replacement custom este verificat exact, inclusiv când nu este idempotent. A
 <a id="dovezi-complete-în-același-html"></a>
 ### Dovezi complete în același HTML
 
-[Contractul inline](../docs/ATF_Inline_Audit_Contract.md) separă datele capturate, comparațiile evaluate și randarea.
+[Contractul inline](../docs/reporting/ATF_Inline_Audit_Contract.md) separă datele capturate, comparațiile evaluate și randarea.
 
 | Compoziție | Regula publicării |
 |---|---|
@@ -1957,15 +1957,15 @@ Dovada PNG se deschide într-un viewer comun Extent/fallback, folosind viewport-
 - Mouse, Enter și Space deschid același viewer; resize-ul recalculează potrivirea, iar controalele rămân accesibile din tastatură fără fullscreen browser/OS.
 - Producătorul furnizează scopul testului, setup-ul/intrările efective, expected-uri independente și limite clare ale dovezilor; hash-urile și dump-urile brute nu stabilesc corectitudinea business.
 
-[inline contract](../docs/ATF_Inline_Audit_Contract.md) separă conținutul principal de audit de proveniența tehnică opțională. [reference contracts](../atf-reporting-tests/src/test/java/atf/reporting/observation/ScreenshotReferenceComponentTest.java) și [trasee în browser](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/screenshot/ScreenshotViewerBrowserComponentTest.java) neutre permanente acoperă viewport-ul și revenirea; captura/oracolele Android rămân la consumer.
+[inline contract](../docs/reporting/ATF_Inline_Audit_Contract.md) separă conținutul principal de audit de proveniența tehnică opțională. [reference contracts](../atf-reporting-tests/src/test/java/atf/reporting/observation/ScreenshotReferenceComponentTest.java) și [trasee în browser](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/screenshot/ScreenshotViewerBrowserComponentTest.java) neutre permanente acoperă viewport-ul și revenirea; captura/oracolele Android rămân la consumer.
 
 <a id="large-report-navigation"></a>
 <a id="navigarea-rapoartelor-mari"></a>
 ## Navigarea rapoartelor mari
 
-[The incremental navigation contract](../docs/ATF_Large_Report_Navigation.md) păstrează toate aserțiunile și PNG-urile originale cu preview 240. Procesarea tabelelor ascunse este amânată, actualizările DOM sunt agregate, iar căutarea markerilor de execuție este cache-uită numai pentru o trecere de agregare.
+[The incremental navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) păstrează toate aserțiunile și PNG-urile originale cu preview 240. Procesarea tabelelor ascunse este amânată, actualizările DOM sunt agregate, iar căutarea markerilor de execuție este cache-uită numai pentru o trecere de agregare.
 
-[navigation contract](../docs/ATF_Large_Report_Navigation.md) distinge acceptanța browser de o execuție business/device nouă; regresiile neutre permanente rămân în Reporting Tests.
+[navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) distinge acceptanța browser de o execuție business/device nouă; regresiile neutre permanente rămân în Reporting Tests.
 
 Tests, Category, Fails și Overview folosesc un singur contract de navigare: vederea selectată, singurul link curent accesibil și fragmentul URL identifică același panou. `NavigationSelectionBrowserComponentTest` verifică cele patru tranziții în Chromium.
 
@@ -1975,7 +1975,7 @@ Tests, Category, Fails și Overview folosesc un singur contract de navigare: ved
 
 Bootstrap-ul navigării respectă o singură dată vederea cerută între DOMContentLoaded și load. Durata încărcării se actualizează independent; normalizarea reușită publică readiness, iar eroarea păstrează ciclul nepregătit. Observerii conținutului dinamic și schimbările explicite ale vederii rămân active.
 
-[The cold-start contract](../docs/ATF_Large_Report_Navigation.md) păstrează limitele browserului nou de 10 s pentru readiness/acțiune și 45 s pentru navigare, payload-urile PNG canonice, comparațiile și preview-ul 240. Acceptanța bulk selectează cel mult doi owneri sursă.
+[The cold-start contract](../docs/reporting/ATF_Large_Report_Navigation.md) păstrează limitele browserului nou de 10 s pentru readiness/acțiune și 45 s pentru navigare, payload-urile PNG canonice, comparațiile și preview-ul 240. Acceptanța bulk selectează cel mult doi owneri sursă.
 
 <a id="native-timeline-labels"></a>
 <a id="etichete-native-pentru-timeline"></a>
@@ -1983,7 +1983,7 @@ Bootstrap-ul navigării respectă o singură dată vederea cerută între DOMCon
 
 Adaptorul de prezentare Spark encodează cheile cronologiei ca string-uri JSON, păstrând etichetele și duratele capturate integral. Expresia vendor fixată este verificată înaintea publicării; un template schimbat este refuzat explicit.
 
-[native timeline contract](../docs/ATF_Large_Report_Navigation.md#native-timeline-labels) acoperă JSON citat și multiline, backslash-uri și Unicode, păstrând ceasul de 24 ore.
+[native timeline contract](../docs/reporting/ATF_Large_Report_Navigation.md#native-timeline-labels) acoperă JSON citat și multiline, backslash-uri și Unicode, păstrând ceasul de 24 ore.
 
 <a id="neutral-ui-attribution-and-failure-ownership"></a>
 <a id="atribuire-ui-neutră-și-ownership-ul-eșecurilor"></a>

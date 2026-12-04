@@ -60,7 +60,7 @@ Regula este intenționat strictă:
 
 Un journey complet de audit aparține lui `e2e`; o componentă browser izolată verifică numai fixture-ul local și boundary-ul declarat. Un flow, locator, fixture, inspector sau dynamic engine aparține lui `support`. `component` nu are voie să devină un depozit pentru helper-e.
 
-Nivelul, canalul și output-ul se declară prin [adnotările TestKit](../../../../../../../../docs/ATF_Test_Infrastructure_Annotations.md).
+Nivelul, canalul și output-ul se declară prin [adnotările TestKit](../../../../../../../../docs/execution/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="api-preparation-against-ui-validation"></a>
 <a id="pregătirea-prin-api-față-de-validarea-ui"></a>
@@ -394,7 +394,7 @@ Pentru fiecare execuție se verifică:
 <a id="limitele-de-responsabilitate-pentru-dovezile-ui-și-furnizorii-de-raportare"></a>
 ## Limitele de responsabilitate pentru dovezile UI și furnizorii de raportare
 
-Regula transversală pentru captură configurabilă este în [documentul dedicat](../../../../../../../../docs/ATF_Evidence_Capture_Contract.md). Acest README deține doar auditul browserului și contractele observabile ale artifactului; nu deține flow mode-ul sau mapping-ul YAML al unui consumer.
+Regula transversală pentru captură configurabilă este în [documentul dedicat](../../../../../../../../docs/reporting/ATF_Evidence_Capture_Contract.md). Acest README deține doar auditul browserului și contractele observabile ale artifactului; nu deține flow mode-ul sau mapping-ul YAML al unui consumer.
 
 | Contract | Responsabil | Ce rămâne în test |
 |---|---|---|
@@ -753,6 +753,6 @@ Un gate este acceptat numai când:
 |---|---|---|
 | Componentă browser locală | [NarrowEvidenceReadabilityComponentTest](component/readability/NarrowEvidenceReadabilityComponentTest.java) | fixture Extent/fallback; fără journey pe site public |
 | E2E al artifactului | [contractele specializate](#contracte-e2e-specializate) și [rularea IntelliJ](#rulare-directă-din-intellij) | validează raportul, nu business-ul Shop/AutoEx |
-| Tabele Actions/Audit/Assert | [contractul de display](../../../../../../../../docs/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor) | coloane măsurate în Extent/fallback, inclusiv resize și valori modificate |
+| Tabele Actions/Audit/Assert | [contractul de display](../../../../../../../../docs/reporting/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor) | coloane măsurate în Extent/fallback, inclusiv resize și valori modificate |
 
 Comanda locală și precondiția Chromium sunt la [README-ul modulului](../../../../../../../README.md#verificare-rapidă). Politicile native, output-ul și verdictul rămân la ownerii existenți; pachetul de suport nu devine modul ori runtime de produs.

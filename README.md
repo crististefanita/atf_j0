@@ -10,7 +10,7 @@ ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapo
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-[Regulile workspace-ului](docs/ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
+[Regulile workspace-ului](docs/execution/ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
 
 Configurația comună este în [config/atf.yaml](config/atf.yaml); rulările directe din IntelliJ o descoperă din directorul reactorului sau al modulului.
 
@@ -40,7 +40,7 @@ Reactorul cu 13 module separă execuția, verdictele, publicarea și verificarea
 | Jsoup | Inspecție HTML statică și contracte de raport | [Reporting](atf-reporting/pom.xml) |
 | HTML / CSS / JavaScript | Vederi, tabele și vizualizatoare de dovezi în raport | [Resurse Reporting](atf-reporting/src/main/resources/atf/reporting) |
 | Playwright for Java | Acțiuni browser, capturi și verificarea rapoartelor randate | [UI](atf-ui/pom.xml), [Reporting Tests](atf-reporting-tests/pom.xml) |
-| Markdown / Mermaid | Ghiduri, diagrame de arhitectură și legende | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
+| Markdown / Mermaid | Ghiduri, diagrame de arhitectură și legende | [Standardul documentației](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Node.js | Verificarea edițiilor documentației și teste de regresie | [Comparator](atf-tests/tools/documentation-editions.mjs), [teste](atf-tests/tools/documentation-editions.test.mjs) |
 
 Reporting randează dovezile primite; integrarea UI și verificările browser folosesc Playwright. POM-urile indicate declară versiunile și scope-urile dependențelor.
@@ -51,7 +51,7 @@ Reporting randează dovezile primite; integrarea UI și verificările browser fo
 <a id="verificare"></a>
 ## Verificare
 
-Cu JDK 21 și Maven, pregătește un checkout TMP propriu conform [protocolului de execuție sigură](docs/ATF_Build_And_Execution_Safety.md). Începe cu guvernanța reactorului, apoi selectează testele modulului relevant:
+Cu JDK 21 și Maven, pregătește un checkout TMP propriu conform [protocolului de execuție sigură](docs/execution/ATF_Build_And_Execution_Safety.md). Începe cu guvernanța reactorului, apoi selectează testele modulului relevant:
 
 ```powershell
 mvn -B -ntp -N validate
@@ -100,7 +100,7 @@ flowchart LR
 <a id="harta-modulelor"></a>
 ## Harta modulelor
 
-Vederea de consum arată compunerea aplicațiilor; vederea de verificare separă infrastructura de teste Reporting de guvernanța reactorului. Săgețile descriu aceste roluri; [arhitectura](docs/ATF_Architecture.md) și POM-urile definesc dependențele.
+Vederea de consum arată compunerea aplicațiilor; vederea de verificare separă infrastructura de teste Reporting de guvernanța reactorului. Săgețile descriu aceste roluri; [arhitectura](docs/architecture/ATF_Architecture.md) și POM-urile definesc dependențele.
 
 <a id="consumption"></a>
 <a id="consum"></a>
@@ -269,7 +269,7 @@ sequenceDiagram
 - Core execută transportul selectat; Mock întoarce un răspuns determinist și proveniența.
 - Validation întoarce verdict și dovezi consumatorului; Core nu îl invocă.
 - Reporting randează snapshot-ul semantic primit. Acceptanța browser verifică DOM-ul, tabelele, filtrele, expandările și capturile rezultate.
-- Body-uri, headere, secțiuni, capturi, CSS și tabele urmează [contractul Reporting](docs/ATF_Reporting_Contract.md); harness-ul Reporting le verifică randarea.
+- Body-uri, headere, secțiuni, capturi, CSS și tabele urmează [contractul Reporting](docs/reporting/ATF_Reporting_Contract.md); harness-ul Reporting le verifică randarea.
 
 </details>
 
@@ -308,7 +308,7 @@ flowchart LR
 - **Eșec și feedback:** investighează lacuna; păstrează aserțiunile intacte. Actualizează, restrânge sau închide feedback-ul numai când codul și testele justifică asta; regulile stabile aparțin documentației ownerului.
 - **Revizie și documentație:** verifică modificarea, inspectează noile dovezi HTML/UI când este cazul, apoi reconciliază documentația ownerului și feedback-ul înaintea promovării selective.
 
-[Protocolul de execuție](docs/ATF_Build_And_Execution_Safety.md) deține staging-ul, protejarea proceselor active și verificările de drift.
+[Protocolul de execuție](docs/execution/ATF_Build_And_Execution_Safety.md) deține staging-ul, protejarea proceselor active și verificările de drift.
 
 </details>
 
@@ -323,7 +323,7 @@ Folosește README-ul ownerului pentru API și detalii de execuție; [indexul doc
 
 | Arie | Document owner | Întrebarea cititorului |
 |---|---|---|
-| Declarații de test | [Test Kit](atf-test-kit/README.md), [adnotări](docs/ATF_Test_Infrastructure_Annotations.md) | Cum declarăm nivelul, canalul, output-ul și setup-ul? |
+| Declarații de test | [Test Kit](atf-test-kit/README.md), [adnotări](docs/execution/ATF_Test_Infrastructure_Annotations.md) | Cum declarăm nivelul, canalul, output-ul și setup-ul? |
 | Fundație | [Core](atf-core/README.md) | Ce modele, lifecycle și porturi sunt neutre? |
 | Transport determinist | [Mock](atf-mock/README.md) | Cum reproducem schimburile API? |
 | Verdict semantic | [Validation](atf-validation/README.md) | Cum verificăm un răspuns? |
@@ -344,11 +344,11 @@ Folosește README-ul ownerului pentru API și detalii de execuție; [indexul doc
 
 | Subiect | Owner |
 |---|---|
-| Arhitectură și dependențe | [Arhitectură](docs/ATF_Architecture.md) |
-| Raportare, dovezi și randare | [Contract Reporting](docs/ATF_Reporting_Contract.md), [contract de afișare](docs/ATF_Reporting_Display_Contract.md) |
-| Build, staging și inspecție MCP | [Execuție sigură](docs/ATF_Build_And_Execution_Safety.md) |
-| OOP, nume și niveluri de test | [Bune practici](docs/README_Atf_BestPractices.md) |
-| README-uri și diagrame | [Standardul documentației](docs/README_Atf_DocumentationBestPractices.md) |
+| Arhitectură și dependențe | [Arhitectură](docs/architecture/ATF_Architecture.md) |
+| Raportare, dovezi și randare | [Contract Reporting](docs/reporting/ATF_Reporting_Contract.md), [contract de afișare](docs/reporting/ATF_Reporting_Display_Contract.md) |
+| Build, staging și inspecție MCP | [Execuție sigură](docs/execution/ATF_Build_And_Execution_Safety.md) |
+| OOP, nume și niveluri de test | [Bune practici](docs/practices/README_Atf_BestPractices.md) |
+| README-uri și diagrame | [Standardul documentației](docs/practices/README_Atf_DocumentationBestPractices.md) |
 | Lacune active și criterii de închidere | [Feedback](docs/feedback/README.md) |
 
 Lifecycle-ul intern, schemele YAML complete, contractele claselor, CSS-ul și dovezile rulărilor rămân la ownerii lor.
@@ -357,7 +357,7 @@ Lifecycle-ul intern, schemele YAML complete, contractele claselor, CSS-ul și do
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-Sursele Core și testele native rămân în J0. [Contractul consumatorilor](docs/ATF_Core_Consumer.md) separă publicarea de acceptanța independentă a fiecărui consumator.
+Sursele Core și testele native rămân în J0. [Contractul consumatorilor](docs/architecture/ATF_Core_Consumer.md) separă publicarea de acceptanța independentă a fiecărui consumator.
 
 <a id="reporting-library-and-audit-contracts"></a>
 <a id="biblioteca-reporting-și-contractele-de-audit"></a>
@@ -368,15 +368,15 @@ J0 deține sursele Reporting și regresiile permanente mock, de contract și bro
 | Subiect | Contract owner |
 |---|---|
 | ACTION/OBSERVE neutre, eșecuri și aserțiuni | [API Reporting](atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) |
-| PNG-uri complete, dovezi inline redactate și previzualizări de 240 de caractere | [Audit inline](docs/ATF_Inline_Audit_Contract.md) |
-| Navigare incrementală, readiness la rece și termenele originale | [Navigare](docs/ATF_Large_Report_Navigation.md) |
-| Ultima notă de verificare lângă pachetul producătorului | [Păstrarea dovezilor](docs/ATF_Workspace_Synchronization.md#release-evidence-retention) |
+| PNG-uri complete, dovezi inline redactate și previzualizări de 240 de caractere | [Audit inline](docs/reporting/ATF_Inline_Audit_Contract.md) |
+| Navigare incrementală, readiness la rece și termenele originale | [Navigare](docs/reporting/ATF_Large_Report_Navigation.md) |
+| Ultima notă de verificare lângă pachetul producătorului | [Păstrarea dovezilor](docs/execution/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
 Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozitiv, broker sau ASR acustic. Notele de release rămân lângă pachet, în afara documentației proiectului și a folderului `lib` din consumatori.
 
 ## Guvernanță reutilizabilă
 
-[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
+[Contractul bibliotecii](docs/governance/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
 
 <a id="atf-java--executive-overview"></a>
 <a id="atf-java--prezentare-executivă"></a>

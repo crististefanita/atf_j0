@@ -29,7 +29,7 @@ public class CoreGovernanceSurfaceTest {
         new BinaryCoreFixture(root);
         assertFalse(GovernanceDeployment.read(root).coreSource());
         assertEquals(9, GovernanceDeployment.read(root).sourceModules().size());
-        assertEquals(List.of("docs/ATF_Core_Consumer.md"), GovernanceDeployment.read(root).documentationTargets("atf-core/README.md"));
+        assertEquals(List.of("docs/architecture/ATF_Core_Consumer.md"), GovernanceDeployment.read(root).documentationTargets("atf-core/README.md"));
         var pom = root.resolve("pom.xml"); var original = Files.readString(pom);
         Files.writeString(pom, original.replace("<atf.core.version>fixture</atf.core.version>", ""));
         assertTrue(assertThrows(IllegalStateException.class, () -> GovernanceDeployment.read(root)).getMessage().startsWith("GOV-REACTOR:"));

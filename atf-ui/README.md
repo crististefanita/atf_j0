@@ -570,7 +570,7 @@ reporting, nu CSS în `atf-ui`.
 
 Separarea generică dintre flow mode, screenshot policy și capture source este
 documentată în
-[`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md).
+[`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md).
 `atf-ui` este providerul browser, nu owner-ul policy-ului, al YAML-ului consumerului
 sau al publisherului HTML.
 
@@ -769,7 +769,7 @@ cauzele identice/distincte și callback-urile reținute.
 ## Inspectorul de rețea — limită generică de responsabilitate
 
 Fluxul cross-module și baseline-ul setup/causal au un singur owner în
-[diagrama arhitecturii](../docs/ATF_Architecture.md#ui-traffic-capture-and-selection).
+[diagrama arhitecturii](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection).
 
 `UiNetworkInspector` este opt-in și restrâns la host-urile configurate:
 
@@ -996,7 +996,7 @@ Build și audit:
 - browserul Windows real nu se folosește.
 
 Pentru procesul de sync și siguranță vezi
-[`docs/ATF_Build_And_Execution_Safety.md`](../docs/ATF_Build_And_Execution_Safety.md);
+[`docs/execution/ATF_Build_And_Execution_Safety.md`](../docs/execution/ATF_Build_And_Execution_Safety.md);
 pentru contractul vizual vezi
 [atlasul Reporting JAR](../atf-reporting/README.md).
 
@@ -1013,7 +1013,7 @@ pentru contractul vizual vezi
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven.
 
 ```powershell
 mvn -B -pl atf-ui -am "-Dtest=UiNetworkInspectorComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test

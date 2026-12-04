@@ -32,7 +32,7 @@ flowchart LR
 
 - [Dependența selectată și contractul de build](pom.xml).
 - [Harta concretă a reutilizării în proiectele consumatoare](../docs/governance/Shared_Governance_Reuse_Map.md).
-- [Contractul de distribuire către consumatori](../docs/ATF_Governance_Library.md).
+- [Contractul de distribuire către consumatori](../docs/governance/ATF_Governance_Library.md).
 
 </details>
 

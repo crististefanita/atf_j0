@@ -69,7 +69,7 @@ Selecția câmpurilor este probată separat de HTML prin `UnifiedFlowProvenanceF
 | contractul semantic este păstrat? | [matricea de integrare](#matricea-de-integrare-și-limitele-verificate) | modele, cauze și proiecții independente de browser |
 | utilizatorul poate audita artifactul? | [tabele și responsive](#tabele-publicate-și-inventar-independent) | comparații, capturi, tastatură și backlink exact |
 
-Inventarul de mai jos indică probele și boundary-ul lor; acceptanța unei lucrări cere executarea gate-urilor afectate și auditul artifactului nou. [Restanțele testelor](../docs/feedback/ATF_Reporting_Tests_Feedback.md) separă oracolul învechit, fixture-ul binar și defectul reproductibil de randare.
+Inventarul de mai jos indică probele și boundary-ul lor; acceptanța unei lucrări cere executarea gate-urilor afectate și auditul artifactului nou. [Restanțele testelor](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) separă oracolul învechit, fixture-ul binar și defectul reproductibil de randare.
 
 Testele consumerului păstrează expected independent și controale negative. Un HTML care conține textul unei reguli nu demonstrează că utilizatorul poate ajunge la dovada ei în scenariul, faza și ordinalul corecte.
 
@@ -147,7 +147,7 @@ Verdictul istoric al publicării este afișat separat; numai `VERIFIED` întoarc
 - renderer-ul redă targetul locatorului prin redactor; fără cauză, publicarea o
   derivează dintr-o acțiune FAIL sau respinge input-ul fără diagnostic;
 - contractul browser păstrează timeout-ul în scenariul curent și îl exclude din
-  scenariile sibling; regula stabilă este în [contractul de raportare](../docs/ATF_Reporting_Contract.md#fails-și-legături).
+  scenariile sibling; regula stabilă este în [contractul de raportare](../docs/reporting/ATF_Reporting_Contract.md#fails-și-legături).
 
 Oracolele backlink-urilor păstrează identitatea:
 
@@ -157,7 +157,7 @@ Oracolele backlink-urilor păstrează identitatea:
 - `PublishedFailureNavigationEdgeComponentTest` verifică două grupuri UI
   omonime cu câte un singur FAIL, astfel încât sumarul derivat să fie creat. Oracolul selectează comparația din ownerul validation, cu cauze literale, reload, ordine inversă și preview 18/240; nu repetă selectorul producției.
 
-Contractul stabil pentru ierarhia vizibilă, layout, responsive viewport, disclosure-uri și dovezile browser este [ATF Reporting — contract de display și layout](../docs/ATF_Reporting_Display_Contract.md). Acest README deține matricea probelor și responsabilitățile suitei; nu redefinește regulile vizuale în feedback sau în fixture-uri.
+Contractul stabil pentru ierarhia vizibilă, layout, responsive viewport, disclosure-uri și dovezile browser este [ATF Reporting — contract de display și layout](../docs/reporting/ATF_Reporting_Display_Contract.md). Acest README deține matricea probelor și responsabilitățile suitei; nu redefinește regulile vizuale în feedback sau în fixture-uri.
 
 `ReportUiEnvironmentTest` protejează vocabularul UI comun, politicile rezolvate și originile fără credentiale. `ReportGherkinSequenceTest` protejează ancorele, continuările și izolarea scenariilor; wiring-ul AutoEx/Shop rămâne probat în modulele consumerilor.
 
@@ -201,7 +201,7 @@ Proiecția contextului UI este verificată la componentă:
 
 Fixture-ul browser este local și determinist; nu cere o nouă achiziție în Practice Shop. Raportul timestamped este dovadă de componentă, iar stările FAIL/WARNING sunt date deliberate ale fixture-ului.
 
-Inventarul numește contractele urmărite; nu certifică automat toate probele. Fidelitatea dovezii fiecărui scenariu are un [criteriu de audit independent](../docs/feedback/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu). Un gate focalizat trecut nu înlocuiește rezultatul suitei canonice.
+Inventarul numește contractele urmărite; nu certifică automat toate probele. Fidelitatea dovezii fiecărui scenariu are un [criteriu de audit independent](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu). Un gate focalizat trecut nu înlocuiește rezultatul suitei canonice.
 
 Profilul Maven `reporting-release` păstrează suita unitară completă ca precondiție de livrare, alături de probele browser pentru taburi/hash/tastatură, inițializare idempotentă, asocierea request–fază–durată, viewport-uri și capturi originale. Cu dependențele reactorului instalate în cache-ul privat al staging-ului:
 
@@ -369,8 +369,8 @@ Corelarea cauzelor UI este verificată separat de `UiFailureCorrelationComponent
   presupune ordinea headerelor și nu transformă absența într-un pane JSON;
 - `ReportTransportTimingTest` și `ApiExchangeParityComponentTest` verifică
   proiecția Reporting, iar `ShopApiMethodFidelityTest` protejează adaptorul consumerului;
-- semantica este în [`ATF_Reporting_Contract.md`](../docs/ATF_Reporting_Contract.md),
-  iar forma vizibilă este în [`ATF_Reporting_Display_Contract.md`](../docs/ATF_Reporting_Display_Contract.md).
+- semantica este în [`ATF_Reporting_Contract.md`](../docs/reporting/ATF_Reporting_Contract.md),
+  iar forma vizibilă este în [`ATF_Reporting_Display_Contract.md`](../docs/reporting/ATF_Reporting_Display_Contract.md).
 
 <a id="common-duration-in-tests-and-overview"></a>
 <a id="durata-comună-în-tests-și-overview"></a>
@@ -480,7 +480,7 @@ Aceste proof-uri sunt complementare: manifestul verifică proiecția, resolver-u
 <details>
 <summary><strong>Contractele detaliate și probele ownerilor — Capturare generică — suport verificat înaintea modulului consumator</strong></summary>
 
-Contractul transversal pentru flow mode, screenshot policy și capture source este în [`docs/ATF_Evidence_Capture_Contract.md`](../docs/ATF_Evidence_Capture_Contract.md). Acest modul îl probează prin fixture-uri deterministe; nu mută politica într-un consumer și nu cere Practice Shop pentru testarea suportului.
+Contractul transversal pentru flow mode, screenshot policy și capture source este în [`docs/reporting/ATF_Evidence_Capture_Contract.md`](../docs/reporting/ATF_Evidence_Capture_Contract.md). Acest modul îl probează prin fixture-uri deterministe; nu mută politica într-un consumer și nu cere Practice Shop pentru testarea suportului.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-10px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10}}}%%
@@ -749,7 +749,7 @@ mvn -pl atf-reporting-tests -am "-Dtest=AtfReportingComponentSuite" "-Dsurefire.
 
 `ExtentReportingE2eSuite` este launcherul canonic; `AtfReportingUiAuditSuite` este aliasul deprecated de compatibilitate. Ambele selectează aceleași definiții JUnit și nu se execută împreună ca două gate-uri independente.
 
-[ReportingUiLauncherSelectionTest](src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java) compară identitățile metodelor/template-urilor și metadata UI prin discovery. Această probă nu pornește browserul; randarea și invocările parametrizate se verifică la execuție. [Criteriile încă deschise](../docs/feedback/ATF_Reporting_Tests_Feedback.md) privesc oracolele și acceptanța browserului, nu alegerea deja aplicată a launcherului.
+[ReportingUiLauncherSelectionTest](src/test/java/atf/reporting/governance/ReportingUiLauncherSelectionTest.java) compară identitățile metodelor/template-urilor și metadata UI prin discovery. Această probă nu pornește browserul; randarea și invocările parametrizate se verifică la execuție. [Criteriile încă deschise](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) privesc oracolele și acceptanța browserului, nu alegerea deja aplicată a launcherului.
 
 Ancorele de output sunt:
 
@@ -765,7 +765,7 @@ Ancorele de output sunt:
 | Probe unitare | Director implicit și E2E păstrate; valori goale, absolute sau cu traversare respinse |
 
 - API-ul implementat, precedence-ul și limitele sunt în
-  [documentația adnotărilor](../docs/ATF_Test_Infrastructure_Annotations.md);
+  [documentația adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md);
 - verificarea IntelliJ a output-ului project-relative, când se schimbă resolverul
   sau compoziția IDE, este documentată în [ghidul suitei Extent](src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij);
 - importă root `pom.xml` ca proiect Maven și folosește **Reîncarcă toate proiectele Maven** înainte de prima rulare sau după schimbări de module;
@@ -783,7 +783,7 @@ Ancorele de output sunt:
 <summary><strong>Contractele detaliate și probele ownerilor — Limitele de responsabilitate ale aplicațiilor consumatoare</strong></summary>
 
 
-Se aplică [regula comună de ownership](../docs/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură): acest README descrie boundary-ul Reporting, fără să mute testele consumerilor.
+Se aplică [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură): acest README descrie boundary-ul Reporting, fără să mute testele consumerilor.
 
 `atf-reporting-tests` deține probe reutilizabile ale bibliotecii, nu adaptoare de aplicație:
 
@@ -846,7 +846,7 @@ atf-test-practice-shop/src/test/atf/shop/tests/
 - Înlocuiți verificările locale de markup cu rezultate typed/snapshot numai
   dacă rămâne probată invocarea efectivă a adaptorului și politica sa de date.
 - Reducerea suplimentară a rulărilor live pentru profile de evidence are
-  [criterii separate](../docs/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); aceste probe neutre nu justifică singure schimbarea selecției E2E.
+  [criterii separate](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); aceste probe neutre nu justifică singure schimbarea selecției E2E.
 
 </details>
 - Hook-urile JUnit generice sunt testate în modulul owner (`atf-test-kit`);
@@ -981,7 +981,7 @@ Probele consumerilor păstrează wiring-ul real: configurație, contract API, ra
 <details>
 <summary><strong>Comandă pentru proba locală</strong></summary>
 
-Rulați din rădăcina unui [staging extern](../docs/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven. Chromium Playwright trebuie să fie disponibil local; fixture-ul nu navighează pe Shop sau AutoEx.
+Rulați din rădăcina unui [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md), cu JDK 21 și Maven. Chromium Playwright trebuie să fie disponibil local; fixture-ul nu navighează pe Shop sau AutoEx.
 
 ```powershell
 mvn -B -pl atf-reporting-tests -am "-Dtest=NarrowEvidenceReadabilityComponentTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
@@ -1106,7 +1106,7 @@ Canarul sintetic este refuzat în întregul HTML, inclusiv atribute și canale a
 <a id="dovezi-inline-fără-artifacte-externe"></a>
 ## Dovezi inline fără artifacte externe
 
-[Contractul generic](../docs/ATF_Inline_Audit_Contract.md) are fixture neutru, cu date sintetice și oracol independent de renderer.
+[Contractul generic](../docs/reporting/ATF_Inline_Audit_Contract.md) are fixture neutru, cu date sintetice și oracol independent de renderer.
 
 | Probă | Acoperire |
 |---|---|
@@ -1128,15 +1128,15 @@ Acestea nu execută Android și nu închid oracolul business J4. Capturile sunt 
 | interaction | mouse, Enter, Space, potrivire/dimensiune originală, închidere/Escape și restaurarea focusului |
 | fidelitate | imagini de checkpoint 45, octeți exacți și caption-uri literale escapate; fără fișiere externe sau dispozitiv real |
 
-[inline audit contract](../docs/ATF_Inline_Audit_Contract.md) definește limitele regresiilor sursă/JAR; acceptanța datată rămâne lângă pachet. Regresiile neutre nu certifică regulile Android sau dimensiunile capturii.
+[inline audit contract](../docs/reporting/ATF_Inline_Audit_Contract.md) definește limitele regresiilor sursă/JAR; acceptanța datată rămâne lângă pachet. Regresiile neutre nu certifică regulile Android sau dimensiunile capturii.
 
 <a id="large-report-navigation"></a>
 <a id="navigarea-rapoartelor-mari"></a>
 ## Navigarea rapoartelor mari
 
-[The incremental navigation contract](../docs/ATF_Large_Report_Navigation.md) păstrează toate aserțiunile și PNG-urile originale cu preview 240. Procesarea tabelelor ascunse este amânată, actualizările DOM sunt agregate, iar căutarea markerilor de execuție este cache-uită numai pentru o trecere de agregare.
+[The incremental navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) păstrează toate aserțiunile și PNG-urile originale cu preview 240. Procesarea tabelelor ascunse este amânată, actualizările DOM sunt agregate, iar căutarea markerilor de execuție este cache-uită numai pentru o trecere de agregare.
 
-[navigation contract](../docs/ATF_Large_Report_Navigation.md) distinge acceptanța browser de o execuție business/device nouă; regresiile neutre permanente rămân în Reporting Tests.
+[navigation contract](../docs/reporting/ATF_Large_Report_Navigation.md) distinge acceptanța browser de o execuție business/device nouă; regresiile neutre permanente rămân în Reporting Tests.
 
 <a id="cold-startup-and-readiness"></a>
 <a id="pornire-la-rece-și-readiness"></a>
@@ -1144,7 +1144,7 @@ Acestea nu execută Android și nu închid oracolul business J4. Capturile sunt 
 
 Bootstrap-ul aplică view-ul cerut o dată, independent de load timing. Normalizarea reușită publică readiness; eroarea nu produce ready. Observatorii și navigarea explicită rămân active.
 
-[The cold-start contract](../docs/ATF_Large_Report_Navigation.md) păstrează limitele browserului nou de 10 s pentru readiness/acțiune și 45 s pentru navigare, payload-urile PNG canonice, comparațiile și preview-ul 240. Acceptanța bulk selectează cel mult doi owneri sursă.
+[The cold-start contract](../docs/reporting/ATF_Large_Report_Navigation.md) păstrează limitele browserului nou de 10 s pentru readiness/acțiune și 45 s pentru navigare, payload-urile PNG canonice, comparațiile și preview-ul 240. Acceptanța bulk selectează cel mult doi owneri sursă.
 
 <a id="native-timeline-label-fidelity"></a>
 <a id="fidelitatea-etichetelor-native-ale-cronologiei"></a>

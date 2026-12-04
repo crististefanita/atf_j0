@@ -21,3 +21,5 @@ SourceAnalysisBenchmark batch <project> <inventory.txt>
 ```
 
 Măsurarea completează controalele native pentru sintaxă invalidă, admitere, numele fișierelor, poziții și invocări noi. Nu înlocuiește acceptanța proiectului și nu afirmă o accelerare fixă pe alte calculatoare.
+
+[Recipisa JSON originală](evidence/benchmark.json) păstrează măsurătorile, amprentele surselor și limitele calificării pentru publicarea g2 r2.

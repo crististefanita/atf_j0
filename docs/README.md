@@ -2,49 +2,53 @@
 <a id="documentația-atf-java"></a>
 # Documentația ATF Java
 
-Acest director este indexul contractelor stabile ale ATF Java și al designurilor de proiect marcate explicit ca propuneri.
-
-- arhitectură și boundaries;
-- adăugare de teste API;
-- contractul de raportare Extent;
-- build, staging și sync sigur;
-- feedback activ și criterii de închidere.
-
-Documentele descriu framework-ul și ownerii lui, nu un run sau un artifact particular.
+J0 deține bibliotecile comune și regresiile lor de producător. Indexurile tematice indică documentul de referință, proprietarul și verificarea.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-[Regulile workspace-ului](ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
+| Grup de documentație | Rută |
+| --- | --- |
+| Arhitectură și biblioteci | [README.md](architecture/README.md) |
+| Proiectarea și execuția testelor | [README.md](execution/README.md) |
+| Raportare și dovezi | [README.md](reporting/README.md) |
+| Practici de inginerie | [README.md](practices/README.md) |
+| Guvernanță și modificarea testelor | [README.md](governance/README.md) |
+| Feedback activ | [README.md](feedback/README.md) |
+| Catalogul proiectelor | [README.md](workspaces/README.md) |
+
+Fiecare grup are cel mult opt intrări directe, inclusiv indexul, documentele și subgrupurile.
+
+[Regulile workspace-ului](execution/ATF_Workspace_Rules.md) definesc ownership-ul surselor, feedback-ul și execuția izolată.
 
 | Pentru | Citește întâi |
 |---|---|
 | orientare între proiecte | [README-ul proiectului](../README.md), apoi [indexul workspace-urilor](workspaces/README.md) |
 | tehnologii folosite | [tabelul tehnologiilor](../README.md#technology-stack), apoi POM-ul ownerului |
-| contract și owner | [arhitectură](ATF_Architecture.md), POM și README-ul modulului |
+| contract și owner | [arhitectură](architecture/ATF_Architecture.md), POM și README-ul modulului |
 | problemă încă deschisă | [registrul feedback-urilor](feedback/README.md); contractele livrate rămân la owner |
 | Kafka/Podman în J2 | [atlasul WIP](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md); nu este o extensie web a J1 |
 
-J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/Shop. J2 a început bootstrap-ul pentru cozi și mesaje; [harta workspace-urilor](ATF_Workspace_Synchronization.md) separă infrastructura copiată de contractele și acceptanța mesageriei.
+J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/Shop. J2 a început bootstrap-ul pentru cozi și mesaje; [harta workspace-urilor](execution/ATF_Workspace_Synchronization.md) separă infrastructura copiată de contractele și acceptanța mesageriei.
 
 | Nivel | Documente | Întrebarea la care răspund |
 |---|---|---|
-| workspace și livrare | [ATF_Workspace_Synchronization.md](ATF_Workspace_Synchronization.md) | unde se repară Reporting și cum se validează separat fiecare consumer? |
-| context progresiv | [ATF_Context_Atlas.md](ATF_Context_Atlas.md) | ce contract, intrare și probă citesc înainte de a extinde contextul? |
+| workspace și livrare | [ATF_Workspace_Synchronization.md](execution/ATF_Workspace_Synchronization.md) | unde se repară Reporting și cum se validează separat fiecare consumer? |
+| context progresiv | [ATF_Context_Atlas.md](architecture/ATF_Context_Atlas.md) | ce contract, intrare și probă citesc înainte de a extinde contextul? |
 | bibliotecă Reporting | [context portabil](../atf-reporting/docs/README.md) și [atlasul codului](../atf-reporting/src/main/java/atf/reporting/README.md) | ce intră în JAR, ce rămâne la consumer și ce probe disting adopția de release? |
-| hartă | [ATF_Architecture.md](ATF_Architecture.md), README-ul root | cine deține ce și în ce direcție curg dependențele? |
-| contract | [ATF_Reporting_Contract.md](ATF_Reporting_Contract.md), [ATF_Reporting_Display_Contract.md](ATF_Reporting_Display_Contract.md), ghidurile de modul | ce comportament semantic și ce formă vizibilă sunt stabile? |
-| viewer PNG și revenirea la checkpoint | [inline audit contract](ATF_Inline_Audit_Contract.md) | cum văd cadrul integral fără să pierd ownerul, expandările și poziția de audit? |
-| dovezi inline fără artifacte externe | [contractul de compoziție](ATF_Inline_Audit_Contract.md) | cum păstrăm faptele, comparațiile și PNG în ownerul corect? |
-| evidence transversal | [ATF_Evidence_Capture_Contract.md](ATF_Evidence_Capture_Contract.md) | cum se separă flow-ul, policy-ul, sursa și publisherul? |
-| practică | [README_Atf_BestPractices.md](README_Atf_BestPractices.md) | cum adăugăm cod fără drift? |
-| testare | [ATF_Testing_Guide.md](ATF_Testing_Guide.md) | ce layer, modul și proof aleg pentru un comportament? |
-| infrastructură de test | [ATF_Test_Infrastructure_Annotations.md](ATF_Test_Infrastructure_Annotations.md) | cum declar nivelul, canalul, output-ul, setup-ul și documentația? |
-| suport E2E transversal | README-urile [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) și [Automation Exercise](../atf-test-auto-ex/README.md), împreună cu [arhitectura ATF](ATF_Architecture.md) | ce primitive neutre se reutilizează în Test Kit, iar ce harness UI rămâne la consumer? |
-| design propus | [ATF_AI_Evaluation_Design.md](ATF_AI_Evaluation_Design.md) | ce boundary și contract țintă discutăm, fără a le declara livrate? |
-| execuție | [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) | cum lucrăm fără să oprim run-uri? |
-| feedback / guvernanță | [feedback/README.md](feedback/README.md), documentele active pe owner și [ATF_Test_Changes_Baseline.md](ATF_Test_Changes_Baseline.md) | ce gap observabil, regulă sau control tehnic de tranziție rămâne? |
+| hartă | [ATF_Architecture.md](architecture/ATF_Architecture.md), README-ul root | cine deține ce și în ce direcție curg dependențele? |
+| contract | [ATF_Reporting_Contract.md](reporting/ATF_Reporting_Contract.md), [ATF_Reporting_Display_Contract.md](reporting/ATF_Reporting_Display_Contract.md), ghidurile de modul | ce comportament semantic și ce formă vizibilă sunt stabile? |
+| viewer PNG și revenirea la checkpoint | [inline audit contract](reporting/ATF_Inline_Audit_Contract.md) | cum văd cadrul integral fără să pierd ownerul, expandările și poziția de audit? |
+| dovezi inline fără artifacte externe | [contractul de compoziție](reporting/ATF_Inline_Audit_Contract.md) | cum păstrăm faptele, comparațiile și PNG în ownerul corect? |
+| evidence transversal | [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) | cum se separă flow-ul, policy-ul, sursa și publisherul? |
+| practică | [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) | cum adăugăm cod fără drift? |
+| testare | [ATF_Testing_Guide.md](execution/ATF_Testing_Guide.md) | ce layer, modul și proof aleg pentru un comportament? |
+| infrastructură de test | [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) | cum declar nivelul, canalul, output-ul, setup-ul și documentația? |
+| suport E2E transversal | README-urile [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) și [Automation Exercise](../atf-test-auto-ex/README.md), împreună cu [arhitectura ATF](architecture/ATF_Architecture.md) | ce primitive neutre se reutilizează în Test Kit, iar ce harness UI rămâne la consumer? |
+| design propus | [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) | ce boundary și contract țintă discutăm, fără a le declara livrate? |
+| execuție | [ATF_Build_And_Execution_Safety.md](execution/ATF_Build_And_Execution_Safety.md) | cum lucrăm fără să oprim run-uri? |
+| feedback / guvernanță | [feedback/README.md](feedback/README.md), documentele active pe owner și [ATF_Test_Changes_Baseline.md](governance/ATF_Test_Changes_Baseline.md) | ce gap observabil, regulă sau control tehnic de tranziție rămâne? |
 
 Indexul păstrează harta; detaliile sunt în documentul ownerului și cresc în specificitate pe măsură ce coborâm în pagină.
 
@@ -91,20 +95,20 @@ flowchart LR
 
 | Scop | Documente de pornire |
 |---|---|
-| Orientare și ownership | [Arhitectură](ATF_Architecture.md) · [README root](../README.md) |
-| Scriere și stratificarea testelor | [Ghid de testare](ATF_Testing_Guide.md) · [Ghid API](ATF_Api_Test_Guide.md) · [Bune practici de cod](README_Atf_CodeBestPractices.md) |
-| Adnotări reutilizabile și tag-uri | [Contractul implementat](ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
-| Reporting și evidence | [Contract reporting](ATF_Reporting_Contract.md) · [Contract display/layout](ATF_Reporting_Display_Contract.md) · [Contract evidence](ATF_Evidence_Capture_Contract.md) · [README reporting](../atf-reporting/README.md) |
+| Orientare și ownership | [Arhitectură](architecture/ATF_Architecture.md) · [README root](../README.md) |
+| Scriere și stratificarea testelor | [Ghid de testare](execution/ATF_Testing_Guide.md) · [Ghid API](execution/ATF_Api_Test_Guide.md) · [Bune practici de cod](practices/README_Atf_CodeBestPractices.md) |
+| Adnotări reutilizabile și tag-uri | [Contractul implementat](execution/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
+| Reporting și evidence | [Contract reporting](reporting/ATF_Reporting_Contract.md) · [Contract display/layout](reporting/ATF_Reporting_Display_Contract.md) · [Contract evidence](reporting/ATF_Evidence_Capture_Contract.md) · [README reporting](../atf-reporting/README.md) |
 | Consumatori și guvernanță | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) · [ATF Tests](../atf-tests/README.md) · [registrul feedback](feedback/README.md) |
-| Design și implementare AI | [Design de referință](ATF_AI_Evaluation_Design.md) · [comparator implementat](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [gap-uri active](feedback/README_AI_Evaluation.md) |
-| Contribuție și operare | [Siguranța build-ului](ATF_Build_And_Execution_Safety.md) · [Bune practici ATF](README_Atf_BestPractices.md) · [Bune practici documentație](README_Atf_DocumentationBestPractices.md) |
+| Design și implementare AI | [Design de referință](architecture/ATF_AI_Evaluation_Design.md) · [comparator implementat](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [gap-uri active](feedback/libraries/README_AI_Evaluation.md) |
+| Contribuție și operare | [Siguranța build-ului](execution/ATF_Build_And_Execution_Safety.md) · [Bune practici ATF](practices/README_Atf_BestPractices.md) · [Bune practici documentație](practices/README_Atf_DocumentationBestPractices.md) |
 
 Ordinea completă de lectură este păstrată colapsată mai jos:
 
 <details>
 <summary>Ordinea completă de lectură și toate documentele</summary>
 
-1. [ATF_Architecture.md](ATF_Architecture.md) — module, dependențe și responsabilități.
+1. [ATF_Architecture.md](architecture/ATF_Architecture.md) — module, dependențe și responsabilități.
 2. [../atf-core/README.md](../atf-core/README.md) — kernelul neutru, porturile
    și modelele comune.
 3. [../atf-mock/README.md](../atf-mock/README.md) — fake-ul determinist,
@@ -130,31 +134,31 @@ Ordinea completă de lectură este păstrată colapsată mai jos:
    — contractul stabil pentru selecția API, mock-backed expected projection, secțiuni Extent și validarea UI reutilizabilă.
 14. [../atf-debug-ui/README.md](../atf-debug-ui/README.md) — publicarea
    read-only a unui HTML pentru investigație manuală în Playwright/TAB MCP.
-15. [ATF_Api_Test_Guide.md](ATF_Api_Test_Guide.md) — pașii minimali pentru un test API nou.
-16. [ATF_Evidence_Capture_Contract.md](ATF_Evidence_Capture_Contract.md) — contractul
+15. [ATF_Api_Test_Guide.md](execution/ATF_Api_Test_Guide.md) — pașii minimali pentru un test API nou.
+16. [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) — contractul
     transversal pentru flow mode, screenshot policy, source și testare pe niveluri.
-17. [ATF_Reporting_Contract.md](ATF_Reporting_Contract.md) — arborele Extent,
+17. [ATF_Reporting_Contract.md](reporting/ATF_Reporting_Contract.md) — arborele Extent,
    evidence-ul, guardul de referință și regulile de randare.
-18. [ATF_Reporting_Display_Contract.md](ATF_Reporting_Display_Contract.md) —
+18. [ATF_Reporting_Display_Contract.md](reporting/ATF_Reporting_Display_Contract.md) —
     ierarhia vizibilă, layout, disclosure-uri, viewport și dovada browser.
-19. [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md) —
+19. [ATF_Build_And_Execution_Safety.md](execution/ATF_Build_And_Execution_Safety.md) —
    build, sincronizare și validare fără oprirea execuțiilor existente.
-20. [README_Atf_BestPractices.md](README_Atf_BestPractices.md) — indexul regulilor;
-   [README_Atf_CodeBestPractices.md](README_Atf_CodeBestPractices.md) pentru cod, OOP și testare; [README_Atf_DocumentationBestPractices.md](README_Atf_DocumentationBestPractices.md) pentru structură, diagrame și lizibilitate.
-21. [ATF_Testing_Guide.md](ATF_Testing_Guide.md) — alegerea layer-ului, matricea
+20. [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) — indexul regulilor;
+   [README_Atf_CodeBestPractices.md](practices/README_Atf_CodeBestPractices.md) pentru cod, OOP și testare; [README_Atf_DocumentationBestPractices.md](practices/README_Atf_DocumentationBestPractices.md) pentru structură, diagrame și lizibilitate.
+21. [ATF_Testing_Guide.md](execution/ATF_Testing_Guide.md) — alegerea layer-ului, matricea
     module × layer și dovada potrivită pentru UI/API și raportare.
 22. [feedback/README.md](feedback/README.md) — ToDo active, criterii de închidere
     și registrul de ownership pentru API, UI și reporting.
-23. [ATF_Test_Changes_Baseline.md](ATF_Test_Changes_Baseline.md) — controale
+23. [ATF_Test_Changes_Baseline.md](governance/ATF_Test_Changes_Baseline.md) — controale
     tehnice `VERIFIED` de tranziție, separate de cerințele funcționale.
-24. [ATF_AI_Evaluation_Design.md](ATF_AI_Evaluation_Design.md) — modelele țintă și
+24. [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) — modelele țintă și
     deciziile de boundary pentru AI evaluation/workflow; design propus, nu inventar de funcționalități livrate.
-25. [ATF_Test_Infrastructure_Annotations.md](ATF_Test_Infrastructure_Annotations.md) —
+25. [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) —
     niveluri și tag-uri, canale, output project-relative, setup API și documentație; contract implementat și limitele probelor.
 
 </details>
 
-Harta modulelor are un singur owner: [ATF_Architecture.md](ATF_Architecture.md). Acest index oferă doar trasee de lectură și trimiteri către contractele detaliate.
+Harta modulelor are un singur owner: [ATF_Architecture.md](architecture/ATF_Architecture.md). Acest index oferă doar trasee de lectură și trimiteri către contractele detaliate.
 
 <a id="change-workflow-for-every-change"></a>
 <a id="regula-de-lucru-pentru-orice-schimbare"></a>
@@ -164,12 +168,12 @@ Harta modulelor are un singur owner: [ATF_Architecture.md](ATF_Architecture.md).
 cod și feedback live → staging separat → teste relevante → audit artifact/UI → promovare selectivă
 ```
 
-Păstrează rulările existente; nu copia artefactele generate în surse. Detaliile operaționale sunt în [ATF_Build_And_Execution_Safety.md](ATF_Build_And_Execution_Safety.md).
+Păstrează rulările existente; nu copia artefactele generate în surse. Detaliile operaționale sunt în [ATF_Build_And_Execution_Safety.md](execution/ATF_Build_And_Execution_Safety.md).
 
 | Stare | Locul normativ |
 |---|---|
 | Contract stabil | README-ul ownerului și testele sale |
-| Design propus | [Designul AI](ATF_AI_Evaluation_Design.md), separat de implementare și de scorul din feedback |
+| Design propus | [Designul AI](architecture/ATF_AI_Evaluation_Design.md), separat de implementare și de scorul din feedback |
 | Gap încă deschis | [registrul de feedback](feedback/README.md) și documentul ownerului |
 | Analiză închisă sau datată | În afara documentației normative |
 
@@ -243,7 +247,7 @@ Build-ul se face în staging extern, sub `${ATF_STAGING_ROOT}`, nu în staging-u
 | Întrebare | Autoritate și probă |
 |---|---|
 | Documentul există și fragmentul este navigabil? | [guard-ul README](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java) și [regresiile ancorelor](../atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationAnchorGovernanceTest.java) |
-| Cine deține contractul? | [Arhitectura](ATF_Architecture.md) și POM-ul ownerului; linkul din index nu transferă responsabilitatea |
+| Cine deține contractul? | [Arhitectura](architecture/ATF_Architecture.md) și POM-ul ownerului; linkul din index nu transferă responsabilitatea |
 | Este regula livrată? | Codul și proba ownerului; [feedback-ul](feedback/README.md) separă restanța de contract |
 
 Validitatea linkurilor nu certifică semantica unui contract. Comanda gate-ului și limitele lui sunt la [ATF Tests](../atf-tests/README.md#verificare-rapidă).
@@ -252,8 +256,8 @@ Validitatea linkurilor nu certifică semantica unui contract. Comanda gate-ului 
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>
 ## Core ca bibliotecă — owner și deployment
 
-J0 păstrează sursa și testele native Core; reactorul sursă are în continuare 12 module. [Contractul Core](ATF_Core_Consumer.md) separă sursa și publicarea de acceptanța independentă a fiecărui consumator J1–J7. Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
+J0 păstrează sursa și testele native Core; reactorul sursă are în continuare 12 module. [Contractul Core](architecture/ATF_Core_Consumer.md) separă sursa și publicarea de acceptanța independentă a fiecărui consumator J1–J7. Testele native se păstrează în J0, iar acceptanța pe binar rulează în TMP.
 
 ## Library distribution contracts
 
-[distribution contract](ATF_Core_Consumer.md) definește ownership-ul sursei, consumul binar plat și acceptanța independentă. Coordonatele și hash-urile vin din proveniența consumerului; notele de execuție rămân lângă biblioteca împachetată în [retenția dovezilor](ATF_Workspace_Synchronization.md#release-evidence-retention).
+[distribution contract](architecture/ATF_Core_Consumer.md) definește ownership-ul sursei, consumul binar plat și acceptanța independentă. Coordonatele și hash-urile vin din proveniența consumerului; notele de execuție rămân lângă biblioteca împachetată în [retenția dovezilor](execution/ATF_Workspace_Synchronization.md#release-evidence-retention).

@@ -15,7 +15,7 @@ public class AtfMaintenanceProcessDocumentationGovernanceTest {
     @Test
     void workspaceProtocolConnectsFeedbackGatesConsumerAcceptanceAndPromotion() throws Exception {
         var root = AtfGovernanceTestSupport.locateProjectRoot();
-        String synchronization = Files.readString(root.resolve("docs/ATF_Workspace_Synchronization.md"));
+        String synchronization = Files.readString(root.resolve("docs/execution/ATF_Workspace_Synchronization.md"));
         int protocolStart = synchronization.indexOf("<a id=\"maintenance-increment-protocol\"></a>");
         int protocolEnd = synchronization.indexOf("<a id=\"provenance-and-relocation\"></a>", protocolStart);
         assertTrue(protocolStart >= 0 && protocolEnd > protocolStart, "the maintenance protocol section has stable boundaries");
@@ -48,7 +48,7 @@ public class AtfMaintenanceProcessDocumentationGovernanceTest {
     @Test
     void orchestrationDecisionKeepsLangGraphOptionalAndMavenAuthoritative() throws Exception {
         Path root = AtfGovernanceTestSupport.locateProjectRoot();
-        String feedback = Files.readString(root.resolve("docs/ATF_Workspace_Synchronization.md"));
+        String feedback = Files.readString(root.resolve("docs/execution/ATF_Workspace_Synchronization.md"));
         String heading = "<a id=\"orchestration-runtime-decision\"></a>";
         int start = feedback.indexOf(heading);
         assertTrue(start >= 0, "the owner protocol documents the orchestration decision");

@@ -27,7 +27,7 @@ flowchart LR
 <summary>Referințe — implementare și distribuire</summary>
 
 - [Ghidul producătorului](../../atf-governance-kit/README.md).
-- [Contractul de distribuire](../ATF_Governance_Library.md).
+- [Contractul de distribuire](ATF_Governance_Library.md).
 - [Ghidul binarului fixat](../../lib/README.Governance.md).
 
 </details>
