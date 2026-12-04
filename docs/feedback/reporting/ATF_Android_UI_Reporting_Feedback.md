@@ -37,7 +37,7 @@ The [neutral UI contract](../../../atf-reporting/README.md#neutral-ui-attributio
 
 J4 temporarily retains the bodies of TEXT native to the body explicitly limited to the complete values. Adoption and application sample remain in [Consumer's Handoff](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md) without artificial PASS assertions.
 
-J4 owns application qualification and ADB device access; neutral Reporting checks do not use a device. See [capture contract and responsibilities in J4](https://github.com/crististefanita/whist/blob/main/docs/reporting/ATF_Android.md#capture-and-ownership).
+J4 owns application qualification and ADB device access; neutral Reporting checks do not use a device. See [capture contract and responsibilities in J4](https://github.com/crististefanita/whist/blob/main/docs/testing/reporting/ATF_Android.md#capture-and-ownership).
 
 <a id="observation-routes-and-large-publication-follow-up"></a>
 <a id="rute-de-observație-și-urmărirea-publicațiilor-mari"></a>
@@ -45,7 +45,7 @@ J4 owns application qualification and ADB device access; neutral Reporting check
 
 - [ ] Features THEN without comparison to the explicit average, including INDIVIDUAL / UNIFIED_FLOW and inputs only OBSERVE. Documenting intended behaviour based solely on result or refusal of unsupported catches; do not recommend invented assertions.
 
-The [J4 audit contract](https://github.com/crististefanita/whist/blob/HEAD/docs/reporting/ATF_Audit.md) owns producer-specific volume qualification and detached HTML acceptance. The old J13 memory result applies only to its bounded fixture; it does not promise unbounded publication capacity.
+The [J4 audit contract](https://github.com/crististefanita/whist/blob/HEAD/docs/testing/reporting/ATF_Audit.md) owns producer-specific volume qualification and detached HTML acceptance. The old J13 memory result applies only to its bounded fixture; it does not promise unbounded publication capacity.
 
 <details>
 <summary><strong>Contracts concluded and historical delivery routes</strong></summary>
