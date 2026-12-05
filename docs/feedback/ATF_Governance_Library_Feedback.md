@@ -14,9 +14,8 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 
 - **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
 
-- **GOV-EVIDENCE-ADOPTION · Native evidence inventory.** The toolkit owns the file measurement and portable paths. Runner and release policies supply their own evidence roots and acceptance.
-  - **Candidate proof.** The ZIP passed 34 producer checks. Native runner and release pilots retained the original verdicts and file records and refused linked evidence.
-  - **Acceptance.** Publish the qualified archive and adopt the shared measurement in both native consumers. Verify their published receipts retain the original verdicts, paths, byte counts and digests.
+- **GOV-EVIDENCE-ADOPTION · Remaining consumer rollout.** Earlier runner and release pilots retained native verdicts and refused linked evidence.
+  - **Acceptance.** Promote each remaining pilot in its owning project. Compare its published receipt with the native verdict, relative paths, byte counts and digests.
 
 <details>
 <summary><strong>Local project documentation checks</strong></summary>
@@ -46,6 +45,9 @@ testChanges:
 </details>
 
 ## Delivered
+
+- **GOV-EVIDENCE-ADOPTION · Toolkit and ATF_TS.** The [g2-t5 publication](../../lib/README.Governance.md) passed 34 producer checks per edition. Both archives are byte-identical. An isolated loader measured the packaged inventory and refused linked evidence.
+  - **Consumer proof.** ATF_TS uses the pinned ZIP for Shop qualification and replay. The accepted replay retains five original passing cases and three measured files per engine. [Consumer report catalog](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
 
 - **GOV-KIT-LAYER.** The exact standalone inventory includes `EvidenceTableRulesTest`, `NativeChangeReportsTest`, and `TestChangeGateTest`. The 185 producer tests and the reactor test-layer checks passed with the reconciled inventory.
 

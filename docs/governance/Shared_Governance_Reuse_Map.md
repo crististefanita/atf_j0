@@ -141,7 +141,8 @@ Local Java prefix: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/MarkdownDocumentationRules.java` | Common reference-link syntax and real HTML IDs; local inventory and destinations remain owner data |
 | `tools/governance/governance-profile.mjs` | Local 16-case subjects, historical namespace mapping, widths and owner routes |
 | `tools/testing/evidence.mjs` | Common TAP/Surefire readers; explicit runner selection, repeated invocation accounting and verdict policy remain local |
-| `lib/atf-governance-kit-1.0.0-g2-t4-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
+| `lib/atf-governance-kit-1.0.0-g2-t5-tools.zip` and matching loader | Common tool engines and immutable runtime assets, admitted by selected hashes |
+| `tools/evidence/evidence-inventory.mjs` | Portable paths, byte counts and SHA-256 inside an owned root. Consumers supply the root and native acceptance policy. |
 
 | Runtime | Selected boundary |
 | --- | --- |
