@@ -13,7 +13,14 @@ public final class TestChangeCli {
 
     public static void main(String[] args) {
         try {
-            System.out.println(execute(args));
+            if (args.length == 1 && args[0].equals("node-reporter")) {
+                try (var source = TestChangeCli.class.getResourceAsStream("node-proof-reporter.mjs")) {
+                    if (source == null) throw new IOException("TEST-PROOF-NODE: restore the published reporter resource");
+                    source.transferTo(System.out);
+                }
+            } else {
+                System.out.println(execute(args));
+            }
         } catch (IOException | IllegalArgumentException | IllegalStateException rejected) {
             System.err.println(rejected.getMessage());
             System.exit(1);

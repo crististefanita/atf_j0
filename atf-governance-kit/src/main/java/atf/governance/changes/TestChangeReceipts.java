@@ -57,7 +57,7 @@ final class TestChangeReceipts {
             var manifest = new TreeMap<String, String>();
             manifest.put("schema", "1");
             manifest.put("scope", stamp);
-            String suffix = selection.runner() == NativeChangeReports.Runner.SUREFIRE ? "xml" : "trx";
+            String suffix = selection.runner().suffix;
             copyReports(pending, "passing", suffix, positives, manifest);
             copyReports(pending, "rejected", suffix, negatives, manifest);
             byte[] receipt = encode(manifest);
@@ -105,7 +105,7 @@ final class TestChangeReceipts {
             throw new IOException("TEST-PROOF-SOURCE " + control.id() + ": archived head is not in this checkout's reviewed history", foreign);
         }
         var selection = NativeChangeReports.selection(control.proof());
-        String suffix = selection.runner() == NativeChangeReports.Runner.SUREFIRE ? "xml" : "trx";
+        String suffix = java.util.regex.Pattern.quote(selection.runner().suffix);
         var positives = new ArrayList<byte[]>();
         var negatives = new ArrayList<byte[]>();
         long total = 0;
@@ -146,11 +146,9 @@ final class TestChangeReceipts {
             paths = List.of(source);
         } else {
             try (var files = Files.walk(source)) {
-                paths = files.filter(Files::isRegularFile).filter(path -> {
-                    String name = path.getFileName().toString();
-                    return runner == NativeChangeReports.Runner.TRX ? name.endsWith(".trx")
-                            : name.startsWith("TEST-") && name.endsWith(".xml");
-                }).sorted().limit(MAX_REPORTS + 1L).toList();
+                paths = files.filter(Files::isRegularFile)
+                        .filter(path -> runner.matchesReport(path.getFileName().toString()))
+                        .sorted().limit(MAX_REPORTS + 1L).toList();
             }
         }
         var result = new ArrayList<byte[]>();
