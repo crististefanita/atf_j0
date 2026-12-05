@@ -1,8 +1,10 @@
-import { isAbsolute, relative, sep } from 'node:path';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 
 function ownedFile(data) {
-  if (!data.file || data.file !== data.entryFile) return '';
-  const file = relative(process.cwd(), data.file);
+  if (!data.file || !data.entryFile) return '';
+  const entry = resolve(data.entryFile);
+  if (resolve(data.file) !== entry) return '';
+  const file = relative(process.cwd(), entry);
   return file && file !== '..' && !file.startsWith('..' + sep) && !isAbsolute(file)
     ? file.split(sep).join('/') : '';
 }

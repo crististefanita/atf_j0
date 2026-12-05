@@ -93,7 +93,7 @@ final class TestChangeRegister {
         if (reason.length() < 20) throw new IllegalArgumentException("explain the test change for " + id);
         if (proof.startsWith("node ")) {
             try {
-                NodeChangeReport.selection(proof);
+                NativeChangeReports.selection(proof);
             } catch (IOException invalid) {
                 throw new IllegalArgumentException(invalid.getMessage() + " for " + id, invalid);
             }
