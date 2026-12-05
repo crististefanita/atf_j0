@@ -19,6 +19,54 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 
 ## Delivered
 
+- **GOV-012 · Native Node evidence.** Qualify the original `node:test` report, run stamp, exact case and denied path through the shared Git gate. ATF_TS owns the consumer proof.
+
+<details>
+<summary><strong>Native Node test evidence</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-012-EN
+    status: ACTIVE
+    base: ee39a9462f4ead9f73453903431af1b7074a590d
+    expires: 2027-01-03
+    reason: Admit native Node results with the shared source binding and preserve the existing runner contracts.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=NodeChangeReportTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/node/NativeNodeTestDocument.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/resources/atf/governance/changes/node-proof-reporter.mjs
+      - atf-governance-kit/src/test/java/atf/governance/changes/NodeChangeReportTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+  - id: GOV-012-RO
+    status: ACTIVE
+    base: 73bd450115f1dd7dfb671a462d1e48fc05dcae4c
+    expires: 2027-01-03
+    reason: Admit native Node results with the shared source binding and preserve the existing runner contracts.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=NodeChangeReportTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/node/NativeNodeTestDocument.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/resources/atf/governance/changes/node-proof-reporter.mjs
+      - atf-governance-kit/src/test/java/atf/governance/changes/NodeChangeReportTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+```
+
+</details>
+
+
 - **GOV-010.** Governance Kit 1.0.0-g12 combines Git admission and native test-change proof with published selection evidence. The [producer register](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) identifies the native refusal and approval in each edition. Java and .NET wrappers use the same release and own their protected paths and native selections.
   - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using [the J1 register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) and its source-bound execution proof as the calibration.
   - **Producer scope.** Resolve the immutable Git base and changed paths. Validate unique controls, scope, expiry and explicit delete or rename handling. Bind a verified control to the exact source and the selected original native report results. Reuse the published Git and report primitives.

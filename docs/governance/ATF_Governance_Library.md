@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g13` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g14` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
 GovKit provides pre-build admission and owned-process cleanup at timeout. The project selects the command, deadline and output capture.
 
@@ -14,7 +14,7 @@ GovKit provides pre-build admission and owned-process cleanup at timeout. The pr
 | Evidence tables | Visible data rows, unique key coverage and column-specific source admission | Accepted headers, expected keys and source owners |
 | Sources | Literal roots, lexical views and batch structural facts | Module graph, exclusions and application rules |
 | Strict Maven ownership | Ordered module admission, required Java roots and files outside the declared owners | Module list and excluded directory names |
-| Test changes | [Git admission and native receipts](../../atf-governance-kit/README.md#test-change-controls) for Surefire and TRX | Protected roots, owner controls and native selectors |
+| Test changes | [Git admission and native receipts](../../atf-governance-kit/README.md#test-change-controls) for Surefire, TRX and Node.js | Protected roots, owner controls and native selectors |
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 

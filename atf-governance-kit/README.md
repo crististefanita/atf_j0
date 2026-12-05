@@ -93,7 +93,7 @@ New shared behavior starts with an existing consumer test, a real input, its exp
 <a id="controalele-schimbarilor-de-teste"></a>
 ## Test-change controls
 
-The producer publishes one Git gate for Java and .NET. A project declares exact file and directory roots, an owner-feedback directory and a baseline register. A changed path requires one current control against the immutable review-base commit.
+The producer publishes one Git gate for Java, .NET and Node.js. Each project declares protected paths, an owner-feedback directory and a baseline. Each changed path requires a current control bound to the review-base commit.
 
 | Phase | Local authority | Shared check |
 |---|---|---|
@@ -106,18 +106,20 @@ The gate checks committed, staged, working-tree and untracked changes. A rename 
 The proposed source projection excludes only feedback Markdown, the selected baseline and explicitly declared generated publication pointers. The receipt binds the repository, immutable base, tree, diff and unchanged control fields. Its original head must remain in the current history. Store native evidence outside the checkout.
 
 <details>
-<summary>API and commands — qualify the same control with Maven or .NET</summary>
+<summary>API and commands — qualify the same control with a native runner</summary>
 
 - Java tests call [TestChangeGate.evaluate](src/main/java/atf/governance/changes/TestChangeGate.java). The typed result reports the source, applied controls and repair hints.
 - Non-JVM wrappers call [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) on the pinned JVM classpath. Use the kit JAR and Core's locked Jackson and SnakeYAML runtime.
 - An owned profile file contains one exact project-relative file or a directory ending in `/` per line. A leading `!` declares an exact generated publication pointer outside the protected scope. A leading `~` identifies a generated output directory. It excludes only ignored untracked outputs, so tracked or ordinary untracked files still require approval.
 - For `check`, use these arguments in order. Supply the checkout, base SHA, relative feedback directory, baseline file, profile file and external archive, or `-` while working with ACTIVE controls.
-- Run `preflight` with the same arguments as `check`, using the qualified kit classpath before starting Maven or .NET.
+- Run `preflight` with the same arguments as `check`, using the qualified kit classpath before starting the native runner.
   It requires exact protected paths and native selectors. For Maven it resolves literal source roots and selected classes.
   For .NET it checks the literal project path and exact filter syntax. Native discovery verifies the selected methods.
+  For Node.js it checks the owned JavaScript file. The native reporter verifies the selected test name and counters.
   Run the native refusal and repair on the reviewed source to qualify the evidence.
 - `prepare` takes the same arguments followed by the control ID and a new external scope file. It prints the invocation stamp. Use it in Surefire as `-Datf.governance.testChanges.runStamp=<stamp>` and in TRX test output as `ATF_CHANGE_PROOF <stamp>`.
 - Run the exact native selection in the control. Maven names complete classes with `-Dtest=`. .NET names methods with an exact `FullyQualifiedName=` filter. Keep the original passing reports.
+- For `node:test`, declare one anchored literal name and one project-relative JavaScript file. Use `node-reporter` to extract the reporter from the pinned JAR. Emit `ATF_CHANGE_PROOF <stamp>` from the selected test and retain the original `.node-test.json` report.
 - Temporarily remove the ACTIVE row and rerun the gate test. Keep its original native failure showing the controlled path and base. Restore the row and original source before recording.
 - `record` takes the `prepare` arguments followed by the passing and rejected reports. It prints the digest for `evidenceSha256`. Move the same control from feedback to the baseline as VERIFIED.
 
