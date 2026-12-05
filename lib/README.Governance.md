@@ -25,7 +25,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 |---|---|
 | Pereche selectată | [JAR g14](atf-governance-kit-1.0.0-g14.jar) · [POM g14](atf-governance-kit-1.0.0-g14.pom) |
 | Calificare nativă a producătorului | 185 teste; 0 eșecuri/erori/omise |
-| Toolkit Node selectat | [Instrumente g2-t4](atf-governance-kit-1.0.0-g2-t4-tools.zip) · [Încărcător g2-t4](atf-governance-kit-1.0.0-g2-t4-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
+| Toolkit Node selectat | [Instrumente g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Încărcător g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
 <details>

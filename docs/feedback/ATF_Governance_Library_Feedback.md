@@ -14,9 +14,8 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 
 - **GOV-011 · Selecție nativă și admitere timpurie.** Califică admiterea timpurie la producător și păstrează dovezile native originale ale reviziei.
 
-- **GOV-EVIDENCE-ADOPTION · Inventarul dovezilor native.** Toolkitul măsoară fișierele și păstrează căile portabile. Runnerul și politica de publicare stabilesc rădăcinile dovezilor și criteriile de acceptanță.
-  - **Dovada candidatului.** Arhiva ZIP a trecut 34 de verificări la producător. Probele pilot pentru rulare și publicare au păstrat verdictele originale și înregistrările fișierelor și au respins dovezile care folosesc legături simbolice.
-  - **Acceptanță.** Publică arhiva calificată și adoptă măsurarea comună în ambii consumatori nativi. Verifică dacă recipisele publicate păstrează verdictele, căile, dimensiunile și amprentele originale.
+- **GOV-EVIDENCE-ADOPTION · Integrarea în ceilalți consumatori.** Probele pilot anterioare de rulare și publicare au păstrat verdictele native și au respins dovezile cu legături simbolice.
+  - **Acceptanță.** Promovează fiecare pilot rămas în proiectul responsabil. Compară recipisa publicată cu verdictul nativ, căile relative, dimensiunile în octeți și amprentele.
 
 <details>
 <summary><strong>Verificările documentației locale</strong></summary>
@@ -46,6 +45,9 @@ testChanges:
 </details>
 
 ## Livrat
+
+- **GOV-EVIDENCE-ADOPTION · Toolkit și ATF_TS.** [Publicația g2-t5](../../lib/README.Governance.md) a trecut 34 de verificări la producător în fiecare ediție. Arhivele sunt identice octet cu octet. Încărcătorul izolat a măsurat inventarul împachetat și a respins dovezile cu legături simbolice.
+  - **Dovada consumatorului.** ATF_TS folosește arhiva fixată la calificarea Shop și la reverificare. Perechea acceptată păstrează cele cinci verdicte originale de trecere și trei fișiere măsurate per motor. [Catalogul de rapoarte al consumatorului](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
 
 - **GOV-KIT-LAYER.** Inventarul exact al suitei autonome include `EvidenceTableRulesTest`, `NativeChangeReportsTest` și `TestChangeGateTest`. Cele 185 de teste ale producătorului și verificările nivelurilor din reactor au trecut cu inventarul reconciliat.
 

@@ -141,7 +141,8 @@ Prefix Java local: `atf-governance/src/main/java/com/atf/governance/`.
 | `documentation/MarkdownDocumentationRules.java` | Sintaxă comună a referințelor și ID-uri HTML reale; inventar și destinații locale |
 | `tools/governance/governance-profile.mjs` | Subiectele locale ale celor 16 cazuri, namespace-uri istorice, lățimi și rute ale responsabililor |
 | `tools/testing/evidence.mjs` | Cititoare comune TAP/Surefire; selecția explicită a runnerului, contabilizarea invocărilor repetate și politica de verdict rămân locale |
-| `lib/atf-governance-kit-1.0.0-g2-t4-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
+| `lib/atf-governance-kit-1.0.0-g2-t5-tools.zip` și încărcătorul corespondent | Motoare comune și resurse runtime imuabile, admise prin hash-urile selectate |
+| `tools/evidence/evidence-inventory.mjs` | Căi portabile, dimensiuni în octeți și SHA-256 într-un director propriu. Consumatorii aleg directorul și criteriile native de acceptare. |
 
 | Mediu de execuție | Cerință |
 | --- | --- |
