@@ -12,21 +12,13 @@
 
 J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit. Each consumer owns its adapters, configuration and acceptance.
 
-| Workspace | Role | Project documentation |
+| Surface | Owner | Evidence |
 |---|---|---|
-| J0 | Shared libraries, native tests and producer governance | [Source atlas](../architecture/ATF_Context_Atlas.md) |
-| J1 | Shop and AutoEx web acceptance | [Project documentation](https://github.com/crististefanita/atf_j1/blob/main/docs/README.md) |
-| J2 | Kafka and Eventuate messaging contracts | [Project documentation](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
-| J3 | English speech transcription and acceptance | [Project documentation](https://github.com/crististefanita/atf_j3/blob/main/docs/architecture/ATF_Speech_Architecture.md) |
-| J4 | Whist Lab and Android acceptance | [Project documentation](https://github.com/crististefanita/whist/blob/main/docs/README.md) |
-| J5 | Rentz Lab and local game-engine tests | [Project documentation](https://github.com/crististefanita/rentz/blob/main/README.md) |
-| J6 | Hold’em Lab, offline evaluation and APK qualification | [Project documentation](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
-| J7 | Chess Lab, engine tests and APK qualification | [Project documentation](https://github.com/crististefanita/chess/blob/main/README.md) |
-| J8 | JUnit UI adapters and provider acceptance | [Project documentation](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
+| Source and native tests | J0 | [Source atlas](../architecture/ATF_Context_Atlas.md) |
+| Publication | J0 | [Library contract](../../lib/README.md) |
+| Integration and acceptance | Consumer | Installed package provenance and local acceptance |
 
-Each project documents its reactor, library catalog and acceptance evidence. J2 remains in progress for messaging. `demo2` is a historical workspace.
-
-J1 may have shared changes in progress. J0 reference ownership does not authorize overwriting them: reconciliation compares each owner’s base, delta and probe.
+Each consumer owns its settings, evidence and pending changes. Reconciliation checks the local base before promotion.
 
 <a id="delivery-direction"></a>
 <a id="direcția-livrării"></a>
@@ -36,14 +28,7 @@ J1 may have shared changes in progress. J0 reference ownership does not authoriz
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Source["J0<br/>Shared libraries"] -->|verifies| Candidate["Candidate<br/>JAR + POM + proof"]
-    Candidate -->|deliver| J1["J1 <br/>consumer"]
-    Candidate -->|deliver| J2["J2 <br/>consumer initialized"]
-    Candidate -->|deliver| J3["J3<br/>consumer speech"]
-    Candidate -->|deliver| J4["J4<br/>consumer Android"]
-    Candidate -->|deliver| J5["J5<br/>consumer Rentz"]
-    Candidate -->|deliver| J6["J6<br/>consumer Hold’em"]
-    Candidate -->|deliver| J7["J7<br/>consumer Chess Lab"]
-    Candidate -->|deliver| J8["J8<br/>JUnit UI"]
+    Candidate -->|deliver| Adoption["Consumer<br/>Local provenance + acceptance"]
 ```
 
 <details>
@@ -52,10 +37,7 @@ flowchart LR
 - The source includes implementation, assets, native samples and regressions with mock / browser.
 - Build the candidate once from the verified snapshot; offer the same
   JAR/POM pair to each destination without a separate rebuild under the same version.
-- Each delivery edge requires independent acceptance. J2 keeps its own Git
-  base; its Eventuate profile explicitly excludes Shop/AutoEx, UI and Debug UI, and its configurations evolve separately.
-- J3 receives the same five library pairs with independent acceptance; it retains neither Core source nor the Reporting harness.
-- J4 retains Android adapters, physical configurations and acceptance; receives the same Reporting pair without J0 source or harness.
+- Each consumer verifies the exact installed pair and runs its own acceptance.
 - The edges are deliveries and samples, not Maven dependencies or additional modules.
 
 </details>
@@ -67,11 +49,9 @@ flowchart LR
 | Change | Owner and limit |
 |---|---|
 | renderer, assets and generic regressions Reporting | J0; native samples and harness remain near implementation |
-| AutoEx / Shop scenarios, fixtures and adapters | J1; copies of J0 reactor remain consumers of the source without competing owner |
-| contracts for queues and messages | J2 with its own catalog and bootstrap; does not automatically inherit J1 web scenarios |
+| Application scenarios, fixtures and adapters | The consumer owns its domain contracts and oracles |
 | joint infrastructure | Owner of behaviour and affected consumers; selective reconciliation, without mirroring or exclusive ownership of the entire ATF |
 
-J2 is WIP: three components check MOCK oracles, and Setup configures Kafka in Podman through scripts. The Kafka Java client and real acceptance remain distinct; copied infrastructure proves neither.
 
 <a id="delivered-changes"></a>
 <a id="ce-se-propagă"></a>
@@ -83,7 +63,7 @@ J2 is WIP: three components check MOCK oracles, and Setup configures Kafka in Po
 | Core Java, API or POM | new version, JAR/POM pair and provenance | Native, physical JAR and local acceptance checks for each affected consumer |
 | Reporting regression only | tests remain in J0; check relevance for the consumed version | negative reproduction and acceptance on affected binary; without copying the harness live |
 | Test Kit, Console or Mock | new version and JAR/POM pair only in explicitly adopting consumers; source and native tests remain in J0 | native, contracts on JAR and the acceptance of each consumer |
-| Debug UI | J0 owns module, native tests and shared feedback; J1 first adopts the standalone pair | J0 source package tests, then J1 physical JAR/POM, provenance, scope and documentation acceptance |
+| Debug UI | J0 owns module, native tests and shared feedback; consumer verifies the standalone pair | J0 source package tests, then consumer physical JAR/POM, provenance, scope and documentation acceptance |
 | Validation / UI or Shop / AutoEx adapters | only sources and samples selected for the same behaviour | comparison with local changes and owner tests; a new JAR Reporting is not by default necessary |
 | documentation or reference movement | contracts and links adapted to the deployment | Documentary governance; without new binary version solely for renaming a directory |
 
@@ -91,7 +71,7 @@ J2 is WIP: three components check MOCK oracles, and Setup configures Kafka in Po
   The native hashes and catalogue are in `library-provenance.json`, at the root.
 - POM reactor, `.git`, `testChanges` bases, local configurations,
   caches, outputs and reports are not copied by mirror.
-- J0 owns shared library feedback. J1 coordinates requirements shared outside the libraries.
+- J0 owns shared library feedback. Consumer feedback covers local integration and product acceptance.
   Each delivery names its consumers, and source and native tests stay in J0.
   The consumer closes shared feedback after verifying the synchronized code locally.
 
@@ -110,14 +90,14 @@ flowchart LR
     OwnerTests -->|gate local| Gate["Whole J0 <br/>governance"]
     Gate -->|without JAR| Reconcile["Code + docs + <br/>feedback reconciled"]
     Gate -->|New JAR| Package["<br/> JAR + POM"]
-    Package -->|boundary| Pair["J0/J1 pair<br/>acceptance"]
-    Pair -->|on adoption| J1["Native<br/>consumer J1"]
-    J1 -->|reconciliation| Reconcile
+    Package -->|boundary| Pair["Source and binary<br/>acceptance"]
+    Pair -->|on adoption| Consumer["Native<br/>consumer checks"]
+    Consumer -->|reconciliation| Reconcile
     Reconcile -->|promote| Origin["Origin"]
     OwnerTests -.->|gap| Feedback
     Gate -.->|gap| Feedback
     Pair -.->|gap| Feedback
-    J1 -.->|gap| Feedback
+    Consumer -.->|gap| Feedback
 ```
 
 <details>
@@ -128,7 +108,7 @@ flowchart LR
 - The staggered sample shall be tested for the isolated change.
   They reconcile before the promotion.
 - Only a library change produces a new pair JAR / POM.
-  The pairs check the ownership and artifacts; if J1 adopts the binary, the native J1 tests check the consumer's behaviour separately.
+  The pairs check the ownership and artifacts; native consumer tests check project behaviour after adoption.
 - The dotted edges turn failure to feedback with the concrete gaping; do not close
   automatic requirement at first green gate.
 - `Origin` receives only approved and reconciled files without outputs
@@ -142,8 +122,8 @@ The short labels shall be kept as follows:
 | Whole J0 Governance | architectural controls, source ownership and reactor documentation |
 | No JAR | change without binary publication, e.g. tests or documentation |
 | New JAR | new version with POM published and verified provenance |
-| J0 / J1 pair acceptance | source / binary boundary and JAR / POM pairs; consumer documents libraries |
-| Native consumer J1 tests | local behaviour when a new version is adopted |
+| Source and binary acceptance | source / binary boundary and JAR / POM pairs; consumer documents libraries |
+| Native consumer tests | local behaviour when a new version is adopted |
 | Reconciliation | Code revision / doc / feedback, Git bases and exact set of files |
 
 </details>
@@ -160,8 +140,7 @@ The short labels shall be kept as follows:
    CodeSource/hash, governance and affected adapters. Report changes require Extent/fallback, timing, collapsible assertions, expansions and the 240 preview limit.
 6. Promote only files reconciled via [guard-ul Core](../../atf-core/README.md#manifest-și-promovare-guarded).
    If a target differs from baseline, stop that promotion and revalidate the difference.
-7. Reread live deliverables and record each destination’s status. A passing J1
-   does not prove J2 acceptance; per-file promotion is not a distributed atomic transaction.
+7. Reread the delivered files and record independent acceptance for each destination. Treat each file promotion as a local operation.
 
 <a id="provenance-and-relocation"></a>
 
@@ -184,15 +163,14 @@ The building and promotion follow [isolated process](ATF_Build_And_Execution_Saf
 | MIME and headers | Distinguishing negative, single dispatch; each destination checks its own snapshot |
 | source versus binary | Core acceptance does not rewrite the provenance of Reporting and does not certify the actual broker |
 
-The areas of the consumers are distinct: J1 has AutoEx / Shop web scenarios, and J2 is designed for queues and messages. MOCK acceptance checks ATF and Reporting integration; broker scenarios have their own contracts and evidence.
 
-The acceptance of J2 Eventuate and the limit of the host are in [proof of consumption](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Verification.md); the installation of prerequisites does not certify the engine or broker.
+Infrastructure setup and application acceptance need separate evidence from the consumer.
 
 <a id="j2-without-browser-modules---distinct-perimeter"></a>
 <a id="j2-fără-module-browser--perimetru-distinct"></a>
 ## J2 without browser modules - distinct perimeter
 
-J2 declares five source modules: the platform, SQL, Setup, Eventuate and governance; Core and Reporting are external libraries. [J2 scope](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Scope.md) delimits the contract without UI / Debug or Playwright; withdrawal is implemented in J2 checkout. J2 does not consume Debug UI in this delivery.
+Messaging consumers own their bootstrap and acceptance. The declared reactor and local provenance determine which libraries they use.
 
 Do not restore browser modules via sync. Atlas, README and feedback remain adapted to the domain of each deployment; joint contracts are selectively reconciled and the Reporting and web backlog remain with the J0 / J1 owners.
 

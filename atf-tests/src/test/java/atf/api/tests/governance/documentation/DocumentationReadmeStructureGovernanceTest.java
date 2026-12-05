@@ -23,6 +23,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Checks the minimum readable shape shared by every owner README. */
 @AtfComponentTest
 public class DocumentationReadmeStructureGovernanceTest {
+
+    @Test
+    void activeReferencesRequireVerifiedLocalProvenance(@org.junit.jupiter.api.io.TempDir java.nio.file.Path proof) throws Exception {
+        var root = locateProjectRoot();
+        var receipt = proof.resolve("project-references.json");
+        var process = new ProcessBuilder("node", root.resolve("atf-governance-kit/toolkit/bundle/tools/governance/project-references.mjs").toString(),
+                root.toString(), "atf_j0", "crististefanita")
+                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
+        try {
+            if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
+                throw new AssertionError("Project reference governance timed out");
+            }
+            if (process.exitValue() != 0) {
+                throw new AssertionError(Files.readString(receipt));
+            }
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
+        }
+    }
     private static final Pattern H2_ORIENTATION = Pattern.compile("^##\\s+(?:Overview|At a glance|Pe scurt)\\b.*$",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern EXECUTIVE_OVERVIEW = Pattern.compile(
@@ -42,8 +61,9 @@ public class DocumentationReadmeStructureGovernanceTest {
     }
 
     @Test
-    void synchronizationMapRoutesEveryWorkspace() throws Exception {
-        Path guide = locateProjectRoot().resolve(WorkspaceDocumentationLinks.WORKSPACE_GUIDE);
+    void synchronizationMapRoutesLocalResponsibilities() throws Exception {
+        Path root = locateProjectRoot();
+        Path guide = root.resolve(WorkspaceDocumentationLinks.WORKSPACE_GUIDE);
         List<String> lines = MarkdownAnchorIndex.withoutFences(Files.readAllLines(guide));
         int anchor = lines.indexOf("<a id=\"workspace-map\"></a>");
         assertTrue(anchor >= 0, "The synchronization guide must expose the workspace map anchor");
@@ -52,15 +72,12 @@ public class DocumentationReadmeStructureGovernanceTest {
                 .dropWhile(line -> !line.startsWith("|"))
                 .takeWhile(line -> line.startsWith("|"))
                 .toList();
-        assertEquals(9, table.stream().filter(WORKSPACE_ROW.asPredicate()).count(),
-                "The map must list J0 through J8 once");
-        for (int workspace = 0; workspace <= 8; workspace++) {
-            String prefix = "| J" + workspace + " |";
-            List<String> rows = table.stream().filter(line -> line.startsWith(prefix)).toList();
-            assertEquals(1, rows.size(), "The workspace map must have one row for J" + workspace);
-            assertTrue(rows.getFirst().matches(".*\\|\\s*\\[[^]]+]\\([^)]+\\)\\s*\\|\\s*$"),
-                    "The workspace map must link to the documentation of J" + workspace);
+        assertEquals(5, table.size(), "The map covers source, publication and consumer acceptance");
+        for (String local : List.of("../architecture/ATF_Context_Atlas.md", "../../lib/README.md")) {
+            assertTrue(table.stream().anyMatch(line -> line.contains("](" + local + ")")), local);
+            assertTrue(Files.isRegularFile(guide.getParent().resolve(local)), local);
         }
+        assertTrue(table.stream().noneMatch(WORKSPACE_ROW.asPredicate()), "Consumers own their project catalogs");
     }
 
     @ParameterizedTest

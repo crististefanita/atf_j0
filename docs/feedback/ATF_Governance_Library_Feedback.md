@@ -17,6 +17,10 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 
 - **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
 
+- **GOV-EVIDENCE-ADOPTION · Native evidence inventory.** The toolkit owns the file measurement and portable paths. Runner and release policies supply their own evidence roots and acceptance.
+  - **Candidate proof.** The ZIP passed 34 producer checks. Native runner and release pilots retained the original verdicts and file records and refused linked evidence.
+  - **Acceptance.** Publish the qualified archive and adopt the shared measurement in both native consumers. Verify their published receipts retain the original verdicts, paths, byte counts and digests.
+
 ## Delivered
 
 - **GOV-012 · Native Node evidence.** Qualify the original `node:test` report, run stamp, exact case and denied path through the shared Git gate. ATF_TS owns the consumer proof.
@@ -68,7 +72,7 @@ testChanges:
 
 
 - **GOV-010.** Governance Kit 1.0.0-g12 combines Git admission and native test-change proof with published selection evidence. The [producer register](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) identifies the native refusal and approval in each edition. Java and .NET wrappers use the same release and own their protected paths and native selections.
-  - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using [the J1 register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) and its source-bound execution proof as the calibration.
+  - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using the J1 register and its source-bound execution proof as the calibration.
   - **Producer scope.** Resolve the immutable Git base and changed paths. Validate unique controls, scope, expiry and explicit delete or rename handling. Bind a verified control to the exact source and the selected original native report results. Reuse the published Git and report primitives.
   - **Acceptance.** Prove rejection and repair for a wrong or missing base, duplicate or expired control, unauthorized deletion and missing or stale proof. Qualify the JAR/POM. Demonstrate adoption with distinct J1 and J8 path profiles. Each consumer owns its test paths, acceptance cases and register history.
 

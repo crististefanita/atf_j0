@@ -114,3 +114,21 @@ mvn -B -ntp validate
 Then use the governance selection documented in the local module README. Use component checks for component properties rather than E2E execution.
 
 </details>
+
+## Independent projects and library references
+
+Each project documents its own setup, tests and acceptance. A producer reference concerns a selected library verified against the local provenance and on-disk binaries.
+
+- Start with the [local library catalog](../../lib/README.md). Follow the producer route for the verified library, its qualification or its feedback.
+- A non-platform producer requires a selected package and an immutable qualification route. A donor and archived provenance grant no current reference.
+- Publish portable links. Commands, expected results and acceptance evidence belong to the project that runs them.
+
+The project check runs from the local native governance suite. It verifies active guides against indexed package provenance. Archived release evidence stays outside the active link policy.
+
+A package with incomplete local proof remains visible in the diagnostic and grants no foreign reference. The same applies to a dependency available only as an untracked or checksum-mismatched file.
+
+The native suite can verify a module-by-level matrix through the same pinned toolkit. The project profile names actual JUnit or TestNG witnesses and owns their levels.
+
+The JDK checks the reactor, selected TestNG classes or methods, executable test declarations and explicitly shared source roots. The renderer uses the same admitted inventory for the standalone HTML table.
+
+The [toolkit documentation](../../atf-governance-kit/toolkit/README.md#local-project-references-and-testing-matrices) describes the local profile and launcher.

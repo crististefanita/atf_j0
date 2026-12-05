@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash,randomBytes} from 'node:crypto';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const fail=message=>{throw new Error('GOV-TOOLS: '+message);};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -108,4 +108,25 @@ export async function loadToolkit({projectRoot,descriptor,profile}){
       fail('GOV-TOOLS-DELEGATION: facade exports must be the actual admitted shared bindings: '+entry);
     return Object.freeze({status:'ADMITTED',entry,exports:Object.freeze(names)});
   }});
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const [command,location,self,githubOwner]=process.argv.slice(2);
+  if(!location||!['project-documents','test-matrix'].includes(command)||command==='project-documents'&&(!self||!githubOwner))
+    fail('Usage: <loader> <project-documents|test-matrix> <root> [repository GitHub-owner]');
+  const projectRoot=fs.realpathSync(location);
+  const descriptor=JSON.parse(fs.readFileSync(ordinary(projectRoot,'config/atf-documentation-tools.json'),'utf8'));
+  if(!sha(descriptor.loaderSha256)||hash(fs.readFileSync(ordinary(projectRoot,descriptor.loader)))!==descriptor.loaderSha256
+    ||fs.realpathSync(process.argv[1])!==ordinary(projectRoot,descriptor.loader))fail('Toolkit loader differs from its pinned identity');
+  const toolkit=await loadToolkit({projectRoot,descriptor,profile:{}});
+  if(command==='test-matrix'){
+    const {qualifyNativeMatrix}=await toolkit.load('tools/governance/test-level-matrix.mjs');
+    const {modules}=qualifyNativeMatrix(projectRoot);
+    console.log(JSON.stringify({modules},null,2));
+  }else{
+    const {checkProjectDocumentation}=await toolkit.load('tools/governance/project-references.mjs');
+    const result=checkProjectDocumentation(projectRoot,{self,githubOwner});
+    console.log(JSON.stringify(result,null,2));
+    if(result.findings.length)process.exitCode=1;
+  }
 }

@@ -95,8 +95,7 @@ The edges are reading and maintenance steps, not Maven dependencies. Atlas start
 |---|---|---|
 | Project reactor | [Workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map), then the project POM | Read the declared modules and owner at the source. |
 | Reporting change | [Source atlas](../../atf-reporting/src/main/java/atf/reporting/README.md) and [regressions](../../atf-reporting-tests/README.md) | Each consumer verifies its JAR independently. |
-| app change? | [Shop](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-practice-shop/README.md) or [AutoEx](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-auto-ex/README.md) | Expected, catch and business selection remain in the consumer |
-| Kafka / Podman change? | [J2 atlas](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md), then Setup and configuration | three MOCK components and existing scripts; Java client / actual broker are WIP |
+| Consumer change? | The project’s local atlas and acceptance guide | The consumer owns oracles, configuration and execution evidence |
 
 1. Read the package map and relevant section of README module.
    Before refactoring, reconcile the host feedback with the live source and specify the closing sample; update the finding during the increment.

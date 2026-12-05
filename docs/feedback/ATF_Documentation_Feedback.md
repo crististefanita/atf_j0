@@ -2,7 +2,7 @@
 
 ## At a glance
 
-J0 owns documentation for its source libraries and Reporting regressions. [Shared consumer criteria](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md) remain with J1; transferring a finding does not prove implementation.
+J0 owns documentation for its source libraries and Reporting regressions. Shared consumer criteria remain with J1; transferring a finding does not prove implementation.
 
 <a id="doc-reporting-prose--remaining-detailed-section-review"></a>
 <a id="doc-reporting-prose--revizia-rămasă-a-secțiunilor-detaliate"></a>
@@ -16,6 +16,15 @@ J0 owns documentation for its source libraries and Reporting regressions. [Share
 | source-library prose and examples | module README, code and native tests in J0 |
 | house style and edition parity | [documentation standard](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), documentation governance and the commit-pinned edition comparator |
 | consumer scenarios and shared nonlibrary criteria | J1; independent acceptance remains with each consumer |
+
+## DOC-MODULE-README — document every maintained module
+
+**Status: Open. Owner:** ATF Governance Kit documentation checks.
+
+- Chess exposed the gap: the architecture and link checks accepted a reachable source directory while its owning `chess-core/README.md` was missing.
+- Resolve the module inventory from the project's build declarations and accept explicit owner paths for shared source areas. Require a module-local `README.md` with ownership, entry points and verification guidance. Report the exact missing or incomplete path and exclude generated output.
+- Cover a module added after the initial inventory, a missing or empty README, and a source link or redirect standing in for module documentation. Keep branch-specific headings configurable and verify the check in the default governance suite.
+- Use the Chess consumer check as the first adoption case and exercise the shared check on a fixture with a different module layout.
 
 ## DOC-GUIDE-PROSE — remaining maintenance terminology
 
@@ -42,6 +51,15 @@ The [source-language rule](../practices/README_Atf_CodeBestPractices.md#source-l
 - Add the gate to each module's normal governance suite with negative source examples and positive localized-data examples.
 
 Close per consumer only after its source inventory, diagnostics, suite enrollment, and documentation governance pass.
+
+## DOC-ENTRYPOINT-FOCUS — concise orientation and exact prose
+
+**Status: Open. Owner:** source-library documentation.
+
+- Separate project/module orientation from detailed contracts; retain useful commands and a clear owner route without reducing contracts to unverifiable summaries.
+- Close after semantic EN/RO review of unnatural passages, including headings such as `auditorials` and `al assertions`, while preserving stable anchors, executable examples, diagrams and documentation checks.
+
+[Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Reporting guide](../../atf-reporting/README.md)
 
 ## DOC-DIAGRAM-BOLD-LEGEND — canonical summary markup
 

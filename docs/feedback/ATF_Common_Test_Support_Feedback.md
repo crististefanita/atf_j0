@@ -53,3 +53,12 @@ J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 ma
 <a id="kit-launch-plan--context-neutru-pentru-selecția-reală"></a>
 
 [Launch selection contract](../../atf-test-kit/README.md) defines the neutral context and its limits; adoption belongs to each consumer.
+
+## KIT-SOURCE-ADMISSION — populated and explicit governance inputs
+
+**Status: Open. Owner:** native source-governance callers.
+
+- Source review shows a fallback project locator and callers that can accept an empty required source inventory. Reproduce the producer selection before claiming its qualification.
+- Close after wrong roots and empty mandatory inputs are refused, valid omitted modules stay explicitly scoped, and producer-native invalid/repaired probes protect the admission boundary.
+
+[Caller scope](../../atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java) · [Readability guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)

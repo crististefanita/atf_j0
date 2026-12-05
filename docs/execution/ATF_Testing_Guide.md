@@ -153,27 +153,27 @@ Local components probe injection and the boundary; remote execution and TAB audi
 <a id="matricea-detaliată-module--nivel-de-testare"></a>
 ## Detailed module × test level matrix
 
-Cells show only levels that exist in the current executable suites. `—` does not require creating a suite or artificial directory.
+Cells show declared ATF levels in executable sources. A dash means no declaration. Standalone producer suites use their own native qualification.
 
 | Module | Unit | Component | Integration | E2E | Owner and main purpose |
 |---|:---:|:---:|:---:|:---:|---|
-| [`atf-core`](../../atf-core/README.md) | ✅ | — | — | — | neutral contracts and reusable policies |
+| [`atf-core`](../../atf-core/README.md) | ✅ | — | ✅ | — | neutral contracts and reusable policies |
 | [`atf-validation`](../../atf-validation/README.md) | ✅ | ✅ | — | — | validation rules and typed results |
 | [`atf-console`](../../atf-console/README.md) | ✅ | — | ✅ | — | policy / unit formatter; integration of extension with real Jupiter |
-| [`atf-mock`](../../atf-mock/README.md) | — | ✅ | — | — | Fake transport and deterministic behavior |
+| [`atf-mock`](../../atf-mock/README.md) | — | ✅ | ✅ | — | Fake transport and deterministic behavior |
 | [`atf-ui`](../../atf-ui/README.md) | ✅ | ✅ | — | — | generic Playwright policy and adapter |
 | [`atf-debug-ui`](../../atf-debug-ui/README.md) | — | ✅ | — | — | read-only server and launcher for inspection |
+| [`atf-governance-kit`](../../atf-governance-kit/README.md) | — | — | — | — | Independent producer test suite for shared governance |
 | [`atf-reporting`](../../atf-reporting/README.md) | — | — | — | — | exception: standalone suite without annotations or dependencies ATF |
 | [`atf-reporting-tests`](../../atf-reporting-tests/README.md) | ✅ | ✅ | ✅ | ✅ | composition and proof for the reporting library |
 | [`atf-test-practice-shop`](../../atf-test-practice-shop/README.md) | ✅ | ✅ | ✅ | ✅ | consumer: contracts, API, flows and journey browser |
 | [`atf-test-auto-ex`](../../atf-test-auto-ex/README.md) | — | ✅ | ✅ | ✅ | consumer: purchase journey in distinct UI profiles, component samples and opt-in live API |
-| [`atf-tests`](../../atf-tests/README.md) | — | ✅ | ✅ | — | Boundary and governance of the whole-reactor |
-| [`atf-test-kit`](../../atf-test-kit/README.md) | ✅ | ✅ | — | — | layer vocabulary vocabulary and test-only contracts |
+| [`atf-tests`](../../atf-tests/README.md) | ✅ | ✅ | ✅ | — | Boundary and governance of the whole-reactor |
+| [`atf-test-kit`](../../atf-test-kit/README.md) | ✅ | ✅ | ✅ | — | Test vocabulary, component contracts and integration of test support |
 
 The guard reflects the owners without falsifying the reactor structure:
 
-- `atf-reporting` is `standalone-independent`; its tests run in their own module
-  rather than as reactor suites with ATF layer annotations;
+- `atf-reporting` and `atf-governance-kit` qualify their own standalone producer suites.
 - `AtfTestLayerArchitectureTest` verifies this exception and requires one layer
   annotation for every executable reactor test;
 - this guide's matrix links to the owners; it does not duplicate the validator in each cell.

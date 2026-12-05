@@ -184,3 +184,44 @@ test('native test readers load and run from the isolated production tools ZIP',a
   assert.equal(readers.readNodeTap(tap).passed,1);
   assert.equal(readers.readSurefireXml('<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase classname="Suite" name="case"/></testsuite>').passed,1);
 });
+
+test('the evidence inventory loads from the ZIP and preserves full bytes and portable ordering', async t => {
+  const f = fixture(t);
+  const entry = 'tools/evidence/evidence-inventory.mjs';
+  const module = path.join(f.source, entry);
+  fs.mkdirSync(path.dirname(module), {recursive: true});
+  fs.copyFileSync(path.join(here, 'bundle', entry), module);
+  const packed = packToolkit({sourceRoot: f.source, version: '1.0.0-g2'});
+  const descriptor = f.install(packed.archive, packed.descriptor);
+  const tools = await loadToolkit({projectRoot: f.project, descriptor, profile: {}});
+  const {inventoryEvidence} = await tools.load(entry);
+  const root = path.join(f.project, 'evidence');
+  fs.mkdirSync(path.join(root, 'reports', 'empty'), {recursive: true});
+  fs.writeFileSync(path.join(root, 'receipt.json'), '{}');
+  fs.writeFileSync(path.join(root, 'reports', 'native.xml'), 'one\r\ntwo\n');
+  const png = Buffer.alloc(512 * 1024, 0x7f);
+  fs.writeFileSync(path.join(root, 'Z.png'), png);
+  const rows = await inventoryEvidence(root, {excludeFiles: ['receipt.json']});
+  assert.deepEqual(rows, [
+    {path: 'Z.png', bytes: png.length, sha256: hash(png)},
+    {path: 'reports/native.xml', bytes: 9, sha256: hash('one\r\ntwo\n')},
+  ]);
+  assert.equal((await inventoryEvidence(root)).length, 3);
+  png[0] = 0;
+  fs.writeFileSync(path.join(root, 'Z.png'), png);
+  assert.notEqual((await inventoryEvidence(root))[0].sha256, rows[0].sha256);
+});
+
+test('the evidence inventory rejects linked entries and directory or escaping exclusions', async t => {
+  const f = fixture(t);
+  const {inventoryEvidence} = await import('./bundle/tools/evidence/evidence-inventory.mjs');
+  const root = path.join(f.project, 'evidence');
+  const outside = path.join(f.directory, 'outside');
+  fs.mkdirSync(path.join(root, 'reports'), {recursive: true});
+  fs.mkdirSync(outside);
+  await assert.rejects(() => inventoryEvidence(root, {excludeFiles: ['reports']}), /exclusion must name a file/);
+  await assert.rejects(() => inventoryEvidence(root, {excludeFiles: ['../outside']}), /literal relative file exclusions/);
+  fs.symlinkSync(outside, path.join(root, 'linked'), 'junction');
+  await assert.rejects(() => inventoryEvidence(root, {excludeFiles: ['linked']}), /expected an ordinary file/);
+  await assert.rejects(() => inventoryEvidence(path.join(root, 'linked')), /ordinary evidence directory/);
+});

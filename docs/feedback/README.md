@@ -10,7 +10,7 @@
 - [Library and maintenance feedback](libraries/README.md)
 - [Reporting and consumer evidence feedback](reporting/README.md)
 
-The J0 registry tracks Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit gaps, including generic Reporting regressions. The [atlas](../architecture/ATF_Context_Atlas.md) routes delivered contracts to their owners; the [J1 registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) owns shared requirements outside the libraries and AutoEx/Shop scenarios.
+The J0 registry tracks Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit gaps, including generic Reporting regressions. The [atlas](../architecture/ATF_Context_Atlas.md) routes delivered contracts to their owners; the J1 registry owns shared requirements outside the libraries and AutoEx/Shop scenarios.
 
 [Workspaces](../execution/ATF_Workspace_Synchronization.md) separates J0 source, J1 web consumer and J2 WIP for Kafka / Setup messaging in Podman. A result or priority shall not be transferred automatically to each other.
 
@@ -47,10 +47,11 @@ Scores express priority, rather than quality or coverage: impact/40 + gap/30 + w
 | Order | Owner and criterion | Priority / 100 | Actual retention |
 |---:|---|---:|---|
 | 1 | [Full UI values](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | capture before the caller’s preview and safe disclosure; ACTION / OBSERVE is already delivered |
-| 2 | [Supported public API](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitation of the surface, adaptor capabilities and compatibility |
-| 3 | [Reporting test oracle](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | exact identification of the evidence, selection of the owner in the external sample and remaining negative matrix |
-| 4 | [release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | declared toolchain automatic gate and external distribution metadata |
-| 5 | [UI Observation Profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | PNG intent and its association to the action / owner declared |
+| 2 | [Qualified release evidence dossier](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier-2026-11-24) | 86 | controlled persistence of only qualified report sets, linked to source, package identity and execution receipts |
+| 3 | [Supported public API](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitation of the surface, adaptor capabilities and compatibility |
+| 4 | [Reporting test oracle](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | exact identification of the evidence, selection of the owner in the external sample and remaining negative matrix |
+| 5 | [release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | declared toolchain automatic gate and external distribution metadata |
+| 6 | [UI Observation Profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | PNG intent and its association to the action / owner declared |
 
 The extension of SQL requested, [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), remains separate from the maintenance note of the delivered behaviour.
 
@@ -71,7 +72,7 @@ The [atlas](../architecture/ATF_Context_Atlas.md) routes reusable contracts to t
 ## Requirements transferred to J1
 
 - The [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) names J0 as the owner of Governance Kit, Test Kit and Debug UI. J1–J7 consume Test Kit as a JAR, and J1 is the first Debug UI consumer.
-- The [J1 registry](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README.md) tracks AI design, consumer coordination and project adoption. Transferred requirements keep their identifiers and evidence until the owning project meets its acceptance criterion.
+- The J1 registry tracks AI design, consumer coordination and project adoption. Transferred requirements keep their identifiers and evidence until the owning project meets its acceptance criterion.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
@@ -85,3 +86,5 @@ The [atlas](../architecture/ATF_Context_Atlas.md) routes reusable contracts to t
 | verified Git control | [baseline](../governance/ATF_Test_Changes_Baseline.md); no implicit rebasing or extension |
 
 The [documentation protocol](../practices/README_Atf_DocumentationBestPractices.md#păstrarea-și-ștergerea-feedback-ului) and [TMP build process](../execution/ATF_Build_And_Execution_Safety.md) govern every increment. Remove a criterion only after its probe passes and its durable contract is promoted.
+
+[Source admission](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md), [cohesion exceptions](ATF_Reporting_Feedback.md#report-cohesion-admission--bound-reviewed-package-exceptions) and [documentation orientation](ATF_Documentation_Feedback.md#doc-entrypoint-focus--concise-orientation-and-exact-prose) retain open criteria at their owners.
