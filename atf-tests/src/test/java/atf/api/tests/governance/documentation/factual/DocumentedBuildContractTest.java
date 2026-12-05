@@ -1,5 +1,7 @@
 package atf.api.tests.governance.documentation.factual;
 
+import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.markdown.MarkdownSource;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -17,6 +19,30 @@ public class DocumentedBuildContractTest {
         Path root = locateProjectRoot();
         assertEquals(List.of(), DocumentedBuildContracts.inspect(root, architecture(root)));
     }
+    @Test
+    void readerMapKeepsExecutionTestingAndLibraryRoutesVisible() throws Exception {
+        String source = architecture(locateProjectRoot());
+        assertEquals(List.of(), architectureReaderRoutes(source),
+                "DOC-ARCH-READER: Repair hint: link module ownership, execution, testing and distribution in the opening reader map.");
+
+        String target = "../execution/ATF_Testing_Guide.md";
+        String changed = source.replaceFirst("(?m)^\\|[^\\n]*\\Q" + target + "\\E[^\\n]*$", "");
+        assertNotEquals(source, changed, "The mutation must remove the route from the reader map.");
+        assertEquals(List.of(target), architectureReaderRoutes(changed),
+                "DOC-ARCH-READER: Repair hint: restore the testing route in the opening reader map.");
+    }
+
+    private static List<String> architectureReaderRoutes(String source) {
+        String front = source.split(java.util.regex.Pattern.quote("<a id=\"plugin-map-platform-and-consumers\"></a>"), 2)[0];
+        var readerMap = MarkdownSource.parse(front);
+        return List.of("#liabilities", "#flow-of-an-application", "../execution/ATF_Testing_Guide.md",
+                        "ATF_Platform_Libraries.md").stream()
+                .filter(target -> !TechnologyOverviewRules.routes(readerMap, List.of(new TechnologyOverviewRules.Route(
+                        target, null, "DOC-ARCH-READER", target,
+                        "Restore the visible route in the reader map before the module catalogue."))).isEmpty())
+                .toList();
+    }
+
     @Test void aWrongDocumentedModuleCountFailsWithoutChangingThePom() throws Exception {
         Path root = locateProjectRoot(); byte[] pom = Files.readAllBytes(root.resolve("pom.xml"));
         String source = architecture(root);

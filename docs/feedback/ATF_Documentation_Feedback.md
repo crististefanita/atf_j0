@@ -50,3 +50,28 @@ Regula pentru diagrame din Governance Kit citește titlul legendei ca text simpl
 - Acceptă o singură pereche de taguri `<strong>` în jurul unui titlu valid `Legendă` sau `Legend`.
 - Respinge titlurile lipsă, tagurile fără pereche, legendele plasate incorect și conținutul fără elemente de listă.
 - Adaugă cazuri pozitive și negative în testele bibliotecii. Elimină adaptorul Whist după adoptarea bibliotecii verificate.
+
+<details>
+<summary><strong>Rutele de lectură ale arhitecturii</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-ARCH-READER-EN
+    status: ACTIVE
+    base: f4f3d79fd99fb3545096d80f81c73ae3700fd882
+    expires: 2027-01-03
+    reason: Keep the reader map connected to the owning architecture, execution and distribution contracts.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+  - id: DOC-ARCH-READER-RO
+    status: ACTIVE
+    base: 1dc1227c5ca9970424283dd1a4fbe1093b05b28e
+    expires: 2027-01-03
+    reason: Keep the reader map connected to the owning architecture, execution and distribution contracts.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+```
+
+</details>
