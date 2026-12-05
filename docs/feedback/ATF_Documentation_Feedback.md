@@ -50,3 +50,28 @@ The Governance Kit diagram rule reads a plain legend title. Whist uses a compati
 - Accept one `<strong>` wrapper around a valid `Legend` or `Legendă` title.
 - Keep rejecting missing titles, unmatched tags, misplaced legends and bodies without list items.
 - Add positive and negative fixtures at the library boundary. Remove the Whist adapter after it consumes the verified library.
+
+<details>
+<summary><strong>Architecture reader routes</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-ARCH-READER-EN
+    status: ACTIVE
+    base: f4f3d79fd99fb3545096d80f81c73ae3700fd882
+    expires: 2027-01-03
+    reason: Keep the reader map connected to the owning architecture, execution and distribution contracts.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+  - id: DOC-ARCH-READER-RO
+    status: ACTIVE
+    base: 1dc1227c5ca9970424283dd1a4fbe1093b05b28e
+    expires: 2027-01-03
+    reason: Keep the reader map connected to the owning architecture, execution and distribution contracts.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+```
+
+</details>
