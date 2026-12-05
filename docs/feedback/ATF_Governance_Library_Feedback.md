@@ -15,9 +15,42 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 - **GOV-KIT-LAYER · Producer qualification.** [EvidenceTableRulesTest](../../atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java) is missing from the explicit standalone inventory.
   - **Acceptance.** Qualify the test as a standalone producer case. Verify the exact inventory and the single-layer rule in the whole J0 suite.
 
+- **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
+
 ## Delivered
 
 - **GOV-010.** Governance Kit 1.0.0-g12 combines Git admission and native test-change proof with published selection evidence. The [producer register](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) identifies the native refusal and approval in each edition. Java and .NET wrappers use the same release and own their protected paths and native selections.
   - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using [the J1 register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) and its source-bound execution proof as the calibration.
   - **Producer scope.** Resolve the immutable Git base and changed paths. Validate unique controls, scope, expiry and explicit delete or rename handling. Bind a verified control to the exact source and the selected original native report results. Reuse the published Git and report primitives.
   - **Acceptance.** Prove rejection and repair for a wrong or missing base, duplicate or expired control, unauthorized deletion and missing or stale proof. Qualify the JAR/POM. Demonstrate adoption with distinct J1 and J8 path profiles. Each consumer owns its test paths, acceptance cases and register history.
+
+<details>
+<summary><strong>Native selection and early admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-011-EN
+    status: ACTIVE
+    base: e46ee6a3282bcc215315cf334f2367807fa8e585
+    expires: 2027-01-03
+    reason: Verify exact protected changes and native selectors before the framework starts building.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+  - id: GOV-011-RO
+    status: ACTIVE
+    base: c8a3e78c215a81f4b4635e17633c7faa3921288f
+    expires: 2027-01-03
+    reason: Verify exact protected changes and native selectors before the framework starts building.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+```
+
+</details>

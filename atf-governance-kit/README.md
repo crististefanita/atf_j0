@@ -112,6 +112,10 @@ The proposed source projection excludes only feedback Markdown, the selected bas
 - Non-JVM wrappers call [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) on the pinned JVM classpath. Use the kit JAR and Core's locked Jackson and SnakeYAML runtime.
 - An owned profile file contains one exact project-relative file or a directory ending in `/` per line. A leading `!` declares an exact generated publication pointer outside the protected scope. A leading `~` identifies a generated output directory. It excludes only ignored untracked outputs, so tracked or ordinary untracked files still require approval.
 - For `check`, use these arguments in order. Supply the checkout, base SHA, relative feedback directory, baseline file, profile file and external archive, or `-` while working with ACTIVE controls.
+- Run `preflight` with the same arguments as `check`, using the qualified kit classpath before starting Maven or .NET.
+  It requires exact protected paths and native selectors. For Maven it resolves literal source roots and selected classes.
+  For .NET it checks the literal project path and exact filter syntax. Native discovery verifies the selected methods.
+  Run the native refusal and repair on the reviewed source to qualify the evidence.
 - `prepare` takes the same arguments followed by the control ID and a new external scope file. It prints the invocation stamp. Use it in Surefire as `-Datf.governance.testChanges.runStamp=<stamp>` and in TRX test output as `ATF_CHANGE_PROOF <stamp>`.
 - Run the exact native selection in the control. Maven names complete classes with `-Dtest=`. .NET names methods with an exact `FullyQualifiedName=` filter. Keep the original passing reports.
 - Temporarily remove the ACTIVE row and rerun the gate test. Keep its original native failure showing the controlled path and base. Restore the row and original source before recording.
