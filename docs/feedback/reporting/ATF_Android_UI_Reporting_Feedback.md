@@ -66,7 +66,7 @@ The J4 audit contract owns producer-specific volume qualification and detached H
 <a id="restanță-generică-și-handoff"></a>
 ## Generic and handoff retention
 
-Active J0 residuals are listed in the current table above. coordonarea J1/J4 owns device inputs and application assertions.
+Active J0 work is listed in the table above. J1 and J4 coordinate device inputs and application assertions.
 
 <a id="report-publication-memory-131---full-copies-of-the-publication"></a>
 <a id="report-publication-memory-131--copii-integrale-la-publicare"></a>

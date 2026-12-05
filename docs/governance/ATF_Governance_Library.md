@@ -127,7 +127,7 @@ The project check runs from the local native governance suite. It verifies activ
 
 A package with incomplete local proof remains visible in the diagnostic and grants no foreign reference. The same applies to a dependency available only as an untracked or checksum-mismatched file.
 
-The native suite can verify a module-by-level matrix through the same pinned toolkit. The project profile names actual JUnit or TestNG witnesses and owns their levels.
+The native suite can verify a module-by-level matrix with a pinned toolkit that provides the check. The project profile declares the JUnit or TestNG witnesses and their levels.
 
 The JDK checks the reactor, selected TestNG classes or methods, executable test declarations and explicitly shared source roots. The renderer uses the same admitted inventory for the standalone HTML table.
 

@@ -78,7 +78,7 @@ Run these commands from the producer module. Choose an unused tools revision and
 
 ## Evidence file inventory
 
-Load [the evidence inventory](bundle/tools/evidence/evidence-inventory.mjs) through the pinned toolkit. Call `inventoryEvidence(directory, {excludeFiles})` on a frozen evidence directory outside the source checkout.
+Load [the evidence inventory](bundle/tools/evidence/evidence-inventory.mjs) through a pinned toolkit revision that provides it. Call `inventoryEvidence(directory, {excludeFiles})` on a frozen evidence directory outside the source checkout.
 
 | Layer | Responsibility |
 |---|---|
@@ -115,6 +115,8 @@ node toolkit/bundle/tools/governance/project-references.mjs <project-root> <repo
 ~~~
 
 Pass specific documents to check those files. With no documents, the command scans active guides and reports blocked routes, verified dependencies and installed pairs with incomplete provenance.
+
+The source checkout provides these checks for candidate qualification. Published consumers use a revision whose manifest lists the entry points.
 
 Consumer suites call the pinned loader with `project-documents`, the local checkout, repository and GitHub account.
 The descriptor lives in `config/atf-documentation-tools.json`. Run the check in an isolated checkout with the Node version declared in the descriptor.

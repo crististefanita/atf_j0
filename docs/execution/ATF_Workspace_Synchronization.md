@@ -52,7 +52,6 @@ flowchart LR
 | Application scenarios, fixtures and adapters | The consumer owns its domain contracts and oracles |
 | joint infrastructure | Owner of behaviour and affected consumers; selective reconciliation, without mirroring or exclusive ownership of the entire ATF |
 
-
 <a id="delivered-changes"></a>
 <a id="ce-se-propagă"></a>
 ## Delivered changes
@@ -162,7 +161,6 @@ The building and promotion follow [isolated process](ATF_Build_And_Execution_Saf
 | Core | literal masking and quoted/truncated Authorization diagnostics; complete comparison precedes redaction and preview |
 | MIME and headers | Distinguishing negative, single dispatch; each destination checks its own snapshot |
 | source versus binary | Core acceptance does not rewrite the provenance of Reporting and does not certify the actual broker |
-
 
 Infrastructure setup and application acceptance need separate evidence from the consumer.
 

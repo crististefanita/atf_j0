@@ -49,7 +49,7 @@ Run `atf.debugui.AtfDebugUiLauncher` with the consumer's test classpath and an e
 The launcher prints the effective URL. Open that exact URL in the permitted inspection browser, then verify the fresh artifact: required tabs, expanded and collapsed sections, links, accessibility tree, console, and screenshots. Keep the server process alive until inspection ends.
 
 - J1 is the first consumer. Its `atf-tests` module declares the library in test scope, so IntelliJ can run the launcher with its test classpath.
-- Shop and AutoEx retain their own report expectations and acceptance. See the [J1 consumer catalog](https://github.com/crististefanita/atf_j1/blob/main/lib/README.md).
+- Shop and AutoEx retain their own report expectations and acceptance. Each consumer records that evidence in its own catalog.
 
 ## Ownership and distribution
 

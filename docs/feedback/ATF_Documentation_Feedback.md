@@ -52,6 +52,7 @@ The [source-language rule](../practices/README_Atf_CodeBestPractices.md#source-l
 
 Close per consumer only after its source inventory, diagnostics, suite enrollment, and documentation governance pass.
 
+<a id="doc-entrypoint-focus--concise-orientation-and-exact-prose"></a>
 ## DOC-ENTRYPOINT-FOCUS — concise orientation and exact prose
 
 **Status: Open. Owner:** source-library documentation.

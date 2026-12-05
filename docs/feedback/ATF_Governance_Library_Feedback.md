@@ -12,16 +12,42 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 - **GOV-CLI-OUTPUT · Process stream ownership.** [SelectionEvidenceCli](../../atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java) writes its summary to `System.out`.
   - **Acceptance.** Route the summary through the Console owner. Preserve the receipt and CLI exit behavior. Pass the native process-stream boundary check and exercise the packaged JAR.
 
-- **GOV-KIT-LAYER · Producer qualification.** [EvidenceTableRulesTest](../../atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java) is missing from the explicit standalone inventory.
-  - **Acceptance.** Qualify the test as a standalone producer case. Verify the exact inventory and the single-layer rule in the whole J0 suite.
-
 - **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
 
 - **GOV-EVIDENCE-ADOPTION · Native evidence inventory.** The toolkit owns the file measurement and portable paths. Runner and release policies supply their own evidence roots and acceptance.
   - **Candidate proof.** The ZIP passed 34 producer checks. Native runner and release pilots retained the original verdicts and file records and refused linked evidence.
   - **Acceptance.** Publish the qualified archive and adopt the shared measurement in both native consumers. Verify their published receipts retain the original verdicts, paths, byte counts and digests.
 
+<details>
+<summary><strong>Local project documentation checks</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-LIVE-SYNC-EN
+    status: ACTIVE
+    base: 4e4af40d4ae974b391d62265600174622f290ad4
+    expires: 2027-01-03
+    reason: Reconcile independent project references and admit the exact standalone producer test inventory.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentationReadmeStructureGovernanceTest,AtfTestLayerArchitectureTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+  - id: GOV-LIVE-SYNC-RO
+    status: ACTIVE
+    base: fd8e607eadea21b9e6ad4c145860e201ec917461
+    expires: 2027-01-03
+    reason: Reconcile independent project references and admit the exact standalone producer test inventory.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentationReadmeStructureGovernanceTest,AtfTestLayerArchitectureTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
+
+</details>
+
 ## Delivered
+
+- **GOV-KIT-LAYER.** The exact standalone inventory includes `EvidenceTableRulesTest`, `NativeChangeReportsTest`, and `TestChangeGateTest`. The 185 producer tests and the reactor test-layer checks passed with the reconciled inventory.
 
 - **GOV-012 · Native Node evidence.** Qualify the original `node:test` report, run stamp, exact case and denied path through the shared Git gate. ATF_TS owns the consumer proof.
 
