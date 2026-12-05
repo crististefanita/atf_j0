@@ -36,6 +36,7 @@ public class AtfTestLayerArchitectureTest {
             "atf-governance-kit/src/test/java/atf/governance/MavenDependencyRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/PublishedLibraryPairTest.java",
             "atf-governance-kit/src/test/java/atf/governance/SourceInventoryTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/changes/NodeChangeReportTest.java",
             "atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/documentation/html/EditionRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/documentation/links/MarkdownLinkSyntaxTest.java",

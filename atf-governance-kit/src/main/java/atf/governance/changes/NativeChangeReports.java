@@ -1,6 +1,8 @@
 package atf.governance.changes;
 
+import atf.governance.evidence.CanonicalFiles;
 import atf.governance.reports.NativeTestDocument;
+import atf.governance.reports.node.NativeNodeTestDocument;
 import atf.governance.xml.XmlDocuments;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -18,6 +20,10 @@ final class NativeChangeReports {
     private static final String OWNER = "[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*";
     private static final Pattern JAVA = Pattern.compile("-Dtest=([^\\s\"']+)");
     private static final Pattern DOTNET = Pattern.compile("--filter(?:=|\\s+)[\"']?([^\\s\"']+)");
+    private static final Pattern NODE = Pattern.compile(
+            "node --test --test-name-pattern=\"\\^([A-Za-z0-9][A-Za-z0-9 _-]{0,159})\\$\" "
+                    + "([A-Za-z0-9_./-]+\\.(?:[cm]?js))");
+
     enum Runner {
         SUREFIRE("xml"), TRX("trx"), NODE("node-test.json");
 
@@ -37,7 +43,7 @@ final class NativeChangeReports {
     private NativeChangeReports() { }
 
     static Selection selection(String proof) throws IOException {
-        if (proof.startsWith("node ")) return NodeChangeReport.selection(proof);
+        if (proof.startsWith("node ")) return nodeSelection(proof);
         boolean java = proof.startsWith("mvn ");
         var declared = (java ? JAVA : DOTNET).matcher(proof);
         if (!declared.find()) throw new IOException("TEST-PROOF-SELECTION: specify exact native test owners in the proof command");
@@ -50,6 +56,16 @@ final class NativeChangeReports {
                 throw new IOException("TEST-PROOF-SELECTION: use distinct exact native class or method names");
         }
         return new Selection(java ? Runner.SUREFIRE : Runner.TRX, raw, Set.copyOf(expected));
+    }
+
+    private static Selection nodeSelection(String proof) throws IOException {
+        var match = NODE.matcher(proof);
+        if (!match.matches())
+            throw new IOException("TEST-PROOF-SELECTION: use node --test with an anchored literal selector and one exact JavaScript file");
+        String file = match.group(2);
+        if (file.startsWith("-") || !CanonicalFiles.validRelative(file))
+            throw new IOException("TEST-PROOF-SELECTION: declare one literal test and a canonical project-relative JavaScript file");
+        return new Selection(Runner.NODE, file, Set.of(file + "#" + match.group(1)));
     }
 
     static void validate(Selection selection, List<byte[]> positives, List<byte[]> rejections, String stamp,
@@ -88,8 +104,26 @@ final class NativeChangeReports {
         return switch (selection.runner()) {
             case SUREFIRE -> surefire(selection, bytes, stamp, rejection);
             case TRX -> trx(bytes, stamp, rejection);
-            case NODE -> NodeChangeReport.read(selection, bytes, stamp, rejection);
+            case NODE -> node(selection, bytes, stamp, rejection);
         };
+    }
+
+    private static NativeResult node(Selection selection, byte[] bytes, String stamp, Rejection rejection)
+            throws IOException {
+        var report = NativeNodeTestDocument.read(bytes);
+        if (!report.file().equals(selection.declared()) || !report.stamp().equals(stamp))
+            throw new IOException("TEST-PROOF-STAMP: preserve one matching node:test output stamp from the selected file");
+        if (report.success() != (rejection == null))
+            throw new IOException("TEST-PROOF-OUTCOME: archive the corresponding passing or rejected node:test run");
+        var identities = new HashSet<String>();
+        for (var item : report.cases()) {
+            String id = item.file() + "#" + item.name();
+            if (!selection.required().contains(id) || !identities.add(id))
+                throw new IOException("TEST-PROOF-SELECTION: preserve the selected native file and distinct case identity");
+            if (!qualifies(item.outcome(), item.message(), rejection))
+                throw new IOException("TEST-PROOF-OUTCOME: archive a failed node:test case for the controlled rejection");
+        }
+        return new NativeResult(identities, Set.of());
     }
 
     private static NativeResult surefire(Selection selection, byte[] bytes, String stamp, Rejection rejection)
@@ -164,13 +198,13 @@ final class NativeChangeReports {
         return definitions;
     }
 
-    static boolean qualifies(String status, String detail, Rejection rejection) throws IOException {
+    private static boolean qualifies(String status, String detail, Rejection rejection) throws IOException {
         if (status.equals("pass")) return rejection == null;
         if (rejection != null && Set.of("failure", "error").contains(status) && rejection.matches(detail)) return true;
         throw new IOException("TEST-PROOF-OUTCOME: keep passed selections and failures for the exact controlled path and base");
     }
 
-    record Rejection(String base, List<String> paths) {
+    private record Rejection(String base, List<String> paths) {
         boolean matches(String detail) {
             return paths.stream().anyMatch(path -> Pattern.compile("TEST-CHANGE-REQUIRED [AMDT] "
                     + Pattern.quote(path) + ": [^\\r\\n]*\\bbase " + base + "\\b").matcher(detail).find());
