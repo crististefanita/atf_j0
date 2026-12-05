@@ -4,7 +4,7 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g13` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g14` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
 GovKit oferă admitere înainte de compilare și oprirea proceselor deținute la expirarea termenului. Proiectul alege comanda, termenul și capturarea ieșirii.
 
@@ -14,7 +14,7 @@ GovKit oferă admitere înainte de compilare și oprirea proceselor deținute la
 | Tabele de dovezi | Rânduri vizibile, acoperire unică a cheilor și admiterea surselor pe coloană | Antete acceptate, chei așteptate și proprietarii surselor |
 | Surse | Rădăcini literale, proiecții lexicale și fapte structurale în lot | Graful modulelor, excluderi și regulile aplicației |
 | Proprietate strictă în Maven | Admiterea ordonată a modulelor, rădăcini Java obligatorii și fișiere în afara proprietarilor declarați | Lista modulelor și numele directoarelor excluse |
-| Modificarea testelor | [Admitere Git și recipise native](../../atf-governance-kit/README.md#controalele-schimbărilor-de-teste) pentru Surefire și TRX | Căi protejate, controalele responsabililor și selecții native |
+| Modificarea testelor | [Admitere Git și recipise native](../../atf-governance-kit/README.md#controalele-schimbărilor-de-teste) pentru Surefire, TRX și Node.js | Căi protejate, controalele responsabililor și selecții native |
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 

@@ -19,6 +19,54 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 
 ## Livrat
 
+- **GOV-012 · Dovezi native Node.** Califică raportul `node:test` original, amprenta rulării, cazul exact și calea respinsă prin controlul Git comun. ATF_TS deține dovada consumatorului.
+
+<details>
+<summary><strong>Dovezile native ale testelor Node</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-012-EN
+    status: ACTIVE
+    base: ee39a9462f4ead9f73453903431af1b7074a590d
+    expires: 2027-01-03
+    reason: Admit native Node results with the shared source binding and preserve the existing runner contracts.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=NodeChangeReportTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/node/NativeNodeTestDocument.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/resources/atf/governance/changes/node-proof-reporter.mjs
+      - atf-governance-kit/src/test/java/atf/governance/changes/NodeChangeReportTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+  - id: GOV-012-RO
+    status: ACTIVE
+    base: 73bd450115f1dd7dfb671a462d1e48fc05dcae4c
+    expires: 2027-01-03
+    reason: Admit native Node results with the shared source binding and preserve the existing runner contracts.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=NodeChangeReportTest test'
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/node/NativeNodeTestDocument.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangePreflight.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeReceipts.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/resources/atf/governance/changes/node-proof-reporter.mjs
+      - atf-governance-kit/src/test/java/atf/governance/changes/NodeChangeReportTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+      - pom.xml
+```
+
+</details>
+
+
 - **GOV-010.** Governance Kit 1.0.0-g12 combină admiterea schimbărilor Git și dovada nativă a controalelor cu dovezile de selecție publicate. [Registrul producătorului](../governance/ATF_Test_Changes_Baseline.md#controlul-comun-pentru-schimbarea-testelor) identifică refuzul și aprobarea native în fiecare ediție. Adaptoarele Java și .NET folosesc aceeași versiune și își stabilesc căile protejate și selecțiile native.
   - **Calibrare.** J0 și J1 admit modificările Git și citesc registrul în propriile module de teste. Publică mecanismul comun în Governance Kit, calibrat după [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) și dovada de execuție legată de surse.
   - **Domeniul producătorului.** Rezolvă baza Git imuabilă și căile modificate. Validează unicitatea controalelor, domeniul, expirarea și tratarea explicită a ștergerii sau redenumirii. Leagă controlul verificat de sursa exactă și rezultatele native originale pentru selecția rulată. Refolosește mecanismele Git și de raportare publicate.
