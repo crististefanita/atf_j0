@@ -89,6 +89,36 @@ class EvidenceChecksTest {
         assertTrue(GitPinnedFiles.verify(root, commit, Map.of(name, CanonicalFiles.digest(file)), current).isEmpty());
     }
 
+    @Test void aNativeTimeoutStopsItsOwnedTreeAndPreservesRedirectedStdout() throws Exception {
+        Path signals = Files.createDirectory(root.resolve("signals"));
+        Path log = root.resolve("native-probe.log");
+        try (var watcher = signals.getFileSystem().newWatchService()) {
+            signals.register(watcher, java.nio.file.StandardWatchEventKinds.ENTRY_CREATE);
+            var command = new ArrayList<>(javaCommand(LauncherFixture.class));
+            command.add("retain-stdout");
+            var process = new ProcessBuilder(command).directory(root.toFile()).redirectOutput(log.toFile()).start();
+            List<ProcessHandle> children = List.of();
+            try {
+                var ready = watcher.poll(30, java.util.concurrent.TimeUnit.SECONDS);
+                assertTrue(ready != null, "The child must signal that it is running");
+                long childPid = ready.pollEvents().stream().map(event -> String.valueOf(event.context()))
+                        .filter(name -> name.matches("[0-9]+"))
+                        .mapToLong(Long::parseLong).findFirst().orElseThrow();
+                children = process.descendants().toList();
+                assertTrue(children.stream().anyMatch(child -> child.pid() == childPid && child.isAlive()),
+                        "The signalled child must belong to this launcher");
+                assertFalse(OwnedProcesses.waitFor(process, Duration.ofMillis(100), Duration.ofSeconds(5)));
+                assertFalse(process.isAlive());
+                assertTrue(children.stream().noneMatch(ProcessHandle::isAlive), "The observed tree must exit");
+                assertEquals("native-progress", Files.readString(log, StandardCharsets.UTF_8));
+            } finally {
+                var owned = new java.util.LinkedHashSet<>(children);
+                process.descendants().forEach(owned::add);
+                OwnedProcesses.terminate(process, List.copyOf(owned), java.util.concurrent.TimeUnit.SECONDS.toNanos(5));
+            }
+        }
+    }
+
     @Test void anExitedLauncherCannotLeaveItsOwnedDescendantHoldingTheRepository() throws Exception {
         Path repository = Files.createDirectory(root.resolve("owned-process-repository"));
         Path signals = Files.createDirectory(repository.resolve("signals"));
@@ -207,6 +237,11 @@ class EvidenceChecksTest {
 
     public static final class LauncherFixture {
         public static void main(String[] args) throws Exception {
+            if (args.length > 0) {
+                try (var stdout = new java.io.FileOutputStream(java.io.FileDescriptor.out)) {
+                    stdout.write("native-progress".getBytes(StandardCharsets.UTF_8));
+                }
+            }
             new ProcessBuilder(javaCommand(ChildFixture.class)).directory(Path.of("").toAbsolutePath().toFile())
                     .redirectError(ProcessBuilder.Redirect.DISCARD).start();
             if (System.in.read() < 0) throw new IllegalStateException("Missing explicit launcher-exit signal");

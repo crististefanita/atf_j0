@@ -44,6 +44,7 @@ flowchart LR
 | Maven and XML | `maven.MavenDependencyRules`, `MavenPolicyRules`, `xml.XmlDocuments` | Explicit regions/profiles; no external resolution |
 | Documentation | `documentation.DocumentationGovernance`, `documentation.profiled.*` | Facts and mechanisms are shared; policy is explicit |
 | Evidence and publication | `evidence.CanonicalFiles`, `evidence.GitPinnedFiles`, `evidence.CohortRules`, `publication.PublishedLibrary` | Complete scope, original bytes and real loaded identity |
+| Native processes | `evidence.OwnedProcesses` | Bounded shutdown of the launcher and observed descendants |
 | Directed cycles | `graph.DirectedGraphs` | Known vertices, explicit edges and a reproducible cycle path |
 | Native reports | `reports.NativeAnalyzerReports`, `NativeTestReports`, `NativeXmlReports` | Original namespaces, complete identities, counters and source bindings |
 | HTML and edition projections | `documentation.html.*` | Exact styles/routes, protected facts, review digests and explicit language policy |

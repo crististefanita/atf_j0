@@ -4,9 +4,9 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g12` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g13` uses Core `1.0.0-c6`. The producer verifies the published library. Each consumer then runs its own native tests with that pair.
 
-The g12 source candidate adds the shared test-change gate to the published selection mechanisms. Each project retains authority over its own protected paths and native runner.
+GovKit provides pre-build admission and owned-process cleanup at timeout. The project selects the command, deadline and output capture.
 
 | Layer | Shared | Local |
 |---|---|---|
