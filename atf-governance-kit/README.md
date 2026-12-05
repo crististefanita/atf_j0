@@ -112,6 +112,10 @@ Proiecția sursei exclude doar documentele Markdown de feedback, registrul selec
 - Adaptoarele din afara JVM apelează [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) cu dependențele JVM fixate. Folosește JAR-ul bibliotecii și versiunile Jackson și SnakeYAML fixate de Core.
 - Fișierul de profil al proiectului conține pe fiecare linie un fișier exact, relativ la proiect, sau un director terminat cu `/`. Prefixul `!` declară un indicator generat de publicare, pe o cale exactă din afara domeniului protejat. Prefixul `~` indică un director cu rezultate generate. El exclude doar fișierele ignorate și neurmărite, astfel că fișierele urmărite sau neurmărite obișnuite cer aprobare.
 - Pentru `check`, folosește argumentele în această ordine. Indică rădăcina copiei de lucru, SHA-ul de bază, directorul relativ de feedback, registrul, fișierul profilului și arhiva externă, sau `-` în etapa ACTIVE.
+- Rulează `preflight` cu aceleași argumente ca `check`, pe classpath-ul bibliotecii calificate, înainte de a porni Maven sau .NET.
+  Comanda cere căile protejate și selectorii exacți. Pentru Maven, rezolvă rădăcinile literale și clasele selectate.
+  Pentru .NET, verifică ruta literală a proiectului și sintaxa filtrului exact. Runnerul nativ verifică metodele selectate.
+  Rulează refuzul și remedierea pe sursa revizuită pentru a califica dovada.
 - `prepare` primește aceleași argumente, apoi ID-ul controlului și un fișier de domeniu extern, nou. Afișează amprenta rulării. Transmite-o către Surefire ca `-Datf.governance.testChanges.runStamp=<stamp>` și în ieșirea testului TRX ca `ATF_CHANGE_PROOF <stamp>`.
 - Rulează selecția nativă exactă din control. Maven declară clase complete prin `-Dtest=`. .NET declară metode cu un filtru exact `FullyQualifiedName=`. Păstrează rapoartele originale ale rulărilor reușite.
 - Elimină temporar controlul ACTIVE și rulează din nou testul de admitere. Păstrează raportul nativ al respingerii, cu calea controlată și baza. Restaurează controlul și sursa inițială înainte de înregistrare.

@@ -22,13 +22,13 @@ public final class TestChangeCli {
 
     static String execute(String[] args) throws IOException {
         int count = args.length == 0 ? 0 : switch (args[0]) {
-            case "check" -> 7;
+            case "check", "preflight" -> 7;
             case "prepare" -> 9;
             case "record" -> 11;
             default -> 0;
         };
         if (count == 0 || args.length != count)
-            throw new IllegalArgumentException("TEST-CHANGE-CLI: use check|prepare|record <root> <baseRef> <feedback> "
+            throw new IllegalArgumentException("TEST-CHANGE-CLI: use preflight|check|prepare|record <root> <baseRef> <feedback> "
                     + "<baseline> <roots-file> <archive-or-> [<control-id> <scope> [<passing> <rejected>]]");
         Path root = Path.of(args[1]).toRealPath();
         String base = args[2];
@@ -43,6 +43,10 @@ public final class TestChangeCli {
                 roots, LocalDate.now(Clock.systemUTC()), archive, pointers, ignoredOutputs);
         if (!result.accepted()) throw new IOException(String.join("\n", result.violations()));
         if (args[0].equals("check")) return "TEST-CHANGE-ACCEPTED";
+        if (args[0].equals("preflight")) {
+            TestChangePreflight.validate(root, result);
+            return "TEST-CHANGE-PREFLIGHT-ACCEPTED";
+        }
         var control = result.controls().stream().filter(row -> row.id().equals(args[7])).findFirst()
                 .orElseThrow(() -> new IOException("TEST-PROOF-CONTROL: expected a control applied to a changed path"));
         Path scope = Path.of(args[8]);

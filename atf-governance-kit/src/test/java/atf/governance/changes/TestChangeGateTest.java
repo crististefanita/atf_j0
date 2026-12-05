@@ -166,6 +166,50 @@ class TestChangeGateTest {
                 List.of("suite/src/test/"), TODAY, archive, List.of(POINTER));
     }
 
+
+    @Test
+    void preflightRejectsUnreviewedPathsAndStaleOrAmbiguousNativeSelectors() throws IOException {
+        write("pom.xml", "<project><artifactId>fixture</artifactId></project>");
+        write("src/test/java/sample/NativeGateTest.java", """
+                package sample;
+                import org.junit.jupiter.api.Test;
+                class NativeGateTest {
+                    @Test void gate() {}
+                }
+                """);
+        write("roots.txt", "suite/src/test/\n");
+        write(ORIGINAL, "reviewed change\n");
+        var args = new String[]{"preflight", root.toString(), base, "docs/feedback", BASELINE, "roots.txt", "-"};
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("TEST-CHANGE-REQUIRED"));
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", PROOF, false, null, ORIGINAL, ADDED));
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("paths outside"));
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", PROOF, false, null, ORIGINAL));
+        assertEquals("TEST-CHANGE-PREFLIGHT-ACCEPTED", TestChangeCli.execute(args));
+        assertFalse(Files.exists(root.resolve("target")), "Preflight must complete before Maven creates output");
+
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", PROOF.replace(OWNER, "sample.Missing"),
+                false, null, ORIGINAL));
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("sample.Missing"));
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", PROOF.replace(OWNER, "NativeGateTest"),
+                false, null, ORIGINAL));
+        write("src/test/java/other/NativeGateTest.java", "package other; class NativeGateTest {}");
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("one Maven test class"));
+    }
+
+    @Test
+    void preflightRequiresTheExactDotNetFilterAndAnOwnedExistingProject() throws IOException {
+        write("roots.txt", "suite/src/test/\n");
+        write(ORIGINAL, "reviewed change\n");
+        var args = new String[]{"preflight", root.toString(), base, "docs/feedback", BASELINE, "roots.txt", "-"};
+        String proof = "dotnet test suite/Suite.Checks.csproj --filter FullyQualifiedName=Sample.Gate.RefusesChanges";
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", proof, false, null, ORIGINAL));
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("restore the declared project"));
+        write("suite/Suite.Checks.csproj", "<Project />");
+        assertEquals("TEST-CHANGE-PREFLIGHT-ACCEPTED", TestChangeCli.execute(args));
+        write(FEEDBACK, row(CONTROL_ID, "ACTIVE", base, "2099-12-08", proof.replace("Name=", "Name~"), false, null, ORIGINAL));
+        assertTrue(assertThrows(IOException.class, () -> TestChangeCli.execute(args)).getMessage().contains("exact native class or method"));
+    }
+
     private static void assertIssue(TestChangeGate.Result result, String hint, String path) {
         assertFalse(result.accepted());
         assertTrue(result.violations().stream().anyMatch(issue -> issue.contains(hint) && issue.contains(path)),
