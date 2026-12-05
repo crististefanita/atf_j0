@@ -32,11 +32,13 @@ final class TestChangePreflight {
             var selection = NativeChangeReports.selection(control.proof());
             if (selection.runner() == NativeChangeReports.Runner.SUREFIRE) {
                 validateMaven(root, control, selection.required());
-            } else {
+            } else if (selection.runner() == NativeChangeReports.Runner.TRX) {
                 var project = DOTNET_PROJECT.matcher(control.proof());
                 if (!project.find())
                     throw rejected(control, "name the literal test project immediately after dotnet test");
                 requireProject(root, project.group(1), control);
+            } else {
+                requireProject(root, selection.declared(), control);
             }
         }
     }

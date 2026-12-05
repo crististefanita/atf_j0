@@ -18,13 +18,26 @@ final class NativeChangeReports {
     private static final String OWNER = "[A-Za-z_$][\\w$]*(?:\\.[A-Za-z_$][\\w$]*)*";
     private static final Pattern JAVA = Pattern.compile("-Dtest=([^\\s\"']+)");
     private static final Pattern DOTNET = Pattern.compile("--filter(?:=|\\s+)[\"']?([^\\s\"']+)");
-    enum Runner { SUREFIRE, TRX }
+    enum Runner {
+        SUREFIRE("xml"), TRX("trx"), NODE("node-test.json");
+
+        final String suffix;
+
+        Runner(String suffix) {
+            this.suffix = suffix;
+        }
+
+        boolean matchesReport(String name) {
+            return name.endsWith("." + suffix) && (this != SUREFIRE || name.startsWith("TEST-"));
+        }
+    }
     record Selection(Runner runner, String declared, Set<String> required) { }
     record NativeResult(Set<String> identities, Set<String> owners) { }
 
     private NativeChangeReports() { }
 
     static Selection selection(String proof) throws IOException {
+        if (proof.startsWith("node ")) return NodeChangeReport.selection(proof);
         boolean java = proof.startsWith("mvn ");
         var declared = (java ? JAVA : DOTNET).matcher(proof);
         if (!declared.find()) throw new IOException("TEST-PROOF-SELECTION: specify exact native test owners in the proof command");
@@ -60,7 +73,7 @@ final class NativeChangeReports {
         }
         if (failed.isEmpty())
             throw new IOException("TEST-PROOF-REJECTION: archive a failed case that refused an exact controlled path");
-        boolean valid = selection.runner() == Runner.TRX ? observed.equals(selection.required())
+        boolean valid = selection.runner() != Runner.SUREFIRE ? observed.equals(selection.required())
                 : selection.required().stream().allMatch(expected -> owners.stream()
                         .filter(owner -> matchesOwner(owner, expected)).count() == 1)
                     && owners.stream().allMatch(owner -> selection.required().stream().anyMatch(expected -> matchesOwner(owner, expected)));
@@ -72,8 +85,11 @@ final class NativeChangeReports {
     }
 
     private static NativeResult read(Selection selection, byte[] bytes, String stamp, Rejection rejection) throws IOException {
-        return selection.runner() == Runner.SUREFIRE
-                ? surefire(selection, bytes, stamp, rejection) : trx(bytes, stamp, rejection);
+        return switch (selection.runner()) {
+            case SUREFIRE -> surefire(selection, bytes, stamp, rejection);
+            case TRX -> trx(bytes, stamp, rejection);
+            case NODE -> NodeChangeReport.read(selection, bytes, stamp, rejection);
+        };
     }
 
     private static NativeResult surefire(Selection selection, byte[] bytes, String stamp, Rejection rejection)
@@ -148,13 +164,13 @@ final class NativeChangeReports {
         return definitions;
     }
 
-    private static boolean qualifies(String status, String detail, Rejection rejection) throws IOException {
+    static boolean qualifies(String status, String detail, Rejection rejection) throws IOException {
         if (status.equals("pass")) return rejection == null;
         if (rejection != null && Set.of("failure", "error").contains(status) && rejection.matches(detail)) return true;
         throw new IOException("TEST-PROOF-OUTCOME: keep passed selections and failures for the exact controlled path and base");
     }
 
-    private record Rejection(String base, List<String> paths) {
+    record Rejection(String base, List<String> paths) {
         boolean matches(String detail) {
             return paths.stream().anyMatch(path -> Pattern.compile("TEST-CHANGE-REQUIRED [AMDT] "
                     + Pattern.quote(path) + ": [^\\r\\n]*\\bbase " + base + "\\b").matcher(detail).find());
