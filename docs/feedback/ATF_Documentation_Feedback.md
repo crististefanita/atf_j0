@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Criteriile comune ale consumerilor](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/README.md) rămân în J1; transferul unei constatări nu demonstrează implementarea.
+J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Criteriile comune ale consumerilor rămân în J1; transferul unei constatări nu demonstrează implementarea.
 
 <a id="doc-reporting-prose--remaining-detailed-section-review"></a>
 <a id="doc-reporting-prose--revizia-rămasă-a-secțiunilor-detaliate"></a>
@@ -16,6 +16,15 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 | proză și exemple ale bibliotecilor sursă | README-ul modulului, codul și testele native din J0 |
 | stil comun și paritatea edițiilor | [standardul documentar](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), guvernanța documentației și comparatorul edițiilor fixate pe commit |
 | scenarii ale consumerilor și criterii comune din afara bibliotecilor | J1; acceptanța independentă rămâne la fiecare consumer |
+
+## DOC-MODULE-README — documentează fiecare modul întreținut
+
+**Stare:** deschis. **Responsabil:** verificările de documentație ale ATF Governance Kit.
+
+- Chess a expus lacuna. Verificările de arhitectură și linkuri au admis un director de surse accesibil în lipsa fișierului `chess-core/README.md`.
+- Deduce inventarul modulelor din declarațiile de build și admite căi explicite pentru zonele de surse comune. Cere un `README.md` în modul, cu responsabilitate, puncte de intrare și instrucțiuni de verificare. Semnalează calea exactă și exclude rezultatele generate.
+- Acoperă un modul adăugat ulterior, un README lipsă sau gol și un link ori o redirecționare folosită în locul documentației modulului. Păstrează titlurile configurabile pe ediții și verifică regula în suita implicită de guvernanță.
+- Folosește verificarea din Chess ca prim caz de adopție și exercită regula comună pe o structură diferită de module.
 
 ## DOC-GUIDE-PROSE — terminologia rămasă a mentenanței
 
@@ -42,6 +51,16 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. [Crit
 - Include gate-ul în suita obișnuită de guvernanță a fiecărui modul, cu exemple negative de cod și exemple pozitive de date localizate.
 
 Închide per consumer numai după trecerea inventarului surselor, diagnosticelor, includerii în suită și guvernanței documentației.
+
+<a id="doc-entrypoint-focus--concise-orientation-and-exact-prose"></a>
+## DOC-ENTRYPOINT-FOCUS — orientare concisă și formulări precise
+
+**Stare:** deschis. **Responsabil:** documentația bibliotecilor sursă.
+
+- Separă orientarea în proiect și module de contractele detaliate. Păstrează comenzile utile și traseul către responsabil, cu criterii de verificare pentru contracte.
+- Închide după revizia semantică EN/RO a pasajelor nefirești, inclusiv titluri precum `auditorials` și `al assertions`. Păstrează ancorele stabile, exemplele executabile, diagramele și verificările de documentație.
+
+[Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Ghidul Reporting](../../atf-reporting/README.md)
 
 ## DOC-DIAGRAM-BOLD-LEGEND — marcajul standard al legendei
 

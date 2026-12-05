@@ -53,3 +53,12 @@ J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit
 <a id="kit-launch-plan--context-neutru-pentru-selecția-reală"></a>
 
 [Contractul selecției de lansare](../../atf-test-kit/README.md) definește contextul neutru și limitele sale; adopția aparține fiecărui consumer.
+
+## KIT-SOURCE-ADMISSION — intrări explicite și nevide pentru guvernanță
+
+**Stare:** deschis. **Responsabili:** apelanții nativi ai guvernanței surselor.
+
+- Revizia sursei a găsit un mecanism de rezervă pentru localizarea proiectului și apelanți care pot admite un inventar obligatoriu gol. Reproduce selecția producătorului înainte de a declara calificarea.
+- Închide după ce rădăcinile greșite și intrările obligatorii goale sunt respinse, modulele omise legitim rămân explicit în afara domeniului, iar probele native de refuz și remediere protejează admiterea.
+
+[Domeniul apelanților](../../atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java) · [Controlul lizibilității](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)

@@ -27,7 +27,6 @@ Fiecare grup are cel mult opt intrări directe, inclusiv indexul, documentele ș
 | tehnologii folosite | [tabelul tehnologiilor](../README.md#technology-stack), apoi POM-ul ownerului |
 | contract și owner | [arhitectură](architecture/ATF_Architecture.md), POM și README-ul modulului |
 | problemă încă deschisă | [registrul feedback-urilor](feedback/README.md); contractele livrate rămân la owner |
-| Kafka/Podman în J2 | [atlasul WIP](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md); nu este o extensie web a J1 |
 
 J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/Shop. J2 a început bootstrap-ul pentru cozi și mesaje; [harta workspace-urilor](execution/ATF_Workspace_Synchronization.md) separă infrastructura copiată de contractele și acceptanța mesageriei.
 

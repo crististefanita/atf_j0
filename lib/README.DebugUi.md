@@ -49,7 +49,7 @@ Rulați `atf.debugui.AtfDebugUiLauncher` cu classpath-ul de test al consumerului
 Launcherul afișează URL-ul efectiv. Deschideți exact acel URL în browserul de inspectare permis și verificați artifactul nou: taburile cerute, secțiunile expandate și colapsate, linkurile, arborele de accesibilitate, consola și capturile. Păstrați procesul serverului activ până la încheierea inspecției.
 
 - J1 este primul consumer. Modulul `atf-tests` declară biblioteca în scope-ul de test, astfel încât IntelliJ poate rula launcherul cu acest classpath.
-- Shop și AutoEx își păstrează așteptările și acceptanța propriilor rapoarte. Consultați [catalogul consumerului J1](https://github.com/crististefanita/atf_j1/blob/main_RO/lib/README.md).
+- Shop și AutoEx păstrează așteptările și acceptanța propriilor rapoarte. Fiecare consumator consemnează dovezile în propriul catalog.
 
 ## Ownership și distribuție
 

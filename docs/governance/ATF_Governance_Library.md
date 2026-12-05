@@ -114,3 +114,21 @@ mvn -B -ntp validate
 Folosiți apoi selecția de guvernanță documentată în README-ul modulului local. Nu folosiți execuții E2E pentru a demonstra proprietăți care se verifică prin teste de componentă.
 
 </details>
+
+## Proiecte independente și referințe către biblioteci
+
+Fiecare proiect documentează propria configurare, testele și acceptanța. O referință către un producător privește o bibliotecă selectată și verificată față de proveniența locală și binarele instalate.
+
+- Începe cu [catalogul local de biblioteci](../../lib/README.md). Urmează traseul către producător pentru biblioteca verificată, calificarea ei sau feedback.
+- Un producător din afara platformei cere un pachet selectat și un traseu de calificare imuabil. Un donator și proveniența arhivată nu autorizează o referință curentă.
+- Publică linkuri portabile. Proiectul care rulează testele răspunde de comenzi, rezultate așteptate și dovezi de acceptanță.
+
+Verificarea rulează din suita nativă locală de guvernanță. Ea compară ghidurile active cu proveniența pachetelor aflate în index. Dovezile arhivate rămân în afara politicii pentru linkurile active.
+
+Un pachet cu dovezi locale incomplete apare în diagnostic și nu autorizează o referință externă. Aceeași regulă se aplică unei dependențe neurmărite de Git sau cu amprentă diferită.
+
+Suita nativă poate verifica o matrice module–niveluri folosind un toolkit fixat care oferă verificarea. Profilul local declară probele JUnit ori TestNG și nivelurile lor.
+
+JDK-ul verifică reactorul, clasele sau metodele TestNG selectate, declarațiile executabile de test și rădăcinile comune declarate explicit. Rendererul folosește același inventar admis pentru tabelul HTML autonom.
+
+[Documentația toolkitului](../../atf-governance-kit/toolkit/README.md#local-project-references-and-testing-matrices) descrie profilul local și lansatorul.

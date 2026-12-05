@@ -95,8 +95,7 @@ Muchiile sunt pași de lectură și întreținere, nu dependențe Maven. Atlasul
 |---|---|---|
 | Reactorul proiectului | [Harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map), apoi POM-ul proiectului | Citește modulele și responsabilitățile din documentația proiectului. |
 | Schimbare Reporting | [Atlasul sursei](../../atf-reporting/src/main/java/atf/reporting/README.md) și [regresii](../../atf-reporting-tests/README.md) | Fiecare consumator își verifică independent JAR-ul. |
-| schimbare de aplicație? | [Shop](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-practice-shop/README.md) sau [AutoEx](https://github.com/crististefanita/atf_j1/blob/HEAD/atf-test-auto-ex/README.md) | expected, captură și selecție business rămân în consumer |
-| schimbare Kafka/Podman? | [atlasul J2](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md), apoi Setup și configurația | trei componente MOCK și scripturi existente; clientul Java/brokerul real sunt WIP |
+| Schimbare la consumator? | Atlasul local al proiectului și ghidul de acceptanță | Consumatorul răspunde de rezultatele așteptate, configurație și dovezile rulării |
 
 1. Citește harta pachetului și secțiunea relevantă din README-ul modulului.
    Înaintea refactorizării, reconciliază feedback-ul ownerului cu sursa live și precizează proba de închidere; actualizează constatarea pe parcursul incrementului.

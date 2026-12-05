@@ -12,21 +12,13 @@
 
 J0 întreține Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit. Fiecare consumator răspunde de adaptoarele, configurația și acceptanța sa.
 
-| Workspace | Rol | Documentație |
+| Domeniu | Responsabil | Dovezi |
 |---|---|---|
-| J0 | Biblioteci comune, teste native și guvernanța producătorului | [Atlasul sursei](../architecture/ATF_Context_Atlas.md) |
-| J1 | Acceptanța web Shop și AutoEx | [Documentația proiectului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/README.md) |
-| J2 | Contracte de mesagerie Kafka și Eventuate | [Documentația proiectului](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_Context_Atlas.md) |
-| J3 | Transcriere audio în engleză și acceptanță | [Documentația proiectului](https://github.com/crististefanita/atf_j3/blob/main/docs/architecture/ATF_Speech_Architecture.md) |
-| J4 | Whist Lab și acceptanță Android | [Documentația proiectului](https://github.com/crististefanita/whist/blob/main_RO/docs/README.md) |
-| J5 | Rentz Lab și testele motorului local de joc | [Documentația proiectului](https://github.com/crististefanita/rentz/blob/main/README.md) |
-| J6 | Hold’em Lab, evaluare offline și calificare APK | [Documentația proiectului](https://github.com/crististefanita/atf_j6/blob/main/README.md) |
-| J7 | Chess Lab, teste de motor și calificare APK | [Documentația proiectului](https://github.com/crististefanita/chess/blob/main_RO/README.md) |
-| J8 | Adaptoare UI JUnit și acceptanța furnizorilor | [Documentația proiectului](https://github.com/crististefanita/atf_j8/blob/HEAD/README.md) |
+| Surse și teste native | J0 | [Atlasul sursei](../architecture/ATF_Context_Atlas.md) |
+| Publicare | J0 | [Contractul bibliotecii](../../lib/README.md) |
+| Integrare și acceptanță | Consumator | Proveniența pachetului instalat și acceptanța locală |
 
-Fiecare proiect documentează reactorul, catalogul de biblioteci și dovezile de acceptanță. Mesageria din J2 este în lucru. `demo2` este un workspace istoric.
-
-J1 poate avea schimbări comune în lucru. Referința J0 nu autorizează suprascrierea lor: reconcilierea compară baza, diferența și proba fiecărui owner.
+Fiecare consumator răspunde de setările, dovezile și schimbările sale în lucru. Reconcilierea verifică baza locală înainte de promovare.
 
 <a id="delivery-direction"></a>
 <a id="direcția-livrării"></a>
@@ -36,14 +28,7 @@ J1 poate avea schimbări comune în lucru. Referința J0 nu autorizează suprasc
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
     Source["J0<br/>Biblioteci comune"] -->|verifică| Candidate["Candidat unic<br/>JAR + POM + dovadă"]
-    Candidate -->|livrează| J1["J1<br/>consumer existent"]
-    Candidate -->|livrează| J2["J2<br/>consumer inițializat"]
-    Candidate -->|livrează| J3["J3<br/>consumer speech"]
-    Candidate -->|livrează| J4["J4<br/>consumer Android"]
-    Candidate -->|livrează| J5["J5<br/>consumer Rentz"]
-    Candidate -->|livrează| J6["J6<br/>consumer Hold’em"]
-    Candidate -->|livrează| J7["J7<br/>consumer Chess Lab"]
-    Candidate -->|livrează| J8["J8<br/>JUnit UI"]
+    Candidate -->|livrează| Adoption["Consumator<br/>Proveniență și acceptanță locală"]
 ```
 
 <details>
@@ -52,10 +37,7 @@ flowchart LR
 - Sursa include implementarea, assets, probele native și regresiile cu mock/browser.
 - Candidatul este construit o dată din snapshot-ul verificat; aceeași pereche
   JAR/POM este oferită destinațiilor, fără rebuild separat sub aceeași versiune.
-- Fiecare muchie de livrare cere propria acceptanță. J2 are un Git separat,
-  păstrat la baza sa existentă; profilul Eventuate exclude explicit Shop/AutoEx, UI și Debug UI, iar configurațiile lui evoluează separat.
-- J3 primește aceleași cinci perechi de biblioteci, cu acceptanță proprie; nu păstrează surse Core ori harness Reporting.
-- J4 păstrează adaptoarele Android, configurațiile și acceptanța fizică; primește aceeași pereche Reporting, fără sursa sau harness-ul J0.
+- Fiecare consumator verifică perechea instalată și își rulează propriile teste de acceptanță.
 - Muchiile sunt livrări și probe, nu dependențe Maven ori module suplimentare.
 
 </details>
@@ -67,11 +49,8 @@ flowchart LR
 | Schimbare | Owner și limită |
 |---|---|
 | renderer, assets și regresii generice Reporting | J0; probele native și harness-ul rămân lângă implementare |
-| scenarii, fixture-uri și adaptoare AutoEx/Shop | J1; copiile din reactorul J0 rămân consumatori ai sursei, fără owner concurent |
-| contracte pentru cozi și mesaje | J2, cu propriul catalog și bootstrap; nu moștenește automat scenariile web din J1 |
+| Scenarii, date de test și adaptoare de aplicație | Consumatorul răspunde de contractele domeniului și rezultatele așteptate |
 | infrastructură comună | ownerul comportamentului și consumatorii afectați; reconciliere selectivă, fără mirror sau proprietate exclusivă asupra întregului ATF |
-
-J2 este WIP: trei componente verifică oracole MOCK, iar Setup configurează Kafka în Podman prin scripturi. Clientul Kafka Java și acceptanța reală rămân distincte; infrastructura copiată nu le demonstrează.
 
 <a id="delivered-changes"></a>
 <a id="ce-se-propagă"></a>
@@ -83,7 +62,7 @@ J2 este WIP: trei componente verifică oracole MOCK, iar Setup configurează Kaf
 | Core Java, API sau POM | versiune nouă, pereche JAR/POM și proveniență | Verificări native, pe JAR fizic și de acceptanță la fiecare consumator afectat |
 | numai regresii Reporting | testele rămân în J0; se verifică relevanța pentru versiunea consumată | reproducere negativă și acceptanță pe binarul afectat; fără copierea harness-ului în live |
 | Test Kit, Console sau Mock | versiune nouă și pereche JAR/POM numai în consumerii care o adoptă explicit; sursa și nativele rămân în J0 | native, contracte pe JAR și acceptanța fiecărui consumer |
-| Debug UI | J0 deține modulul, testele native și feedback-ul comun; J1 adoptă primul perechea standalone | teste de pachet sursă J0, apoi JAR/POM fizic, proveniență, scope și acceptanța documentată în J1 |
+| Debug UI | J0 întreține modulul, testele native și feedbackul comun. Consumatorul verifică perechea autonomă | teste ale pachetului la J0, apoi JAR/POM fizic, proveniență, domeniu și acceptanță documentată la consumator |
 | surse comune Validation/UI sau adaptoare Shop/AutoEx | numai sursele și probele selectate pentru același comportament | comparație cu schimbările locale și testele ownerului; un JAR Reporting nou nu este implicit necesar |
 | documentație ori mutarea referinței | contracte și linkuri adaptate deployment-ului | guvernanță documentară; fără versiune binară nouă numai pentru redenumirea directorului |
 
@@ -91,7 +70,7 @@ J2 este WIP: trei componente verifică oracole MOCK, iar Setup configurează Kaf
   Hash-urile și catalogul native sunt în `library-provenance.json`, la rădăcină.
 - POM-urile reactorului, `.git`, bazele `testChanges`, configurațiile locale,
   cache-urile, output-urile și rapoartele nu se copiază prin mirror.
-- J0 gestionează feedback-ul bibliotecilor comune. J1 coordonează cerințele comune din afara bibliotecilor.
+- J0 gestionează feedbackul bibliotecilor comune. Feedbackul consumatorului acoperă integrarea locală și acceptanța produsului.
   Fiecare livrare numește consumatorii, iar sursa și testele native rămân în J0.
   Consumatorul închide feedback-ul după ce verifică local codul sincronizat.
 
@@ -110,14 +89,14 @@ flowchart LR
     OwnerTests -->|gate local| Gate["Whole J0<br/>guvernanță"]
     Gate -->|fără JAR| Reconcile["Cod + docs +<br/>feedback reconciliate"]
     Gate -->|JAR nou| Package["Versiune<br/>JAR + POM"]
-    Package -->|boundary| Pair["Acceptanță pereche<br/>J0/J1"]
-    Pair -->|la adoptare| J1["Teste native<br/>consumer J1"]
-    J1 -->|reconciliere| Reconcile
+    Package -->|se verifică| Pair["Acceptanța<br/>sursei și a binarului"]
+    Pair -->|la adoptare| Consumer["Verificări native<br/>la consumator"]
+    Consumer -->|reconciliere| Reconcile
     Reconcile -->|promovează| Origin["Origin"]
     OwnerTests -.->|gap| Feedback
     Gate -.->|gap| Feedback
     Pair -.->|gap| Feedback
-    J1 -.->|gap| Feedback
+    Consumer -.->|lacună| Feedback
 ```
 
 <details>
@@ -128,7 +107,7 @@ flowchart LR
 - Staging-ul probează schimbarea izolată. Codul, testele și documentația se
   reconciliază înainte de promovare.
 - Numai o schimbare de bibliotecă produce o pereche nouă JAR/POM. Poarta
-  perechii verifică ownership-ul și artefactele; dacă J1 adoptă binarul, testele native J1 verifică separat comportamentul consumerului.
+  perechii verifică responsabilitățile și artefactele. După adoptare, testele native verifică comportamentul proiectului consumator.
 - Muchiile punctate întorc eșecul la feedback cu gap-ul concret; nu închid
   automat cerința la primul gate verde.
 - `Origin` primește numai fișierele aprobate și reconciliate, fără output-uri
@@ -142,8 +121,8 @@ Etichetele scurte păstrează următorul sens:
 | Whole J0 guvernanță | controale de arhitectură, source ownership și documentație în reactor |
 | Fără JAR | schimbare fără publicare binară, de exemplu teste sau documentație |
 | JAR nou | versiune nouă, cu POM-ul publicat și proveniență verificată |
-| Acceptanță pereche J0/J1 | boundary-ul sursă/binar și perechile JAR/POM; consumerul documentează bibliotecile |
-| Teste native consumer J1 | comportamentul local când o versiune nouă este adoptată |
+| Acceptanța sursei și a binarului | Limita între sursă și binar, perechile JAR/POM și bibliotecile documentate de consumator |
+| Verificări native la consumator | Comportamentul local la adoptarea unei versiuni noi |
 | Reconciliere | revizie code/doc/feedback, bazele Git și setul exact de fișiere |
 
 </details>
@@ -160,8 +139,7 @@ Etichetele scurte păstrează următorul sens:
    CodeSource/hash, guvernanță și adaptoarele afectate. Schimbările de raport cer Extent/fallback, timing, assertions colapsabile, expandări și limita 240.
 6. Promovează numai fișierele reconciliate prin [guard-ul Core](../../atf-core/README.md#manifest-și-promovare-guarded).
    Dacă o țintă diferă de baseline, oprește acea promovare și revalidează diferența.
-7. Recitește livrabilele live și consemnează starea fiecărei ținte. Un J1 verde
-   nu devine dovadă pentru J2, iar promovarea per fișier nu este o tranzacție atomică distribuită între proiecte.
+7. Recitește fișierele livrate și consemnează acceptanța independentă a fiecărei destinații. Promovarea fiecărui fișier este o operațiune locală.
 
 <a id="provenance-and-relocation"></a>
 
@@ -184,15 +162,13 @@ Build-ul și promovarea urmează [procesul izolat](ATF_Build_And_Execution_Safet
 | MIME și headere | negative distincte, o singură expediere; fiecare destinație verifică snapshot-ul propriu |
 | sursă versus binar | acceptanța Core nu rescrie proveniența Reporting și nu certifică brokerul real |
 
-Domeniile consumerilor sunt distincte: J1 deține scenariile web AutoEx/Shop, iar J2 este destinat cozilor și mesajelor. Acceptanța MOCK verifică integrarea ATF și Reporting; scenariile de broker au contracte și probe proprii.
-
-Acceptanța J2 Eventuate și limita hostului sunt în [dovada consumerului](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Verification.md); instalarea prerequisites nu certifică engine ori broker.
+Configurarea infrastructurii și acceptanța aplicației cer dovezi distincte de la consumator.
 
 <a id="j2-without-browser-modules---distinct-perimeter"></a>
 <a id="j2-fără-module-browser--perimetru-distinct"></a>
 ## J2 fără module browser — perimetru distinct
 
-J2 declară cinci module sursă: platforma, SQL, Setup, Eventuate și guvernanța; Core și Reporting sunt biblioteci externe. [Domeniul J2](https://github.com/crististefanita/atf_j2/blob/HEAD/docs/ATF_J2_Scope.md) delimitează contractul fără UI/Debug sau Playwright; retragerea este implementată în checkout-ul J2. J2 nu consumă Debug UI în această livrare.
+Consumatorii de mesagerie își gestionează configurarea inițială și acceptanța. Reactorul declarat și proveniența locală indică bibliotecile folosite.
 
 Nu restaurați modulele browser prin sync. Atlasele, README-urile și feedback-urile rămân adaptate domeniului fiecărui deployment; contractele comune se reconciliază selectiv, iar backlog-ul Reporting și cel web rămân la ownerii J0/J1.
 

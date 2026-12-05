@@ -12,12 +12,42 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 - **GOV-CLI-OUTPUT · Responsabilitatea fluxului de ieșire.** [SelectionEvidenceCli](../../atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java) scrie rezumatul prin `System.out`.
   - **Acceptanță.** Direcționează rezumatul prin modulul Console. Păstrează dovada de execuție și codul de ieșire. Treci controlul nativ al fluxului și verifică JAR-ul împachetat.
 
-- **GOV-KIT-LAYER · Calificarea producătorului.** [EvidenceTableRulesTest](../../atf-governance-kit/src/test/java/atf/governance/documentation/tables/EvidenceTableRulesTest.java) lipsește din inventarul explicit al testelor autonome.
-  - **Acceptanță.** Califică testul ca probă autonomă a producătorului. Verifică inventarul exact și regula stratului unic în suita completă J0.
-
 - **GOV-011 · Selecție nativă și admitere timpurie.** Califică admiterea timpurie la producător și păstrează dovezile native originale ale reviziei.
 
+- **GOV-EVIDENCE-ADOPTION · Inventarul dovezilor native.** Toolkitul măsoară fișierele și păstrează căile portabile. Runnerul și politica de publicare stabilesc rădăcinile dovezilor și criteriile de acceptanță.
+  - **Dovada candidatului.** Arhiva ZIP a trecut 34 de verificări la producător. Probele pilot pentru rulare și publicare au păstrat verdictele originale și înregistrările fișierelor și au respins dovezile care folosesc legături simbolice.
+  - **Acceptanță.** Publică arhiva calificată și adoptă măsurarea comună în ambii consumatori nativi. Verifică dacă recipisele publicate păstrează verdictele, căile, dimensiunile și amprentele originale.
+
+<details>
+<summary><strong>Verificările documentației locale</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-LIVE-SYNC-EN
+    status: ACTIVE
+    base: 4e4af40d4ae974b391d62265600174622f290ad4
+    expires: 2027-01-03
+    reason: Reconcile independent project references and admit the exact standalone producer test inventory.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentationReadmeStructureGovernanceTest,AtfTestLayerArchitectureTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+  - id: GOV-LIVE-SYNC-RO
+    status: ACTIVE
+    base: fd8e607eadea21b9e6ad4c145860e201ec917461
+    expires: 2027-01-03
+    reason: Reconcile independent project references and admit the exact standalone producer test inventory.
+    proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentationReadmeStructureGovernanceTest,AtfTestLayerArchitectureTest test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationReadmeStructureGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
+```
+
+</details>
+
 ## Livrat
+
+- **GOV-KIT-LAYER.** Inventarul exact al suitei autonome include `EvidenceTableRulesTest`, `NativeChangeReportsTest` și `TestChangeGateTest`. Cele 185 de teste ale producătorului și verificările nivelurilor din reactor au trecut cu inventarul reconciliat.
 
 - **GOV-012 · Dovezi native Node.** Califică raportul `node:test` original, amprenta rulării, cazul exact și calea respinsă prin controlul Git comun. ATF_TS deține dovada consumatorului.
 
@@ -68,7 +98,7 @@ testChanges:
 
 
 - **GOV-010.** Governance Kit 1.0.0-g12 combină admiterea schimbărilor Git și dovada nativă a controalelor cu dovezile de selecție publicate. [Registrul producătorului](../governance/ATF_Test_Changes_Baseline.md#controlul-comun-pentru-schimbarea-testelor) identifică refuzul și aprobarea native în fiecare ediție. Adaptoarele Java și .NET folosesc aceeași versiune și își stabilesc căile protejate și selecțiile native.
-  - **Calibrare.** J0 și J1 admit modificările Git și citesc registrul în propriile module de teste. Publică mecanismul comun în Governance Kit, calibrat după [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md) și dovada de execuție legată de surse.
+  - **Calibrare.** J0 și J1 admit modificările Git și citesc registrul în propriile module de teste. Publică mecanismul comun în Governance Kit, calibrat după registrul J1 și dovada de execuție legată de surse.
   - **Domeniul producătorului.** Rezolvă baza Git imuabilă și căile modificate. Validează unicitatea controalelor, domeniul, expirarea și tratarea explicită a ștergerii sau redenumirii. Leagă controlul verificat de sursa exactă și rezultatele native originale pentru selecția rulată. Refolosește mecanismele Git și de raportare publicate.
   - **Acceptanță.** Demonstrează respingerea și remedierea pentru o bază greșită sau lipsă, un control duplicat sau expirat, o ștergere neautorizată și o dovadă lipsă sau depășită. Califică perechea JAR/POM. Demonstrează adoptarea cu profiluri de căi distincte în J1 și J8. Fiecare consumator răspunde de căile testelor, cazurile de acceptanță și istoricul registrului.
 

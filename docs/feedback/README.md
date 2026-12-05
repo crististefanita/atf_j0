@@ -10,7 +10,7 @@
 - [Feedback pentru biblioteci și mentenanță](libraries/README.md)
 - [Feedback pentru raportare și dovezile consumatorilor](reporting/README.md)
 
-Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv regresiile generice Reporting. [Atlasul](../architecture/ATF_Context_Atlas.md) indică ownerii contractelor livrate, iar [registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) urmărește cerințele comune din afara bibliotecilor și scenariile AutoEx/Shop.
+Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv regresiile generice Reporting. [Atlasul](../architecture/ATF_Context_Atlas.md) indică ownerii contractelor livrate, iar registrul J1 urmărește cerințele comune din afara bibliotecilor și scenariile AutoEx/Shop.
 
 [Workspace-urile](../execution/ATF_Workspace_Synchronization.md) separă J0 sursă, J1 consumer web și J2 WIP pentru Kafka/mesagerie cu Setup în Podman. Un rezultat sau o prioritate nu se transferă automat între ele.
 
@@ -47,10 +47,11 @@ Scorurile sunt priorități, nu note de calitate sau procente de acoperire. Form
 | Ordine | Owner și criteriu | Prioritate /100 | Restanță concretă |
 |---:|---|---:|---|
 | 1 | [Valori UI integrale](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | captură înaintea preview-ului callerului și disclosure sigur; ACTION/OBSERVE este deja livrat |
-| 2 | [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitarea suprafeței, capabilităților adaptoarelor și compatibilității |
-| 3 | [Oracolul testelor Reporting](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | identificarea exactă a dovezii, selecția ownerului în proba externă și matricea negativă rămasă |
-| 4 | [Contractul release-ului](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | gate automat cu toolchain declarată și metadate externe de distribuție |
-| 5 | [Profilul pentru observation UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | intenția PNG și asocierea ei la acțiunea/ownerul declarat |
+| 2 | [Dosarul dovezilor de publicare calificate](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier-2026-11-24) | 86 | păstrarea controlată a seturilor calificate de rapoarte, legate de sursă, pachet și recipisele rulărilor |
+| 3 | [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitarea suprafeței, capabilităților adaptoarelor și compatibilității |
+| 4 | [Oracolul testelor Reporting](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | identificarea exactă a dovezii, selecția ownerului în proba externă și matricea negativă rămasă |
+| 5 | [Contractul release-ului](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | gate automat cu toolchain declarată și metadate externe de distribuție |
+| 6 | [Profilul pentru observation UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | intenția PNG și asocierea ei la acțiunea/ownerul declarat |
 
 Extinderea SQL solicitată, [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), rămâne separată de nota de mentenanță a comportamentului livrat.
 
@@ -71,7 +72,7 @@ Nu introduceți funcționalitate doar pentru a atinge o notă; prioritizați cor
 ## Cerințe transferate în J1
 
 - [Harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) indică J0 drept responsabil pentru Governance Kit, Test Kit și Debug UI. J1–J7 consumă Test Kit ca JAR, iar J1 este primul consumator Debug UI.
-- [Registrul J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README.md) urmărește designul AI, coordonarea consumatorilor și acceptanța în proiect. La transfer se păstrează identificatorul și dovezile până la îndeplinirea criteriului.
+- Registrul J1 urmărește designul AI, coordonarea consumatorilor și acceptanța în proiect. La transfer se păstrează identificatorul și dovezile până la îndeplinirea criteriului.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
@@ -85,3 +86,5 @@ Nu introduceți funcționalitate doar pentru a atinge o notă; prioritizați cor
 | control Git verificat | [baseline](../governance/ATF_Test_Changes_Baseline.md); nu se rebazează ori prelungește implicit |
 
 [Protocolul documentar](../practices/README_Atf_DocumentationBestPractices.md#păstrarea-și-ștergerea-feedback-ului) și [build-ul în TMP](../execution/ATF_Build_And_Execution_Safety.md) guvernează fiecare increment. Criteriul se elimină numai după probă și promovarea contractului stabil.
+
+[Admiterea surselor](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md), [excepțiile de coeziune](ATF_Reporting_Feedback.md#report-cohesion-admission--bound-reviewed-package-exceptions) și [orientarea în documentație](ATF_Documentation_Feedback.md#doc-entrypoint-focus--concise-orientation-and-exact-prose) păstrează criteriile deschise la responsabilii lor.

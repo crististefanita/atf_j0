@@ -147,7 +147,7 @@ JAR-ul inspectat conține clasele de producție și toate resursele CSS/JS din m
 - Adaptorul timestamp citește un template intern Spark. Compatibilitatea
   Extent trebuie urmărită; macro-ul refuză expresia vendorului schimbată.
 
-Inventarul bibliotecilor verifică JAR/POM-ul distribuit, hash-ul și proveniența; ghidul executabil probează consumerul binar. Dovada pachetului curent, indicată în [proveniența de consum](https://github.com/crististefanita/atf_j1/blob/HEAD/lib/library-provenance.json), consemnează două build-uri curate cu JAR/POM identice. Rămân operatorul automat menținut la owner și politica explicită de compatibilitate și metadate.
+Inventarul bibliotecilor verifică amprentele JAR/POM distribuite. Ghidurile executabile califică binarele fizice. Automatizarea operațiunilor și metadatele de compatibilitate rămân deschise.
 
 **Același increment:**
 
@@ -196,7 +196,7 @@ Extragerea `ApiEvidencePublisher` și conservarea cauzei sunt livrate. `UiEviden
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
 
-[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la [ownerul consumerului](https://github.com/crististefanita/atf_j1/blob/HEAD/docs/feedback/ATF_Reporting_Feedback.md); matricea neutră în browser rămâne un [criteriu Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) independent.
+[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la ownerul consumerului; matricea neutră în browser rămâne un [criteriu Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) independent.
 
 <a id="existing-contracts"></a>
 <a id="contracte-existente"></a>
@@ -312,7 +312,7 @@ Valorile următoare sunt defaults propuse pentru noul contract, nu proprietăți
 <a id="predare-de-la-producătorul-j2--2026-11-01"></a>
 ### Limita producătorului SQL
 
-[Contractul SQL J2](https://github.com/crististefanita/atf_j2/blob/HEAD/atf-sql/README.md) deține captura tipizată și identitatea execuției; Reporting primește o proiecție neutră fără dependențe JDBC, H2 sau de modulul consumerului. Păstrează bugetele SQL distincte de mai sus și preview-ul 240; fixture-urile neutre ale rendererului nu certifică saga sau dialectele SQL, iar adopția J2 cere acceptanță independentă.
+Contractul SQL J2 deține captura tipizată și identitatea execuției; Reporting primește o proiecție neutră fără dependențe JDBC, H2 sau de modulul consumerului. Păstrează bugetele SQL distincte de mai sus și preview-ul 240; fixture-urile neutre ale rendererului nu certifică saga sau dialectele SQL, iar adopția J2 cere acceptanță independentă.
 
 <a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
@@ -372,3 +372,13 @@ Verificați mai întâi dacă un JAR calificat mai nou distinge deja timpul tota
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
 
 [Etichetele literale ale profilului](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [inspecția explicită](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) și [revenirea din viewerul capturii](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target) sunt documentate la owneri.
+
+<a id="report-cohesion-admission--bound-reviewed-package-exceptions"></a>
+## REPORT-COHESION-ADMISSION — limitează excepțiile aprobate pentru pachete
+
+**Stare:** deschis. **Responsabil:** guvernanța pachetelor Reporting.
+
+- Excepțiile revizuite sunt eliminate după numele pachetului. Mecanismul general nu fixează inventarul exact de tipuri, așa cum face puntea modelului vechi.
+- Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
+
+[Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
