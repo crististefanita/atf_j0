@@ -4,9 +4,9 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g12` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g13` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
 
-Candidatul g12 din surse adaugă mecanismul comun de control al schimbărilor de teste la mecanismele de selecție publicate. Fiecare proiect păstrează responsabilitatea pentru căile protejate și mediul său nativ de execuție.
+GovKit oferă admitere înainte de compilare și oprirea proceselor deținute la expirarea termenului. Proiectul alege comanda, termenul și capturarea ieșirii.
 
 | Nivel | Comun | Local |
 |---|---|---|

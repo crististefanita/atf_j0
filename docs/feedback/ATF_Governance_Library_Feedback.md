@@ -54,3 +54,34 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Oprirea proceselor native</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-NATIVE-PROBE-EN
+    status: ACTIVE
+    base: 2d6efcf851c025eff4470e94d047eaccc2e0818b
+    expires: 2027-01-03
+    reason: Use one bounded cleanup for a native timeout and a Git launcher that already exited.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=EvidenceChecksTest test'
+    paths:
+      - atf-governance-kit/src/main/java/atf/governance/evidence/GitPinnedFiles.java
+      - atf-governance-kit/src/main/java/atf/governance/evidence/OwnedProcesses.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java
+      - pom.xml
+  - id: GOV-NATIVE-PROBE-RO
+    status: ACTIVE
+    base: 64e3f7ecdd28952d14f26f9e4b9dde7bb6be00c7
+    expires: 2027-01-03
+    reason: Use one bounded cleanup for a native timeout and a Git launcher that already exited.
+    proof: 'mvn -B -ntp -pl atf-governance-kit -Dtest=EvidenceChecksTest test'
+    paths:
+      - atf-governance-kit/src/main/java/atf/governance/evidence/GitPinnedFiles.java
+      - atf-governance-kit/src/main/java/atf/governance/evidence/OwnedProcesses.java
+      - atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java
+      - pom.xml
+```
+
+</details>

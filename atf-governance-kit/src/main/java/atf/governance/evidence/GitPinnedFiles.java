@@ -65,7 +65,6 @@ public final class GitPinnedFiles {
 
     static void closeOwnedProcess(Process process, ExecutorService executor, List<ProcessHandle> children) throws IOException {
         boolean interrupted = Thread.interrupted();
-        var exits = children.stream().map(ProcessHandle::onExit).toList();
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
         executor.shutdownNow();
         try {
@@ -73,19 +72,12 @@ public final class GitPinnedFiles {
             process.getOutputStream().close();
             process.waitFor(Math.min(TimeUnit.MILLISECONDS.toNanos(500),
                     Math.max(0, deadline - System.nanoTime())), TimeUnit.NANOSECONDS);
-            children.reversed().forEach(child -> { if (child.isAlive()) child.destroyForcibly(); });
-            if (process.isAlive()) process.destroyForcibly();
-            if (!process.waitFor(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS))
-                throw new IOException("GOV-GIT-CLEANUP: owned Git process did not terminate within the cleanup budget");
-            // Await registered completion even after isAlive changes: Windows may still own the cwd handle.
-            for (var exited : exits) exited.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
+            OwnedProcesses.terminate(process, children, Math.max(0, deadline - System.nanoTime()));
             if (!executor.awaitTermination(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS))
                 throw new IOException("GOV-GIT-CLEANUP: owned protocol reader did not terminate within the cleanup budget");
         } catch (InterruptedException stopped) {
             interrupted = true;
             throw new IOException("GOV-GIT-CLEANUP: interrupted while terminating owned protocol resources", stopped);
-        } catch (ExecutionException | TimeoutException stopped) {
-            throw new IOException("GOV-GIT-CLEANUP: owned Git descendant did not terminate within the cleanup budget", stopped);
         } finally {
             IOException failure = null;
             for (var stream : List.<java.io.Closeable>of(process.getOutputStream(), process.getInputStream(), process.getErrorStream())) {

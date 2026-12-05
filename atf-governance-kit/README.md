@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g12`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g13`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 

@@ -44,6 +44,7 @@ flowchart LR
 | Maven și XML | `maven.MavenDependencyRules`, `MavenPolicyRules`, `xml.XmlDocuments` | Regiuni și profiluri explicite; fără rezolvare externă |
 | Documentație | `documentation.DocumentationGovernance`, `documentation.profiled.*` | Faptele și mecanismele sunt comune; politica este explicită |
 | Dovezi și publicare | `evidence.CanonicalFiles`, `evidence.GitPinnedFiles`, `evidence.CohortRules`, `publication.PublishedLibrary` | Domeniu complet, octeți originali și identitatea reală încărcată |
+| Procese native | `evidence.OwnedProcesses` | Oprire limitată a lansatorului și a descendenților observați |
 | Cicluri orientate | `graph.DirectedGraphs` | Vârfuri cunoscute, relații explicite și traseu reproductibil al ciclului |
 | Rapoarte native | `reports.NativeAnalyzerReports`, `NativeTestReports`, `NativeXmlReports` | Namespace-uri originale, identități complete, contoare și legături cu sursele |
 | HTML și proiecții ale edițiilor | `documentation.html.*` | Stiluri/rute exacte, fapte protejate, digest-uri și politică explicită a limbii |

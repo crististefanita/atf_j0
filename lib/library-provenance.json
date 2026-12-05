@@ -1,12 +1,12 @@
 {
   "governanceLibrary": {
-    "coordinate": "atf.api:atf-governance-kit:1.0.0-g12",
-    "jar": "lib/atf-governance-kit-1.0.0-g12.jar",
-    "pom": "lib/atf-governance-kit-1.0.0-g12.pom",
-    "jarSha256": "aa42f1a3506499cd3993b8e153033f3c786fec8b86419b22ccd150bb4688052b",
-    "pomSha256": "a1c625a189e129f4b260965aeab5bdaf4b5aa4f9008636875c49ad52f63465e4",
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g13",
+    "jar": "lib/atf-governance-kit-1.0.0-g13.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g13.pom",
+    "jarSha256": "c7d221d7d3853a744108071ed9d2b9bf8aceef676679f3ef406956a964c647d6",
+    "pomSha256": "6151cc9739cc37b96319c7ddc19ba43681057ec34b7bf5b6947759e3ffb3e79a",
     "producerModule": "atf-governance-kit",
-    "producerSourceInputsSha256": "14ff9800322a60dce9584bda6e98e3091ae5ccde25be79379cba255e21e71741",
+    "producerSourceInputsSha256": "06cdce3d3695ffdb946cc7463ae163450a6ed413c332bdc80914315edb27ee21",
     "producerInputFiles": [
       {
         "path": ".gitattributes",
@@ -14,11 +14,11 @@
       },
       {
         "path": "README.md",
-        "sha256": "d509fb7eec33b8ad11ae367d28d023e56c7fefff9e83f6597ff2eadac96266e4"
+        "sha256": "87cd75a7cd390f6f89db7f1dafc3b5d75629d6d86962626e65d15f26b4d83aa5"
       },
       {
         "path": "pom.xml",
-        "sha256": "a1c625a189e129f4b260965aeab5bdaf4b5aa4f9008636875c49ad52f63465e4"
+        "sha256": "6151cc9739cc37b96319c7ddc19ba43681057ec34b7bf5b6947759e3ffb3e79a"
       },
       {
         "path": "src/main/java/atf/governance/Admission.java",
@@ -42,7 +42,7 @@
       },
       {
         "path": "src/main/java/atf/governance/changes/TestChangeCli.java",
-        "sha256": "51d09950722a6cade026e1f7b48bd320769cb180e5994b6c96f15576b574e867"
+        "sha256": "59e5ce5cbcea09deaf1e2442eabc68539eca5f719a1c70292ef9780fe27aac15"
       },
       {
         "path": "src/main/java/atf/governance/changes/TestChangeControl.java",
@@ -51,6 +51,10 @@
       {
         "path": "src/main/java/atf/governance/changes/TestChangeGate.java",
         "sha256": "8378094a3aa3122eba4ced53c731a58c0a8aa691947c2c2b4aaea907a06992b0"
+      },
+      {
+        "path": "src/main/java/atf/governance/changes/TestChangePreflight.java",
+        "sha256": "4e58e16aa32a71aac895eb792c7c856c301f70e868e6bd3a7dc010b75af5bf16"
       },
       {
         "path": "src/main/java/atf/governance/changes/TestChangeReceipts.java",
@@ -202,11 +206,15 @@
       },
       {
         "path": "src/main/java/atf/governance/evidence/GitPinnedFiles.java",
-        "sha256": "2d8cdd1572ce61e431858d7c27c259cb4bac6d5311cff3a2dc74290aaf73ff49"
+        "sha256": "e0482fdc076cbe34c24da2f290f2d2b9e056aa866d10626ae14b266ec7ce30ba"
       },
       {
         "path": "src/main/java/atf/governance/evidence/OrderedExecutionEvidence.java",
         "sha256": "941c713414fa8651f642edc339fdbaa719d31c47841e54911cd0488d2f237b94"
+      },
+      {
+        "path": "src/main/java/atf/governance/evidence/OwnedProcesses.java",
+        "sha256": "82d872609e2f8ee5f36c05490df540921954f58b76e3690d3d0834f6c92d0ee1"
       },
       {
         "path": "src/main/java/atf/governance/evidence/SourceCitations.java",
@@ -402,7 +410,7 @@
       },
       {
         "path": "src/test/java/atf/governance/changes/TestChangeGateTest.java",
-        "sha256": "fcaddb50eb127a104357f08457c934d14cdc03192aba3e7e68e5c6a71e263210"
+        "sha256": "04db818284fa742d1c62cf57e3cdba307823f84c001e0233f03c2c0d9b541941"
       },
       {
         "path": "src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java",
@@ -442,7 +450,7 @@
       },
       {
         "path": "src/test/java/atf/governance/evidence/EvidenceChecksTest.java",
-        "sha256": "455dd0b4affbf44bccafe818405bb46fbc7b6a59227986f06fff507a97f25fc0"
+        "sha256": "6f85aa95c4708bc3b7555daba2afdd7ea29d98bf1998b7fb455b9e1583f655a6"
       },
       {
         "path": "src/test/java/atf/governance/evidence/OrderedExecutionEvidenceTest.java",
@@ -726,7 +734,7 @@
       }
     ],
     "nativeQualification": {
-      "tests": 178,
+      "tests": 181,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
@@ -803,6 +811,8 @@
         "atf.governance.changes.NativeChangeReportsTest#refusesAForgedAdmissionDiagnosticOutsideTheNativeFailureMessage",
         "atf.governance.changes.TestChangeGateTest#catchesDivergentStagedBytesAndCommittedChangesHiddenByReversion",
         "atf.governance.changes.TestChangeGateTest#ignoresOnlyUntrackedGeneratedOutputInTheDeclaredOwnedRoot",
+        "atf.governance.changes.TestChangeGateTest#preflightRejectsUnreviewedPathsAndStaleOrAmbiguousNativeSelectors",
+        "atf.governance.changes.TestChangeGateTest#preflightRequiresTheExactDotNetFilterAndAnOwnedExistingProject",
         "atf.governance.changes.TestChangeGateTest#receiptBindsNativeFailureAndPassingIdentityAndSurvivesOnlyMetadataPromotion",
         "atf.governance.changes.TestChangeGateTest#rejectsMisplacedAndDuplicateMarkdownControls",
         "atf.governance.changes.TestChangeGateTest#rejectsWrongBaseDuplicateExpiredAndIgnoredUncontrolledPaths",
@@ -851,6 +861,7 @@
         "atf.governance.documentation.tables.EvidenceTableRulesTest#anExampleTableOrUnownedRowCannotBorrowCoverage(Path)",
         "atf.governance.documentation.tables.EvidenceTableRulesTest#explicitTablePoliciesRefuseAmbiguousInputs(Path)",
         "atf.governance.documentation.tables.EvidenceTableRulesTest#malformedRowsAndDelimitersUsePhysicalLocations(Path)",
+        "atf.governance.evidence.EvidenceChecksTest#aNativeTimeoutStopsItsOwnedTreeAndPreservesRedirectedStdout",
         "atf.governance.evidence.EvidenceChecksTest#anExitedLauncherCannotLeaveItsOwnedDescendantHoldingTheRepository",
         "atf.governance.evidence.EvidenceChecksTest#equivalentLineEndingsCannotBorrowCommittedEvidenceBytes",
         "atf.governance.evidence.EvidenceChecksTest#exactCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval",
@@ -950,7 +961,7 @@
         "atf.governance.xml.XmlDocumentsTest#internalEntitiesAndMalformedXmlCannotBecomeEmptySuccess",
         "atf.governance.xml.XmlDocumentsTest#strictDocumentsRejectDoctypeAndRepairToOrdinaryXml"
       ],
-      "sealedAt": "2026-12-04T18:10:41.582Z"
+      "sealedAt": "2026-12-05T19:53:31.685Z"
     },
     "sourceIncluded": false,
     "policySchema": 1,
