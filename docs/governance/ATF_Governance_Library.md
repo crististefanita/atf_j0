@@ -4,7 +4,9 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g14` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+GovKit `1.0.0-g16` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
+
+`GOV-DOC-TABLE-FIT` îi permite consumatorului să verifice secvențele lungi de text vizibil din tabelele Markdown selectate. Consumatorul alege tabelele și limitele. [Contractul tabelelor compacte](../../atf-governance-kit/README.md#mecanisme-și-politică-locală)
 
 GovKit oferă admitere înainte de compilare și oprirea proceselor deținute la expirarea termenului. Proiectul alege comanda, termenul și capturarea ieșirii.
 

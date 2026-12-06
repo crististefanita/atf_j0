@@ -44,6 +44,10 @@ public final class MarkdownChecks {
         }
         return List.copyOf(result);
     }
+    /** Checks one opted-in table for long visible runs. The budget counts code points, not pixels. */
+    public static List<Check> tableFit(MarkdownSource.Table table, int maxRun) {
+        return MarkdownTableFit.check(table, maxRun);
+    }
     public static List<Check> prose(MarkdownSource source, int maxChars) {
         if (maxChars < 1) throw new IllegalArgumentException("GOV-PROSE: positive budget required");
         var result = new ArrayList<Check>(); var paragraph = new StringBuilder(); int start = 1;

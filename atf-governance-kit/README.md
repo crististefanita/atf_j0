@@ -38,6 +38,16 @@ flowchart LR
 
 ## Mecanisme și politică locală
 
+**Tabele Markdown compacte.** Apelează `MarkdownChecks.tableFit(table, maxRun)` pentru fiecare `MarkdownSource.Table` selectat, alături de verificarea formei. Alege limita textului vizibil după rolul tabelului. Folosește etichete scurte în tabelele de decizie și păstrează selectorii sau comenzile exacte într-un bloc de cod apropiat.
+
+Folosește `VisibleSection.find(source, anchor)` când un document atribuie dovezi unei secțiuni. Selectorul întoarce limitele fizice ale secțiunii, blocurile de cod vizibile și tabelele din afara zonelor colapsabile. Rândurile obligatorii, legăturile și indicațiile de corecție aparțin consumatorului. Folosește o ancoră explicită pe linie proprie, înaintea titlului ATX al secțiunii.
+
+- `DOC-TABLE-FIT` indică linia fizică, numărul coloanei începând de la 1, lungimea observată și limita aleasă. Rândurile separatoare sunt omise.
+- Regula numără punctele de cod Unicode din secvențele de text vizibil. Legăturile contribuie cu eticheta, codul contribuie cu textul său, iar spațiile și întreruperile explicite despart secvențele.
+- Aplică regula unde un identificator lung ar înghesui textul vecin. Fontul și fereastra browserului determină lățimea coloanelor. Verifică lățimile la randare când este necesară acceptanța vizuală.
+
+[Controale pozitive și negative](src/test/java/atf/governance/markdown/MarkdownTableFitTest.java)
+
 | Suprafață comună | Mecanism | Decizie locală păstrată |
 |---|---|---|
 | Surse | Rădăcini literale, admitere canonică și un lot sintactic | Inventarul modulelor, rădăcini suplimentare și domeniu obligatoriu |
