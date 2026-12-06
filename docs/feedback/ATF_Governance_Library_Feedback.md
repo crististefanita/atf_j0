@@ -46,6 +46,8 @@ testChanges:
 
 ## Delivered
 
+- **GOV-PYTEST · Original pytest receipts.** Governance Kit g17 checks the xunit1 source and case, suite stamp and native rejection message. [Producer review](../governance/ATF_Test_Changes_Baseline.md)
+
 - **GOV-EVIDENCE-ADOPTION · Toolkit and ATF_TS.** The [g2-t5 publication](../../lib/README.Governance.md) passed 34 producer checks per edition. Both archives are byte-identical. An isolated loader measured the packaged inventory and refused linked evidence.
   - **Consumer proof.** ATF_TS uses the pinned ZIP for Shop qualification and replay. The accepted replay retains five original passing cases and three measured files per engine. [Consumer report catalog](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
 

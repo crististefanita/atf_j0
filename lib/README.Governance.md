@@ -13,7 +13,7 @@ Governance Kit provides one implementation of portable documentation and source 
 
 ## Integration
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g16`; Java 21, with no JUnit runtime dependency.
+- Coordinate: `atf.api:atf-governance-kit:1.0.0-g17`; Java 21, with no JUnit runtime dependency.
 - Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
@@ -23,8 +23,8 @@ Governance Kit provides one implementation of portable documentation and source 
 
 | Scope | Current evidence |
 |---|---|
-| Selected pair | [JAR g16](atf-governance-kit-1.0.0-g16.jar) · [POM g16](atf-governance-kit-1.0.0-g16.pom) |
-| Producer native qualification | 193 tests; 0 failures/errors/skipped |
+| Selected pair | [JAR g17](atf-governance-kit-1.0.0-g17.jar) · [POM g17](atf-governance-kit-1.0.0-g17.pom) |
+| Producer native qualification | 195 tests; 0 failures/errors/skipped |
 | Selected Node toolkit | [Tools g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Loader g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Pinned descriptor](library-provenance.json) |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
@@ -32,9 +32,9 @@ Governance Kit provides one implementation of portable documentation and source 
 <summary>Identity — publication hashes and source seal</summary>
 
 ```text
-JAR SHA-256: ef189989e1d1d6702a76ef03ac3ecf6b56871d571a7c1adcdd5aca15244ff007
-POM SHA-256: 84594237bec23bd77673572adccba878623bbb341c3b6b87b45db0b342b7e1e4
-Source seal: 97fc46d6da47a38f7f4d2378cc49b7a18c6006edd934c1568bbd929d0a7387ca
+JAR SHA-256: 3421be64211d4a7e01576a266423016bdc87b994827a79fd537524640ed5d1e3
+POM SHA-256: 8d6c9af3d9cb5229e22379f1b136ecf81099fe52f22faec6209733628433c22a
+Source seal: 6abdcd0dc757d349c5695a46bd5b6ca004bd958617ef0a8ad6fbbe0514f1bb83
 ```
 
 </details>

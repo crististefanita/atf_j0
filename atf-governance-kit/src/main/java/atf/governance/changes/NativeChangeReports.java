@@ -23,9 +23,11 @@ final class NativeChangeReports {
     private static final Pattern NODE = Pattern.compile(
             "node --test --test-name-pattern=\"\\^([A-Za-z0-9][A-Za-z0-9 _-]{0,159})\\$\" "
                     + "([A-Za-z0-9_./-]+\\.(?:[cm]?js))");
+    private static final Pattern PYTEST = Pattern.compile(
+            "python -m pytest -o junit_family=xunit1 ([A-Za-z0-9_./-]+\\.py)::(test_[A-Za-z0-9_]+)");
 
     enum Runner {
-        SUREFIRE("xml"), TRX("trx"), NODE("node-test.json");
+        SUREFIRE("xml"), TRX("trx"), NODE("node-test.json"), PYTEST("pytest.xml");
 
         final String suffix;
 
@@ -44,6 +46,7 @@ final class NativeChangeReports {
 
     static Selection selection(String proof) throws IOException {
         if (proof.startsWith("node ")) return nodeSelection(proof);
+        if (proof.startsWith("python ")) return pytestSelection(proof);
         boolean java = proof.startsWith("mvn ");
         var declared = (java ? JAVA : DOTNET).matcher(proof);
         if (!declared.find()) throw new IOException("TEST-PROOF-SELECTION: specify exact native test owners in the proof command");
@@ -66,6 +69,13 @@ final class NativeChangeReports {
         if (file.startsWith("-") || !CanonicalFiles.validRelative(file))
             throw new IOException("TEST-PROOF-SELECTION: declare one literal test and a canonical project-relative JavaScript file");
         return new Selection(Runner.NODE, file, Set.of(file + "#" + match.group(1)));
+    }
+
+    private static Selection pytestSelection(String proof) throws IOException {
+        var match = PYTEST.matcher(proof);
+        if (!match.matches() || match.group(1).startsWith("-") || !CanonicalFiles.validRelative(match.group(1)))
+            throw new IOException("TEST-PROOF-SELECTION: use python -m pytest -o junit_family=xunit1 with one exact relative .py::test_function");
+        return new Selection(Runner.PYTEST, match.group(1), Set.of(match.group(1) + "::" + match.group(2)));
     }
 
     static void validate(Selection selection, List<byte[]> positives, List<byte[]> rejections, String stamp,
@@ -105,7 +115,26 @@ final class NativeChangeReports {
             case SUREFIRE -> surefire(selection, bytes, stamp, rejection);
             case TRX -> trx(bytes, stamp, rejection);
             case NODE -> node(selection, bytes, stamp, rejection);
+            case PYTEST -> pytest(selection, bytes, stamp, rejection);
         };
+    }
+
+    private static NativeResult pytest(Selection selection, byte[] bytes, String stamp, Rejection rejection)
+            throws IOException {
+        var report = NativeTestDocument.readPytest(bytes);
+        var suite = report.suite();
+        var stamps = suite.allProperties().stream()
+                .filter(row -> row.name().equals(TestChangeGate.RUN_STAMP_PROPERTY)).toList();
+        if (stamps.size() != 1 || !suite.properties().contains(stamps.getFirst()) || !stamps.getFirst().value().equals(stamp))
+            throw new IOException("TEST-PROOF-STAMP: preserve one matching pytest suite run stamp");
+        var test = suite.cases().getFirst();
+        // pytest writes the host path separator in the native xunit1 file attribute.
+        String id = report.file().replace('\\', '/') + "::" + test.name();
+        if (!selection.required().contains(id))
+            throw new IOException("TEST-PROOF-SELECTION: preserve the declared pytest source file and case identity");
+        if (!qualifies(test.outcome(), report.failureMessage(), rejection))
+            throw new IOException("TEST-PROOF-OUTCOME: archive the corresponding rejected pytest call");
+        return new NativeResult(Set.of(id), Set.of());
     }
 
     private static NativeResult node(Selection selection, byte[] bytes, String stamp, Rejection rejection)

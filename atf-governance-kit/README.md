@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The candidate coordinate is `atf.api:atf-governance-kit:1.0.0-g13`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The coordinate is `atf.api:atf-governance-kit:1.0.0-g17`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -106,7 +106,7 @@ New shared behavior starts with an existing consumer test, a real input, its exp
 <a id="controalele-schimbarilor-de-teste"></a>
 ## Test-change controls
 
-The producer publishes one Git gate for Java, .NET and Node.js. Each project declares protected paths, an owner-feedback directory and a baseline. Each changed path requires a current control bound to the review-base commit.
+The producer publishes one Git gate for Java, .NET, Node.js and pytest. Each project declares protected paths, an owner-feedback directory and a baseline. Each changed path requires a current control bound to the review-base commit.
 
 | Phase | Local authority | Shared check |
 |---|---|---|
@@ -133,6 +133,8 @@ The proposed source projection excludes only feedback Markdown, the selected bas
 - `prepare` takes the same arguments followed by the control ID and a new external scope file. It prints the invocation stamp. Use it in Surefire as `-Datf.governance.testChanges.runStamp=<stamp>` and in TRX test output as `ATF_CHANGE_PROOF <stamp>`.
 - Run the exact native selection in the control. Maven names complete classes with `-Dtest=`. .NET names methods with an exact `FullyQualifiedName=` filter. Keep the original passing reports.
 - For `node:test`, declare one anchored literal name and one project-relative JavaScript file. Use `node-reporter` to extract the reporter from the pinned JAR. Emit `ATF_CHANGE_PROOF <stamp>` from the selected test and retain the original `.node-test.json` report.
+- For pytest, select one relative `.py::test_function` with `python -m pytest -o junit_family=xunit1`. Write the prepared stamp as the suite property `atf.governance.testChanges.runStamp` and keep the original `.pytest.xml` from `--junitxml`.
+- The pytest receipt reconciles the file, case, counters and call failure. Use the actual gate diagnostic in the failure message. Setup, teardown and captured output cannot substitute for the selected rejection.
 - Temporarily remove the ACTIVE row and rerun the gate test. Keep its original native failure showing the controlled path and base. Restore the row and original source before recording.
 - `record` takes the `prepare` arguments followed by the passing and rejected reports. It prints the digest for `evidenceSha256`. Move the same control from feedback to the baseline as VERIFIED.
 
