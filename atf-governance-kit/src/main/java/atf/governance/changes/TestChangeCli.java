@@ -1,29 +1,31 @@
 package atf.governance.changes;
 
 import java.io.IOException;
+import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Stable command line for consumers that use a native runner outside the JVM. */
+/** Runs the native-runner commands against streams supplied by the caller. */
 public final class TestChangeCli {
     private TestChangeCli() { }
 
-    public static void main(String[] args) {
+    public static int run(String[] args, PrintStream output, PrintStream errors) {
         try {
             if (args.length == 1 && args[0].equals("node-reporter")) {
                 try (var source = TestChangeCli.class.getResourceAsStream("node-proof-reporter.mjs")) {
                     if (source == null) throw new IOException("TEST-PROOF-NODE: restore the published reporter resource");
-                    source.transferTo(System.out);
+                    source.transferTo(output);
                 }
             } else {
-                System.out.println(execute(args));
+                output.println(execute(args));
             }
+            return 0;
         } catch (IOException | IllegalArgumentException | IllegalStateException rejected) {
-            System.err.println(rejected.getMessage());
-            System.exit(1);
+            errors.println(rejected.getMessage());
+            return 1;
         }
     }
 

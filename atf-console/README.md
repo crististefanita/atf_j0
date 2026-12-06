@@ -195,6 +195,15 @@ flowchart LR
 
 <a id="testing"></a>
 <a id="testare"></a>
+## Governance commands
+
+| Command | Console launcher | Result |
+|---|---|---|
+| Protected test changes | [`TestChangeMain`](src/main/java/atf/console/governance/TestChangeMain.java) | Verdict, scope stamp or native reporter on stdout. Rejection goes to stderr with exit 1. |
+| Selection evidence | [`SelectionEvidenceMain`](src/main/java/atf/console/governance/SelectionEvidenceMain.java) | Receipt summary on stdout. A valid but unqualified run exits 2. |
+
+Use Console and Governance Kit g18 on the J0 launcher classpath. Keep the existing command arguments. Consumers migrating from g17 can bind their own streams through the library's `run` methods and pass the returned exit status to their launcher.
+
 ## Testing
 
 <a id="restoration-of-nested-contexts"></a>

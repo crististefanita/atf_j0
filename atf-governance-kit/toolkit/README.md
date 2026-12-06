@@ -86,7 +86,8 @@ Load [the evidence inventory](bundle/tools/evidence/evidence-inventory.mjs) thro
 | Toolkit | Streams ordinary files and returns sorted relative paths, byte counts and SHA-256 values. |
 | Consumer | Binds those values to its selection and decides whether the original evidence meets its contract. |
 
-Exclusions name individual files. Linked entries, directory exclusions and changes during a file read are refused. Empty directories contribute no rows. The caller owns freezing, retaining and verifying the complete receipt.
+- Name individual files to exclude. Linked entries, directories and files modified during a read are rejected.
+- Empty directories contribute no rows. The caller freezes, retains and verifies the complete receipt.
 
 ## Shared configuration for Java analysis
 
@@ -118,18 +119,14 @@ Pass specific documents to check those files. With no documents, the command sca
 
 The source checkout provides these checks for candidate qualification. Published consumers use a revision whose manifest lists the entry points.
 
-Consumer suites call the pinned loader with `project-documents`, the local checkout, repository and GitHub account.
-The descriptor lives in `config/atf-documentation-tools.json`. Run the check in an isolated checkout with the Node version declared in the descriptor.
-The archive is extracted under that checkout's `target/govtools`.
+| Check | Consumer input | Output |
+|---|---|---|
+| `project-documents` | Local checkout, repository and GitHub account | Verified routes and dependency provenance |
+| [Test-level matrix](bundle/tools/governance/test-level-matrix.mjs) | Guide and native inventory | Validated table and accessible HTML |
 
-A published source archive can qualify the exact route of an older dependency.
-Its manifest records the compared commit. The installed Gradle metadata must bind the indexed sources and binary by SHA-256.
-
-The [matrix contract](bundle/tools/governance/test-level-matrix.mjs) compares the visible four-level table with the native inventory supplied by its local runner.
-Its HTML projection provides a caption, row and column headers and readable state labels.
-
-For native qualification, declare `config/atf-native-test-matrix.json` with the guide, language and Maven modules. Give each active level one test witness from its own module.
-Use a qualified Java type, an optional `#method`, and `@suite.xml` for TestNG. The selector `@explicit` identifies an existing Maven TestNG selection by test name.
-The `test-matrix` command checks this profile against the Maven reactor and JDK test declarations before comparing the guide.
+- Use `config/atf-documentation-tools.json` and its declared Node version in an isolated checkout. The loader extracts the archive into `target/govtools`.
+- A source archive can qualify an older route. Its manifest records the compared commit. Gradle metadata binds the indexed source and binary by SHA-256.
+- Put the guide, language, Maven modules and one native witness per active level in `config/atf-native-test-matrix.json`.
+- Use a qualified Java type, an optional `#method`, and `@suite.xml` for TestNG. Use `@explicit` for an existing Maven TestNG selection. The `test-matrix` command verifies the reactor and JDK declarations before checking the guide.
 
 Run the [positive and negative controls](project-documentation.test.mjs) in isolated staging.

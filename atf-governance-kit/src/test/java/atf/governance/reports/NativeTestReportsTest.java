@@ -1,5 +1,8 @@
 package atf.governance.reports;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
@@ -86,5 +89,37 @@ class NativeTestReportsTest {
         report(xml);
         assertThrows(java.io.IOException.class, () -> SelectionEvidence.bind(root, selection, "launch.log", junit, java.util.List.of()));
         SelectionEvidence.verify(root, receipt);
+    }
+
+    @Test void evidenceCommandPreservesTheSummaryAndStatusForOriginalReceipts() throws Exception {
+        String run = "75bb9239-a11c-467f-aed0-9b5b13e2b2e8";
+        String source = "a".repeat(40);
+        for (int exit : new int[] {0, 1}) {
+            Path dossier = Files.createDirectory(root.resolve("run-" + exit));
+            Path junit = Files.createDirectory(dossier.resolve("junit"));
+            Path extent = Files.createDirectory(dossier.resolve("extent"));
+            Files.writeString(dossier.resolve("selection.properties"),
+                    "runId=%s%nsource=%s%nmodule=consumer%nselector=example.Example%n".formatted(run, source));
+            Files.writeString(dossier.resolve("exit-code.txt"), Integer.toString(exit));
+            Files.writeString(dossier.resolve("launch.log"),
+                    "ATF evidence launch " + run + "\nExtent report: /owned/report.html\n");
+            Files.writeString(extent.resolve("report.html"), "<style data-atf-inline=\"spark-style.css\"></style>");
+            Files.writeString(junit.resolve("TEST-example.Example.xml"), """
+                    <testsuite tests="1" failures="%d" errors="0" skipped="0"><properties>
+                    <property name="atf.evidence.runId" value="%s"/>
+                    <property name="atf.evidence.source" value="%s"/>
+                    <property name="test" value="example.Example"/>
+                    </properties><testcase classname="example.Example" name="works">%s</testcase></testsuite>
+                    """.formatted(exit, run, source, exit == 0 ? "" : "<failure message=\"rejected\"/>"));
+            var bytes = new ByteArrayOutputStream();
+            try (var summary = new PrintStream(bytes, false, StandardCharsets.UTF_8)) {
+                int expected = exit == 0 ? 0 : 2;
+                assertEquals(expected, SelectionEvidenceCli.run(new String[] {"record", dossier.toString()}, summary));
+                assertEquals(expected, SelectionEvidenceCli.run(new String[] {"verify", dossier.toString()}, summary));
+            }
+            String verdict = exit == 0 ? "PASSED" : "NOT_QUALIFIED";
+            String summary = "%s %s (1 JUnit invocations, 1 Extent files)%n".formatted(verdict, run);
+            assertEquals(summary.repeat(2), bytes.toString(StandardCharsets.UTF_8));
+        }
     }
 }

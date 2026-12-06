@@ -90,7 +90,7 @@ flowchart LR
     Gate -->|without JAR| Reconcile["Code + docs + <br/>feedback reconciled"]
     Gate -->|New JAR| Package["<br/> JAR + POM"]
     Package -->|boundary| Pair["Source and binary<br/>acceptance"]
-    Pair -->|on adoption| Consumer["Native<br/>consumer checks"]
+    Pair -->|on adoption| Consumer["Native checks<br/>J1 as reference"]
     Consumer -->|reconciliation| Reconcile
     Reconcile -->|promote| Origin["Origin"]
     OwnerTests -.->|gap| Feedback

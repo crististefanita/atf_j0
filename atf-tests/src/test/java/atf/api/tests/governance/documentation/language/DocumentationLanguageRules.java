@@ -61,6 +61,8 @@ final class DocumentationLanguageRules {
 
         String fence = null;
         String fenceLanguage = "";
+        boolean atFirstYamlEntry = false;
+        boolean testChangeRegister = false;
         int firstEnglishLine = 0;
         int englishWordCount = 0;
         String[] lines = source.split("\\R", -1);
@@ -73,6 +75,8 @@ final class DocumentationLanguageRules {
                 if (fence == null) {
                     fence = fenceMatch.group(1);
                     fenceLanguage = fenceMatch.group(2).strip().toLowerCase(Locale.ROOT);
+                    atFirstYamlEntry = fenceLanguage.equals("yaml");
+                    testChangeRegister = false;
                 } else if (fenceMatch.group(1).charAt(0) == fence.charAt(0)
                         && fenceMatch.group(1).length() >= fence.length()) {
                     fence = null;
@@ -85,7 +89,14 @@ final class DocumentationLanguageRules {
             if (fence != null) {
                 if (fenceLanguage.equals("mermaid")) {
                     visible = diagramLabels(line);
-                } else if (fenceLanguage.equals("yaml") && line.matches("^\\s*(?:-\\s+)?reason:.*")) {
+                } else if (fenceLanguage.equals("yaml")) {
+                    if (atFirstYamlEntry && !line.isBlank() && !line.stripLeading().startsWith("#")) {
+                        testChangeRegister = line.equals("testChanges:");
+                        atFirstYamlEntry = false;
+                    }
+                    // The gate binds register reasons into receipts. Translate their surrounding prose.
+                    if ((testChangeRegister && line.startsWith("    reason:"))
+                            || !line.matches("^\\s*(?:-\\s+)?reason:.*")) continue;
                     visible = line.replaceFirst("^\\s*(?:-\\s+)?reason:\\s*", "");
                 } else {
                     continue;

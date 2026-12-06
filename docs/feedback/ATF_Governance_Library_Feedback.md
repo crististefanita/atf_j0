@@ -9,9 +9,6 @@ The [library contract](../governance/ATF_Governance_Library.md) documents delive
 - **GOV-008 · Chess legends.** J0's [strict g6 profile](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) rejects a wrapped bullet that starts its next line with `View` in the Chess web guide.
   - **Acceptance.** Accept the inline code span and its following link. Reject detached text after a blank line and report a real block fence at its original line.
 
-- **GOV-CLI-OUTPUT · Process stream ownership.** [SelectionEvidenceCli](../../atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java) writes its summary to `System.out`.
-  - **Acceptance.** Route the summary through the Console owner. Preserve the receipt and CLI exit behavior. Pass the native process-stream boundary check and exercise the packaged JAR.
-
 - **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
 
 - **GOV-EVIDENCE-ADOPTION · Remaining consumer rollout.** Earlier runner and release pilots retained native verdicts and refused linked evidence.
@@ -45,6 +42,10 @@ testChanges:
 </details>
 
 ## Delivered
+
+- **GOV-CLI-OUTPUT · Console owns process streams.** The library accepts caller streams and returns the exit status. J0 qualifies both launchers with native process tests. [Console commands](../../atf-console/README.md)
+
+- **GOV-DOC-EXTENDED · Readability and edition checks.** Shorten dense sections and keep approved YAML reasons intact. The increment diagram identifies J1 as the reference consumer. [Increment protocol](../execution/ATF_Workspace_Synchronization.md#increment-protocol)
 
 - **GOV-PYTEST · Original pytest receipts.** Governance Kit g17 checks the xunit1 source and case, suite stamp and native rejection message. [Producer review](../governance/ATF_Test_Changes_Baseline.md)
 

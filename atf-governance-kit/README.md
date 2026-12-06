@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The coordinate is `atf.api:atf-governance-kit:1.0.0-g17`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The coordinate is `atf.api:atf-governance-kit:1.0.0-g18`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -40,10 +40,8 @@ flowchart LR
 
 **Compact Markdown tables.** Call `MarkdownChecks.tableFit(table, maxRun)` on each selected `MarkdownSource.Table`, alongside the existing shape check. Choose the visible-run budget for the table’s role. Use compact labels in decision tables and keep exact selectors or commands in a nearby code block.
 
-Use `VisibleSection.find(source, anchor)` when a document assigns proof to
-a named section. The selector returns physical heading boundaries, visible fences
-and tables outside disclosures. Keep required rows, routes and repair hints in the
-consumer. Use a standalone explicit anchor before the owning ATX heading.
+- Use `VisibleSection.find(source, anchor)` to read heading boundaries, visible fences and tables outside disclosures.
+- Keep required rows, routes and repair hints in the consumer. Place the explicit anchor on its own line before the section heading.
 
 - `DOC-TABLE-FIT` gives the physical line, one-based column, observed run length and selected budget. Separator rows are ignored.
 - The rule counts Unicode code points in runs of visible text. Inline links contribute their label, code contributes its contents, and regular whitespace and explicit breaks divide runs.
@@ -116,13 +114,15 @@ The producer publishes one Git gate for Java, .NET, Node.js and pytest. Each pro
 
 The gate checks committed, staged, working-tree and untracked changes. A rename requires its old and new paths. Reconcile conflicting staged and working bytes before qualifying a change.
 
-The proposed source projection excludes only feedback Markdown, the selected baseline and explicitly declared generated publication pointers. The receipt binds the repository, immutable base, tree, diff and unchanged control fields. Its original head must remain in the current history. Store native evidence outside the checkout.
+- The source projection excludes feedback Markdown, the selected baseline and declared publication pointers.
+- The receipt binds the repository, base, tree, diff and unchanged control fields. Its original head must remain in the checkout history.
+- Keep original evidence outside the checkout. Preserve machine fields such as the approved reason across editions.
 
 <details>
 <summary>API and commands — qualify the same control with a native runner</summary>
 
 - Java tests call [TestChangeGate.evaluate](src/main/java/atf/governance/changes/TestChangeGate.java). The typed result reports the source, applied controls and repair hints.
-- Non-JVM wrappers call [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) on the pinned JVM classpath. Use the kit JAR and Core's locked Jackson and SnakeYAML runtime.
+- Native wrappers call [TestChangeCli.run](src/main/java/atf/governance/changes/TestChangeCli.java) with their output and error streams. For the J0 launchers and migration from g17, see the [Console guide](../atf-console/README.md).
 - An owned profile file contains one exact project-relative file or a directory ending in `/` per line. A leading `!` declares an exact generated publication pointer outside the protected scope. A leading `~` identifies a generated output directory. It excludes only ignored untracked outputs, so tracked or ordinary untracked files still require approval.
 - For `check`, use these arguments in order. Supply the checkout, base SHA, relative feedback directory, baseline file, profile file and external archive, or `-` while working with ACTIVE controls.
 - Run `preflight` with the same arguments as `check`, using the qualified kit classpath before starting the native runner.
@@ -140,7 +140,11 @@ The proposed source projection excludes only feedback Markdown, the selected bas
 
 </details>
 
-Fix the named input before rerunning a refusal. `TEST-CHANGE-REQUIRED` identifies the path and base to authorize. `TEST-CHANGE-INDEX` identifies competing staged and working bytes. `TEST-PROOF-SOURCE` asks for a fresh native run on the current reviewed source.
+| Diagnostic | Repair |
+|---|---|
+| `TEST-CHANGE-REQUIRED` | Authorize the named path and base. |
+| `TEST-CHANGE-INDEX` | Reconcile staged and working bytes. |
+| `TEST-PROOF-SOURCE` | Capture fresh native evidence for the reviewed source. |
 
 ## Technology and runtime
 

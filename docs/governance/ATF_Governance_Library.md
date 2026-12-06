@@ -4,11 +4,9 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g17` uses Core `1.0.0-c6`. The producer verifies the library. Each consumer then runs its own native tests with that pair.
-
-`GOV-DOC-TABLE-FIT` lets a consumer check selected Markdown tables for long visible runs. The consumer owns the choice of tables and limits. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
-
-GovKit provides pre-build admission and owned-process cleanup at timeout. The project selects the command, deadline and output capture.
+- GovKit `1.0.0-g18` uses Core `1.0.0-c6`. The producer verifies the library, then consumers run their native checks.
+- Use `GOV-DOC-TABLE-FIT` for selected cells with long visible text. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
+- The project chooses the command, deadline and capture for pre-build admission and owned-process cleanup.
 
 | Layer | Shared | Local |
 |---|---|---|
@@ -125,12 +123,8 @@ Each project documents its own setup, tests and acceptance. A producer reference
 - A non-platform producer requires a selected package and an immutable qualification route. A donor and archived provenance grant no current reference.
 - Publish portable links. Commands, expected results and acceptance evidence belong to the project that runs them.
 
-The project check runs from the local native governance suite. It verifies active guides against indexed package provenance. Archived release evidence stays outside the active link policy.
+- The native suite verifies active guides against indexed publication provenance. Its link policy excludes archived evidence.
+- Incomplete provenance blocks foreign references, including untracked files and mismatched hashes.
+- The project profile names the JUnit or TestNG witnesses. The JDK verifies their executable declarations and shared roots before the renderer uses the same inventory.
 
-A package with incomplete local proof remains visible in the diagnostic and grants no foreign reference. The same applies to a dependency available only as an untracked or checksum-mismatched file.
-
-The native suite can verify a module-by-level matrix with a pinned toolkit that provides the check. The project profile declares the JUnit or TestNG witnesses and their levels.
-
-The JDK checks the reactor, selected TestNG classes or methods, executable test declarations and explicitly shared source roots. The renderer uses the same admitted inventory for the standalone HTML table.
-
-The [toolkit documentation](../../atf-governance-kit/toolkit/README.md#local-project-references-and-testing-matrices) describes the local profile and launcher.
+[Toolkit documentation](../../atf-governance-kit/toolkit/README.md#local-project-references-and-testing-matrices) describes the local profile and launcher.
