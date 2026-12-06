@@ -38,6 +38,14 @@ flowchart LR
 
 ## Mechanisms and local policy
 
+**Compact Markdown tables.** Call `MarkdownChecks.tableFit(table, maxRun)` on each selected `MarkdownSource.Table`, alongside the existing shape check. Choose the visible-run budget for the table’s role. Use compact labels in decision tables and keep exact selectors or commands in a nearby code block.
+
+- `DOC-TABLE-FIT` gives the physical line, one-based column, observed run length and selected budget. Separator rows are ignored.
+- The rule counts Unicode code points in runs of visible text. Inline links contribute their label, code contributes its contents, and regular whitespace and explicit breaks divide runs.
+- Apply the rule where a long identifier would squeeze neighboring text. The renderer sets column widths according to its font and viewport. Validate those widths in the renderer when visual acceptance is needed.
+
+[Positive and negative controls](src/test/java/atf/governance/markdown/MarkdownTableFitTest.java)
+
 | Shared surface | Mechanism | Retained local decision |
 |---|---|---|
 | Sources | Literal roots, canonical admission and one syntax batch | Module inventory, additional roots and required scope |
