@@ -51,48 +51,30 @@ Reporting randează dovezile primite; integrarea UI și verificările browser fo
 <a id="verificare"></a>
 ## Verificare
 
-Cu JDK 21 și Maven, pregătește un checkout TMP propriu conform [protocolului de execuție sigură](docs/execution/ATF_Build_And_Execution_Safety.md). Începe cu guvernanța reactorului, apoi selectează testele modulului relevant:
+Folosește JDK 21 și Maven. Rulează guvernanța reactorului într-un checkout izolat și alege apoi testele modulului afectat. Comenzile sunt în [rețeta de execuție](docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance).
 
-```powershell
-mvn -B -ntp -N validate
-mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
-```
-
-Guvernanța verifică regulile proiectului; execuția aplicației și acceptanța raportului randat necesită propriile teste.
+Guvernanța verifică regulile proiectului. Comportamentul aplicației și rapoartele randate cer dovezi proprii.
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
 ## Diagramă de bază
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Consumers[Consumatori]
-    Contract[Contract test]
-    Runtime[Runtime]
-    Verdict[Verdict]
-    Reporting[Reporting]
-    Artifact[Artifact HTML]
-    Audit[Audit browser]
-    Governance[Guvernanță]
-    Consumers -->|declară| Contract
-    Contract -->|configurează| Runtime
-    Runtime -->|furnizează| Reporting
-    Runtime -->|alimentează| Verdict
-    Verdict -->|furnizează| Reporting
-    Reporting -->|publică| Artifact
-    Artifact -->|expune| Audit
-    Governance -. protejează .-> Contract
-    Governance -. protejează .-> Reporting
+    Contract[Contract] -->|pregătește| Run[Execuție]
+    Run -->|informează| Verdict[Verdict]
+    Run -->|trimite dovezi| Report[Raport]
+    Verdict -->|alimentează| Report
+    Report -->|permite| Audit[Audit]
 ```
 
 <details>
 <summary><strong>Legendă — execuție, dovezi și inspecție</strong></summary>
 
-- **Consumatori și contract:** testul declară intenția, configurarea, fixture-urile și nivelul.
-- **Runtime și verdict:** transportul întoarce observații; validarea compusă de consumator produce verdicte și diagnostic.
-- **Reporting și artifact:** dovezile primite devin HTML/CSS/JavaScript inspectabil în Extent sau fallback.
-- **Audit și guvernanță:** testele browser verifică DOM, tabele, filtre și randare; controalele de arhitectură protejează granițele dependențelor.
+- **Contract și execuție:** Shop și AutoEx declară intenția testului, fixture-urile și configurația. Runtime-ul captează observațiile.
+- **Verdict și raport:** validările consumatorului decid rezultatul. Reporting publică verdictul și observațiile în HTML Extent sau fallback.
+- **Audit și guvernanță:** testele de browser inspectează dovezile randate. Regulile reactorului protejează responsabilitățile și contractele. [Arhitectura](docs/architecture/ATF_Architecture.md) definește granițele modulelor.
 
 </details>
 

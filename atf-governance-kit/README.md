@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata este `atf.api:atf-governance-kit:1.0.0-g18`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata este `atf.api:atf-governance-kit:1.0.0-g19`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -38,13 +38,14 @@ flowchart LR
 
 ## Mecanisme și politică locală
 
-**Tabele Markdown compacte.** Apelează `MarkdownChecks.tableFit(table, maxRun)` pentru fiecare `MarkdownSource.Table` selectat, alături de verificarea formei. Alege limita textului vizibil după rolul tabelului. Folosește etichete scurte în tabelele de decizie și păstrează selectorii sau comenzile exacte într-un bloc de cod apropiat.
+**Tabele Markdown compacte.** Verifică structura și aplică `MarkdownChecks.tableFit(table, maxRun)` cu o limită potrivită tabelului.
+Folosește etichete scurte și păstrează selectorii sau comenzile în rețeta ori dovada care le folosește.
 
 - Folosește `VisibleSection.find(source, anchor)` pentru limitele secțiunii, blocurile de cod vizibile și tabelele din afara zonelor colapsabile.
 - Consumatorul deține rândurile obligatorii, legăturile și indicațiile de remediere. Pune ancora explicită pe linie proprie, înaintea titlului.
 
 - `DOC-TABLE-FIT` indică linia fizică, numărul coloanei începând de la 1, lungimea observată și limita aleasă. Rândurile separatoare sunt omise.
-- Regula numără punctele de cod Unicode din secvențele de text vizibil. Legăturile contribuie cu eticheta, codul contribuie cu textul său, iar spațiile și întreruperile explicite despart secvențele.
+- Regula numără punctele de cod Unicode din secvențele de text vizibil. Legăturile inline și referințele rezolvate contribuie cu eticheta, codul contribuie cu textul său, iar spațiile și întreruperile explicite despart secvențele.
 - Aplică regula unde un identificator lung ar înghesui textul vecin. Fontul și fereastra browserului determină lățimea coloanelor. Verifică lățimile la randare când este necesară acceptanța vizuală.
 
 [Controale pozitive și negative](src/test/java/atf/governance/markdown/MarkdownTableFitTest.java)

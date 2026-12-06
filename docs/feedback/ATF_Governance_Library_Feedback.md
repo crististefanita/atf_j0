@@ -168,3 +168,42 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Controlul referințelor vizibile din tabele</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-TABLE-FIT-REFERENCES-EN
+    status: ACTIVE
+    base: 1c7e544650f53236efabf5be5f49ff380c75e968
+    expires: 2027-01-03
+    reason: Măsoară etichetele referințelor rezolvate și păstrează diagnosticul pentru textul vizibil prea lung.
+    proof: 'mvn -B -ntp -pl atf-console -am -Dtest=MarkdownTableFitTest,GovernanceProcessTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/links/MarkdownLinkSyntax.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownReferences.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownSource.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownTableFit.java
+      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java
+  - id: GOV-TABLE-FIT-REFERENCES-RO
+    status: ACTIVE
+    base: bc7fd084466cf8b1082479284501a236a9df8b4a
+    expires: 2027-01-03
+    reason: Măsoară etichetele referințelor rezolvate și păstrează diagnosticul pentru textul vizibil prea lung.
+    proof: 'mvn -B -ntp -pl atf-console -am -Dtest=MarkdownTableFitTest,GovernanceProcessTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/links/MarkdownLinkSyntax.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownReferences.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownSource.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownTableFit.java
+      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java
+```
+
+</details>

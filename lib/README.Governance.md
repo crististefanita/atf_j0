@@ -13,7 +13,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 ## Integrare
 
-- Coordonată: `atf.api:atf-governance-kit:1.0.0-g18`; Java 21, fără dependență runtime de JUnit.
+- Coordonată: `atf.api:atf-governance-kit:1.0.0-g19`; Java 21, fără dependență runtime de JUnit.
 - Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
 - Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
@@ -23,7 +23,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 | Domeniu | Dovadă actuală |
 |---|---|
-| Pereche selectată | [JAR g18](atf-governance-kit-1.0.0-g18.jar) · [POM g18](atf-governance-kit-1.0.0-g18.pom) |
+| Pereche selectată | [JAR g19](atf-governance-kit-1.0.0-g19.jar) · [POM g19](atf-governance-kit-1.0.0-g19.pom) |
 | Calificare nativă a producătorului | 196 teste; 0 eșecuri/erori/omise |
 | Toolkit Node selectat | [Instrumente g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Încărcător g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
@@ -32,9 +32,9 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 <summary>Identitate — hash-uri și sigiliul surselor</summary>
 
 ```text
-JAR SHA-256: 50dcd518ead64c3c924b38bcfe1a6d358caaf33990ed14ae0003da13bf6be873
-POM SHA-256: 5aacf48ef6b71be3831032716b5014907e23e314c0f8b399a77bf4bc2de33c1f
-Source seal: db33147dc507ede1d091f622bead9bf1a7b5db4eaf13d0fc7b9f46f087a7f283
+JAR SHA-256: 1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380
+POM SHA-256: 132016d169c57809219e34af18238e2319101f752e68c92140a274dd1de0f25f
+Source seal: 3fccaf7e3ddd67f94bd0a7b302a476b41c40531572c0c1c31801f6c3e5c27c8a
 ```
 
 </details>

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Shared lexical view with physical positions; it does not pretend to be a complete Markdown renderer. */
@@ -16,8 +17,13 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
                              boolean open, boolean closed, boolean nested) {
         public Disclosure { body = List.copyOf(body); }
     }
-    public record Table(int start, int end, List<List<String>> rows) {
-        public Table { rows = rows.stream().map(List::copyOf).toList(); }
+    public record Table(int start, int end, List<List<String>> rows, Set<String> referenceIds) {
+        public Table(int start, int end, List<List<String>> rows) { this(start, end, rows, Set.of()); }
+
+        public Table {
+            rows = rows.stream().map(List::copyOf).toList();
+            referenceIds = Set.copyOf(referenceIds);
+        }
     }
     public MarkdownSource { lines = List.copyOf(lines); blocks = List.copyOf(blocks); disclosures = List.copyOf(disclosures); tables = List.copyOf(tables); problems = List.copyOf(problems); }
     public List<String> visibleLines() { return lines.stream().map(Line::text).toList(); }
@@ -110,10 +116,11 @@ public record MarkdownSource(List<Line> lines, List<Block> blocks, List<Disclosu
             disclosures.add(new Disclosure(current.start, physical.size(), current.depth, current.label.strip(), current.body, current.open, false, current.nested));
         }
         disclosures.sort(java.util.Comparator.comparingInt(Disclosure::start)); var tables = new ArrayList<Table>();
+        Set<String> referenceIds = MarkdownReferences.definedIn(lines);
         for (int index = 0; index < lines.size(); index++) if (lines.get(index).text().trim().startsWith("|")) {
             int start = index; var rows = new ArrayList<List<String>>();
             do { rows.add(tableCells(lines.get(index).text())); index++; } while (index < lines.size() && lines.get(index).text().trim().startsWith("|"));
-            tables.add(new Table(start + 1, index, rows)); index--;
+            tables.add(new Table(start + 1, index, rows, referenceIds)); index--;
         }
         if (!reader.closed()) problems.add(new Problem("DOC-COMMENT", physical.size(), "unterminated HTML comment"));
         return new MarkdownSource(lines, blocks, disclosures, tables, problems);
