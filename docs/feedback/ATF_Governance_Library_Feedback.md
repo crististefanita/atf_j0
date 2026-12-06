@@ -9,9 +9,6 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 - **GOV-008 · Legende Chess.** [Profilul strict g6](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) din J0 respinge un punct din ghidul web Chess care începe pe rândul următor cu `View`.
   - **Acceptanță.** Acceptă fragmentul de cod inline și linkul care urmează. Respinge textul separat printr-un rând gol și semnalează delimitatorul real al unui bloc la linia lui din sursă.
 
-- **GOV-CLI-OUTPUT · Responsabilitatea fluxului de ieșire.** [SelectionEvidenceCli](../../atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java) scrie rezumatul prin `System.out`.
-  - **Acceptanță.** Direcționează rezumatul prin modulul Console. Păstrează dovada de execuție și codul de ieșire. Treci controlul nativ al fluxului și verifică JAR-ul împachetat.
-
 - **GOV-011 · Selecție nativă și admitere timpurie.** Califică admiterea timpurie la producător și păstrează dovezile native originale ale reviziei.
 
 - **GOV-EVIDENCE-ADOPTION · Integrarea în ceilalți consumatori.** Probele pilot anterioare de rulare și publicare au păstrat verdictele native și au respins dovezile cu legături simbolice.
@@ -45,6 +42,10 @@ testChanges:
 </details>
 
 ## Livrat
+
+- **GOV-CLI-OUTPUT · Console deține fluxurile procesului.** Biblioteca primește fluxurile apelantului și întoarce codul de ieșire. J0 califică ambele lansatoare cu teste de proces. [Comenzile Console](../../atf-console/README.md)
+
+- **GOV-DOC-EXTENDED · Lizibilitate și verificarea edițiilor.** Scurtează secțiunile dense și păstrează motivele aprobate din YAML. Diagrama incrementului indică J1 drept consumator de referință. [Protocolul incrementului](../execution/ATF_Workspace_Synchronization.md#increment-protocol)
 
 - **GOV-PYTEST · Recipise pytest originale.** Governance Kit g17 verifică sursa și cazul xunit1, amprenta suitei și mesajul nativ de respingere. [Revizia producătorului](../governance/ATF_Test_Changes_Baseline.md)
 

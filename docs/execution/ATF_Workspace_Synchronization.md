@@ -90,7 +90,7 @@ flowchart LR
     Gate -->|fără JAR| Reconcile["Cod + docs +<br/>feedback reconciliate"]
     Gate -->|JAR nou| Package["Versiune<br/>JAR + POM"]
     Package -->|se verifică| Pair["Acceptanța<br/>sursei și a binarului"]
-    Pair -->|la adoptare| Consumer["Verificări native<br/>la consumator"]
+    Pair -->|la adoptare| Consumer["Verificări native<br/>J1 ca referință"]
     Consumer -->|reconciliere| Reconcile
     Reconcile -->|promovează| Origin["Origin"]
     OwnerTests -.->|gap| Feedback

@@ -195,6 +195,15 @@ Pentru probele launcherelor, `AtfConsoleOutputCapture.capture(action, observer)`
 
 <a id="testing"></a>
 <a id="testare"></a>
+## Comenzi de guvernanță
+
+| Comandă | Lansator Console | Rezultat |
+|---|---|---|
+| Modificări protejate ale testelor | [`TestChangeMain`](src/main/java/atf/console/governance/TestChangeMain.java) | Verdictul, amprenta sau reporterul nativ pe stdout. Respingerea merge pe stderr cu codul 1. |
+| Dovezi pentru selecție | [`SelectionEvidenceMain`](src/main/java/atf/console/governance/SelectionEvidenceMain.java) | Rezumatul recipisei pe stdout. O rulare validă, dar necalificată, iese cu codul 2. |
+
+Pune Console și Governance Kit g18 pe classpath-ul lansatorului J0. Păstrează argumentele comenzilor. La migrarea de la g17, consumatorii pot transmite fluxurile proprii metodelor `run` și prelua codul returnat în lansator.
+
 ## Testare
 
 <a id="restoration-of-nested-contexts"></a>

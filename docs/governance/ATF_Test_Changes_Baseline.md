@@ -3096,3 +3096,46 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Recipise Surefire pentru responsabilitatea Console și documentație</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-CLI-OUTPUT-G18-EN
+    status: VERIFIED
+    base: 5c1ac08f7e574408bf896ec9bff1c2f1818f0c95
+    expires: 2027-01-03
+    reason: Move protected-change and evidence streams to Console and preserve native verdicts.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    evidenceSha256: 23620bbdcc230ee6f0b5e7f71f09b47dd9e0f34d8bc3552ec638d795d60ab91c
+    paths:
+      - atf-console/pom.xml
+      - atf-console/src/test/java/atf/console/governance/GovernanceProcessTest.java
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageRules.java
+      - pom.xml
+  - id: GOV-CLI-OUTPUT-G18-RO
+    status: VERIFIED
+    base: e35b0f6d650771f2add31b647b4c50f9394bb43d
+    expires: 2027-01-03
+    reason: Move protected-change and evidence streams to Console and preserve native verdicts.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    evidenceSha256: 460626c34af569066fb4b137aa70caa12c98673899bc33e2d2ab600abc6ca140
+    paths:
+      - atf-console/pom.xml
+      - atf-console/src/test/java/atf/console/governance/GovernanceProcessTest.java
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeCli.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/SelectionEvidenceCli.java
+      - atf-governance-kit/src/test/java/atf/governance/reports/NativeTestReportsTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/language/DocumentationLanguageRules.java
+      - pom.xml
+```
+
+</details>

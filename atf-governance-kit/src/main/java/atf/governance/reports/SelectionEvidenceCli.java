@@ -1,6 +1,7 @@
 package atf.governance.reports;
 
 import java.io.IOException;
+import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -11,7 +12,7 @@ import java.util.Properties;
 public final class SelectionEvidenceCli {
     private SelectionEvidenceCli() { }
 
-    public static void main(String[] args) throws IOException {
+    public static int run(String[] args, PrintStream summary) throws IOException {
         if (args.length != 2 || !List.of("record", "verify").contains(args[0]))
             throw new IllegalArgumentException("Usage: SelectionEvidenceCli record|verify <dossier>");
         Path root = Path.of(args[1]).toRealPath();
@@ -28,9 +29,9 @@ public final class SelectionEvidenceCli {
         } else if (!observed.equals(read(output))) {
             throw new IOException("GOV-EVIDENCE-DRIFT: artifact bytes or execution identity differ from the receipt");
         }
-        System.out.printf("%s %s (%d JUnit invocations, %d Extent files)%n",
+        summary.printf("%s %s (%d JUnit invocations, %d Extent files)%n",
                 observed.getProperty("status"), selection.runId(), receipt.invocations().size(), receipt.extent().size());
-        if (!receipt.passed()) System.exit(2);
+        return receipt.passed() ? 0 : 2;
     }
 
     private static List<String> inventory(Path root, String folder) throws IOException {

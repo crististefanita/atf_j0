@@ -61,6 +61,17 @@ public class DocumentationLanguageGovernanceTest {
     }
 
     @Test
+    void preservesReceiptBoundReasonsAndStillChecksOrdinaryYamlAndVisibleProse() {
+        String register = String.join("\n", "```yaml", "testChanges:", "  - id: SAMPLE-RECEIPT",
+                "    reason: This record keeps the reason that was approved by each owner before the test.",
+                "```");
+        assertEquals(0, DocumentationLanguageRules.firstForeignLine(register, "ro"));
+        assertEquals(7, DocumentationLanguageRules.firstForeignLine(register + "\n\n## Overview", "ro"));
+        String ordinaryYaml = register.replace("testChanges:", "policy:");
+        assertEquals(4, DocumentationLanguageRules.firstForeignLine(ordinaryYaml, "ro"));
+    }
+
+    @Test
     void detectsShortEnglishDocumentsAcrossConciseLines() {
         String shortEnglish = String.join("\n", "## Owner and references",
                 "The verification record owns the setup.",

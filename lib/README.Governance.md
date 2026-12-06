@@ -13,7 +13,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 ## Integrare
 
-- Coordonată: `atf.api:atf-governance-kit:1.0.0-g17`; Java 21, fără dependență runtime de JUnit.
+- Coordonată: `atf.api:atf-governance-kit:1.0.0-g18`; Java 21, fără dependență runtime de JUnit.
 - Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
 - Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
@@ -23,8 +23,8 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 
 | Domeniu | Dovadă actuală |
 |---|---|
-| Pereche selectată | [JAR g17](atf-governance-kit-1.0.0-g17.jar) · [POM g17](atf-governance-kit-1.0.0-g17.pom) |
-| Calificare nativă a producătorului | 195 teste; 0 eșecuri/erori/omise |
+| Pereche selectată | [JAR g18](atf-governance-kit-1.0.0-g18.jar) · [POM g18](atf-governance-kit-1.0.0-g18.pom) |
+| Calificare nativă a producătorului | 196 teste; 0 eșecuri/erori/omise |
 | Toolkit Node selectat | [Instrumente g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Încărcător g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
@@ -32,9 +32,9 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 <summary>Identitate — hash-uri și sigiliul surselor</summary>
 
 ```text
-JAR SHA-256: 3421be64211d4a7e01576a266423016bdc87b994827a79fd537524640ed5d1e3
-POM SHA-256: 8d6c9af3d9cb5229e22379f1b136ecf81099fe52f22faec6209733628433c22a
-Source seal: 6abdcd0dc757d349c5695a46bd5b6ca004bd958617ef0a8ad6fbbe0514f1bb83
+JAR SHA-256: 50dcd518ead64c3c924b38bcfe1a6d358caaf33990ed14ae0003da13bf6be873
+POM SHA-256: 5aacf48ef6b71be3831032716b5014907e23e314c0f8b399a77bf4bc2de33c1f
+Source seal: db33147dc507ede1d091f622bead9bf1a7b5db4eaf13d0fc7b9f46f087a7f283
 ```
 
 </details>

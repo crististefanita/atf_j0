@@ -4,11 +4,9 @@
 
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
-GovKit `1.0.0-g17` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca publicată. Fiecare proiect rulează din nou testele sale native cu perechea selectată.
-
-`GOV-DOC-TABLE-FIT` îi permite consumatorului să verifice secvențele lungi de text vizibil din tabelele Markdown selectate. Consumatorul alege tabelele și limitele. [Contractul tabelelor compacte](../../atf-governance-kit/README.md#mecanisme-și-politică-locală)
-
-GovKit oferă admitere înainte de compilare și oprirea proceselor deținute la expirarea termenului. Proiectul alege comanda, termenul și capturarea ieșirii.
+- GovKit `1.0.0-g18` folosește Core `1.0.0-c6`. Producătorul verifică biblioteca, apoi consumatorii rulează verificările native.
+- Folosește `GOV-DOC-TABLE-FIT` pentru celulele selectate cu text vizibil lung. [Contractul tabelelor compacte](../../atf-governance-kit/README.md#mecanisme-și-politică-locală)
+- Proiectul alege comanda, termenul și capturarea pentru admiterea înainte de compilare și oprirea proceselor deținute.
 
 | Nivel | Comun | Local |
 |---|---|---|
@@ -125,12 +123,8 @@ Fiecare proiect documentează propria configurare, testele și acceptanța. O re
 - Un producător din afara platformei cere un pachet selectat și un traseu de calificare imuabil. Un donator și proveniența arhivată nu autorizează o referință curentă.
 - Publică linkuri portabile. Proiectul care rulează testele răspunde de comenzi, rezultate așteptate și dovezi de acceptanță.
 
-Verificarea rulează din suita nativă locală de guvernanță. Ea compară ghidurile active cu proveniența pachetelor aflate în index. Dovezile arhivate rămân în afara politicii pentru linkurile active.
-
-Un pachet cu dovezi locale incomplete apare în diagnostic și nu autorizează o referință externă. Aceeași regulă se aplică unei dependențe neurmărite de Git sau cu amprentă diferită.
-
-Suita nativă poate verifica o matrice module–niveluri folosind un toolkit fixat care oferă verificarea. Profilul local declară probele JUnit ori TestNG și nivelurile lor.
-
-JDK-ul verifică reactorul, clasele sau metodele TestNG selectate, declarațiile executabile de test și rădăcinile comune declarate explicit. Rendererul folosește același inventar admis pentru tabelul HTML autonom.
+- Suita nativă verifică ghidurile active față de proveniența indexată. Politica de linkuri exclude dovezile arhivate.
+- Proveniența incompletă blochează referințele externe, inclusiv fișierele neurmărite și amprentele diferite.
+- Profilul declară testele JUnit sau TestNG. JDK-ul verifică declarațiile executabile și rădăcinile comune înainte ca rendererul să folosească același inventar.
 
 [Documentația toolkitului](../../atf-governance-kit/toolkit/README.md#local-project-references-and-testing-matrices) descrie profilul local și lansatorul.

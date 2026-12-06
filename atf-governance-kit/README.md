@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata este `atf.api:atf-governance-kit:1.0.0-g17`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata este `atf.api:atf-governance-kit:1.0.0-g18`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -40,7 +40,8 @@ flowchart LR
 
 **Tabele Markdown compacte.** Apelează `MarkdownChecks.tableFit(table, maxRun)` pentru fiecare `MarkdownSource.Table` selectat, alături de verificarea formei. Alege limita textului vizibil după rolul tabelului. Folosește etichete scurte în tabelele de decizie și păstrează selectorii sau comenzile exacte într-un bloc de cod apropiat.
 
-Folosește `VisibleSection.find(source, anchor)` când un document atribuie dovezi unei secțiuni. Selectorul întoarce limitele fizice ale secțiunii, blocurile de cod vizibile și tabelele din afara zonelor colapsabile. Rândurile obligatorii, legăturile și indicațiile de corecție aparțin consumatorului. Folosește o ancoră explicită pe linie proprie, înaintea titlului ATX al secțiunii.
+- Folosește `VisibleSection.find(source, anchor)` pentru limitele secțiunii, blocurile de cod vizibile și tabelele din afara zonelor colapsabile.
+- Consumatorul deține rândurile obligatorii, legăturile și indicațiile de remediere. Pune ancora explicită pe linie proprie, înaintea titlului.
 
 - `DOC-TABLE-FIT` indică linia fizică, numărul coloanei începând de la 1, lungimea observată și limita aleasă. Rândurile separatoare sunt omise.
 - Regula numără punctele de cod Unicode din secvențele de text vizibil. Legăturile contribuie cu eticheta, codul contribuie cu textul său, iar spațiile și întreruperile explicite despart secvențele.
@@ -113,13 +114,15 @@ Producătorul publică același control Git pentru Java, .NET, Node.js și pytes
 
 Controlul verifică schimbările din commituri, index, arborele de lucru și fișierele neurmărite. O redenumire cere atât calea veche, cât și pe cea nouă. Reconciliază conținutul din index și din arborele de lucru înainte de calificare.
 
-Proiecția sursei exclude doar documentele Markdown de feedback, registrul selectat și indicatoarele de publicare generate, declarate explicit. Recipisa leagă depozitul, baza imuabilă, arborele, diferențele și câmpurile neschimbate ale controlului. Commitul inițial al rulării trebuie să rămână în istoricul curent. Păstrează dovezile native în afara copiei de lucru.
+- Proiecția sursei exclude documentele Markdown de feedback, registrul selectat și indicatoarele de publicare declarate.
+- Recipisa leagă depozitul, baza, arborele, diferențele și câmpurile controlului. Commitul inițial trebuie să rămână în istoricul copiei.
+- Păstrează dovezile originale în afara copiei de lucru. Menține aceleași câmpuri tehnice, inclusiv motivul aprobat, în ambele ediții.
 
 <details>
 <summary>API și comenzi — califică același control cu un motor nativ</summary>
 
 - Testele Java apelează [TestChangeGate.evaluate](src/main/java/atf/governance/changes/TestChangeGate.java). Rezultatul tipizat conține sursa, controalele aplicate și indicațiile de remediere.
-- Adaptoarele din afara JVM apelează [TestChangeCli](src/main/java/atf/governance/changes/TestChangeCli.java) cu dependențele JVM fixate. Folosește JAR-ul bibliotecii și versiunile Jackson și SnakeYAML fixate de Core.
+- Adaptoarele native apelează [TestChangeCli.run](src/main/java/atf/governance/changes/TestChangeCli.java) cu fluxurile proprii de ieșire și eroare. Lansatoarele J0 și migrarea de la g17 sunt în [ghidul Console](../atf-console/README.md).
 - Fișierul de profil al proiectului conține pe fiecare linie un fișier exact, relativ la proiect, sau un director terminat cu `/`. Prefixul `!` declară un indicator generat de publicare, pe o cale exactă din afara domeniului protejat. Prefixul `~` indică un director cu rezultate generate. El exclude doar fișierele ignorate și neurmărite, astfel că fișierele urmărite sau neurmărite obișnuite cer aprobare.
 - Pentru `check`, folosește argumentele în această ordine. Indică rădăcina copiei de lucru, SHA-ul de bază, directorul relativ de feedback, registrul, fișierul profilului și arhiva externă, sau `-` în etapa ACTIVE.
 - Rulează `preflight` cu aceleași argumente ca `check`, pe classpath-ul bibliotecii calificate, înainte de a porni motorul nativ.
@@ -137,7 +140,11 @@ Proiecția sursei exclude doar documentele Markdown de feedback, registrul selec
 
 </details>
 
-Corectează intrarea indicată înainte de a repeta rularea. `TEST-CHANGE-REQUIRED` arată calea și baza de autorizat. `TEST-CHANGE-INDEX` indică versiuni diferite în index și în arborele de lucru. `TEST-PROOF-SOURCE` cere o nouă rulare nativă pentru sursa curentă.
+| Diagnostic | Remediere |
+|---|---|
+| `TEST-CHANGE-REQUIRED` | Autorizează calea și baza indicate. |
+| `TEST-CHANGE-INDEX` | Reconciliază conținutul din index și din arborele de lucru. |
+| `TEST-PROOF-SOURCE` | Capturează dovezi native pentru sursa revizuită. |
 
 ## Tehnologii și runtime
 

@@ -86,7 +86,8 @@ Rulează comenzile din modulul producătorului. Alege o revizie nefolosită și 
 | Toolkit | Citește incremental fișierele obișnuite și întoarce căile relative sortate, dimensiunile și valorile SHA-256. |
 | Consumator | Leagă valorile de selecția proprie și decide dacă dovezile originale respectă contractul. |
 
-Excluderile numesc fișiere individuale. Sunt respinse legăturile, excluderile de directoare și modificările în timpul citirii unui fișier. Directoarele goale nu adaugă rânduri. Apelantul îngheață, păstrează și verifică recipisa completă.
+- Numește fișierele individuale de exclus. Legăturile, directoarele și fișierele modificate în timpul citirii sunt respinse.
+- Directoarele goale nu adaugă rânduri. Apelantul fixează, păstrează și verifică recipisa completă.
 
 ## Configurația comună pentru analiza Java
 
@@ -118,18 +119,14 @@ Indică documentele pentru o verificare punctuală. În lipsa selecției, comand
 
 Sursele oferă aceste verificări pentru calificarea candidatului. Consumatorii publici folosesc o revizie al cărei manifest include punctele de intrare.
 
-Suitele consumatorilor apelează loader-ul fixat cu `project-documents`, copia locală, numele repository-ului și contul GitHub.
-Descriptorul se află în `config/atf-documentation-tools.json`. Rulează verificarea într-o copie izolată, cu versiunea Node declarată în descriptor.
-Arhiva se extrage în `target/govtools` al copiei respective.
+| Verificare | Intrarea consumatorului | Rezultat |
+|---|---|---|
+| `project-documents` | Copia locală, numele depozitului și contul GitHub | Rute verificate și proveniența dependențelor |
+| [Matricea nivelurilor de testare](bundle/tools/governance/test-level-matrix.mjs) | Ghidul și inventarul nativ | Tabel validat și HTML accesibil |
 
-O arhivă publicată de surse poate califica ruta exactă a unei dependențe mai vechi.
-Manifestul consemnează commitul comparat. Metadatele Gradle instalate trebuie să lege sursele indexate și binarul prin SHA-256.
-
-[Contractul matricei](bundle/tools/governance/test-level-matrix.mjs) compară tabelul vizibil cu patru niveluri cu inventarul nativ furnizat de runnerul local.
-Proiecția HTML are legendă de tabel, antete de rând și de coloană și etichete de stare lizibile.
-
-Pentru calificarea nativă, declară `config/atf-native-test-matrix.json` cu ghidul, limba și modulele Maven. Alege câte un test din modulul propriu pentru fiecare nivel activ.
-Folosește numele calificat al tipului Java, un `#method` opțional și `@suite.xml` pentru TestNG. Selectorul `@explicit` indică o selecție Maven TestNG existentă după numele testului.
-Comanda `test-matrix` verifică profilul față de reactorul Maven și declarațiile de test din JDK înainte de a compara ghidul.
+- Folosește `config/atf-documentation-tools.json` și versiunea Node declarată, într-o copie izolată. Lansatorul extrage arhiva în `target/govtools`.
+- O arhivă de surse poate califica o rută veche. Manifestul consemnează commitul comparat. Metadatele Gradle leagă sursele și binarul prin SHA-256.
+- Pune ghidul, limba, modulele Maven și câte un test nativ per nivel activ în `config/atf-native-test-matrix.json`.
+- Folosește tipul Java calificat, opțional `#method`, și `@suite.xml` pentru TestNG. Folosește `@explicit` pentru o selecție Maven TestNG existentă. Comanda `test-matrix` verifică reactorul și declarațiile JDK înainte de a verifica ghidul.
 
 Rulează [controalele pozitive și negative](project-documentation.test.mjs) în staging izolat.
