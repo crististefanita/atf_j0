@@ -40,6 +40,11 @@ flowchart LR
 
 **Compact Markdown tables.** Call `MarkdownChecks.tableFit(table, maxRun)` on each selected `MarkdownSource.Table`, alongside the existing shape check. Choose the visible-run budget for the table’s role. Use compact labels in decision tables and keep exact selectors or commands in a nearby code block.
 
+Use `VisibleSection.find(source, anchor)` when a document assigns proof to
+a named section. The selector returns physical heading boundaries, visible fences
+and tables outside disclosures. Keep required rows, routes and repair hints in the
+consumer. Use a standalone explicit anchor before the owning ATX heading.
+
 - `DOC-TABLE-FIT` gives the physical line, one-based column, observed run length and selected budget. Separator rows are ignored.
 - The rule counts Unicode code points in runs of visible text. Inline links contribute their label, code contributes its contents, and regular whitespace and explicit breaks divide runs.
 - Apply the rule where a long identifier would squeeze neighboring text. The renderer sets column widths according to its font and viewport. Validate those widths in the renderer when visual acceptance is needed.

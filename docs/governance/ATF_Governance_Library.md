@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-GovKit `1.0.0-g15` uses Core `1.0.0-c6`. The producer verifies the library. Each consumer then runs its own native tests with that pair.
+GovKit `1.0.0-g16` uses Core `1.0.0-c6`. The producer verifies the library. Each consumer then runs its own native tests with that pair.
 
 `GOV-DOC-TABLE-FIT` lets a consumer check selected Markdown tables for long visible runs. The consumer owns the choice of tables and limits. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
 

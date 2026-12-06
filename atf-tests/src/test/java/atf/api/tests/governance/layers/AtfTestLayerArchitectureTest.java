@@ -63,6 +63,7 @@ public class AtfTestLayerArchitectureTest {
             "atf-governance-kit/src/test/java/atf/governance/jvm/tests/ReviewedMethodProjectionTest.java",
             "atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownCodeSpansTest.java",
             "atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java",
+            "atf-governance-kit/src/test/java/atf/governance/markdown/VisibleSectionTest.java",
             "atf-governance-kit/src/test/java/atf/governance/maven/MavenPolicyRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/ownership/LegacyImplementationRulesTest.java",
             "atf-governance-kit/src/test/java/atf/governance/packages/PackageCohesionRulesTest.java",

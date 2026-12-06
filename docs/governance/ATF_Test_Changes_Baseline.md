@@ -112,29 +112,6 @@ The short labels shall be kept as follows:
 ## Verified technical controls <a id="controale-tehnice-verificate"></a>
 
 <details>
-<summary><strong>Markdown table-fit publication</strong></summary>
-
-```yaml
-testChanges:
-  - id: GOV-DOC-TABLE-FIT-J0
-    status: VERIFIED
-    base: f562ab8a39103d2d347d350088e3fea43f3476a3
-    expires: 2027-01-03
-    reason: Qualify the optional Markdown table-fit check, its independent test inventory, and the g15 producer pins.
-    proof: 'mvn -B -ntp -pl atf-tests -Dtest=TestChangeGovernanceTest test'
-    evidenceSha256: 2df831c4d3c8d97677bb79b74e0e848637b00f7ef852308743a840e3b26e4857
-    paths:
-      - atf-governance-kit/pom.xml
-      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownChecks.java
-      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownTableFit.java
-      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
-      - pom.xml
-```
-
-</details>
-
-<details>
 <summary><strong>Technical control — DOC-ROOT-OVERVIEW-20261121</strong></summary>
 
 ```yaml
