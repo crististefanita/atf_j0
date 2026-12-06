@@ -14,11 +14,12 @@ import static atf.governance.reports.NativeXmlReports.children;
 import static atf.governance.reports.NativeXmlReports.descendants;
 import static atf.governance.reports.NativeXmlReports.require;
 
-/** One read of an original Surefire suite. Execution selection and producer stamps belong to the consumer. */
+/** Native Surefire and pytest suite counters, case identities and properties. */
 public record NativeTestDocument(String rootQualifiedName, String suite, int tests, int failures, int errors, int skipped,
         Map<String, String> counterText, List<Property> properties, List<Property> allProperties, List<Case> cases, Set<String> identities) {
     public record Property(String name, String value) { }
     public record Case(String className, String name, String outcome, String detail) { }
+    public record Pytest(NativeTestDocument suite, String file, String failureMessage) { }
 
     public NativeTestDocument {
         counterText = Map.copyOf(counterText);
@@ -38,6 +39,27 @@ public record NativeTestDocument(String rootQualifiedName, String suite, int tes
         catch (IOException invalid) { throw new NativeXmlReports.InvalidReport("REPORT-XML", invalid.getMessage()); }
         require("testsuite".equals(root.getLocalName()), "REPORT-XML", "Restore the original testsuite root");
         return inspect(root);
+    }
+
+    public static Pytest readPytest(byte[] bytes) throws IOException {
+        Element root = XmlDocuments.parse(bytes, XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
+        var suites = descendants(root, "testsuite");
+        require("testsuites".equals(root.getTagName()) && root.getNamespaceURI() == null && suites.size() == 1
+                        && suites.getFirst().getParentNode() == root && descendants(root, "testcase").size() == 1,
+                "TEST-PROOF-PYTEST", "Retain one original pytest testsuites document with one suite and case");
+        Element source = suites.getFirst();
+        require("pytest".equals(source.getAttribute("name")) && source.getNamespaceURI() == null,
+                "TEST-PROOF-PYTEST", "Keep the native pytest suite name");
+        var suite = inspect(source);
+        require(suite.tests() == 1 && suite.errors() == 0 && suite.skipped() == 0, "TEST-PROOF-PYTEST",
+                "Select one executed pytest case with a call verdict and clean setup and teardown");
+        Element test = children(source, "testcase").getFirst();
+        String file = test.getAttribute("file");
+        require(!file.isBlank() && test.getNamespaceURI() == null,
+                "TEST-PROOF-PYTEST", "Retain the original pytest xunit1 source file attribute");
+        var failures = children(test, "failure");
+        String detail = failures.isEmpty() ? "" : failures.getFirst().getAttribute("message");
+        return new Pytest(suite, file, detail);
     }
 
     public void requireIdentities(Set<String> expected) throws IOException {

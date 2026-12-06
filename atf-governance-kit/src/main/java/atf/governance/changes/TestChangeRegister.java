@@ -91,14 +91,14 @@ final class TestChangeRegister {
             throw new IllegalArgumentException("use an immutable Git commit for " + id);
         String reason = text(row, "reason"), proof = text(row, "proof");
         if (reason.length() < 20) throw new IllegalArgumentException("explain the test change for " + id);
-        if (proof.startsWith("node ")) {
+        if (proof.startsWith("node ") || proof.startsWith("python ")) {
             try {
                 NativeChangeReports.selection(proof);
             } catch (IOException invalid) {
                 throw new IllegalArgumentException(invalid.getMessage() + " for " + id, invalid);
             }
         } else if (!proof.matches("(?s)(mvn|dotnet test)\\s+.+")) {
-            throw new IllegalArgumentException("name the native Maven, dotnet or node test command for " + id);
+            throw new IllegalArgumentException("name the native Maven, dotnet, node or pytest command for " + id);
         }
         var paths = new HashSet<String>();
         if (!row.path("paths").isArray() || row.path("paths").isEmpty())

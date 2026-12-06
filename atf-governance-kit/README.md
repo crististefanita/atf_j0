@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata candidată este `atf.api:atf-governance-kit:1.0.0-g13`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+Coordonata este `atf.api:atf-governance-kit:1.0.0-g17`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
 
 ## Responsabilități și execuție
 
@@ -103,7 +103,7 @@ O cerință comună pornește de la un test existent al consumatorului, o intrar
 <a id="test-change-controls"></a>
 ## Controalele schimbărilor de teste
 
-Producătorul publică același control Git pentru Java, .NET și Node.js. Fiecare proiect declară căile protejate, directorul de feedback și registrul de bază. O cale schimbată cere un control curent legat de commitul de bază al reviziei.
+Producătorul publică același control Git pentru Java, .NET, Node.js și pytest. Fiecare proiect declară căile protejate, directorul de feedback și registrul de bază. O cale schimbată cere un control curent legat de commitul de bază al reviziei.
 
 | Etapă | Responsabilitate locală | Verificare comună |
 |---|---|---|
@@ -130,6 +130,8 @@ Proiecția sursei exclude doar documentele Markdown de feedback, registrul selec
 - `prepare` primește aceleași argumente, apoi ID-ul controlului și un fișier de domeniu extern, nou. Afișează amprenta rulării. Transmite-o către Surefire ca `-Datf.governance.testChanges.runStamp=<stamp>` și în ieșirea testului TRX ca `ATF_CHANGE_PROOF <stamp>`.
 - Rulează selecția nativă exactă din control. Maven declară clase complete prin `-Dtest=`. .NET declară metode cu un filtru exact `FullyQualifiedName=`. Păstrează rapoartele originale ale rulărilor reușite.
 - Pentru `node:test`, declară un nume literal ancorat și un fișier JavaScript relativ la proiect. Extrage raportorul din JAR cu `node-reporter`. Emite `ATF_CHANGE_PROOF <stamp>` din test și păstrează raportul `.node-test.json` original.
+- Pentru pytest, selectează un singur `.py::test_function` relativ la proiect prin `python -m pytest -o junit_family=xunit1`. Scrie amprenta pregătită în proprietatea suitei `atf.governance.testChanges.runStamp` și păstrează fișierul `.pytest.xml` original de la `--junitxml`.
+- Recipisa pytest reconciliază fișierul, cazul, contoarele și eșecul din corpul testului. Păstrează diagnosticul real al controlului în mesajul de eșec. Pregătirea, curățarea și ieșirea capturată nu pot înlocui refuzul selectat.
 - Elimină temporar controlul ACTIVE și rulează din nou testul de admitere. Păstrează raportul nativ al respingerii, cu calea controlată și baza. Restaurează controlul și sursa inițială înainte de înregistrare.
 - `record` primește argumentele `prepare`, urmate de rapoartele de admitere și respingere. Afișează digestul pentru `evidenceSha256`. Mută același control din feedback în registru, în starea VERIFIED.
 

@@ -3059,3 +3059,40 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Recipise Surefire de la producător pentru suportul pytest</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-PYTEST-G17-EN
+    status: VERIFIED
+    base: 5cff02b2c970b758d4679f07fc996f16e53b116f
+    expires: 2027-01-03
+    reason: Publish and qualify original scoped pytest acceptance and rejection receipts.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    evidenceSha256: 564d61d50f1c45bfa812f5997b1991e15b9063ce4cd32c17d5fe88d5f616db7b
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/NativeTestDocument.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/NativeChangeReportsTest.java
+      - pom.xml
+  - id: GOV-PYTEST-G17-RO
+    status: VERIFIED
+    base: f443503a36ba403a62cdb6c00359e59fa85c772c
+    expires: 2027-01-03
+    reason: Publish and qualify original scoped pytest acceptance and rejection receipts.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=atf.api.tests.governance.changes.TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    evidenceSha256: 652092305b1c9faf832bc5eb9b833c70e40bab2d77f080d930cdb8f57ce9fe44
+    paths:
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/changes/NativeChangeReports.java
+      - atf-governance-kit/src/main/java/atf/governance/changes/TestChangeRegister.java
+      - atf-governance-kit/src/main/java/atf/governance/reports/NativeTestDocument.java
+      - atf-governance-kit/src/test/java/atf/governance/changes/NativeChangeReportsTest.java
+      - pom.xml
+```
+
+</details>

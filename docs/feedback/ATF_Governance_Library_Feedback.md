@@ -46,6 +46,8 @@ testChanges:
 
 ## Livrat
 
+- **GOV-PYTEST · Recipise pytest originale.** Governance Kit g17 verifică sursa și cazul xunit1, amprenta suitei și mesajul nativ de respingere. [Revizia producătorului](../governance/ATF_Test_Changes_Baseline.md)
+
 - **GOV-EVIDENCE-ADOPTION · Toolkit și ATF_TS.** [Publicația g2-t5](../../lib/README.Governance.md) a trecut 34 de verificări la producător în fiecare ediție. Arhivele sunt identice octet cu octet. Încărcătorul izolat a măsurat inventarul împachetat și a respins dovezile cu legături simbolice.
   - **Dovada consumatorului.** ATF_TS folosește arhiva fixată la calificarea Shop și la reverificare. Perechea acceptată păstrează cele cinci verdicte originale de trecere și trei fișiere măsurate per motor. [Catalogul de rapoarte al consumatorului](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
 
