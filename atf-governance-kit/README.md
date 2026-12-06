@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The coordinate is `atf.api:atf-governance-kit:1.0.0-g18`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The coordinate is `atf.api:atf-governance-kit:1.0.0-g19`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
 
 ## Ownership and execution
 
@@ -38,13 +38,14 @@ flowchart LR
 
 ## Mechanisms and local policy
 
-**Compact Markdown tables.** Call `MarkdownChecks.tableFit(table, maxRun)` on each selected `MarkdownSource.Table`, alongside the existing shape check. Choose the visible-run budget for the table’s role. Use compact labels in decision tables and keep exact selectors or commands in a nearby code block.
+**Compact Markdown tables.** Check shape and run `MarkdownChecks.tableFit(table, maxRun)` with a budget suited to the table.
+Use short labels and keep exact selectors or commands in the recipe or evidence that uses them.
 
 - Use `VisibleSection.find(source, anchor)` to read heading boundaries, visible fences and tables outside disclosures.
 - Keep required rows, routes and repair hints in the consumer. Place the explicit anchor on its own line before the section heading.
 
 - `DOC-TABLE-FIT` gives the physical line, one-based column, observed run length and selected budget. Separator rows are ignored.
-- The rule counts Unicode code points in runs of visible text. Inline links contribute their label, code contributes its contents, and regular whitespace and explicit breaks divide runs.
+- The rule counts Unicode code points in runs of visible text. Inline links and resolved reference links contribute their label, code contributes its contents, and regular whitespace and explicit breaks divide runs.
 - Apply the rule where a long identifier would squeeze neighboring text. The renderer sets column widths according to its font and viewport. Validate those widths in the renderer when visual acceptance is needed.
 
 [Positive and negative controls](src/test/java/atf/governance/markdown/MarkdownTableFitTest.java)

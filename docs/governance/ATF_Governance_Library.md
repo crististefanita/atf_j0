@@ -4,7 +4,7 @@
 
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
-- GovKit `1.0.0-g18` uses Core `1.0.0-c6`. The producer verifies the library, then consumers run their native checks.
+- GovKit `1.0.0-g19` uses Core `1.0.0-c6`. The producer verifies the library, then consumers run their native checks.
 - Use `GOV-DOC-TABLE-FIT` for selected cells with long visible text. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
 - The project chooses the command, deadline and capture for pre-build admission and owned-process cleanup.
 

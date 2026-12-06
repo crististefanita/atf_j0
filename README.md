@@ -51,48 +51,30 @@ Reporting renders supplied evidence; UI integration and browser checks use Playw
 <a id="verificare"></a>
 ## Verify
 
-With JDK 21 and Maven, prepare an owned TMP checkout using the [safe execution protocol](docs/execution/ATF_Build_And_Execution_Safety.md). Start with reactor governance, then select the relevant module tests:
+Use JDK 21 and Maven. Run reactor governance from an isolated checkout, then select the module tests for the change. The [execution recipe](docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance) owns the commands.
 
-```powershell
-mvn -B -ntp -N validate
-mvn -B -ntp -pl atf-tests -am test '-Dtest=WholeAtfGovernanceSuiteTest' '-Dsurefire.failIfNoSpecifiedTests=false'
-```
-
-Governance checks project contracts; application execution and rendered-report acceptance require their own tests.
+Governance checks project contracts. Application behavior and rendered reports require their own evidence.
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
 ## Core diagram
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 14px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Consumers[Consumers]
-    Contract[Test contract]
-    Runtime[Runtime]
-    Verdict[Verdict]
-    Reporting[Reporting]
-    Artifact[HTML artifact]
-    Audit[Browser audit]
-    Governance[Governance]
-    Consumers -->|declares| Contract
-    Contract -->|configures| Runtime
-    Runtime -->|supplies| Reporting
-    Runtime -->|feeds| Verdict
-    Verdict -->|supplies| Reporting
-    Reporting -->|publishes| Artifact
-    Artifact -->|exposes| Audit
-    Governance -. protects .-> Contract
-    Governance -. protects .-> Reporting
+    Contract[Contract] -->|sets up| Run[Run]
+    Run -->|informs| Verdict[Verdict]
+    Run -->|sends evidence| Report[Report]
+    Verdict -->|feeds| Report
+    Report -->|enables| Audit[Audit]
 ```
 
 <details>
 <summary><strong>Legend — execution, evidence and inspection</strong></summary>
 
-- **Consumers and contract:** the test declares its intent, configuration, fixtures and layer.
-- **Runtime and verdict:** transport returns observations; consumer-composed validation produces verdicts and diagnostics.
-- **Reporting and artifact:** supplied evidence becomes inspectable HTML/CSS/JavaScript in Extent or fallback.
-- **Audit and governance:** browser tests check DOM, tables, filters and rendering; architecture gates protect dependency boundaries.
+- **Contract and run:** Shop and AutoEx declare test intent, fixtures and configuration. The runtime captures observations.
+- **Verdict and report:** consumer validations decide the result. Reporting publishes the verdict and observations as Extent or fallback HTML.
+- **Audit and governance:** browser tests inspect the rendered evidence. Reactor rules protect ownership and contracts. The [architecture](docs/architecture/ATF_Architecture.md) defines module boundaries.
 
 </details>
 

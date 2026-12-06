@@ -168,3 +168,42 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Visible table reference review</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-TABLE-FIT-REFERENCES-EN
+    status: ACTIVE
+    base: 1c7e544650f53236efabf5be5f49ff380c75e968
+    expires: 2027-01-03
+    reason: Measure resolved reference labels and retain diagnostics for visible long text.
+    proof: 'mvn -B -ntp -pl atf-console -am -Dtest=MarkdownTableFitTest,GovernanceProcessTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/links/MarkdownLinkSyntax.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownReferences.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownSource.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownTableFit.java
+      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java
+  - id: GOV-TABLE-FIT-REFERENCES-RO
+    status: ACTIVE
+    base: bc7fd084466cf8b1082479284501a236a9df8b4a
+    expires: 2027-01-03
+    reason: Measure resolved reference labels and retain diagnostics for visible long text.
+    proof: 'mvn -B -ntp -pl atf-console -am -Dtest=MarkdownTableFitTest,GovernanceProcessTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/links/MarkdownLinkSyntax.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownReferences.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownSource.java
+      - atf-governance-kit/src/main/java/atf/governance/markdown/MarkdownTableFit.java
+      - atf-governance-kit/src/test/java/atf/governance/markdown/MarkdownTableFitTest.java
+```
+
+</details>
