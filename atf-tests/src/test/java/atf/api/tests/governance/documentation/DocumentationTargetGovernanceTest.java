@@ -33,6 +33,7 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget("docs/execution/ATF_Build_And_Execution_Safety.md")
 @DocumentationTarget("docs/reporting/ATF_Evidence_Capture_Contract.md")
 @DocumentationTarget("docs/reporting/ATF_Reporting_Contract.md")
+@DocumentationTarget("docs/execution/ATF_TestingStrategy.md")
 @DocumentationTarget("docs/execution/ATF_Testing_Guide.md")
 @DocumentationTarget("docs/governance/ATF_Test_Changes_Baseline.md")
 @DocumentationTarget("docs/execution/ATF_Test_Infrastructure_Annotations.md")

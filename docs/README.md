@@ -41,7 +41,7 @@ J0 owns Reporting implementation and regressions; J1 owns AutoEx/Shop scenarios.
 | Inline evidence without external artifacts | [composition contract](reporting/ATF_Inline_Audit_Contract.md) | How do we keep facts, comparisons and PNG in the right owner? |
 | transverse evidence | [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) | How are flow, policy, source and publisher separated? |
 | practice | [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) | How do we add code without drift? |
-| test | [ATF_Testing_Guide.md](execution/ATF_Testing_Guide.md) | Which layer, module and proof fit the behavior? |
+| test | [Testing strategy](execution/ATF_TestingStrategy.md) · [Test guide](execution/ATF_Testing_Guide.md) | Which layer, module and proof fit the behavior? |
 | test infrastructure | [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) | how do I declare the level, channel, output, setup and documentation? |
 | E2E cross-sectional support | README [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) and [Automation Exercise](../atf-test-auto-ex/README.md) together with [ATF architecture](architecture/ATF_Architecture.md) | Which neutral primitives are reused in Test Kit, and what harness UI remains in the consumer? |
 | Proposed design | [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) | what boundary and target contract are we discussing without declaring them delivered? |
