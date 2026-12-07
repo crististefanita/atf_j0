@@ -53,7 +53,7 @@ Reporting renders supplied evidence; UI integration and browser checks use Playw
 
 Use JDK 21 and Maven. Run reactor governance from an isolated checkout, then select the module tests for the change. The [execution recipe](docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance) owns the commands.
 
-Governance checks project contracts. Application behavior and rendered reports require their own evidence.
+Governance checks project contracts. Application behavior and rendered reports require their own evidence. The [runnable tests](docs/execution/runnable-tests/README.md) include source, commands and report locations.
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
