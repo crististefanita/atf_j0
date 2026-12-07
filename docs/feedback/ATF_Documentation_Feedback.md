@@ -17,6 +17,15 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 | stil comun și paritatea edițiilor | [standardul documentar](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), guvernanța documentației și comparatorul edițiilor fixate pe commit |
 | scenarii ale consumerilor și criterii comune din afara bibliotecilor | J1; acceptanța independentă rămâne la fiecare consumer |
 
+<a id="doc-testing-guide-native-admission"></a>
+## DOC-TESTING-GUIDE — admitere nativă și publicare
+
+**Stare:** deschis. **Responsabil:** ATF Governance Kit.
+
+- Califică descoperirea ghidului și matricea de teste în ambele ediții. Păstrează rapoartele originale de admitere și refuz pentru aceeași selecție. Retrage doar controlul activ în proba de refuz și verifică diagnosticul `TEST-CHANGE-REQUIRED` pentru căile protejate.
+- Rulează pe checkout-ul Windows real. Acoperă ieșirea goală din `git diff --cached`, căile delimitate cu NUL, diff-ul binar și limita de timp pentru `git add -A` în indexul privat. Păstrează verificările de perimetru și cod de ieșire.
+- Verifică ambele recepții pe sursa exactă, închide controalele ca `VERIFIED` și confirmă paritatea EN/RO înainte de publicarea regulii. [Ghidul de testare](../execution/ATF_TestingGuide.md) · [Registrul schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md)
+
 ## DOC-MODULE-README — documentează fiecare modul întreținut
 
 **Stare:** deschis. **Responsabil:** verificările de documentație ale ATF Governance Kit.
