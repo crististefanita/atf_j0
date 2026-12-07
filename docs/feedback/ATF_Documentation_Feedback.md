@@ -17,6 +17,15 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 | house style and edition parity | [documentation standard](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), documentation governance and the commit-pinned edition comparator |
 | consumer scenarios and shared nonlibrary criteria | J1; independent acceptance remains with each consumer |
 
+<a id="doc-testing-guide-native-admission"></a>
+## DOC-TESTING-GUIDE — native admission and publication
+
+**Status: Open. Owner:** ATF Governance Kit.
+
+- Qualify guide discovery and the test matrix in both editions. Keep the original admission and refusal reports for the same scope. Withhold only the active control in the refusal run and require `TEST-CHANGE-REQUIRED` for the protected paths.
+- Exercise the real Windows checkout. Cover empty output from `git diff --cached`, NUL-delimited paths, the binary diff and the bounded `git add -A` in the private index. Keep the original scope and exit checks.
+- Verify both receipts against the exact source, close the controls as `VERIFIED` and check EN/RO parity before publishing the rule. [Testing guide](../execution/ATF_TestingGuide.md) · [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md)
+
 ## DOC-MODULE-README — document every maintained module
 
 **Status: Open. Owner:** ATF Governance Kit documentation checks.
