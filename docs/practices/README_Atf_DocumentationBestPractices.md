@@ -61,7 +61,7 @@ Uniformitatea README-urilor se obține prin Markdown semantic, nu prin CSS sau f
 
 Documentația stabilă și feedback-ul au ritmuri diferite. README-ul ownerului descrie contractul validat; feedback-ul se schimbă dinamic pe măsură ce apar dovezi, se închid TODO-uri sau se modifică limita rămasă.
 
-Fiecare proiect ATF păstrează un singur `ATF_TestingStrategy.md` în documentația de test și îl leagă din indexul responsabil. Strategia definește perimetrul, selecția testelor și dovezile admisibile. Inventarul suitelor și comenzile de execuție rămân la responsabilii lor. J0 înregistrează [strategia proprie](../execution/ATF_TestingStrategy.md) în `DocumentationTargetGovernanceTest`.
+Fiecare proiect ATF leagă `ATF_TestingStrategy.md` și `ATF_TestingGuide.md` dintr-un index al responsabilului. Strategia definește perimetrul, selecția testelor și dovezile admisibile. Ghidul oferă cerințele de rulare, matricea de teste, comenzile și locațiile dovezilor. J0 ilustrează cele două contracte în [strategie](../execution/ATF_TestingStrategy.md) și [ghid](../execution/ATF_TestingGuide.md).
 
 <a id="approved-baseline-takes-precedence"></a>
 <a id="precedența-baseline-ului-aprobat"></a>

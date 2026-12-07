@@ -41,7 +41,7 @@ J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/
 | dovezi inline fără artifacte externe | [contractul de compoziție](reporting/ATF_Inline_Audit_Contract.md) | cum păstrăm faptele, comparațiile și PNG în ownerul corect? |
 | evidence transversal | [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) | cum se separă flow-ul, policy-ul, sursa și publisherul? |
 | practică | [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) | cum adăugăm cod fără drift? |
-| testare | [Strategia de testare](execution/ATF_TestingStrategy.md) · [Ghid de testare](execution/ATF_Testing_Guide.md) | Ce nivel, modul și dovadă aleg pentru un comportament? |
+| testare | [Strategia de testare](execution/ATF_TestingStrategy.md) · [Ghidul de testare](execution/ATF_TestingGuide.md) | Ce nivel, modul și dovadă aleg pentru un comportament? |
 | infrastructură de test | [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) | cum declar nivelul, canalul, output-ul, setup-ul și documentația? |
 | suport E2E transversal | README-urile [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) și [Automation Exercise](../atf-test-auto-ex/README.md), împreună cu [arhitectura ATF](architecture/ATF_Architecture.md) | ce primitive neutre se reutilizează în Test Kit, iar ce harness UI rămâne la consumer? |
 | design propus | [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) | ce boundary și contract țintă discutăm, fără a le declara livrate? |
