@@ -53,7 +53,7 @@ Reporting randează dovezile primite; integrarea UI și verificările browser fo
 
 Folosește JDK 21 și Maven. Rulează guvernanța reactorului într-un checkout izolat și alege apoi testele modulului afectat. Comenzile sunt în [rețeta de execuție](docs/execution/ATF_Build_And_Execution_Safety.md#staging-for-test-change-governance).
 
-Guvernanța verifică regulile proiectului. Comportamentul aplicației și rapoartele randate cer dovezi proprii.
+Guvernanța verifică regulile proiectului. Comportamentul aplicației și rapoartele randate cer dovezi proprii. [Testele de rulat](docs/execution/runnable-tests/README.md) leagă sursele, comenzile și locațiile rapoartelor.
 
 <a id="core-diagram"></a>
 <a id="diagramă-de-bază"></a>
