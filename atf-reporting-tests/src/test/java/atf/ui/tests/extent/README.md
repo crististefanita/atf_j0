@@ -60,7 +60,7 @@ Regula este intenționat strictă:
 
 Un journey complet de audit aparține lui `e2e`; o componentă browser izolată verifică numai fixture-ul local și boundary-ul declarat. Un flow, locator, fixture, inspector sau dynamic engine aparține lui `support`. `component` nu are voie să devină un depozit pentru helper-e.
 
-Nivelul, canalul și output-ul se declară prin [adnotările TestKit](../../../../../../../../docs/execution/ATF_Test_Infrastructure_Annotations.md).
+Nivelul, canalul și output-ul se declară prin [adnotările TestKit](../../../../../../../../docs/practices/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="api-preparation-against-ui-validation"></a>
 <a id="pregătirea-prin-api-față-de-validarea-ui"></a>

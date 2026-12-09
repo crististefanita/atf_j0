@@ -131,7 +131,7 @@ Scannerul oferă verificarea lexicală; fiecare consumer deține inventarul și 
 | Acceptanță scoped | `ScopedAcceptanceRun` aplică override-ul numai callback-ului sincron, restaurează valoarea anterioară inclusiv la `Error`, apoi colectează fișierele selectate de caller; `ScopedAcceptanceRunTest` probează cauza identică, filtrul și eroarea colectării. |
 | Integrare | Guvernanța whole-ATF verifică limitele Shop/AutoEx; kit-ul nu citește YAML și nu pornește browserul. |
 
-- API, precedență și probe: [adnotările de infrastructură](../docs/execution/ATF_Test_Infrastructure_Annotations.md).
+- API, precedență și probe: [adnotările de infrastructură](../docs/practices/ATF_Test_Infrastructure_Annotations.md).
 - Verificarea manuală IntelliJ pentru output project-relative:
   [ghidul suitei Extent](../atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij).
 
@@ -179,7 +179,7 @@ flowchart LR
 
 </details>
 
-Contractul runtime este la [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); exemplele sunt în [ghidul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
+Contractul runtime este la [UI](../atf-ui/README.md#recuperare-be-prin-observație-pasivă); exemplele sunt în [ghidul adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md#recuperare-be-declarată).
 
 <a id="comparison-junit-with-neutral-evidence"></a>
 <a id="comparații-junit-cu-dovadă-neutră"></a>
@@ -295,7 +295,7 @@ flowchart LR
 - Politica aparține clasei Jupiter, inclusiv la lansarea unei metode; adnotarea
   pe `@Suite` nu se moștenește de către clasele selectate.
 
-Precedența de mai sus este specifică `AtfReportPath`. Contractul complet este în [ghidul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+Precedența de mai sus este specifică `AtfReportPath`. Contractul complet este în [ghidul adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 <a id="wealth-values-per-class-or-execution"></a>
 <a id="valori-cu-ownership-per-clasă-sau-execuție"></a>
@@ -352,7 +352,7 @@ Nu se creează un modul UI nou și nu se mută harness-urile consumerilor ca ata
 | Configurație, captură și mapping specifice aplicației fără JUnit/Kit | runtime-ul `src/main` al consumerului; browserul generic rămâne în UI, rendererul în Reporting |
 | Lifecycle-ul sau extensia JUnit UI | rămân locale până când ambele consumatoare demonstrează același contract; `atf-ui` consumă deja Test Kit în test scope, deci dependența inversă ar crea ciclu |
 | Scope-ul Shop pentru Test Kit | importurile și dependența Maven sunt în `test` scope; verificat de `ConsumerModuleArchitectureGovernanceTest` din `atf-tests` |
-| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/execution/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md). |
+| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/practices/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md). |
 | Activare E2E | `AtfE2eActivationPolicy` rezolvă semnalele deja colectate de extensia consumerului; nu citește YAML sau proprietăți de sistem și nu pornește browserul |
 
 <a id="re-use-without-a-new-support-module"></a>

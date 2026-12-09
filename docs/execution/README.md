@@ -4,9 +4,9 @@
 
 Alege nivelul de test, configurează rularea și păstrează dovezile generate în staging izolat.
 
-- [Ghidul testelor API](ATF_Api_Test_Guide.md)
+- [Ghidul testelor API](../practices/ATF_Api_Test_Guide.md)
 - [Siguranța buildului și execuției](ATF_Build_And_Execution_Safety.md)
-- [Adnotări pentru teste](ATF_Test_Infrastructure_Annotations.md)
+- [Adnotări pentru teste](../practices/ATF_Test_Infrastructure_Annotations.md)
 - [Strategia de testare](ATF_TestingStrategy.md)
 - [Ghid de testare](ATF_TestingGuide.md)
 - [Regulile workspace-ului](ATF_Workspace_Rules.md)

@@ -1525,7 +1525,7 @@ copiate aici ca reguli paralele.
 
 - [Arhitectura ATF](../docs/architecture/ATF_Architecture.md) — limite între module și ownership;
 - [Ghidul de testare ATF](../docs/execution/ATF_Testing_Guide.md) — niveluri de verificare și traseul canonic;
-- [Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) — declarațiile de nivel, canal, fixture și output;
+- [Contractul adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md) — declarațiile de nivel, canal, fixture și output;
 - [Contractul de captură](../docs/reporting/ATF_Evidence_Capture_Contract.md) — axele generice pentru flow, acțiuni și screenshot;
 - [`atf-core`](../docs/architecture/ATF_Core_Consumer.md) — contracte neutre și transport;
 - [`atf-console`](../lib/README.Console.md) — politica diagnosticelor și afișarea căii raportului;

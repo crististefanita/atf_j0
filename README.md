@@ -305,7 +305,7 @@ Folosește README-ul ownerului pentru API și detalii de execuție; [indexul doc
 
 | Arie | Document owner | Întrebarea cititorului |
 |---|---|---|
-| Declarații de test | [Test Kit](atf-test-kit/README.md), [adnotări](docs/execution/ATF_Test_Infrastructure_Annotations.md) | Cum declarăm nivelul, canalul, output-ul și setup-ul? |
+| Declarații de test | [Test Kit](atf-test-kit/README.md), [adnotări](docs/practices/ATF_Test_Infrastructure_Annotations.md) | Cum declarăm nivelul, canalul, output-ul și setup-ul? |
 | Fundație | [Core](atf-core/README.md) | Ce modele, lifecycle și porturi sunt neutre? |
 | Transport determinist | [Mock](atf-mock/README.md) | Cum reproducem schimburile API? |
 | Verdict semantic | [Validation](atf-validation/README.md) | Cum verificăm un răspuns? |

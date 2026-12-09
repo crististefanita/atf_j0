@@ -231,7 +231,7 @@ Mapping-ul adnotării este responsabilitatea adaptorului consumer:
 - `ShopE2eContextEvidenceProfileTest` verifică profilul explicit și agregarea fazelor;
   `ReportEvidenceProfileIntegrationTest` verifică izolarea generică a scenariilor.
 - Reducerea suitei live are criterii distincte în
-  [acceptanța business a consumerilor](ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
+  [acceptanța business a consumerilor](../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
 
 <a id="opt-in-to-the-report-path"></a>
 <a id="opt-in-pentru-calea-raportului"></a>

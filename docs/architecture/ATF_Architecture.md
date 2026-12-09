@@ -84,7 +84,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — execuție și dovezi</strong></summary>
 
-[Execuție API](../execution/ATF_Api_Test_Guide.md) · [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) · [Contractul de raportare](../reporting/ATF_Reporting_Contract.md)
+[Execuție API](../practices/ATF_Api_Test_Guide.md) · [Contractul de captură](../reporting/ATF_Evidence_Capture_Contract.md) · [Contractul de raportare](../reporting/ATF_Reporting_Contract.md)
 
 </details>
 
@@ -100,7 +100,7 @@ flowchart LR
 - `acceptance` este politica implicită de transport și folosește date simulate controlate. Execuția API live cere activare explicită și declararea adresei de bază.
 - `Paths` păstrează vocabularul rutelor. Catalogul de scenarii definește operația și autentificarea, iar executorul primește cererea deja compusă.
 
-Consultă [încărcătorul de configurație](../../atf-core/src/main/java/atf/core/config/source/ApiBootstrapConfigurationLoader.java) și [ghidul de testare API](../execution/ATF_Api_Test_Guide.md).
+Consultă [încărcătorul de configurație](../../atf-core/src/main/java/atf/core/config/source/ApiBootstrapConfigurationLoader.java) și [ghidul de testare API](../practices/ATF_Api_Test_Guide.md).
 
 <a id="liability-limits-of-api-tests-and-audit-ui"></a>
 <a id="limitele-de-responsabilitate-ale-testelor-api-și-auditului-ui"></a>

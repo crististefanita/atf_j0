@@ -3139,3 +3139,29 @@ testChanges:
 ```
 
 </details>
+
+## J0-DOC-DIRECTORY-20261209
+
+```yaml
+testChanges:
+  - id: J0-DOC-DIRECTORY-20261209-EN
+    status: VERIFIED
+    evidenceSha256: a4422f696c889118540d1fe6a4b93dbd126e86139720b02f4bbc1f96c97735ff
+    base: b16ce4f63bf861dce2355a18a64abf8d8c6019bf
+    expires: 2027-03-09
+    reason: Select the canonical guides after moving test design and declaration into engineering practices.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=DocumentationOrganizationGovernanceTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: J0-DOC-DIRECTORY-20261209-RO
+    status: VERIFIED
+    evidenceSha256: aa3a114cc3b5f47b2d15cead4e9060ba4555407a388301fef8fc1b45bdf93c03
+    base: d7a311db748345711fb46f06a9df162c38835462
+    expires: 2027-03-09
+    reason: Selectează căile canonice ale ghidurilor despre proiectarea și declararea testelor după mutare.
+    proof: mvn -B -ntp -pl atf-tests -am "-Dtest=DocumentationOrganizationGovernanceTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```

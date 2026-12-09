@@ -180,7 +180,7 @@ Suita nu garantează singură raport comun: adaptorul trebuie să dețină expli
 - Un HTTP respins păstrează request-ul, răspunsul disponibil și comparațiile FAIL;
   o clasă reușită nu acoperă eșecul clasei-surori din artifactul comun.
 - Componentele fără trafic publică verificări prin adaptorul de componentă,
-  fără request-uri sintetice; contractul este în [ghidul de testare](ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+  fără request-uri sintetice; contractul este în [ghidul de testare](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
 
 <a id="cleanup-and-faillure"></a>
 <a id="cleanup-și-failure"></a>

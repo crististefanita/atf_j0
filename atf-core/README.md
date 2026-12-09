@@ -271,7 +271,7 @@ consumer annotation
 | loader generic pentru `atf.yaml` | `config.source` din core |
 | catalog concret, YAML mock, JUnit și orchestration | modulele consumatoare |
 
-Catalogul de servicii este compoziție de produs, nu platformă generică. Contractul adnotărilor este în [documentația de infrastructură](../docs/execution/ATF_Test_Infrastructure_Annotations.md); Core main nu depinde de TestKit.
+Catalogul de servicii este compoziție de produs, nu platformă generică. Contractul adnotărilor este în [documentația de infrastructură](../docs/practices/ATF_Test_Infrastructure_Annotations.md); Core main nu depinde de TestKit.
 
 `RecordingApiTransport` este decoratorul generic pentru evidence:
 

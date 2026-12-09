@@ -68,7 +68,7 @@ Etichetele scurte păstrează următorul sens:
 
 `support` nu este un nivel executabil. Fixture-urile, builder-ele, locators, loader-ele și adapters rămân auxiliare; metoda de test deține assertion-ul și clasa executabilă declară exact o adnotare `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest` sau `@AtfE2eTest`.
 
-Canalul `UI`/`API`/`UI_API` este separat de nivel și de tag-urile JUnit. API-ul implementat pentru canale, output, setup și documentație este în [Adnotări de infrastructură pentru teste](ATF_Test_Infrastructure_Annotations.md).
+Canalul `UI`/`API`/`UI_API` este separat de nivel și de tag-urile JUnit. API-ul implementat pentru canale, output, setup și documentație este în [Adnotări de infrastructură pentru teste](../practices/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="consumer-component-audit"></a>
 <a id="auditul-componentelor-consumerilor"></a>
@@ -561,7 +561,7 @@ Aceste comenzi descriu selecția, nu autorizează build în checkout-ul cu proce
 | Întrebare | Document owner |
 |---|---|
 | care este boundary-ul unui modul? | [ATF Architecture](../architecture/ATF_Architecture.md) |
-| cum se adaugă un test API? | [ATF API Test Guide](ATF_Api_Test_Guide.md) |
+| cum se adaugă un test API? | [ATF API Test Guide](../practices/ATF_Api_Test_Guide.md) |
 | ce formă are evidence-ul și raportul? | [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md) |
 | unde sunt testate flows și config-ul Practice Shop? | [Practice Shop README](../../atf-test-practice-shop/README.md) |
 | ce protejează suita whole-reactor? | [ATF Tests README](../../atf-tests/README.md) |

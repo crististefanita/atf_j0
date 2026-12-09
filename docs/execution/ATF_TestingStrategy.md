@@ -23,4 +23,4 @@ Alege cea mai mică probă care poate distinge defectul. Include un control nega
 - Notează identitatea pachetului și configurația consumatorului la verificarea unei biblioteci publicate. Atribuie rezultatul consumatorului și perimetrului executat.
 - Precizează limita fiecărei verificări. Un test cu intrări controlate acoperă acele intrări. Un scenariu nativ acoperă platforma configurată pe care a rulat.
 
-[Adnotările de test](ATF_Test_Infrastructure_Annotations.md) · [Capturarea dovezilor](../reporting/ATF_Evidence_Capture_Contract.md) · [Izolarea execuției](ATF_Build_And_Execution_Safety.md)
+[Adnotările de test](../practices/ATF_Test_Infrastructure_Annotations.md) · [Capturarea dovezilor](../reporting/ATF_Evidence_Capture_Contract.md) · [Izolarea execuției](ATF_Build_And_Execution_Safety.md)

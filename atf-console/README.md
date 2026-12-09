@@ -10,7 +10,7 @@
 
 **Trasee rapide:** [Configurare](#configurație-yaml) · [Integrare JUnit](#integrare) · [Copii dinamici](#testare) · [Probă locală](#verificare-rapidă)
 
-`AtfConsoleTestExtension` aplică politica Test Kit `@AtfConsoleMessages` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit; probele JUnit Platform acoperă concurența și lifecycle-ul. [Contractul adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md) definește precedența.
+`AtfConsoleTestExtension` aplică politica Test Kit `@AtfConsoleMessages` peste `ConsoleSettings`/YAML. Testele dinamice folosesc helperul explicit; probele JUnit Platform acoperă concurența și lifecycle-ul. [Contractul adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md) definește precedența.
 
 | Intrare | Ieșire | Graniță |
 |---|---|---|
@@ -23,7 +23,7 @@ Notificarea căii raportului este opt-in și independentă de detaliile testului
 
 - `REPORT_PUBLISHED` poartă calea absolută a artifactului Extent confirmat; `AtfConsoleReporter` o afișează numai cu opt-in explicit pentru cale.
 - Fabricile standard și `configuredStdout()` lasă notificarea căii oprită; `reporting.console.enabled: false` o suprimă.
-- `@AtfConsoleMessages` controlează detaliile, nu notificarea căii. Rapoartele comune agregă politica implementată a ownerilor; vezi [contractul adnotărilor Test Kit](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `@AtfConsoleMessages` controlează detaliile, nu notificarea căii. Rapoartele comune agregă politica implementată a ownerilor; vezi [contractul adnotărilor Test Kit](../docs/practices/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 | Simptom | Verifică întâi | Graniță |
 |---|---|---|

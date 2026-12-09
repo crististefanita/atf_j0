@@ -765,7 +765,7 @@ Ancorele de output sunt:
 | Probe unitare | Director implicit și E2E păstrate; valori goale, absolute sau cu traversare respinse |
 
 - API-ul implementat, precedence-ul și limitele sunt în
-  [documentația adnotărilor](../docs/execution/ATF_Test_Infrastructure_Annotations.md);
+  [documentația adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md);
 - verificarea IntelliJ a output-ului project-relative, când se schimbă resolverul
   sau compoziția IDE, este documentată în [ghidul suitei Extent](src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij);
 - importă root `pom.xml` ca proiect Maven și folosește **Reîncarcă toate proiectele Maven** înainte de prima rulare sau după schimbări de module;

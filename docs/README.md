@@ -42,7 +42,7 @@ J0 deține implementarea și regresiile Reporting; J1 deține scenariile AutoEx/
 | evidence transversal | [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) | cum se separă flow-ul, policy-ul, sursa și publisherul? |
 | practică | [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) | cum adăugăm cod fără drift? |
 | testare | [Strategia de testare](execution/ATF_TestingStrategy.md) · [Ghidul de testare](execution/ATF_TestingGuide.md) | Ce nivel, modul și dovadă aleg pentru un comportament? |
-| infrastructură de test | [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) | cum declar nivelul, canalul, output-ul, setup-ul și documentația? |
+| infrastructură de test | [ATF_Test_Infrastructure_Annotations.md](practices/ATF_Test_Infrastructure_Annotations.md) | cum declar nivelul, canalul, output-ul, setup-ul și documentația? |
 | suport E2E transversal | README-urile [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) și [Automation Exercise](../atf-test-auto-ex/README.md), împreună cu [arhitectura ATF](architecture/ATF_Architecture.md) | ce primitive neutre se reutilizează în Test Kit, iar ce harness UI rămâne la consumer? |
 | design propus | [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) | ce boundary și contract țintă discutăm, fără a le declara livrate? |
 | execuție | [ATF_Build_And_Execution_Safety.md](execution/ATF_Build_And_Execution_Safety.md) | cum lucrăm fără să oprim run-uri? |
@@ -94,8 +94,8 @@ flowchart LR
 | Scop | Documente de pornire |
 |---|---|
 | Orientare și ownership | [Arhitectură](architecture/ATF_Architecture.md) · [README root](../README.md) |
-| Scriere și stratificarea testelor | [Ghid de testare](execution/ATF_Testing_Guide.md) · [Ghid API](execution/ATF_Api_Test_Guide.md) · [Bune practici de cod](practices/README_Atf_CodeBestPractices.md) |
-| Adnotări reutilizabile și tag-uri | [Contractul implementat](execution/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
+| Scriere și stratificarea testelor | [Ghid de testare](execution/ATF_Testing_Guide.md) · [Ghid API](practices/ATF_Api_Test_Guide.md) · [Bune practici de cod](practices/README_Atf_CodeBestPractices.md) |
+| Adnotări reutilizabile și tag-uri | [Contractul implementat](practices/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
 | Reporting și evidence | [Contract reporting](reporting/ATF_Reporting_Contract.md) · [Contract display/layout](reporting/ATF_Reporting_Display_Contract.md) · [Contract evidence](reporting/ATF_Evidence_Capture_Contract.md) · [README reporting](../atf-reporting/README.md) |
 | Consumatori și guvernanță | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) · [ATF Tests](../atf-tests/README.md) · [registrul feedback](feedback/README.md) |
 | Design și implementare AI | [Design de referință](architecture/ATF_AI_Evaluation_Design.md) · [comparator implementat](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [gap-uri active](feedback/libraries/README_AI_Evaluation.md) |
@@ -132,7 +132,7 @@ Ordinea completă de lectură este păstrată colapsată mai jos:
    — contractul stabil pentru selecția API, mock-backed expected projection, secțiuni Extent și validarea UI reutilizabilă.
 14. [../atf-debug-ui/README.md](../atf-debug-ui/README.md) — publicarea
    read-only a unui HTML pentru investigație manuală în Playwright/TAB MCP.
-15. [ATF_Api_Test_Guide.md](execution/ATF_Api_Test_Guide.md) — pașii minimali pentru un test API nou.
+15. [ATF_Api_Test_Guide.md](practices/ATF_Api_Test_Guide.md) — pașii minimali pentru un test API nou.
 16. [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) — contractul
     transversal pentru flow mode, screenshot policy, source și testare pe niveluri.
 17. [ATF_Reporting_Contract.md](reporting/ATF_Reporting_Contract.md) — arborele Extent,
@@ -151,7 +151,7 @@ Ordinea completă de lectură este păstrată colapsată mai jos:
     tehnice `VERIFIED` de tranziție, separate de cerințele funcționale.
 24. [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) — modelele țintă și
     deciziile de boundary pentru AI evaluation/workflow; design propus, nu inventar de funcționalități livrate.
-25. [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) —
+25. [ATF_Test_Infrastructure_Annotations.md](practices/ATF_Test_Infrastructure_Annotations.md) —
     niveluri și tag-uri, canale, output project-relative, setup API și documentație; contract implementat și limitele probelor.
 
 </details>
