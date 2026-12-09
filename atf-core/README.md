@@ -269,7 +269,7 @@ consumer annotation
 | generic loader for `atf.yaml` | `config.source` of core |
 | specific catalogue, YAML mok, JUnit and orchestration | consumption modules |
 
-The service catalogue is product composition, not generic platform. The annotation contract is in [infrastructure documentation](../docs/execution/ATF_Test_Infrastructure_Annotations.md); Core main does not depend on TestKit.
+The service catalogue is product composition, not generic platform. The annotation contract is in [infrastructure documentation](../docs/practices/ATF_Test_Infrastructure_Annotations.md); Core main does not depend on TestKit.
 
 `RecordingApiTransport` is a reusable observation decorator:
 

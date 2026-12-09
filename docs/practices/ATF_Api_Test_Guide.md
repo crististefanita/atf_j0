@@ -176,7 +176,7 @@ The suite alone does not guarantee a shared report: the adapter must explicitly
 - Shop audit starts before the client and credentials and publishes after cleanup, including on failure exits. A missing response does not invent an HTTP status or body.
 - A rejected HTTP response retains the request, available response, and FAIL comparisons; a passing class does not cover a sibling class failure in the shared artifact.
 - Components without traffic shall publish checks through the component adapter,
-  no synthetic quests; the contract is in [test guide](ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+  no synthetic quests; the contract is in [test guide](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
 
 <a id="cleanup-and-faillure"></a>
 <a id="cleanup-și-failure"></a>

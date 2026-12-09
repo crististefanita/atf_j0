@@ -1549,7 +1549,7 @@ not copied here as parallel rules.
 
 - [ATF architecture](../docs/architecture/ATF_Architecture.md) — module boundaries and ownership;
 - [ATF testing guide](../docs/execution/ATF_Testing_Guide.md) — verification levels and canonical path;
-- [Annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
+- [Annotation contract](../docs/practices/ATF_Test_Infrastructure_Annotations.md) — declarations for level, channel, fixture, and output;
 - [Capture contract](../docs/reporting/ATF_Evidence_Capture_Contract.md) — generic axes for flow, actions, and screenshots;
 - [Core library guide](../docs/architecture/ATF_Core_Consumer.md) — neutral contracts and transport;
 - [Console library guide](../lib/README.Console.md) — diagnostic policy and report path display;

@@ -42,7 +42,7 @@ J0 owns Reporting implementation and regressions; J1 owns AutoEx/Shop scenarios.
 | transverse evidence | [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) | How are flow, policy, source and publisher separated? |
 | practice | [README_Atf_BestPractices.md](practices/README_Atf_BestPractices.md) | How do we add code without drift? |
 | test | [Testing strategy](execution/ATF_TestingStrategy.md) · [Testing guide](execution/ATF_TestingGuide.md) | Which layer, module and proof fit the behavior? |
-| test infrastructure | [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) | how do I declare the level, channel, output, setup and documentation? |
+| test infrastructure | [ATF_Test_Infrastructure_Annotations.md](practices/ATF_Test_Infrastructure_Annotations.md) | how do I declare the level, channel, output, setup and documentation? |
 | E2E cross-sectional support | README [Test Kit](../atf-test-kit/README.md), [Practice Shop](../atf-test-practice-shop/README.md) and [Automation Exercise](../atf-test-auto-ex/README.md) together with [ATF architecture](architecture/ATF_Architecture.md) | Which neutral primitives are reused in Test Kit, and what harness UI remains in the consumer? |
 | Proposed design | [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) | what boundary and target contract are we discussing without declaring them delivered? |
 | execution | [ATF_Build_And_Execution_Safety.md](execution/ATF_Build_And_Execution_Safety.md) | How do we work without stopping existing runs? |
@@ -94,8 +94,8 @@ flowchart LR
 | Purpose | Start documents |
 |---|---|
 | Guidance and ownership | [Architecture](architecture/ATF_Architecture.md) · [README root](../README.md) |
-| Writing and stratification of tests | [Test guide](execution/ATF_Testing_Guide.md) · [API Guide](execution/ATF_Api_Test_Guide.md) · [Good code practice](practices/README_Atf_CodeBestPractices.md) |
-| Reusable annotations and tags | [The contract implemented](execution/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
+| Writing and stratification of tests | [Test guide](execution/ATF_Testing_Guide.md) · [API Guide](practices/ATF_Api_Test_Guide.md) · [Good code practice](practices/README_Atf_CodeBestPractices.md) |
+| Reusable annotations and tags | [The contract implemented](practices/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
 | Reporting and evidence | [Contract reporting](reporting/ATF_Reporting_Contract.md) · [Contract display/layout](reporting/ATF_Reporting_Display_Contract.md) · [Contract evidence](reporting/ATF_Evidence_Capture_Contract.md) · [README reporting](../atf-reporting/README.md) |
 | Consumers and governance | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) · [ATF Tests](../atf-tests/README.md) · [feedback registry](feedback/README.md) |
 | AI Design and implementation | [Reference design](architecture/ATF_AI_Evaluation_Design.md) · [implemented comparator](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [active gaps](feedback/libraries/README_AI_Evaluation.md) |
@@ -132,7 +132,7 @@ The complete reading order is kept collapsed below:
    — stable contract for API selection, mock- backed expected project, Extent sections and reusable UI validation.
 14. [../atf-debug-ui/README.md](../atf-debug-ui/README.md) - publication
    read-only of a HTML for manual investigation in Playwright / TAB MCP.
-15. [ATF_Api_Test_Guide.md](execution/ATF_Api_Test_Guide.md) - minimum steps for a new API test.
+15. [ATF_Api_Test_Guide.md](practices/ATF_Api_Test_Guide.md) - minimum steps for a new API test.
 16. [ATF_Evidence_Capture_Contract.md](reporting/ATF_Evidence_Capture_Contract.md) - contract
     across flow mode, capture policy, source and test level.
 17. [ATF_Reporting_Contract.md](reporting/ATF_Reporting_Contract.md) - Extent tree,
@@ -151,7 +151,7 @@ The complete reading order is kept collapsed below:
     transition `VERIFIED` technical, separated from functional requirements.
 24. [ATF_AI_Evaluation_Design.md](architecture/ATF_AI_Evaluation_Design.md) - target models and
     Boundary decisions for AI evaluation / workflow; design proposed, not inventory of delivered functionalities.
-25. [ATF_Test_Infrastructure_Annotations.md](execution/ATF_Test_Infrastructure_Annotations.md) —
+25. [ATF_Test_Infrastructure_Annotations.md](practices/ATF_Test_Infrastructure_Annotations.md) —
     levels and tags, channels, output project-relative, API setup and documentation; contract implemented and evidence limits.
 
 </details>

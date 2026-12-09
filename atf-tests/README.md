@@ -171,7 +171,7 @@ class ReportingReadmeGovernanceTest {
 
 The targeted test calls the same validators as the whole-ATF suite: structure, style, prose, diagrams, relocatability, and artifact names.
 
-The repeatable `DocumentationTarget` declaration belongs to `atf.testkit.documentation`; the target list and validators remain here. The [annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) explains ownership and composition limits.
+The repeatable `DocumentationTarget` declaration belongs to `atf.testkit.documentation`; the target list and validators remain here. The [annotation contract](../docs/practices/ATF_Test_Infrastructure_Annotations.md) explains ownership and composition limits.
 
 `atf-reporting-tests` no longer has checks that inspect the entire repository; it keeps only the API / UI boundary of its own reporting composition.
 

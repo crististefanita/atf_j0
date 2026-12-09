@@ -722,7 +722,7 @@ The output anchors are:
 | Unit samples | default/E2E directories retained; empty, absolute or traversal values rejected |
 
 - API implemented, precedent and limits are in
-  [documentation of annotations](../docs/execution/ATF_Test_Infrastructure_Annotations.md);
+  [documentation of annotations](../docs/practices/ATF_Test_Infrastructure_Annotations.md);
 - checking IntelliJ of the project-relative output when the resolver changes
   or the composition IDE is documented in [Extent Suite Guide](src/test/java/atf/ui/tests/extent/README.md#rulare-directă-din-intellij);
 - import `pom.xml` root as Maven project and use **Reload all Maven projects** before the first run or after changes in modules;

@@ -84,7 +84,7 @@ flowchart LR
 <details>
 <summary><strong>References — execution and evidence</strong></summary>
 
-[API execution](../execution/ATF_Api_Test_Guide.md) · [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) · [Reporting contract](../reporting/ATF_Reporting_Contract.md)
+[API execution](../practices/ATF_Api_Test_Guide.md) · [Capture contract](../reporting/ATF_Evidence_Capture_Contract.md) · [Reporting contract](../reporting/ATF_Reporting_Contract.md)
 
 </details>
 
@@ -100,7 +100,7 @@ flowchart LR
 - `acceptance` is the default transport policy and uses controlled mock data. Live API execution requires an explicit opt-in and a named base URI.
 - `Paths` holds route vocabulary. The scenario catalogue owns operation and authentication intent, and the executor receives the composed request.
 
-See the [bootstrap loader](../../atf-core/src/main/java/atf/core/config/source/ApiBootstrapConfigurationLoader.java) and the [API test guide](../execution/ATF_Api_Test_Guide.md).
+See the [bootstrap loader](../../atf-core/src/main/java/atf/core/config/source/ApiBootstrapConfigurationLoader.java) and the [API test guide](../practices/ATF_Api_Test_Guide.md).
 
 <a id="liability-limits-of-api-tests-and-audit-ui"></a>
 <a id="limitele-de-responsabilitate-ale-testelor-api-și-auditului-ui"></a>

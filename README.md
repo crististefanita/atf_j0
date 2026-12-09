@@ -305,7 +305,7 @@ Use the owning README for API and execution details; [the documentation index](d
 
 | Area | Owning document | Reader's question |
 |---|---|---|
-| Test declarations | [Test Kit](atf-test-kit/README.md), [annotations](docs/execution/ATF_Test_Infrastructure_Annotations.md) | How are layer, channel, output and setup declared? |
+| Test declarations | [Test Kit](atf-test-kit/README.md), [annotations](docs/practices/ATF_Test_Infrastructure_Annotations.md) | How are layer, channel, output and setup declared? |
 | Foundation | [Core](atf-core/README.md) | Which models, lifecycle and ports are neutral? |
 | Deterministic transport | [Mock](atf-mock/README.md) | How are API exchanges reproduced? |
 | Semantic verdict | [Validation](atf-validation/README.md) | How is a response checked? |

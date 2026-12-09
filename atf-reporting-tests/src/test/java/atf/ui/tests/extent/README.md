@@ -60,7 +60,7 @@ The rule is purposely strict:
 
 A complete audit journey belongs to `e2e`; an isolated browser component verifies only the local fixture and declared boundary. A flow, locator, fixture, inspector or dynamic engine belongs to `support`. `component` is not allowed to become a helper-e deposit.
 
-The level, channel and output are declared via [TestKit annotations](../../../../../../../../docs/execution/ATF_Test_Infrastructure_Annotations.md).
+The level, channel and output are declared via [TestKit annotations](../../../../../../../../docs/practices/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="api-preparation-against-ui-validation"></a>
 <a id="pregătirea-prin-api-față-de-validarea-ui"></a>

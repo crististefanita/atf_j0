@@ -221,7 +221,7 @@ Mapping the annotation is the consumer adapter's responsibility:
 - `ShopE2eContextEvidenceProfileTest` checks the explicit profile and phase aggregation;
   `ReportEvidenceProfileIntegrationTest` checks generic scenario isolation.
 - Live suite reduction has separate criteria in
-  [consumer business acceptance](ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
+  [consumer business acceptance](../execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
 
 <a id="opt-in-to-the-report-path"></a>
 <a id="opt-in-pentru-calea-raportului"></a>

@@ -68,7 +68,7 @@ The short labels shall be kept as follows:
 
 `support` is not an executable level. Fixtures, builders, locators, loaders, and adapters remain auxiliary; the test method owns the assertion and the executable class declares exactly one of `@AtfUnitTest`, `@AtfComponentTest`, `@AtfIntegrationTest`, or `@AtfE2eTest`.
 
-The `UI`/`API`/`UI_API` channel is separate from the level and JUnit tags. The implemented API for channels, output, setup, and documentation is described in [Test Infrastructure Annotations](ATF_Test_Infrastructure_Annotations.md).
+The `UI`/`API`/`UI_API` channel is separate from the level and JUnit tags. The implemented API for channels, output, setup, and documentation is described in [Test Infrastructure Annotations](../practices/ATF_Test_Infrastructure_Annotations.md).
 
 <a id="consumer-component-audit"></a>
 <a id="auditul-componentelor-consumerilor"></a>
@@ -517,7 +517,7 @@ These commands describe test selection; they do not authorize builds in a checko
 | Question | Owning document |
 |---|---|
 | what is a module's boundary? | [ATF Architecture](../architecture/ATF_Architecture.md) |
-| how do I add an API test? | [ATF API Test Guide](ATF_Api_Test_Guide.md) |
+| how do I add an API test? | [ATF API Test Guide](../practices/ATF_Api_Test_Guide.md) |
 | what shape do the evidence and report have? | [ATF Reporting Contract](../reporting/ATF_Reporting_Contract.md) |
 | where are Practice Shop flows and configuration tested? | [Practice Shop README](../../atf-test-practice-shop/README.md) |
 | what does the whole-reactor suite protect? | [ATF Tests README](../../atf-tests/README.md) |

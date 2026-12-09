@@ -10,7 +10,7 @@
 
 **Quick links:** [Configuration](#configurație-yaml) · [JUnit integration](#integrare) · [Dynamic children](#testare) · [Local sample](#verificare-rapidă)
 
-`AtfConsoleTestExtension` applies Test Kit's `@AtfConsoleMessages` policy over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper; JUnit Platform probes cover concurrency and lifecycle. The [annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md) defines precedence.
+`AtfConsoleTestExtension` applies Test Kit's `@AtfConsoleMessages` policy over `ConsoleSettings`/YAML. Dynamic tests use the explicit helper; JUnit Platform probes cover concurrency and lifecycle. The [annotation contract](../docs/practices/ATF_Test_Infrastructure_Annotations.md) defines precedence.
 
 | Input | Output | Boundary |
 |---|---|---|
@@ -23,7 +23,7 @@ Report-path notification is opt-in and independent of test details:
 
 - `REPORT_PUBLISHED` carries the confirmed Extent artifact's absolute path; `AtfConsoleReporter` displays it only with explicit path opt-in.
 - Standard factories and `configuredStdout()` leave path notification off; `reporting.console.enabled: false` suppresses it.
-- `@AtfConsoleMessages` controls details, not path notification. Shared reports aggregate the implemented owner policy; see the [Test Kit annotation contract](../docs/execution/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
+- `@AtfConsoleMessages` controls details, not path notification. Shared reports aggregate the implemented owner policy; see the [Test Kit annotation contract](../docs/practices/ATF_Test_Infrastructure_Annotations.md#opt-in-pentru-calea-raportului).
 
 | Symptom | Check first | Boundary |
 |---|---|---|

@@ -23,4 +23,4 @@ Select the smallest check that can distinguish the failure. Add a negative contr
 - Record the package identity and consumer configuration when verifying a published library. Attribute the result to the consumer and scope that ran.
 - State the boundary of each verification. A fixture result covers its controlled inputs. A native journey covers the configured platform it exercised.
 
-[Test annotations](ATF_Test_Infrastructure_Annotations.md) · [Evidence capture](../reporting/ATF_Evidence_Capture_Contract.md) · [Isolation and staging](ATF_Build_And_Execution_Safety.md)
+[Test annotations](../practices/ATF_Test_Infrastructure_Annotations.md) · [Evidence capture](../reporting/ATF_Evidence_Capture_Contract.md) · [Isolation and staging](ATF_Build_And_Execution_Safety.md)
