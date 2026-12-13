@@ -8,3 +8,4 @@
 - [Distribuția Reporting](reporting/README.md)
 - [Revizia ghidurilor de mentenanță](documentation-maintenance/README.md)
 - [Admiterea surselor](source-admission/README.md)
+- [Acceptanța Test Kit și responsabilitățile în paralel](test-kit-acceptance/README.md)

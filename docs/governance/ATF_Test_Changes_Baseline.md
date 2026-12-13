@@ -3292,6 +3292,8 @@ testChanges:
 
 </details>
 
+<a id="test-kit-parallel-acceptance-control"></a>
+
 <a id="failure-evidence-return-focus"></a>
 
 <details>

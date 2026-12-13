@@ -11,9 +11,12 @@ import org.junit.platform.launcher.core.*;
 import org.junit.platform.launcher.listeners.*;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
@@ -27,6 +30,7 @@ class ScopedComponentAuditExtensionComponentTest {
         final AtomicInteger opened = new AtomicInteger(), closed = new AtomicInteger();
         final List<ComponentAssertionAudit.Result> results = new CopyOnWriteArrayList<>();
         final boolean failClose;
+        CyclicBarrier arrivals;
         boolean failPublication;
         TestExecutionSummary summary;
         Probe(boolean failClose) { this.failClose = failClose; }
@@ -49,6 +53,45 @@ class ScopedComponentAuditExtensionComponentTest {
         AuditedAssertions.assertEquals(2, first.closed.get());
         AuditedAssertions.assertEquals(1, second.opened.get());
         AuditedAssertions.assertEquals(1, second.closed.get());
+    }
+
+    @Test void parallelClassesAndMethodsKeepOneResourcePerOwnerAndDistinctAudits() {
+        for (String scope : List.of("suite", "class")) {
+            var input = new Probe(false);
+            input.arrivals = new CyclicBarrier(3);
+            var probe = launch(scope, input, true, FirstFixture.class, SecondFixture.class);
+            long owners = scope.equals("suite") ? 1 : 2;
+            AuditedAssertions.assertEquals(3, probe.summary.getTestsSucceededCount());
+            AuditedAssertions.assertEquals(owners, probe.opened.get());
+            AuditedAssertions.assertEquals(owners, probe.closed.get());
+            AuditedAssertions.assertEquals(3, probe.results.size());
+            var values = new java.util.HashSet<String>();
+            for (var result : probe.results) {
+                AuditedAssertions.assertEquals(1, result.phases().size());
+                var phase = result.phases().getFirst();
+                AuditedAssertions.assertEquals(ComponentAssertionAudit.Phase.TEST_BODY, phase.phase());
+                AuditedAssertions.assertEquals(1, phase.checks().size());
+                values.add(phase.checks().getFirst().actual());
+            }
+            AuditedAssertions.assertEquals(Set.of("1", "2", "3"), values);
+        }
+    }
+
+    @Test void parallelSetupAndBodyFailuresKeepTheirOwnCauseWhenPublicationFails() {
+        var input = new Probe(false);
+        input.failPublication = true;
+        var probe = launch("suite", input, true, ParallelSetupFailure.class, ParallelBodyFailure.class);
+        AuditedAssertions.assertEquals(1, probe.summary.getContainersFailedCount());
+        AuditedAssertions.assertEquals(1, probe.summary.getTestsFailedCount());
+        AuditedAssertions.assertEquals(1, probe.opened.get());
+        AuditedAssertions.assertEquals(1, probe.closed.get());
+        AuditedAssertions.assertEquals(2, probe.results.size());
+        for (Throwable original : List.of(ParallelSetupFailure.ERROR, ParallelBodyFailure.ERROR)) {
+            AuditedAssertions.assertTrue(probe.summary.getFailures().stream().anyMatch(failure -> failure.getException() == original));
+            AuditedAssertions.assertTrue(probe.results.stream().anyMatch(result -> result.failure() == original));
+            AuditedAssertions.assertEquals(1, original.getSuppressed().length);
+            AuditedAssertions.assertEquals("publication failed", original.getSuppressed()[0].getMessage());
+        }
     }
 
     @Test void classSetupFailureHasADiagnosticWithoutInventedChecks() {
@@ -95,10 +138,18 @@ class ScopedComponentAuditExtensionComponentTest {
     private static Probe launch(String scope, boolean failClose, boolean failPublication, Class<?>... fixtures) {
         var probe = new Probe(failClose);
         probe.failPublication = failPublication;
+        return launch(scope, probe, false, fixtures);
+    }
+
+    private static Probe launch(String scope, Probe probe, boolean parallel, Class<?>... fixtures) {
         String id = UUID.randomUUID().toString(); RUNS.put(id, probe);
         try {
             var request = LauncherDiscoveryRequestBuilder.request().configurationParameter(PROBE, id)
-                    .configurationParameter("junit.jupiter.execution.parallel.enabled", "false");
+                    .configurationParameter("junit.jupiter.execution.parallel.enabled", Boolean.toString(parallel));
+            if (parallel) request.configurationParameter("junit.jupiter.execution.parallel.mode.default", "concurrent")
+                    .configurationParameter("junit.jupiter.execution.parallel.mode.classes.default", "concurrent")
+                    .configurationParameter("junit.jupiter.execution.parallel.config.strategy", "fixed")
+                    .configurationParameter("junit.jupiter.execution.parallel.config.fixed.parallelism", "3");
             if (scope != null) request.configurationParameter(TestRunScope.CONFIGURATION_PARAMETER, scope);
             for (Class<?> fixture : fixtures) request.selectors(selectClass(fixture));
             var listener = new SummaryGeneratingListener(); LauncherFactory.create().execute(request.build(), listener);
@@ -118,13 +169,16 @@ class ScopedComponentAuditExtensionComponentTest {
                 context -> {
                     Probe probe = RUNS.get(context.getConfigurationParameter(PROBE).orElseThrow());
                     probe.opened.incrementAndGet(); return new Owner(probe);
-                }, (owner, context) -> new ComponentAuditExtension.Publication() {
+                }, (owner, context) -> {
+                    if (owner.probe.arrivals != null) owner.probe.arrivals.await(15, TimeUnit.SECONDS);
+                    return new ComponentAuditExtension.Publication() {
                     public AssertionValueDisplay display() { return new AssertionValueDisplay(240, (field, value) -> value); }
                     public void publish(ComponentAssertionAudit.Result result) {
                         owner.probe.results.add(result);
                         if (owner.probe.failPublication) throw new IllegalStateException("publication failed");
                     }
                     public void close() { }
+                    };
                 });
         public ComponentAuditExtension auditExtension() { return audit; }
     }
@@ -147,5 +201,16 @@ class ScopedComponentAuditExtensionComponentTest {
     @ExtendWith(Adapter.class) static class AbortedClassFixture {
         @BeforeAll static void setup() { Assumptions.assumeTrue(false, "class assumption"); }
         @Test void unreachable() { fail("aborted setup must stop execution"); }
+    }
+
+    @ExtendWith(Adapter.class) static class ParallelSetupFailure {
+        static final IllegalStateException ERROR = new IllegalStateException("parallel setup failed");
+        @BeforeAll static void setup() { throw ERROR; }
+        @Test void unreachable() { fail("setup must stop execution"); }
+    }
+
+    @ExtendWith(Adapter.class) static class ParallelBodyFailure {
+        static final AssertionError ERROR = new AssertionError("parallel body failed");
+        @Test void body() { throw ERROR; }
     }
 }

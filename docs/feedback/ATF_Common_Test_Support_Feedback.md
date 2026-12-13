@@ -55,3 +55,30 @@ J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare con
 <a id="kit-source-admission--intrări-explicite-și-nevide-pentru-guvernanță"></a>
 
 [Politica de admitere a surselor](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md) · [Verificarea în release](../../release/source-admission/README.md)
+
+<details>
+<summary><strong>Verificările de acceptanță în paralel</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-PARALLEL-ACCEPTANCE-EN
+    status: ACTIVE
+    base: 79d7b14077e0fc9862f0b5efe9e6417fee34d097
+    expires: 2027-01-05
+    reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
+  - id: KIT-PARALLEL-ACCEPTANCE-RO
+    status: ACTIVE
+    base: d12af7162520126bd215f650599863bd7325bfc2
+    expires: 2027-01-05
+    reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
+      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
+```
+
+</details>

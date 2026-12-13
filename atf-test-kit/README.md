@@ -143,6 +143,10 @@ Scannerul oferă verificarea lexicală; fiecare consumer deține inventarul și 
 
 Consumerul furnizează launcherul, configurația, filtrul fișierelor și oracolele business. ScopedAcceptanceRun nu importă launcherul JUnit, Reporting ori Playwright, nu creează directorul și nu interpretează HTML-ul. Testul [ScopedAcceptanceRunTest](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java) rămâne unitar; contractul Extent aparține acceptanței consumerului.
 
+Shop și AutoEx păstrează selecția JUnit, numărul de containere și teste și cauza inițială. Dacă strângerea sau publicarea dovezilor eșuează după un eșec deja înregistrat, adaptorul atașează eroarea ulterioară cauzei inițiale. Fiecare adaptor selectează rapoartele finalizate din propriul director de rulare.
+
+În execuția paralelă cu Jupiter, clasa își poate partaja resursa între metode, iar suita între clasele selectate. Fiecare invocare păstrează propriul audit și propria publicare. Un cititor din afara domeniului de acceptanță poate vedea proprietatea temporară a JVM pe durata apelului.
+
 <a id="neutral-declaration-for-recovery-be"></a>
 <a id="declarația-neutră-pentru-recuperare-be"></a>
 ### Declarația neutră pentru recuperare BE

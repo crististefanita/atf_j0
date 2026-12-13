@@ -7,6 +7,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.*;
 
 @AtfUnitTest
@@ -54,5 +57,23 @@ class ScopedAcceptanceRunTest {
         assertThrows(java.nio.file.NoSuchFileException.class, () -> ScopedAcceptanceRun.execute(
                 property, "override", directory.resolve("not-created"), () -> "completed", path -> true));
         assertNull(System.getProperty(property));
+    }
+
+    @Test
+    void externalReaderCanSeeTheOverrideAndTheOriginalErrorStillRestoresIt(@TempDir Path directory) {
+        String property = "atf.acceptance.probe." + UUID.randomUUID();
+        var original = new AssertionError("scope failed");
+        System.setProperty(property, "previous");
+        try (var reader = Executors.newSingleThreadExecutor()) {
+            assertSame(original, assertThrows(AssertionError.class, () -> ScopedAcceptanceRun.execute(
+                    property, "temporary", directory, () -> {
+                        var observed = CompletableFuture.supplyAsync(() -> System.getProperty(property), reader);
+                        assertEquals("temporary", observed.orTimeout(10, TimeUnit.SECONDS).join());
+                        throw original;
+                    }, path -> false)));
+            assertEquals("previous", System.getProperty(property));
+        } finally {
+            System.clearProperty(property);
+        }
     }
 }
