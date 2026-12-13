@@ -1,10 +1,12 @@
 package atf.reporting.html.scope;
+import java.util.Set;
 import java.util.List;
 import atf.reporting.contract.evidence.ReportEvidenceOwner;
 
 import atf.reporting.console.AtfConsoleEvent;
 import atf.reporting.console.AtfConsoleSink;
 import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
@@ -18,6 +20,12 @@ import java.util.Collection;
 
 /** Coordinates assertions and UI evidence for one validation leaf. */
 public final class HtmlReportValidationScope implements AtfReportPorts.Validation {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.SCREENSHOT, AtfReportCapability.UI_ACTIONS,
+            AtfReportCapability.NESTED_REQUEST, AtfReportCapability.MEDIA_SCREENSHOT);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final HtmlReportSemanticDocument.ValidationModel model;
     private final String consoleName;
     private final AtfReportSemanticRecorder.ValidationHandle semantic;

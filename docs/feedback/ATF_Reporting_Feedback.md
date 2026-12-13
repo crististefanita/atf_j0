@@ -70,7 +70,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API supported, compatibility and adaptor capabilities are not sufficiently delimited |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | a consumer's elapsed scenario time and displayed step aggregate need an explicit distinction |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | Runtime / vendor matrix, repeater and external metadata are not yet a complete policy |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profile declares generic observations, but not UI validation with screen shot and identity PNG |
@@ -104,33 +103,8 @@ flowchart LR
 
 <a id="report-public-api-43---sustained-area-and-ownership"></a>
 <a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
-## REPORT-PUBLIC-API-43 - sustained area and ownership
 
-**Priority: 81/100** (impact 31 · gap 24 · feasibility 17 · documentation debt 9). **Owner:** facades `AtfReportPorts`, `ExtentReportSession`, `HtmlReportSession`, `UiExtentReportSession`, public models and adapters.
-
-Java `public` access also includes implementation: `ReportAssetComposer`, `ReportPublicationScope`, `ExtentReportTree` and the Spark timestamp adapter. The whole Namespace cannot automatically become a promise of compatibility.
-
-- `AtfReportPorts` refers to `ReportNetworkInspector.JourneyAggregate`, while
-  Projective inspector uses the assertions contracts. Boundary model remains linked to the class that calculates the summary.
-- `Object` / reflection compatibility and numerous UI overloads are
-  retained in production. Their change requires the inventory of callers, including the Shop / AutoEx hand; extraction does not authorise the deletion of these decks.
-- Some optional ports have default implementation without effect. An adapter
-  external needs to know what evidence is being borne prior to publication.
-- `ReportAuditSnapshot.Failures` has five components for causes and scenarios
-  Distinguishing. Legacy builder and binary symbols are kept; a four-component Java pattern record requires adaptation to repetition, tested separately with `javac`. Explicate the evolution of records in supported API.
-
-**Same increment:**
-
-- [ ] Distinguish sustained inputs, public models, extensions, legacy bridges
-      and internal implementation. Inventory real uses before narrowing visibility or moving packages; keep the necessary decks.
-- [ ] Evaluate the separation of neutral models from their calculation and use
-      `UiExtentReportOptions` as a coherent input with old delegation overloads. Do not create classes or modules only to reduce the size of files.
-- [ ] Set explicit capabilities and refusals for adapters: timing,
-      Assertion- step, screenshot, UI action, execution, aggregate and nested request. The sample distinguishes the evidence published by explicit refusal of a mandatory capability.
-- [ ] Automatise the compatibility of the supported area and the policy of the versions.
-      The external consumption and binary comparison of the increment exist; they do not automatically declare support for each public Java class.
-- [ ] Set a signed, automatically readable contract for symbols
-      supported, compatibility decks and mandatory capabilities. On the JAR / POM previous and candidate pairs, run separately the already compiled caller and its recompilation. A supported overload removed and an adapter that accepts a mandatory capability without publishing the proof must fail explicitly. A replaced internal symbol without sustained caller remains positive control. Confront the verdict with HTML produced through public ports. [Ports](../../atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java)
+[Supported API and adapter capabilities](../../atf-reporting/README.md#supported-public-api) · [Public client and adapter verification](../../release/reporting-public-api/README.md)
 
 <a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
 <a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
@@ -380,3 +354,32 @@ First check whether a newer qualified JAR already distinguishes elapsed time fro
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Reporting public API checks</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-PUBLIC-API-CONTRACT-EN
+    status: ACTIVE
+    base: 234775920cfaa71999dd154040aee3bb942d913c
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+  - id: REPORT-PUBLIC-API-CONTRACT-RO
+    status: ACTIVE
+    base: 2367218a7c373433465e10e5de189b6ab48c4613
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+```
+
+</details>

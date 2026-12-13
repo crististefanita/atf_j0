@@ -89,7 +89,31 @@ public final class ReportExample {
 
 </details>
 
-The JAR can be consumed outside this reactor. [Release criteria](../docs/feedback/ATF_Reporting_Feedback.md) still govern the supported public API, qualification gate and portable distribution documentation; [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) owns independent JAR/browser oracles.
+The standalone JAR has a declared [public API](#supported-public-api). [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) owns independent JAR and browser probes.
+
+<a id="supported-public-api"></a>
+<a id="api-public-sustinut"></a>
+## Supported public API
+
+The [versioned manifest](src/main/resources/META-INF/atf/reporting-api-v1.txt) lists the supported JVM signatures and ships inside the JAR.
+
+| Boundary | Contract |
+|---|---|
+| Entry points | Use Extent or HTML sessions, the assertion audit facade and typed UI options. Callers own inputs, configuration and verdicts. |
+| Extensions | The neutral ports accept typed evidence. Call `requireCapabilities(...)` on the port that owns mandatory evidence before submitting it. Unsupported capabilities raise `UnsupportedOperationException` with the missing names. |
+| Compatibility bridges | Existing UI factories, legacy JSON and `execution(Object)`, and the four-argument `Failures` constructor keep their signatures. Prefer typed UI options and execution records in new clients. |
+| Models | The manifest includes the published model signatures. `JourneyAggregate` keeps its existing binary name. A record pattern follows the declared component count and order when recompiled. |
+| Renderer implementation | The manifest defines compatibility for consumers. Renderer composition, asset assembly and vendor internals evolve with the implementation. |
+
+| Extent and fallback port | Optional evidence |
+|---|---|
+| Phase | Execution timing, observation, assertion step and execution diagnostic |
+| Request | Screenshot, UI actions, request execution and network aggregate |
+| Validation | Screenshot, media screenshot, UI actions and nested request |
+
+A lightweight adapter defaults to no optional capabilities and retains its existing observation declaration. Qualify each declared capability against the final HTML and its selected evidence profile.
+
+[Pair compatibility check](../atf-tests/tools/reporting-api-compatibility.ps1) runs the existing binary client and recompiles it on the candidate. A release must retain the previous supported signatures and bridges. Any planned break needs an explicit contract version and a migration route before release.
 
 <a id="choose-adoption-route"></a>
 <a id="alege-traseul-de-adopție"></a>
@@ -104,7 +128,7 @@ The JAR can be consumed outside this reactor. [Release criteria](../docs/feedbac
 
 Links to `../docs` and neighboring modules describe ATF reactor integration. The portable entry uses library-local destinations; complete documentation portability and distribution delivery remain release criteria.
 
-Isolated compilation, physical JAR consumption and rendering prove different boundaries. The example demonstrates its ports without declaring the whole API release-stable; [API scope and compatibility](../docs/feedback/ATF_Reporting_Feedback.md) remain explicit criteria even when a candidate JAR is consumable.
+Isolated compilation, physical JAR consumption and rendering have distinct gates. The [public API contract](#supported-public-api) defines the guarantees for each supported entry point.
 
 <a id="limits-of-the-autonomous-library-and-the-canonical-consumer"></a>
 <a id="limitele-librăriei-autonome-și-consumatorul-canonic"></a>

@@ -1,0 +1,200 @@
+{
+  "criterion": "REPORT-PUBLIC-API-43",
+  "reportingTestsCriterion": "public-adapter-and-api-client-boundary",
+  "toolchain": "openjdk 21.0.12.1 2026-08-18 LTS | OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+  "binarySurface": {
+    "previous": 399,
+    "retained": 399,
+    "candidate": 414
+  },
+  "sourceInputs": [
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/contract/AtfReportCapability.java",
+      "blob": "ee88fc74d1ce21ea601879d32fdf9a4ee33e4075"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java",
+      "blob": "36dcd6dc366ebb7b5239d98e41210ccd73874790"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/extent/ExtentPhaseScope.java",
+      "blob": "599301fd251eeeed7a7ed58fd2e45cf780dfd6b5"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/extent/ExtentRequestScope.java",
+      "blob": "1231dedadf7d5e21589eb39387743583c8914bba"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/extent/ExtentValidationScope.java",
+      "blob": "5f055042d3dd1c268401282944c92b90f75d3483"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/scope/HtmlReportPhaseScope.java",
+      "blob": "7774bad09b93d307f794b574a420e0270a824ab0"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/scope/HtmlReportRequestScope.java",
+      "blob": "7918461847ecb271a0ad8cfe6e69a9e2b1b63949"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/scope/HtmlReportValidationScope.java",
+      "blob": "8b60a7b774cca776426d9e25dc7cb2cbd520ed94"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/META-INF/atf/reporting-api-v1.txt",
+      "blob": "2705822b02862cbe42dfa3d51ac806b6e8ad0db7"
+    },
+    {
+      "path": "atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java",
+      "blob": "cb2540f715fae3d5d65a12c5ecbfe6d6ca051cab"
+    },
+    {
+      "path": "atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java",
+      "blob": "f3a22753a052dc1cbdec1440c8eff23d68090b00"
+    },
+    {
+      "path": "atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt",
+      "blob": "2b56272af2ca9fef3a0102e375bed46d5c1b7d29"
+    },
+    {
+      "path": "atf-tests/tools/reporting-api-compatibility.ps1",
+      "blob": "eef17a23dfcbc4878bf374c656d97e754e7e2958"
+    }
+  ],
+  "previous": {
+    "version": "1.0.0-j32",
+    "jarSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+    "pomSha256": "6212387c6c7590b7e55cd7f7bad25ac39fc995eb6b85576e5e2e1ff530a539c6"
+  },
+  "candidate": {
+    "version": "1.0.0-SNAPSHOT",
+    "jarSha256": "d65085724face2b2dbb04c7bb6a6e3a7a63342bf4c8da43130b2a26feaafce34",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+  },
+  "sourceNative": [
+    {
+      "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+      "cases": [
+        "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort",
+        "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]",
+        "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]",
+        "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+      ],
+      "sha256": "f9961a00068d55d5df37bb8b16ab958578f9bf9e0fbf76dd21b99c6554077d0a"
+    },
+    {
+      "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+      "cases": [
+        "declaredBinarySymbolsArePublicAndPresent"
+      ],
+      "sha256": "6243e9dd86eee039a14a9c5938c872328de8644dfcb773f6bd281e7799af8e5e"
+    },
+    {
+      "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+      "cases": [
+        "nullAndBlankTagsRemainEmptyAtBothEntryPoints",
+        "compatibilitySurfaceIsOnePublicStaticMethodWithNoRemovalCommitment",
+        "legacyAndSemanticEntryPointsPreserveValuesOrderAndImmutableResults"
+      ],
+      "sha256": "6d2302d596a9913ad3f52fb6d3763d4c3ed0a364b3332d5c79223c239b6be29e"
+    }
+  ],
+  "physicalNative": [
+    {
+      "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+      "cases": [
+        "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort",
+        "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]",
+        "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]",
+        "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+      ],
+      "sha256": "e40af28b0fbda956970bd216a599c0cf956761453f799735410228251b8d8b3b"
+    },
+    {
+      "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+      "cases": [
+        "declaredBinarySymbolsArePublicAndPresent"
+      ],
+      "sha256": "f4c167d8b190d7c17eedf034d7183e7339e7f67940b8ac188a68e9124f0e2b7e"
+    }
+  ],
+  "externalClient": [
+    {
+      "route": "previous-html",
+      "artifacts": [
+        {
+          "name": "extent.html",
+          "sha256": "adbb49c979fbdb3ed90bfe4ab4150be384eaadd1dc757a0b2199ac0ca548c6d3"
+        },
+        {
+          "name": "fallback.html",
+          "sha256": "b32f71a52d520ea1d142d791aaf69a478eaa6bf737cd6e955d95207f3862f7b4"
+        },
+        {
+          "name": "ui-bridge.html",
+          "sha256": "81ff5938ed49ff9f5ff4f0d7e54ffeb9e432bb37feca5690c76bf1e8c2dd1693"
+        },
+        {
+          "name": "ui-typed.html",
+          "sha256": "22ae6747ab4d5771c7d1995b69b81ddc01fbb86d9e4855be700eece2c8a744b2"
+        }
+      ]
+    },
+    {
+      "route": "unchanged-client-html",
+      "artifacts": [
+        {
+          "name": "extent.html",
+          "sha256": "43c773186ba823a55bc116e105146acbf01a047f47a9ccd915f14c2196b3ed00"
+        },
+        {
+          "name": "fallback.html",
+          "sha256": "b32f71a52d520ea1d142d791aaf69a478eaa6bf737cd6e955d95207f3862f7b4"
+        },
+        {
+          "name": "ui-bridge.html",
+          "sha256": "352a3d82bc048c160fb5877b7f8c044ad3c0b107bce010123f2d5d789cc771ad"
+        },
+        {
+          "name": "ui-typed.html",
+          "sha256": "8440a412742bb29bb1945dae209389e438fd332ed8b35501e186aff8ee9989ef"
+        }
+      ]
+    },
+    {
+      "route": "recompiled-client-html",
+      "artifacts": [
+        {
+          "name": "extent.html",
+          "sha256": "1915f6a216e9f45aa014c291e9b62002ab63e2ac3f761da64f1bb006155a08e7"
+        },
+        {
+          "name": "fallback.html",
+          "sha256": "b32f71a52d520ea1d142d791aaf69a478eaa6bf737cd6e955d95207f3862f7b4"
+        },
+        {
+          "name": "ui-bridge.html",
+          "sha256": "e529329e795cc99c82924825fd8ae11338e488cf0ee1c6bb21f5bbb32bdb9171"
+        },
+        {
+          "name": "ui-typed.html",
+          "sha256": "6e1bb867128e2b8fdadd4fae67869a8c0db398616bf62e939161875cc2703f91"
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "removedSupportedOverload": {
+      "symbol": "HtmlReportSession(Path)",
+      "surfaceRefusal": "091b4a581f85f46efd8609ef6716155982f416bc4810388d560cac3cfcc80a56",
+      "binaryLinkageRefusal": "61bd71386f4b684fc4e4f4d0a3bb8e316b336693a4ed25db3674406025598275",
+      "sourceCompilationRefusal": "ce3523ac1c55c2c9ec2fbcd633cb7a8b8cd074f5467c332a3f2d877dc571260b"
+    },
+    "internalReplacement": {
+      "symbol": "ExtentReportAssets.distinctScreenshots",
+      "surfacePass": "ccddc4bf249ddebb81ee18b9208b32e2b4588b3a697cbf32db6d3a0125a38370",
+      "binaryClientPass": "86a8f10a3e9dd62602f07f7d4f5c0d77dd22d8c5f313cb06ca7b4b186e01a4b9"
+    },
+    "missingMandatoryScreenshot": "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+  }
+}

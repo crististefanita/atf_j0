@@ -15,6 +15,7 @@ Reporting publishes the caller's data, comparisons, and verdict to Extent/fallba
 | Ports / fallback | `AtfReportPorts` / `HtmlReportSession` |
 | Observed HTTP | `request.execution(ReportExecutionEvidence)`, with `ReportResponse` |
 | Screenshots | `UiExtentReportSession`; full PNG |
+| Supported signatures and adapter capabilities | [Public API](../atf-reporting/README.md#supported-public-api) |
 
 <a id="minimal-example"></a>
 <a id="exemplu-minim"></a>

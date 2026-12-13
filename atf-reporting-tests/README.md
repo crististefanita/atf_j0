@@ -91,7 +91,7 @@ Consumer tests keep independent and negative controls. A HTML containing the tex
 | Preview | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) defaults to 240; `ReportingPreviewConfigurationComponentTest` checks 18/480 overrides, with ellipsis inside the limit |
 | Missing resource | Each renderer rejects a JAR without `table-viewport.css`, preserving the previous report and leaving no abandoned workspace |
 
-Copies, processes and logs remain in TMP. Artifact consumption does not qualify the entire public API; [release criteria](../docs/feedback/ATF_Reporting_Feedback.md) remain separate.
+[Public API compatibility](../release/reporting-public-api/README.md) records the source checks and the separate physical JAR compilation and execution paths. The artifact oracle checks that declared evidence survives publication.
 
 <a id="portable-receipt-for-evidence-of-publication"></a>
 <a id="receipt-portabil-pentru-dovezile-publicării"></a>

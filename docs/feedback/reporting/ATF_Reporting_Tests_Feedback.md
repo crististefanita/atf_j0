@@ -114,13 +114,8 @@ J2 then adopts the new candidate and extends its own 18 report matrix SQL with q
 The permanent samples for inspector, timing, PNG, navigation and cold start are documented in [test owner](../../../atf-reporting-tests/README.md), [audit contract](../../reporting/ATF_Inline_Audit_Contract.md#acceptanță-permanentă) and [navigation contract](../../reporting/ATF_Large_Report_Navigation.md#permanent-verification).
 <a id="public-adapter-and-api-client-boundary"></a>
 <a id="limita-adaptorului-public-și-a-clientului-api"></a>
-## Public adapter and API-client boundary
 
-The [library guide](../../../lib/README.Reporting.md) owns the portable example; supported API compatibility and adapter capabilities remain open below.
-
-- [ ] Characterize lightweight legacy adapters: requested mandatory screenshots, actions, execution diagnostics and aggregate data either survive publication or receive an explicit capability refusal; a no-op call alone is not auditable evidence.
-- [ ] Exercise a declared customer claimed against JAR physically without classes
-      internal production; compare supported signatures and runtime / vendor assumptions separately. The existing guide demonstrates only the documented example and basic publication.
+[Supported API and adapter capabilities](../../../atf-reporting/README.md#supported-public-api) · [Public client and adapter verification](../../../release/reporting-public-api/README.md)
 
 <a id="report-unit-baseline-149--restore-the-complete-existing-unit-gate"></a>
 

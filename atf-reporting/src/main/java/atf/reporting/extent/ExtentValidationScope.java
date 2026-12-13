@@ -2,6 +2,7 @@ package atf.reporting.extent;
 import atf.reporting.contract.evidence.ReportEvidenceOwner;
 import atf.reporting.console.AtfConsoleEvent;
 import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
@@ -14,12 +15,19 @@ import atf.reporting.ui.model.AtfUiEvidenceSource;
 import atf.reporting.evidence.profile.ReportUiActionDetailsMode;
 import com.aventstack.extentreports.ExtentTest;
 
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
 final class ExtentValidationScope implements AtfReportPorts.Validation {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.SCREENSHOT, AtfReportCapability.UI_ACTIONS,
+            AtfReportCapability.NESTED_REQUEST, AtfReportCapability.MEDIA_SCREENSHOT);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final ExtentReportTree tree;
     private final ExtentRequestScope owner;
     private final ExtentTest validation;
