@@ -70,7 +70,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — existing criterion | full UI values captured before caller preview; source/JAR owner and redaction proof remain separate |
 | `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API supported, compatibility and adaptor capabilities are not sufficiently delimited |
 | [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | separate criterion of consumption: oracle per scenario and container fallback |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | a consumer's elapsed scenario time and displayed step aggregate need an explicit distinction |
@@ -318,7 +317,7 @@ The J2 SQL contract owns typed capture and execution identity; Reporting receive
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 ## Assertion previews and verdicts
 
-The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) defines the verdict and the 240-character preview. [Full value capture](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) covers the evidence a caller must keep before shortening it.
+The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) defines the verdict and the 240-character preview. [Full value capture](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) covers the evidence a caller must keep before shortening it.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>

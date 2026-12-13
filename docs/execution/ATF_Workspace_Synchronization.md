@@ -182,7 +182,7 @@ The [Core contract](../architecture/ATF_Core_Consumer.md) records the producerâ€
 ## Release evidence retention
 
 - Project README files, atlases and `docs` describe current contracts and ownership; they do not accumulate per-release library improvement narratives or verification notes.
-- Keep one current verification note per library in its producer packaging stage, beside the effective publication POM. Builds, logs and HTML evidence stay in owned TMP.
+- Keep one current verification note per library beside its publication POM. Keep build output and raw logs in owned TMP. The [release catalog](../../release/README.md) retains selected qualified samples with source and package identities.
 - Each consumer records coordinates, hashes, `buildStage` and `currentAcceptance.evidence` in `library-provenance.json`. Its [library guide](../../lib/README.md#consumer-guides) identifies the selected pairs.
 - Superseded notes are retired after their durable contracts have been reconciled. Historical build/test facts and original evidence paths remain provenance, explicitly marked as retired; they are not current document targets or fresh acceptance.
 

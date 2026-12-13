@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "testedSource": "6464cff81a141cd018e81ce353a264669b4d8bcb",
+  "engine": "Maven Surefire / JUnit Jupiter",
+  "browser": "Playwright Java 1.49.0 / Chromium Headless Shell 131.0.6778.33",
+  "source": [
+    {
+      "class": "atf.reporting.ui.values.UiFullValueComponentTest",
+      "tests": 2,
+      "cases": [
+        "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[1]",
+        "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[2]"
+      ],
+      "nativeSha256": "2d30d4fbd14fd3df1032449982f1a59e11434ee321d273141e8ba10ffc116545"
+    },
+    {
+      "class": "atf.testkit.assertions.AssertionProjectionTest",
+      "tests": 8,
+      "cases": [
+        "aBrokenProjectionObserverCannotReplaceTheOriginalFailureOrBeRetriedByAGroup",
+        "explicitRecorderAndFacadeShareExpectedFailureSuppression",
+        "optInRetainsSanitizedOperandsOnTheFailedRow",
+        "truncationPreservesSupplementaryCharactersAndTheSanitizedOriginal",
+        "completeSanitizedValuesRemainAvailableBesideTheBoundedPreview",
+        "aDetachedRecorderAlsoFeedsTheBoundAuditThroughItsSafeDisplayPolicy",
+        "recordsTheSingleJUnitEvaluationAndKeepsBrokenDisplayOutOfItsVerdict",
+        "sanitizesTheCompleteValueBeforeApplyingTheCharacterLimit"
+      ],
+      "nativeSha256": "391139a1f40e494aa9738ef86d727e360cb3dadb5e6591143f0049717d7b9f61"
+    },
+    {
+      "class": "atf.ui.tests.extent.component.values.UiFullValueBrowserComponentTest",
+      "tests": 2,
+      "cases": [
+        "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[1]",
+        "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[2]"
+      ],
+      "nativeSha256": "afb0b05cb02372c15c9bb5f225a610e5f8e24f1405ff0124dfe7c08e482377a3"
+    }
+  ],
+  "physicalJar": [
+    {
+      "class": "atf.reporting.ui.values.UiFullValueComponentTest",
+      "tests": 2,
+      "cases": [
+        "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[1]",
+        "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[2]"
+      ],
+      "nativeSha256": "394b5cbcee431b0511faa7dd92719b70f35f1f34f9235570c0e2ee97f68fe0e3"
+    },
+    {
+      "class": "atf.ui.tests.extent.component.values.UiFullValueBrowserComponentTest",
+      "tests": 2,
+      "cases": [
+        "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[1]",
+        "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[2]"
+      ],
+      "nativeSha256": "5f202f48d2aae67a23cafad5a1ad9bc3e655886bfe509e06ecbf7a1b97dedb38"
+    }
+  ],
+  "candidatePackages": [
+    {
+      "coordinate": "atf.api:atf-reporting:1.0.0-SNAPSHOT",
+      "jarSha256": "936fbc2acbb7e966444305e391281c7dd4dcfe33c9ece53af381932eee0bef7f",
+      "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+    },
+    {
+      "coordinate": "atf.api:atf-test-kit:1.0.0-SNAPSHOT",
+      "jarSha256": "a0df2b7b435926da20f3d1b293e22d0e42372f88376d3a84b8e68f5068276169",
+      "pomSha256": "f5761beac752901d69bac24543570f1df87dcab87185dab7c1b35b52c4c9ef7c"
+    }
+  ],
+  "reports": [
+    {
+      "name": "extent.html",
+      "bytes": 2438363,
+      "sha256": "48660ce55ddc69c2ee7d55a97737308ebf970ce36302f93cc818e98d6181c807"
+    },
+    {
+      "name": "fallback.html",
+      "bytes": 67330,
+      "sha256": "c14a5d734fc6ad3cd3b5b0c91b3e0c4e128a8a808cb668c092870df859ce7a7b"
+    }
+  ],
+  "archiveSha256": "2219fed813198eff14ec969e0618427cfa158abf153451af9da49cc0f39ca3fe"
+}

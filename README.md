@@ -354,7 +354,7 @@ J0 owns Reporting source and permanent mock, contract and browser regressions.
 | Incremental navigation, cold readiness and original deadlines | [Navigation](docs/reporting/ATF_Large_Report_Navigation.md) |
 | Latest verification note beside its producer package | [Evidence retention](docs/execution/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
-Library acceptance does not establish a new business, device, broker or acoustic ASR execution. Release notes stay beside the package, outside project documentation and consumer `lib`.
+Library acceptance does not establish a new business, device, broker or acoustic ASR execution. Package notes stay beside the library. Selected qualifications are in the [release catalog](release/README.md).
 
 ## Reusable governance
 

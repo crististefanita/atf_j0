@@ -28,11 +28,9 @@ J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 ma
 
 <a id="comparison-retention---coordination-with-reporting"></a>
 <a id="retenția-comparațiilor--coordonare-cu-reporting"></a>
-## Comparison retention - coordination with Reporting
+## Capture ownership
 
-`RecordedAssertions` stores limited projection and receives a `AssertionValueDisplay` with optional observer for fully redacted `Projection` values. A catch error keeps the cause and verdict on stage. `ValidationTable` and consumer retention policy have distinct criteria.
-
-- [ ] [Full proof Reporting](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) coordinates: secure catch before truncation, explicit full limits, without double comparison and without modification of the 240 preview.Negative control has identical previews and a different suffix.
+The [Test Kit capture contract](../../atf-test-kit/README.md#optional-full-projection) defines how UI publishers receive the complete redacted operands. API `ValidationTable` retention remains an independent consumer criterion.
 
 <a id="kit-phase-observation---facts-per-phase-independent-verdict"></a>
 <a id="kit-phase-observation--fapte-pe-fază-verdict-independent"></a>

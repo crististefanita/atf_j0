@@ -14,7 +14,7 @@ J0 owns neutral publication and permanent source/JAR tests. J1 coordinates consu
 
 | Current residual | Owner and closure boundary |
 |---|---|
-| Long UI comparisons, criterion 133 | capture before caller preview, safe disclosure and source/JAR negatives |
+| Android consumer adoption | J4 qualifies capture on its device and the application verdict with the selected binary. |
 | Observation routes | explicit media versus empty-comparison THEN, with independent flow-mode characterization |
 | Additional volume witness | [REPORT-COMPONENT-FRAGMENTS](../ATF_Reporting_Feedback.md#report-component-fragments--costul-multor-corpuri-mici) tracks the neutral publication measurements |
 
@@ -22,22 +22,17 @@ J0 owns neutral publication and permanent source/JAR tests. J1 coordinates consu
 <a id="proveniența-acțiunilor-ui"></a>
 ## Provenence of UI shares
 
-The [neutral UI contract](../../../atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) owns truthful headings and native/fallback source-row navigation; the remaining long-comparison criterion is separate.
+The [neutral UI contract](../../../atf-reporting/README.md#neutral-ui-attribution-and-failure-ownership) owns truthful headings and native/fallback source-row navigation.
 
 <a id="report-ui-assertion-full-evidence-133---long-values-captured-prior-to-forecast"></a>
 <a id="report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview"></a>
-## REPORT-UI-ASSERTION-FULL-EVIDENCE-133 - long values captured prior to forecast
+<a id="full-assertion-capture--caller-and-renderer-responsibilities"></a>
+<a id="capturarea-integrală-a-aserțiunilor--responsabilitățile-callerului-și-rendererului"></a>
+## Android consumer handoff
 
-**Priority: 88/100.** Distinguishing criterion resulting from the completion of the J4 handoff; the ACTION / OBSERVE cells resolved do not close it.
+The [UI assertion contract](../../reporting/ATF_Reporting_Contract.md#assertion-value-budget) defines complete values and their bounded preview. The [producer qualification](../../../release/reporting-ui-assertions/README.md) records the source and JAR evidence.
 
-- [ ] Margin the full value captured by the caller preview- Kit can already transmit only small text, which Reporting cannot reconstitute.
-- [ ] Define the safe projection for the expected / current UI long, with 240 preview and scenario-related discourse / phase / checkpoint / comparison; without revaluation or hidden secrets.
-- [ ] Keep neutral regression in Reporting Tests: only the last scalar removed, sibling identically named, FAIL verdict after 240, Unicode and editorial Extent / source fallback / JAR.
-- [ ] Check Escape / collapse, return to the same comparison and last row; a short table with ellipsis alone does not rebuild the proof.
-
-J4 temporarily retains the bodies of TEXT native to the body explicitly limited to the complete values. Adoption and application sample remain in Consumer's Handoff without artificial PASS assertions.
-
-J4 owns application qualification and ADB device access; neutral Reporting checks do not use a device. See capture contract and responsibilities in J4.
+J4 owns device capture and application acceptance. Verify that the adapter passes complete operands before preview and that each value reopens in its original comparison.
 
 <a id="observation-routes-and-large-publication-follow-up"></a>
 <a id="rute-de-observație-și-urmărirea-publicațiilor-mari"></a>
@@ -85,15 +80,6 @@ The [ACTION/OBSERVE contract](../../../atf-reporting/README.md#actionobserve--pr
 The frozen J13 missing-frame witness is historical. [inline audit contract](../../reporting/ATF_Inline_Audit_Contract.md) retains explicit media publication with zero invented assertions; the separate empty-comparison route matrix above remains open.
 
 </details>
-
-<a id="full-assertion-capture--caller-and-renderer-responsibilities"></a>
-<a id="capturarea-integrală-a-aserțiunilor--responsabilitățile-callerului-și-rendererului"></a>
-## Full assertion capture — caller and renderer responsibilities
-
-Kit `RecordedAssertions` accepts an `AssertionValueDisplay` with an optional observer of `Projection` values. The observer receives full redacted text, while recorded rows retain bounded previews. The remaining work is to connect that capture to Reporting and define retention where `ValidationTable` or consumer adapters supply bounded values.
-
-- [ ] Coordinate capture with the [J0 Test Kit owner](../ATF_Common_Test_Support_Feedback.md#retenția-comparațiilor--coordonare-cu-reporting) and J1 integration. Keep preview 240, evaluate the original comparison once and redact before display.
-- [ ] Add a neutral composition witness whose first mismatch lies after preview and an independent negative that removes only the retained suffix; full ACTION/OBSERVE disclosure does not by itself close assertion capture.
 
 <a id="report-setup-media-completeness---sample-set-only-with-average"></a>
 <a id="report-setup-media-completeness--probă-setup-numai-cu-media"></a>
