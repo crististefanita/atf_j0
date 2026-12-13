@@ -73,6 +73,7 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
   - id: KIT-SOURCE-ADMISSION-RO
@@ -84,6 +85,7 @@ testChanges:
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
 ```
