@@ -219,6 +219,8 @@ Markerii de fază păstrează timpul monoton al workerului. La cursa dintre watc
 
 `ReportArtifactProfileComponentTest` păstrează separat inspecția statică și proba interactivă. `BrowserProbeProcess` execută fiecare probă într-un JVM propriu; un factory blocat înainte de navigare produce FAIL, inclusiv când HTML-ul este conform.
 
+Pentru calificarea pornirii la rece, pregătește CLI-ul Playwright și browserul compatibil înainte de lansarea workerilor. Rulează proba de pornire a SDK-ului și matricea de profiluri pe clasele reactorului și pe [JAR-ul fizic](#gate-ul-bibliotecii-distribuite). Fiecare caz pornește un worker nou, cu director temporar propriu. Matricea deschide dovezile aserțiunilor și verifică rândurile originale în ambele randări.
+
 | Limită | Contract |
 |---|---|
 | Setup | 30 s pentru pornirea JVM/SDK, launch și `newPage`; fără retry sau prag relaxat |

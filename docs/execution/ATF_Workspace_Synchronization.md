@@ -1,7 +1,7 @@
 <a id="atf---j0-reference-and-consumption-synchronisation"></a>
 <a id="atf--referința-j0-și-sincronizarea-consumerilor"></a>
 <a id="atf--j0-reference-and-consumer-synchronization"></a>
-# ATF — referința J0 și sincronizarea consumerilor
+# ATF — referința J0 și sincronizarea consumatorilor
 
 [Owner, feedback și sincronizare](../../lib/README.md) descrie contractul bibliotecilor comune; această pagină păstrează protocolul workspace-urilor.
 
@@ -56,22 +56,21 @@ flowchart LR
 <a id="ce-se-propagă"></a>
 ## Ce se propagă
 
-| Schimbare în referință | Livrare către fiecare consumer | Dovadă necesară |
+| Schimbare în referință | Livrare către consumator | Dovadă necesară |
 |---|---|---|
-| Reporting Java, assets, API sau POM | versiune nouă, JAR/POM și proveniență; documentele de adopție | native, regresii permanente și gate pe JAR-ul fizic |
-| Core Java, API sau POM | versiune nouă, pereche JAR/POM și proveniență | Verificări native, pe JAR fizic și de acceptanță la fiecare consumator afectat |
-| numai regresii Reporting | testele rămân în J0; se verifică relevanța pentru versiunea consumată | reproducere negativă și acceptanță pe binarul afectat; fără copierea harness-ului în live |
-| Test Kit, Console sau Mock | versiune nouă și pereche JAR/POM numai în consumerii care o adoptă explicit; sursa și nativele rămân în J0 | native, contracte pe JAR și acceptanța fiecărui consumer |
-| Debug UI | J0 întreține modulul, testele native și feedbackul comun. Consumatorul verifică perechea autonomă | teste ale pachetului la J0, apoi JAR/POM fizic, proveniență, domeniu și acceptanță documentată la consumator |
-| surse comune Validation/UI sau adaptoare Shop/AutoEx | numai sursele și probele selectate pentru același comportament | comparație cu schimbările locale și testele ownerului; un JAR Reporting nou nu este implicit necesar |
-| documentație ori mutarea referinței | contracte și linkuri adaptate deployment-ului | guvernanță documentară; fără versiune binară nouă numai pentru redenumirea directorului |
+| Sursă, resurse, API sau POM Reporting | Versiune JAR/POM nouă, cu proveniență și ghid de adopție | Regresii native și teste pe JAR-ul fizic |
+| Sursă, API sau POM Core | Versiune JAR/POM nouă, cu proveniență | Teste native, JAR fizic și acceptanță la fiecare consumator afectat |
+| Regresie Reporting | J0 păstrează infrastructura de test și verifică versiunea afectată. | Reproducerea și acceptanța pe binarul afectat |
+| Test Kit, Console sau Mock | Consumatorii care adoptă primesc perechea. J0 păstrează sursa și testele native. | Teste native, contractul JAR-ului și acceptanța consumatorului |
+| Debug UI | J0 deține sursa, testele native și feedbackul comun. Consumatorii verifică perechea autonomă. | Testele producătorului, proveniența pachetului, domeniul și documentația consumatorului |
+| Adaptoare Validation, UI, Shop sau AutoEx | Selectează sursele și datele de probă aplicabile consumatorului. | Reconciliază schimbările locale și rulează testele modulului responsabil. |
+| Documentație sau referință mutată | Actualizează contractele și legăturile afectate. | Rulează guvernanța documentației. |
 
 - Fiecare bibliotecă selectată are o pereche JAR/POM în `lib`. [Manifestul de proveniență](../../lib/library-provenance.json) înregistrează identitățile și amprentele pachetelor.
-- POM-urile reactorului, `.git`, bazele `testChanges`, configurațiile locale,
-  cache-urile, output-urile și rapoartele nu se copiază prin mirror.
+- Păstrează POM-urile reactorului, `.git`, bazele `testChanges`, configurația locală,
+  cache-urile, rezultatele de build și rapoartele în copia lor de lucru.
 - J0 gestionează feedbackul bibliotecilor comune. Feedbackul consumatorului acoperă integrarea locală și acceptanța produsului.
-  Fiecare livrare numește consumatorii, iar sursa și testele native rămân în J0.
-  Consumatorul închide feedback-ul după ce verifică local codul sincronizat.
+  Fiecare livrare identifică destinatarii. J0 consemnează verificarea producătorului. Fiecare consumator consemnează acceptanța pe pachetul instalat.
 
 <a id="maintenance-increment-protocol"></a>
 
@@ -101,14 +100,10 @@ flowchart LR
 <details>
 <summary><strong>Legendă — un increment trasabil, cu acceptanță separată</strong></summary>
 
-- Feedback-ul păstrează un trigger și un criteriu de închidere; ownerul rămâne
-  la modulul care deține comportamentul.
-- Staging-ul probează schimbarea izolată. Codul, testele și documentația se
-  reconciliază înainte de promovare.
-- Numai o schimbare de bibliotecă produce o pereche nouă JAR/POM. Poarta
-  perechii verifică responsabilitățile și artefactele. După adoptare, testele native verifică comportamentul proiectului consumator.
-- Muchiile punctate întorc eșecul la feedback cu gap-ul concret; nu închid
-  automat cerința la primul gate verde.
+- Modulul responsabil de comportament deține reproducerea și criteriul de închidere.
+- Rulează proba țintită în staging izolat și reconciliază sursa, testele și documentația înainte de publicare.
+- O schimbare de bibliotecă produce o pereche JAR/POM nouă. Producătorul califică pachetul, iar fiecare consumator îl verifică după adoptare.
+- Săgețile punctate trimit criteriile neîndeplinite în registrul de feedback.
 - `Origin` primește numai fișierele aprobate și reconciliate, fără output-uri
   generate din staging.
 
@@ -149,8 +144,8 @@ Etichetele scurte păstrează următorul sens:
 |---|---|
 | owner curent | `maintenanceReference` indică J0 și țintele de mentenanță |
 | existing build | `producerDirectory`, commit-ul, hash-urile și acceptanța descriu execuția originală; nu se rescriu ca și cum ar fi rulat în J0 |
-| următorul build | înregistrează snapshot-ul efectiv din J0 și acceptanțele executate, without inheriting earlier execution results |
-| diferențe CRLF/LF | se explică separat; echivalența textuală nu substituie hash-ul byte cu byte al unui artifact sau al intrărilor publicate |
+| următorul build | Consemnează revizia J0 și verificările de acceptanță executate. |
+| diferențe CRLF/LF | Folosește amprentele artefactului fizic și ale intrărilor sale publicate. |
 | controale Git | baze reale per checkout; controalele istorice nu se rebazează prin înlocuire de text |
 
 Build-ul și promovarea urmează [procesul izolat](ATF_Build_And_Execution_Safety.md). Contractul inventarului este la [ownerul guvernanței](../../atf-tests/README.md#inventarul-comun-al-surselor-java).

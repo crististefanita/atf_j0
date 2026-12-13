@@ -6,25 +6,23 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit. J1–J7 păstrează integrarea și oracolele lor; consumă perechea verificată din lib, fără surse ori native Kit paralele. [Contractul bibliotecii](../architecture/ATF_Test_Kit_Library.md) descrie distribuția și acceptanțele distincte.
-
 <a id="kit-library-151--distribuție-unică-fără-surse-paralele"></a>
 
-[Contractul bibliotecii](../architecture/ATF_Test_Kit_Library.md) păstrează distribuția, scope-urile, ghidul local și acceptanțele independente. Codul, nativele și guvernanța implementării rămân în J0; consumerii verifică binarul și oracolele proprii.
+J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare consumator instalează perechea JAR/POM verificată și își testează integrarea. [Contractul bibliotecii](../architecture/ATF_Test_Kit_Library.md)
 
 <a id="kit-assertion-overloads--compatibilitatea-capturii-cu-aserțiunea-originală"></a>
 
-[Contractul aserțiunilor](../../lib/README.TestKit.md#scope-și-integrare) păstrează semantica JUnit, diagnosticul lazy și scope-ul adaptorului; regresiile native aparțin J0.
+[Contractul aserțiunilor](../../lib/README.TestKit.md#scope-și-integrare) descrie semantica JUnit, diagnosticul calculat la cerere și responsabilitatea adaptorului.
 
 <a id="kit-acceptance-diagnostics-123--reuse-scope-preserve-causes"></a>
 <a id="kit-acceptance-diagnostics-123--reutilizează-scope-ul-și-păstrează-cauzele"></a>
 ## KIT-ACCEPTANCE-DIAGNOSTICS-123 — reutilizează scope-ul și păstrează cauzele
 
-**P2 · Test Kit J0; launcherele și oracolele rămân la consumeri.** J2 SqlReportAcceptance afișează unele erori ca DefaultFailure; Eventuate repetă save/restore, iar J3 repetă scope-uri și poate pierde diagnosticul procesului eșuat. ScopedAcceptanceRun și FailureAwareCleanup sunt mecanismele existente; primul scopează o proprietate și colectează artifacte numai după return normal.
+**P2 · Test Kit J0.** Consumatorii răspund de lansarea testelor și de rezultatele așteptate. În J2, `SqlReportAcceptance` poate raporta eroarea generică `DefaultFailure`. Eventuate repetă salvarea și restaurarea configurației. J3 repetă gestionarea contextului de lansare și poate pierde diagnosticul procesului eșuat. `ScopedAcceptanceRun` restaurează valoarea anterioară a proprietății și la eșec. Colectarea artefactelor urmează după o execuție reușită. `FailureAwareCleanup` păstrează cauza principală în timpul curățării.
 
-- [ ] Demonstrați două adaptoare concrete înainte de extindere: rezultat neutru cu cauza originală, număr de containere/teste, selecție explicită și referințe diagnostice limitate; restaurare exactă inclusiv la Error, publicare și colectare eșuate.
-- [ ] Păstrați controale pentru zero teste, container eșuat, assertion așteptat, excepție neașteptată și sink diagnostic eșuat. Eroarea primară rămâne aceeași; capturarea și cleanup-ul sunt secundare.
-- [ ] JUnit launching rămâne la adaptor; nu introduceți renderer, Kafka/JDBC, ASR, context global mutabil sau modul nou doar pentru reutilizarea unei bucle. BoundedProcess și CleanupRegistry rămân primitive de producție cu alte contracte.
+- [ ] Califică două adaptoare înainte de a extinde API-ul. Verifică dacă rezultatul neutru păstrează cauza inițială, numărul de containere și teste, selecția explicită și referințele de diagnostic limitate. Verifică restaurarea după `Error`, publicare eșuată și colectare eșuată.
+- [ ] Acoperă rularea cu zero teste, un container eșuat, eșecul așteptat al unei aserțiuni, o excepție neașteptată și scrierea eșuată a diagnosticului. Păstrează eroarea principală și atașează erorile de captură și curățare ca excepții suprimate.
+- [ ] Păstrează lansarea JUnit în fiecare adaptor. Reutilizează mecanismele ciclului de viață în domeniul lor actual. Randarea, Kafka, JDBC și ASR rămân la responsabilii lor. `BoundedProcess` și `CleanupRegistry` își păstrează propriile contracte de producție.
 
 <a id="comparison-retention---coordination-with-reporting"></a>
 <a id="retenția-comparațiilor--coordonare-cu-reporting"></a>
@@ -41,10 +39,10 @@ J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit
 <a id="kit-concurrency-152--calificare-jupiter-paralelă"></a>
 ## KIT-CONCURRENCY-152 — calificare Jupiter paralelă
 
-**P2 · owner J0; adopție Android la J4.** Proba ScopedComponentAuditExtensionComponentTest dezactivează paralelismul Jupiter; controalele concurente ale primitivelor nu califică singure ciclul real. Criteriul este preluat din J4, fără declararea unei implementări noi.
+**P2 · J0 răspunde de calificare. J4 răspunde de adopția Android.** `ScopedComponentAuditExtensionComponentTest` dezactivează execuția paralelă în Jupiter. Califică extensia cu clase și metode paralele, pe lângă testele existente pentru mecanismele individuale.
 
-- [ ] Clase și metode Jupiter concurente: creare/închidere o singură dată per owner, audit distinct per invocare, cauză originală păstrată la pregătire/publicare eșuată. Păstrați separat proprietarii clasă și suită.
-- [ ] ScopedAcceptanceRun serializează numai apelurile sale; proba cu cititor extern concurent și eroare injectată trebuie să arate restaurarea și limita izolării proprietăților globale. Nu promiteți izolare globală printr-un monitor local.
+- [ ] Verifică dacă fiecare responsabil creează și închide resursele o singură dată. Păstrează auditul separat pentru fiecare invocare și cauza inițială dacă pregătirea sau publicarea eșuează. Verifică separat responsabilitățile clasei și suitei.
+- [ ] Rulează `ScopedAcceptanceRun` cu un cititor extern concurent și o eroare injectată. Verifică restaurarea și arată când proprietatea temporară a JVM este vizibilă în afara apelurilor care cooperează.
 
 
 <a id="kit-launch-plan---neutral-context-for-actual-selection"></a>

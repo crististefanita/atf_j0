@@ -6,3 +6,4 @@
 - [Identitatea observației externe](reporting-observation-owner/README.md)
 - [Dovada eșecului și revenirea din tastatură](reporting-failure-audit/README.md)
 - [Distribuția Reporting](reporting/README.md)
+- [Revizia ghidurilor de mentenanță](documentation-maintenance/README.md)

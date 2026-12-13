@@ -35,12 +35,10 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 - Acoperă un modul adăugat ulterior, un README lipsă sau gol și un link ori o redirecționare folosită în locul documentației modulului. Păstrează titlurile configurabile pe ediții și verifică regula în suita implicită de guvernanță.
 - Folosește verificarea din Chess ca prim caz de adopție și exercită regula comună pe o structură diferită de module.
 
-## DOC-GUIDE-PROSE — terminologia rămasă a mentenanței
+<a id="doc-guide-prose--remaining-maintenance-terminology"></a>
+<a id="doc-guide-prose--terminologia-rămasă-a-mentenanței"></a>
 
-**Status: Deschis.** Revizuiește terminologia launcherelor/scope-urilor din [feedback-ul activ Test Kit](ATF_Common_Test_Support_Feedback.md) și formulările despre consumeri/sincronizare din [protocolul workspace-urilor](../execution/ATF_Workspace_Synchronization.md), după ediția română și ownerii live.
-
-- Păstrează criteriile nerezolvate, comenzile executabile și bazele originale ale controalelor de teste; elimină narațiunea rezultatelor închise în loc să o traduci.
-- Închide după ce pasajele selectate au proză naturală, păstrează același contract în ambele ediții și trec guvernanța documentației.
+[Feedbackul Test Kit](ATF_Common_Test_Support_Feedback.md#kit-acceptance-diagnostics-123--reuse-scope-preserve-causes) și [protocolul copiilor de lucru](../execution/ATF_Workspace_Synchronization.md#delivered-changes) descriu cine lansează testele, cum se adoptă pachetul și ce verifică local consumatorul.
 
 <a id="source-language-english-2026-11-24"></a>
 <a id="source-language-en-2026-11-24--english-source-and-comments"></a>
