@@ -3391,3 +3391,35 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-scenario-duration-admission"></a>
+## Reporting scenario timing admission
+
+[Verification in release](../../release/reporting-scenario-duration/README.md)
+
+<details>
+<summary><strong>Reporting scenario timing admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-SCENARIO-CLOCK-EN
+    status: VERIFIED
+    evidenceSha256: 225e3faa1abcda692475ae22d4cb9470dcb89589eab8a159843fe21d4732edc4
+    base: fd54271adf210b7e4195fcc37ca5f4008852936e
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+  - id: REPORT-SCENARIO-CLOCK-RO
+    status: VERIFIED
+    evidenceSha256: 051af9329a549d8d6f590a6626ddc2f0a8f0467730e8ba412d1cb47eb24cde7a
+    base: ddac4892203c9139d73f0750f5c8eee81e0f02c7
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+```
+
+</details>

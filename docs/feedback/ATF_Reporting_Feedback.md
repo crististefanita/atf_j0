@@ -343,28 +343,3 @@ The current metadata is corrected; the remaining criterion is guard coverage, wi
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
-
-<details>
-<summary><strong>Scenario timing probes</strong></summary>
-
-```yaml
-testChanges:
-  - id: REPORT-SCENARIO-CLOCK-EN
-    status: ACTIVE
-    base: fd54271adf210b7e4195fcc37ca5f4008852936e
-    expires: 2027-01-05
-    reason: Verify scenario elapsed time and measured steps in both renderers.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
-  - id: REPORT-SCENARIO-CLOCK-RO
-    status: ACTIVE
-    base: ddac4892203c9139d73f0750f5c8eee81e0f02c7
-    expires: 2027-01-05
-    reason: Verify scenario elapsed time and measured steps in both renderers.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
-```
-
-</details>
