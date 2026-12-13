@@ -123,7 +123,7 @@ J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu
 
 - SQL-STEPS-116, matricea de mutații per dovadă și geometria RESULT au criterii de închidere distincte.
 - [Test Kit](../ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. Coordonarea J1 păstrează integrarea în consumeri.
-- [Capturarea aserțiunilor UI lungi](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) rămâne separat de contractele ACTION/OBSERVE și TEXT literal deja livrate.
+- [Acceptanța pentru aplicația Android](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) acoperă captura pe dispozitiv și verdictul aplicației.
 
 Probele permanente pentru inspector, timing, PNG, navigare și pornirea la rece sunt documentate la [ownerul testelor](../../../atf-reporting-tests/README.md), în [contractul de audit](../../reporting/ATF_Inline_Audit_Contract.md#acceptanță-permanentă) și în [contractul de navigare](../../reporting/ATF_Large_Report_Navigation.md#permanent-verification).
 <a id="public-adapter-and-api-client-boundary"></a>

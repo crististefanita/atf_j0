@@ -28,11 +28,9 @@ J0 deține codul, API-ul, testele native, împachetarea și feedback-ul Test Kit
 
 <a id="comparison-retention---coordination-with-reporting"></a>
 <a id="retenția-comparațiilor--coordonare-cu-reporting"></a>
-## Retenția comparațiilor — coordonare cu Reporting
+## Responsabilitatea capturii
 
-`RecordedAssertions` stochează proiecția limitată și primește un `AssertionValueDisplay` cu observer opțional pentru valorile `Projection` redactate integral. O eroare de captură păstrează cauza și verdictul pe fază. `ValidationTable` și politica de retenție a consumerului au criterii distincte.
-
-- [ ] Coordonați [dovada integrală Reporting](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview): captură sigură înaintea trunchierii, limite integrale explicite, fără comparație dublă și fără modificarea preview-ului 240. Controlul negativ are preview-uri identice și un sufix diferit.
+[Contractul de captură Test Kit](../../atf-test-kit/README.md#optional-full-projection) arată cum primesc publicatorii UI valorile integrale redactate. Păstrarea valorilor API în `ValidationTable` rămâne un criteriu separat la consumator.
 
 <a id="kit-phase-observation---facts-per-phase-independent-verdict"></a>
 <a id="kit-phase-observation--fapte-pe-fază-verdict-independent"></a>

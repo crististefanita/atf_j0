@@ -70,7 +70,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| [REPORT-UI-ASSERTION-FULL-EVIDENCE-133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 — criteriu existent | valori UI complete capturate înaintea preview-ului callerului; ownership-ul sursă/JAR și proba redactării rămân separate |
 | `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API-ul susținut, compatibilitatea și capabilitățile adaptoarelor nu sunt delimitate suficient |
 | [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | criteriu separat al consumerului: oracol per scenariu și containment fallback |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | timpul total al scenariului consumerului și suma afișată a pașilor necesită o distincție explicită |
@@ -318,7 +317,7 @@ Contractul SQL J2 deține captura tipizată și identitatea execuției; Reportin
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 ## Previzualizarea aserțiunilor și verdictul
 
-[safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) deține limita de captură/disclosure rămasă.
+[safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) deține limita de captură/disclosure rămasă.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>

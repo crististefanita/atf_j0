@@ -354,7 +354,7 @@ J0 deține sursele Reporting și regresiile permanente mock, de contract și bro
 | Navigare incrementală, readiness la rece și termenele originale | [Navigare](docs/reporting/ATF_Large_Report_Navigation.md) |
 | Ultima notă de verificare lângă pachetul producătorului | [Păstrarea dovezilor](docs/execution/ATF_Workspace_Synchronization.md#release-evidence-retention) |
 
-Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozitiv, broker sau ASR acustic. Notele de release rămân lângă pachet, în afara documentației proiectului și a folderului `lib` din consumatori.
+Acceptanța bibliotecii nu demonstrează o execuție nouă de business, dispozitiv, broker sau ASR acustic. Notele de împachetare rămân lângă bibliotecă. Calificările selectate se găsesc în [catalogul de release](release/README.md).
 
 ## Guvernanță reutilizabilă
 
