@@ -50,44 +50,8 @@ The [Test Kit capture contract](../../atf-test-kit/README.md#optional-full-proje
 
 [Launch selection contract](../../atf-test-kit/README.md) defines the neutral context and its limits; adoption belongs to each consumer.
 
-## KIT-SOURCE-ADMISSION — populated and explicit governance inputs
+<a id="kit-source-admission"></a>
+<a id="kit-source-admission--populated-and-explicit-governance-inputs"></a>
+<a id="kit-source-admission--intrări-explicite-și-nevide-pentru-guvernanță"></a>
 
-**Status: Open. Owner:** native source-governance callers.
-
-- Source review shows a fallback project locator and callers that can accept an empty required source inventory. Reproduce the producer selection before claiming its qualification.
-- Close after wrong roots and empty mandatory inputs are refused, valid omitted modules stay explicitly scoped, and producer-native invalid/repaired probes protect the admission boundary.
-
-[Caller scope](../../atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java) · [Readability guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
-
-<details>
-<summary><strong>Source admission checks</strong></summary>
-
-```yaml
-testChanges:
-  - id: KIT-SOURCE-ADMISSION-EN
-    status: ACTIVE
-    base: d9f02f1b9d4f164d1b767bdab88cca2cdd088406
-    expires: 2027-01-05
-    reason: Require authored Java and declared Reporting test sources before native source review.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
-      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
-  - id: KIT-SOURCE-ADMISSION-RO
-    status: ACTIVE
-    base: f3927670f1a5178f4bba94851331fc598afbac23
-    expires: 2027-01-05
-    reason: Require authored Java and declared Reporting test sources before native source review.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
-      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
-```
-
-</details>
+[Source admission policy](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md) · [Verification in release](../../release/source-admission/README.md)
