@@ -48,7 +48,6 @@ Tabelul ordonează constatările de mentenanță Reporting care au deja o notă.
 
 | Constatare | Prioritate / 100 | Verificare rămasă |
 |---|---:|---|
-| [Dosarul de dovezi calificate](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier) | 86 | Califică în J0 dosarul Reporting legat de sursă. |
 | [Pornirea browserului la rece](reporting/ATF_Reporting_Tests_Feedback.md#report-browser-sdk-handshake) | 85 | Califică probele din sursă și din JAR în limitele fazelor existente. |
 | [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | Declară API-ul susținut, capabilitățile adaptoarelor și compatibilitatea. |
 | [Timpul total al scenariului](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Separă timpul total al scenariului de suma timpilor pe pași. |

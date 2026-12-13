@@ -300,19 +300,9 @@ testChanges:
 <a id="report-qualified-release-dossier-2026-11-24"></a>
 <a id="report-qualified-release-dossier"></a>
 
-## Dosarul de dovezi calificate pentru release
+## Dosarul de dovezi pentru release
 
-**Deschis · Prioritate 86/100** (impact 35 · lacună 26 · fezabilitate 17 · documentație de completat 8).
-
-| Responsabil | Dovezi |
-|---|---|
-| Reporting J0 | Califică un dosar de producător care leagă sursa, coordonatele Maven, identitatea JAR/POM și selecția nativă de rapoartele și recipisele originale. |
-| J1 | Răspunde de acceptanța în aplicații. Suita completă de componente Shop are o calificare păstrată, iar AutoEx are dovezi pentru cazurile selectate. Vezi [regulile de păstrare pentru consumatori](../../execution/ATF_Workspace_Synchronization.md#release-evidence-retention). |
-| J4 | Producătorul Android răspunde de raport și de dovezile APK. Catalogul său oferă modelul de navigare. |
-
-Închide punctul J0 după ce politica de păstrare admite un set nou, calificat. Indexul de release trimite la dosarul curent și la cel precedent, apoi la raport și la recipisa execuției.
-
-Verificarea trebuie să respingă identități incompatibile pentru sursă, artefact sau rulare, totaluri nereconciliate, linkuri rupte, dovezi duplicate și un indicator învechit pentru dosarul curent. Păstrează rezultatele intermediare și exploratorii în spațiul de pregătire și verifică indexurile de release în ambele ediții.
+[Catalogul Reporting](../../../release/reporting/README.md) leagă perechea JAR/POM curentă de sursă, verdictele native și acceptanța J1. Verificarea refuză octeții modificați, identitățile și totalurile diferite, cazurile duplicate, linkurile rupte și referința depășită la versiunea curentă.
 
 <a id="report-browser-sdk-handshake"></a>
 ## REPORT-BROWSER-SDK-HANDSHAKE — calificarea pornirii reci

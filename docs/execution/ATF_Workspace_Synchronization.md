@@ -182,7 +182,7 @@ Nu restaurați modulele browser prin sync. Atlasele, README-urile și feedback-u
 ## Păstrarea dovezilor de release
 
 - Fișierele README, atlasele și `docs` descriu contracte și ownership curente; nu acumulează narațiuni de îmbunătățire sau note de verificare per release.
-- Păstrează o notă curentă per bibliotecă lângă POM-ul de publicare. Rezultatele de build și logurile brute rămân în TMP propriu. [Catalogul de release](../../release/README.md) păstrează probe calificate, cu identitatea sursei și a pachetelor.
+- Păstrează verificarea curentă lângă pachet și rularea originală în staging propriu. [Catalogul de release Reporting](../../release/reporting/README.md) leagă perechea publicată de sursă, verdictele native și acceptanța consumatorului.
 - Fiecare consumator consemnează coordonatele, hash-urile, `buildStage` și `currentAcceptance.evidence` în `library-provenance.json`. [Ghidul bibliotecilor](../../lib/README.md#consumer-guides) indică perechile selectate.
 - Notele depășite sunt retrase după reconcilierea contractelor durabile. Faptele istorice și căile originale ale dovezilor rămân proveniență, marcate ca retrase; nu sunt ținte curente sau acceptanță nouă.
 
