@@ -49,13 +49,7 @@ The contracts and selections are at [README module](../../../atf-reporting-tests
 <a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
 ## REPORT-TEST-FALLBACK-RESULT-WIDTH-101 cell geometry RESULT
 
-**Priority: 64/100.** [Library criterion](../ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) maintains the historical witness and requires geometric measurement of the current code / JAR. Existing tests check dynamic allocation and other families, but do not publish WARNING as a badge in RESULT cell.
-
-- [ ] Extend the existing geometric fixture with PASS, FAIL and WARNING verdicts and a long header; measure actual badge, cell and table widths at normal and narrow viewports in Extent/fallback.
-- [ ] Refuse the mutant that only restricts RESULT, then confirm the last
-      column / row, wrapping and preview 240. Reuse existing fixture if it allows for an independent oracle; do not impose a new class without reason.
-
-**Closure:** regression reproduces the old overflow and refuses the mutant, then checks the source and actual JAR. The consumer value sample remains there; the generic fixture and oracle of geometry are permanently held in J0.
+[Permanent panel readability probe](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Browser evidence in release](../../../release/reporting-result-badge/README.md)
 
 ## REPORT-TEST-SQL-STEPS-116 — probe dedicate SQL
 
@@ -106,7 +100,6 @@ J2 then adopts the new candidate and extends its own 18 report matrix SQL with q
 
 ## Current regression boundaries
 
-- SQL-STEPS-116 and RESULT geometry have distinct closing criteria.
 - [Test Kit](../ATF_Common_Test_Support_Feedback.md) owns comparison capture and projection. J1 coordinates consumer integration.
 - [Android consumer acceptance](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the device capture and application verdict.
 

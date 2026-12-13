@@ -13,3 +13,4 @@
 - [Reporting API compatibility](reporting-public-api/README.md)
 - [Scenario elapsed and recorded steps](reporting-scenario-duration/README.md)
 - [Observed PNG ownership](reporting-observed-png/README.md)
+- [Result badge geometry](reporting-result-badge/README.md)

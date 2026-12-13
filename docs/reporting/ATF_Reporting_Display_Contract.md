@@ -125,6 +125,7 @@ The approved requirement for Actions, Audit observations, and Assert is to resto
 The common policy keeps the columns and measures the header, values and font; the short columns do not consume fixed percentage rates. The allocator details and geometry samples are at [owner](../../atf-reporting/README.md#lizibilitatea-dovezilor-în-panouri-înguste).
 
 - The table uses the full available width, including when values are short; extra space is distributed proportionally to content columns, while status and time remain compact, without an artificial right margin.
+- A result indicator fits inside its own cell, including the fallback WARNING badge. [Result sizing contract](../../atf-reporting/README.md#result-indicator-width)
 - The same rule applies to setup and Overview/Category/System tables; actual text maxima compete for space, without a pixel cap or reserved gutter when no scrollbar is needed.
 - Keep wrapping readable and height natural; the vertical limit and sticky header remain shared by Extent and fallback.
 - When columns do not fit readably, horizontal scrolling stays local to the table; it does not extend to the document, screenshot, or outer disclosure.

@@ -1575,7 +1575,7 @@ flowchart LR
 
 Window width and available table width are different measurements; Extent indentation can create a narrow panel inside a desktop window. `table-viewport.css` preserves the table, visible header and aligned columns rather than turning rows into cards at a breakpoint.
 
-The shared allocator measures headers, values, font and padding in Extent/fallback, including CSS text transformations. Tables fill available width; technical columns stay compact, and remaining space first satisfies unmet content demand, then is shared proportionally among flexible columns.
+The shared allocator measures headers and content in the rendered table. Text uses its font, transformation and cell padding. Tables fill available width; technical columns stay compact, and remaining space first satisfies unmet content demand, then is shared proportionally among flexible columns.
 
 This policy covers setup, assertions, Actions/Audit, API evidence and Overview/Category/System tables. Dashboard tables reuse their container and retain compact numeric totals; existing colgroups and later runtime failure tables use the same allocation, with a shared viewport added when missing.
 
@@ -1585,10 +1585,15 @@ Fallback allows the content panel to shrink without widening the document. Fails
 
 | Situation | Presentation |
 |---|---|
-| Article 429 (1) (b) of CRR | full-width table without an artificial right margin; surplus goes to content columns |
+| Values are short in every column | full-width table without an artificial right margin; surplus goes to content columns |
 | Some values are long | those columns receive remaining space; status/time retain their measured width |
+| A status has an inline badge | The result column reserves at least the badge’s rendered width plus the cell padding. |
 | the panel cannot fit headers and a readable minimum | local horizontal scroll keeps the header and every column accessible |
 | Resize, new text or reopening | incremental invalidation and recalculation without reassessment of assertions |
+
+<a id="result-indicator-width"></a>
+
+The comparison table keeps the Extent result glyph or fallback text badge inside its cell. When the columns need more room, use [local table scrolling](../docs/reporting/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor).
 
 Sticky headers, the shared font and vertical cap remain intact; short tables use only their content height. Table minimum widths are not imposed by column count.
 
@@ -1606,7 +1611,7 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend - Stolen columns, local auditable scroll</strong></summary>
+<summary><strong>Legend for aligned columns and local scroll</strong></summary>
 
 - Published Headings and order of columns remain the same in Extent / fallback;
   Each cell aligns with its own header without repeating it in the body.

@@ -892,7 +892,8 @@ Neutral probes import neither Shop nor AutoEx; PNG audit and Playwright sequence
 | Negative fixture | UI/API siblings, an independently failed comparison and real `Failure evidence` through `UiExtentReportSession`, without cloning DOM rows |
 | Access | Last row and last column, Enter / Space and parent reopening after Fails → Tests |
 | Refusal evidence | `TableViewportBrowserComponentTest` rejects hidden header, vertical cells and horizontal scroller blocked alongside head, clipping and double wrapper |
-| Independent cooking | height policy and the budgets of assets.Local arrow navigation in Extent / fallback |
+| Independent checks | Scroll height, asset budgets and local arrow navigation in Extent and fallback. |
+| Result indicator | Compare the renderers at 1280 and 392 px. A change to RESULT width alone must fail the geometry check and preserve PASS, WARNING and FAIL. |
 
 <a id="recoverable-refusal-of-the-scope"></a>
 <a id="refuz-recuperabil-al-scope-urilor"></a>

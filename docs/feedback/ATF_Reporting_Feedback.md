@@ -50,7 +50,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | Absence of a geometric oracle of WARNING badge in RESULT cell |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | the calculation of the projection and publication protocol remain mixed |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | permanent negative for stale optional consumerDistribution paths; current bytes are already correct |
 | [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | neutral measurement for many small bodies with complete evidence inventory |
@@ -135,30 +134,7 @@ The publication contract lives with the library. Verified pairs and their toolch
 <a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
 ## REPORT-FALLBACK-RESULT-WIDTH-101 - geometric regression for badge
 
-**Priority: 64/100** (impact 24 · gap 19 · feasibility 15 · documentation debt 6). **Owner:** Reporting for layout; Reporting tests for neutral component.
-
-The J7 report retains a historical witness: the RESULT column measured about 56,9 px and the Warning badge 61,8 px, with slight overflow at a 1280 px viewport. Current source has dynamic allocation and browser geometry checks for other families, but the permanent allocation fixture does not publish WARNING in RESULT. The older witness does not establish a defect in current source or JAR.
-
-- [ ] Extend the existing geometry fixture with PASS / FAIL / WARNING and header
-      long synthetic; measure stylised content, cell and table in Extent and fallback at normal and narrow width.
-- [ ] Refuse a mutant who only restricts RESULT under the badge, with the verdicts
-      keep the wrapping, the four columns, the 240 preview and access to the last comparison; do not mask the overflow.
-
-**Closure:** current geometry is demonstrated on both renderers, and the mutant is denied independently of the verdict. No new test class is required if the existing fixture can hold this sample.
-
-<details>
-<summary><strong>Reproductive consumer - without renderer change</strong></summary>
-
-- Increment TMP atf-j2-media-cd3973d608; media-matrix/fallback-media-warning.html.
-- HTML SHA-256: 59cccb14ff23d6fcb659591510e1e982e9a3b315f04a89b799bc2fe0d29f1ed4.
-- JAR J7 SHA-256: 569d2babe6b9ec091cb1df6e1207110c611327ea15f1521955e847c837d9eb2a.
-- Browser: Tests, four rows; Content- Type JSON has WARNING and the other three PASS.
-- DOM measured: RESULT clientWidth 56, scrollWidth 65; badge width 61,8; table width 869,6 and scrollWidth 877.
-- The Receipt of values / verdicts passes; it does not certify geometry, which requires regression of dedicated component.
-
-</details>
-
-J8 revalidation keeps 101 criterion open: on the medium-warning ratio J2, TAB MCP measured at the Viewport 1280 px RESULT 56,99 px and badge Warning 61,79 px (clientWidth 56, scrollWidth 65) The collapse and verdicts are correct; the neutral geometric regression required remains distinct from the discrete tests.
+[Result indicator contract](../../atf-reporting/README.md#result-indicator-width) · [Verification in release](../../release/reporting-result-badge/README.md)
 
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>

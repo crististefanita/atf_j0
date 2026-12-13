@@ -48,7 +48,6 @@ This table orders scored Reporting maintenance findings. Priority combines impac
 
 | Finding | Priority / 100 | Remaining check |
 |---|---:|---|
-| [Fallback result badge](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Measure the WARNING badge in the result cell. |
 | [Flow evidence projection](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verify phase order, ownership, causes and time in both renderers. |
 
 Other open Reporting work stays in the [library register](ATF_Reporting_Feedback.md) and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). The [SQL extension](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) follows its own design and acceptance criteria. The [Whist label finding](reporting/Whist_Assertion_Redaction_Feedback.md) tracks preservation of ordinary text and masking of Basic credentials.

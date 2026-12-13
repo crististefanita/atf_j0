@@ -2,7 +2,7 @@ var evidenceTableMeasureContext = document.createElement('canvas').getContext('2
   EVIDENCE_STATUS_COLUMN = /(^|\b)(result|status|outcome)(\b|$)/,
   EVIDENCE_TIME_COLUMN = /(^|\b)(time|timestamp|duration)(\b|$)/,
   EVIDENCE_ATTEMPT_COLUMN = /(^|\b)(attempt|attempts)(\b|$)/;
-function evidenceTableIntrinsicWidth(cell) {
+function evidenceTableIntrinsicWidth(cell, columnKind) {
   var value = (cell && cell.textContent ? cell.textContent : '').replace(/\s+/g, ' ').trim(),
     style = cell && window.getComputedStyle ? window.getComputedStyle(cell) : null,
     context = evidenceTableMeasureContext,
@@ -13,6 +13,11 @@ function evidenceTableIntrinsicWidth(cell) {
   if (style && style.textTransform === 'lowercase') value = value.toLowerCase();
   if (context) context.font = style && style.font ? style.font : '12px sans-serif';
   var measured = context ? context.measureText(value).width : value.length * 7.2;
+  // A rendered status marker carries its own font, padding and borders.
+  var statusMarker = columnKind === 1 && cell.children.length === 1 && cell.firstElementChild;
+  if (statusMarker && statusMarker.matches('.status,.badge,.atf-ui-action-result')) {
+    measured = Math.max(measured, statusMarker.getBoundingClientRect().width);
+  }
   return Math.max(measured + padding + 2, 24);
 }
 function evidenceTableHeader(table, index) {
@@ -157,7 +162,7 @@ function normalizeEvidenceTableColumns(root) {
     var intrinsic = [];
     rows.forEach(row => {
       Array.from(row.cells || []).forEach((cell, index) => {
-        intrinsic[index] = Math.max(intrinsic[index] || 0, evidenceTableIntrinsicWidth(cell));
+        intrinsic[index] = Math.max(intrinsic[index] || 0, evidenceTableIntrinsicWidth(cell, columnKinds[index]));
       });
     });
     var widths = evidenceTableAllocateWidths(intrinsic, table, headerWidths, columnKinds);
