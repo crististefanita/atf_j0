@@ -986,13 +986,13 @@ JAR regression is running in a TMP harness without Reporting implementation. Liv
 
 The same independent disclosure oracles run against source and the physical JAR. Visibility corruption must fail without changing captured values or expanded attributes; generic regressions remain in J0.
 
-For an external Extent report, run `AssertionAuditObservationDisclosureComponentTest` with these `-Datf.reporting.observation…` properties. Use the labels as published in the report.
+For an external Extent report, run `AssertionAuditObservationDisclosureComponentTest` with `-Datf.reporting.observationTarget=<file>`. Put the published labels in a UTF-8 JSON file.
 
-| Suffix | Selection |
+| JSON keys | Selection |
 |---|---|
-| `Report` | HTML file |
-| `Owner`, `Scenario`, `Phase` | Exact owner and scenario labels, then `SETUP`, `TEST_BODY` or `TEARDOWN` |
-| `Title`, `Field`, `Value` | Observation title and the expected label and value of one row |
+| `report` | HTML file, absolute or relative to the selection file |
+| `owner`, `scenario`, `phase` | Exact owner and scenario labels, then `SETUP`, `TEST_BODY` or `TEARDOWN` |
+| `title`, `field`, `value` | Observation title and the expected label and value of one row |
 
 The probe fails if the selected observation or field is absent or ambiguous. For binary acceptance, apply the [physical JAR gate](#gate-ul-bibliotecii-distribuite).
 
