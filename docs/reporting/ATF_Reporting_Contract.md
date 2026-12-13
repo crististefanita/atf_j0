@@ -513,6 +513,7 @@ flowchart LR
     Tests["Tests"] -->|indexes| Fails["Fails"]
     Fails -->|summarizes| Detail["Detail pane"]
     Detail -->|navigates| Open["Open in Tests"]
+    Open -->|returns focus| Detail
 ```
 
 <details>
@@ -522,7 +523,7 @@ flowchart LR
 - **Minimum content**: status, test/scenario, phase/request, assertion/cause, and duration.
 - **Link**: stable internal anchor, independent of the Windows path or artifact name.
 - **Detail pane**: index-only projection; it does not clone `test-contents` or create another evidence tree.
-- **Open in Tests**: navigates to the original node without changing verdict or evidence ownership.
+- **Open in Tests**: navigates to the original node without changing verdict or evidence ownership. Browser Back and keyboard return to Fails restore focus to the link for the same failure.
 - **UI/API owner**: typed validation metadata, not the title or table shape. An API failure retains its owning `REQUEST` and Gherkin checkpoint; a UI failure retains `STEP`. A sibling PASS exchange does not replace the failed request. Invalid API correlation with PASS exchanges appears as `API correlation`, without an artificially assigned response duration.
 - **Complete evidence**: request/response JSON, trace, response details, and assertions remain in `Tests`.
 

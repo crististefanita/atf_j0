@@ -22,18 +22,16 @@ A library candidate also asks for the affected canonical samples, with the full 
 <a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
 ## REPORT-TEST-AUDIT-60 — evidence owned by the selected scenario
 
-**Priority 80/100** (impact 31 · gap 24 · feasibility 18 · documentation 7). Reporting Tests owns the generic oracle. The consumer provides the expected evidence.
+`Owner → Scenario → Phase → Original evidence`
 
-`Owner → Scenario → Phase → Observation → Field`
-
-The external probe matches those labels in the published report and checks the expected value in its row. The neutral fixture repeats the labels under another owner and scenario. Moving the observation to another phase or removing it must fail at the original location.
-
-| Open item | Acceptance |
+| Permanent check | What it verifies |
 |---|---|
-| Remaining mutations | Complete the source/JAR matrix for capture and verdict changes. Change one item at a time and require its exact diagnostic. |
-| Fails keyboard focus | Check focus on the original Fails link when navigating back. Existing probes cover Enter and reopening the comparison after reload. |
+| [External observation](../../../release/reporting-observation-owner/README.md) | Identifies the observation and field in the published scenario. Rejects removal and relocation. |
+| [Published evidence mutations](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Reads the original ACTION, OBSERVE, screenshot and comparison under their assigned owners. Rejects independent changes to capture, ownership, values and verdict. |
+| [Return to Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Restores focus to the exact link after browser Back or keyboard return to the tab, including repeated labels. |
 
-Existing coverage includes [catalogue ownership](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java), [published navigation](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) and [full UI values](../../reporting/ATF_Reporting_Contract.md#assertion-value-budget).
+J0 keeps the regressions on source and physical JAR. [Release evidence](../../../release/reporting-failure-audit/README.md)
+
 <a id="proof-required-for-handoff"></a>
 <a id="dovada-cerută-pentru-handoff"></a>
 ## Proof required for handoff
@@ -109,7 +107,7 @@ J2 then adopts the new candidate and extends its own 18 report matrix SQL with q
 
 ## Current regression boundaries
 
-- SQL-STEPS-116, the mutation matrix per proof and the geometry RESULT have distinct closing criteria.
+- SQL-STEPS-116 and RESULT geometry have distinct closing criteria.
 - [Test Kit](../ATF_Common_Test_Support_Feedback.md) owns comparison capture and projection. J1 coordinates consumer integration.
 - [Android consumer acceptance](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the device capture and application verdict.
 
@@ -324,3 +322,32 @@ The gate must reject mismatched source, artifact or run identities, unreconciled
 - Static source/JAR profiles and independent Chromium rendering qualify different boundaries. They cannot turn the failed SDK worker into a green canonical browser gate.
 - Diagnose the initial driver handshake using the retained worker stack and owned-process inventory. Keep [phase budgets](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), original causes and cleanup of only owned processes.
 - Close only after cold source and physical-JAR workers initialize, navigate and expand audited assertions within the existing 30/60/5-second budgets, without retries or raised limits.
+
+<details>
+<summary><strong>Failure evidence audit and return focus</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FAILURE-AUDIT-EN
+    status: ACTIVE
+    base: 585c39e54fd0cd6c3b1ff648fae7884f45b48e21
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+  - id: REPORT-FAILURE-AUDIT-RO
+    status: ACTIVE
+    base: d8b81d11a96f16a07cc7554deefc505e9fb3d20f
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+```
+
+</details>

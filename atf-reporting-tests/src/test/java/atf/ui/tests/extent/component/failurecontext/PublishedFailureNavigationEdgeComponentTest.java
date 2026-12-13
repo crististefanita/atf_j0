@@ -7,10 +7,16 @@ import atf.testkit.AtfComponentTest;
 import atf.ui.tests.extent.support.inspection.failurenavigation.FailureNavigationEdgeProbe;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 @AtfComponentTest
 @ReportBrowserTest
 class PublishedFailureNavigationEdgeComponentTest {
+    @ParameterizedTest @ValueSource(booleans = {false, true})
+    void returningToFailsRestoresTheOriginalLinkFocus(boolean fallback) throws Exception {
+        FailureNavigationEdgeProbe.verifyFailsReturn(fallback);
+    }
+
     @ParameterizedTest @CsvSource({"240,1280", "18,392"})
     void repeatedUiFailureLabelsKeepTheirOriginalOrdinalAcrossReloadAndReverseNavigation(int limit, int width) throws Exception {
         FailureNavigationEdgeProbe.verifyRepeatedUiFailures(limit, width);

@@ -1,3 +1,11 @@
+var atfFailureReturnId;
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('#atf-failure-detail a.atf-failure-open');
+  if (!link) return;
+  atfFailureReturnId = link.closest('[data-atf-failure-id]').dataset.atfFailureId;
+  history.replaceState({ ...history.state, atfFailureReturnId }, '');
+});
+
 function failureIndexField(label, value, extra, limit) {
   value = String(value || '');
   if (limit && value.length > limit) value = value.slice(0, limit - 1) + '…';
@@ -110,6 +118,8 @@ function failureRow(record, index) {
 function renderFails() {
   var host = document.getElementById('atf-failure-list');
   if (!host) return;
+  var returnId = history.state?.atfFailureReturnId || atfFailureReturnId;
+  atfFailureReturnId = undefined;
   var records = sortFailureRecords(failureRecords());
   resetFailureProjection();
   if (!records.length) {
@@ -119,5 +129,10 @@ function renderFails() {
   records.forEach(function (record, index) {
     host.appendChild(failureRow(record, index));
   });
-  selectFailure(0);
+  var index = [...host.children].findIndex(row => row.dataset.atfFailureId === returnId);
+  selectFailure(index < 0 ? 0 : index);
+  if (index >= 0) {
+    history.replaceState({ ...history.state, atfFailureReturnId: returnId }, '');
+    document.querySelector('#atf-failure-detail a.atf-failure-open')?.focus();
+  }
 }

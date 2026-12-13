@@ -17,6 +17,62 @@ public final class FailureNavigationEdgeProbe {
     private static final FailureNavigationLocators LOCATORS = new FailureNavigationLocators();
     private FailureNavigationEdgeProbe() { }
 
+    public static void verifyFailsReturn(boolean fallback) throws Exception {
+        Path report = FailureNavigationFixture.publish(Owner.UI, fallback, Evidence.ASSERTIONS, 240);
+        try (var playwright = BrowserResources.open(Playwright::create);
+             var browser = BrowserResources.open(() -> BrowserResources.launch(playwright.value()));
+             var page = BrowserResources.open(() -> BrowserResources.newPage(browser.value(),
+                     new Browser.NewContextOptions().setViewportSize(fallback ? 392 : 1280, 900)))) {
+            try {
+                verifyFailsReturn(page.value(), report, fallback);
+            } catch (Exception | Error reportingBrowserFailure) {
+                BrowserResources.recordFailure(reportingBrowserFailure);
+                throw reportingBrowserFailure;
+            }
+        }
+    }
+
+    private static void verifyFailsReturn(Page page, Path report, boolean fallback) {
+        page.setDefaultTimeout(5_000);
+        page.setDefaultNavigationTimeout(30_000);
+        var errors = new ArrayList<String>();
+        page.onPageError(errors::add);
+        page.navigate(report.toUri() + (fallback ? "#fails" : "#atf-fails-view"),
+                new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        var failsTab = fallback ? LOCATORS.fallbackFails(page) : LOCATORS.fails(page);
+        var failures = fallback ? LOCATORS.fallbackFailures(page) : LOCATORS.failures(page);
+        assertThat(failures).hasCount(6);
+        var selected = failures.nth(5);
+        if (!fallback) selected.click();
+        var link = fallback ? selected : LOCATORS.backlink(page);
+        assertThat(link).hasAttribute("data-atf-failure-ordinal", "6");
+        String href = link.getAttribute("href");
+        var original = fallback ? LOCATORS.fallbackTarget(page, "TEARDOWN") : LOCATORS.target(page, "TEARDOWN");
+
+        link.press("Enter");
+        assertThat(original).isVisible();
+        page.goBack(new Page.GoBackOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
+        assertThat(link).isFocused();
+        requireOriginalLinkFocus(link, href);
+
+        page.keyboard().press("Enter");
+        assertThat(original).isVisible();
+        failsTab.press("Enter");
+        assertThat(link).isFocused();
+        requireOriginalLinkFocus(link, href);
+
+        failsTab.focus();
+        var rejected = assertThrows(AssertionError.class, () -> requireOriginalLinkFocus(link, href));
+        assertTrue(rejected.getMessage().contains("Focus must return to the original Fails link"));
+        assertTrue(errors.isEmpty(), errors::toString);
+    }
+
+    private static void requireOriginalLinkFocus(Locator link, String href) {
+        assertEquals(href, link.getAttribute("href"), "Return keeps the original Fails route");
+        assertEquals(Boolean.TRUE, link.evaluate("node => node === document.activeElement"),
+                "Focus must return to the original Fails link " + href);
+    }
+
     public static void verifyRepeatedUiFailures(int limit, int width) throws Exception {
         Path report = FailureNavigationFixture.publishRepeatedUiFailures(limit);
         try (var playwrightLease = BrowserResources.open(Playwright::create);
