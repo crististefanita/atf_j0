@@ -3423,3 +3423,35 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-observed-png-admission"></a>
+## Reporting observed PNG admission
+
+[Verification in release](../../release/reporting-observed-png/README.md)
+
+<details>
+<summary><strong>Reporting observed PNG admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-OBSERVED-PNG-EN
+    status: VERIFIED
+    evidenceSha256: a71b29344294e8d1d06bd04ff8624cdd44c0128cf9bf833ca279df2ea03bb1d1
+    base: 48d41a6559a286dbe2cafb4d7b7191f4fd089471
+    expires: 2027-01-05
+    reason: Verify action, validation owner, caption and PNG identity on the published report.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+  - id: REPORT-OBSERVED-PNG-RO
+    status: VERIFIED
+    evidenceSha256: f65e0ffe1e247436d8125d51846b7e6721e85a5f887aa90ab20d17af0309c7c2
+    base: 6e0aa6d7a0f460bee5179bbf96b600931590bee7
+    expires: 2027-01-05
+    reason: Verify action, validation owner, caption and PNG identity on the published report.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+```
+
+</details>

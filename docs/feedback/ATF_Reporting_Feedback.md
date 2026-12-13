@@ -299,28 +299,3 @@ The current metadata is corrected; the remaining criterion is guard coverage, wi
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
-
-<details>
-<summary><strong>Source admission for observed PNG</strong></summary>
-
-```yaml
-testChanges:
-  - id: REPORT-OBSERVED-PNG-EN
-    status: ACTIVE
-    base: 48d41a6559a286dbe2cafb4d7b7191f4fd089471
-    expires: 2027-01-05
-    reason: Verify action, validation owner, caption and PNG identity on the published report.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
-  - id: REPORT-OBSERVED-PNG-RO
-    status: ACTIVE
-    base: 6e0aa6d7a0f460bee5179bbf96b600931590bee7
-    expires: 2027-01-05
-    reason: Verify action, validation owner, caption and PNG identity on the published report.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
-```
-
-</details>
