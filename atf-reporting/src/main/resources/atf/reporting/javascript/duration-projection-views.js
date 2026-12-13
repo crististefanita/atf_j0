@@ -44,7 +44,9 @@ function overviewTimelineEntries(lookup) {
     entries.push({
       id: id,
       name: text(root, '.test-detail .name') || id,
-      milliseconds: Number(value)
+      milliseconds: Number(value),
+      elapsed: root.getAttribute('data-duration-source') === 'scenario-elapsed-sum',
+      steps: durationNumber(root, 'data-atf-step-total-ms')
     });
     return true;
   });
@@ -104,8 +106,28 @@ function normalizeOverviewDuration(lookup) {
     });
   }
   host.setAttribute('data-duration-ms', String(total));
-  host.setAttribute('data-duration-source', 'aggregated');
-  var label = 'Timeline duration ' + atfFormatDuration(total);
+  var elapsed = entries && entries.every(entry => entry.elapsed);
+  var label = (elapsed ? 'Scenario elapsed sum ' : 'Timeline duration ') + atfFormatDuration(total);
+  host.setAttribute('data-duration-source', elapsed ? 'scenario-elapsed-sum' : 'aggregated');
+  if (elapsed) {
+    var steps = entries.filter(entry => entry.steps !== null);
+    var stepTotal = steps.reduce((sum, entry) => sum + entry.steps, 0);
+    if (steps.length) {
+      host.setAttribute('data-atf-step-total-ms', String(stepTotal));
+      label += ' · Recorded step total ' + atfFormatDuration(stepTotal);
+    } else host.removeAttribute('data-atf-step-total-ms');
+    var summary = document.getElementById('atf-overview-duration-summary');
+    if (!summary) {
+      summary = document.createElement('p');
+      summary.id = 'atf-overview-duration-summary';
+      if (timeline) timeline.before(summary); else host.prepend(summary);
+    }
+    if (summary.textContent !== label) summary.textContent = label;
+  } else {
+    host.removeAttribute('data-atf-step-total-ms');
+    var previous = document.getElementById('atf-overview-duration-summary');
+    if (previous) previous.remove();
+  }
   host.setAttribute('aria-label', label);
   host.setAttribute('title', label);
 }
@@ -118,7 +140,7 @@ function normalizeFailsDurations(lookup) {
     var value = card && card.getAttribute('data-duration-ms');
     if (value === null) return;
     row.setAttribute('data-duration-ms', value);
-    row.setAttribute('data-duration-source', 'aggregated');
+    row.setAttribute('data-duration-source', card.getAttribute('data-duration-source') || 'aggregated');
   });
 }
 function normalizeProjectedDurations() {

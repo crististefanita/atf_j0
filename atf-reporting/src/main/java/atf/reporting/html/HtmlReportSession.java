@@ -163,13 +163,14 @@ public final class HtmlReportSession implements AtfReportPorts.Session {
         }
         html.append(HtmlReportShell.mainAfterNavigation());
         var snapshot = document.snapshot();
-        html.append(testsView.render(snapshot));
+        var timings = semantic.scenarioTimings();
+        html.append(testsView.render(snapshot, timings));
         html.append(categoryView.render(snapshot));
         html.append(failsView.render(snapshot));
         var environment = new LinkedHashMap<>(systemInfo);
         environment.put("Reporting", "Fallback · embedded offline HTML");
         environment.putAll(ReportEnvironment.reportingSettings(settings).systemDisplayValues());
-        html.append(overviewView.render(snapshot, environment));
+        html.append(overviewView.render(snapshot, environment, timings));
         html.append(HtmlReportShell.close(navigationScript.source()));
         return html.toString();
     }

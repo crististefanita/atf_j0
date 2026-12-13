@@ -84,3 +84,7 @@ function normalizeDurations() {
   normalizeTestNavigatorSeparators();
   normalizeHeaderMetadata();
 }
+function durationNumber(node, attribute) {
+  var value = node && node.getAttribute(attribute);
+  return value == null || !/^\d+$/.test(value) ? null : Number(value);
+}

@@ -291,6 +291,10 @@ testChanges:
 
 </details>
 
+<a id="reporting-scenario-duration-verification"></a>
+
+[Scenario time](../../reporting/ATF_Large_Report_Navigation.md#scenario-duration) links the browser contract to the [source, physical JAR and J7 evidence](../../../release/reporting-scenario-duration/README.md).
+
 <a id="report-qualified-release-dossier-2026-11-24"></a>
 <a id="report-qualified-release-dossier"></a>
 

@@ -70,7 +70,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | a consumer's elapsed scenario time and displayed step aggregate need an explicit distinction |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | Runtime / vendor matrix, repeater and external metadata are not yet a complete policy |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profile declares generic observations, but not UI validation with screen shot and identity PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | Absence of a geometric oracle of WARNING badge in RESULT cell |
@@ -324,18 +323,8 @@ The current metadata is corrected; the remaining criterion is guard coverage, wi
 
 <a id="report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time"></a>
 <a id="report-duration-scenario-wall-141--timp-total-față-de-suma-pașilor"></a>
-## REPORT-DURATION-SCENARIO-WALL-141 - elapsed vs aggregated step time
 
-**Priority: 76/100 = 30 + 23 + 16 + 7. Owner: Reporting runtime and Reporting Tests.**
-
-- Reproducer: J7's Saved/Finished browser probe (`chess/atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java`), Chess source `8500f443a5f830e082aa0b41b7d061c3fe3b943e`, published `atf-reporting:1.0.0-j25`.
-- Observation: raw scenario and TEST BODY badges showed about `01:31:508`, retaining `data-atf-measured-duration-ms=91508`; after runtime initialization, both visible badges showed the child-duration sum `2.396 s`.
-- Boundary: the test passed; this is a timing presentation finding. The [aggregation decision](../../atf-reporting/src/main/resources/atf/reporting/javascript/duration-aggregation.js) prefers child totals when children exist without an explicit execution marker.
-
-First check whether a newer qualified JAR already distinguishes elapsed time from the child aggregate.
-
-- [ ] In a frozen Extent and fallback fixture, retain the measured elapsed interval and the child aggregate separately. Label the visible value by source so the reader cannot mistake publication or summed action time for scenario wall time; never manufacture execution duration from a child.
-- [ ] Add a browser control for a slow uninstrumented wait around fast recorded steps, another with explicit phase execution timing, and a class aggregate. Verify Overview, Tests, tooltip/ARIA and full expansion agree on what each duration means. Re-run the J7 consumer probe against the released JAR before closing.
+[Scenario timing contract](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verification in release](../../release/reporting-scenario-duration/README.md)
 
 <a id="report-profile-labels---convention-of-visible-text"></a>
 <a id="report-profile-labels--convenția-textului-vizibil"></a>
@@ -354,3 +343,28 @@ First check whether a newer qualified JAR already distinguishes elapsed time fro
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Scenario timing probes</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-SCENARIO-CLOCK-EN
+    status: ACTIVE
+    base: fd54271adf210b7e4195fcc37ca5f4008852936e
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+  - id: REPORT-SCENARIO-CLOCK-RO
+    status: ACTIVE
+    base: ddac4892203c9139d73f0750f5c8eee81e0f02c7
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+```
+
+</details>

@@ -13,8 +13,11 @@ import atf.reporting.model.ReportExecutionModel;
 import atf.reporting.security.SensitiveDataRedactor;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import atf.reporting.model.timing.ReportPhaseDurations;
+import atf.reporting.model.timing.ReportScenarioTiming;
+import atf.reporting.evidence.timing.ReportScenarioTimingMarkup;
 import atf.reporting.evidence.timing.ReportPhaseTimingMarkup;
 
 import static atf.reporting.html.HtmlReportMarkupSupport.escape;
@@ -44,6 +47,10 @@ public final class HtmlReportTestsView {
     }
 
     String render(ReportExecutionModel snapshot) {
+        return render(snapshot, Map.of());
+    }
+
+    String render(ReportExecutionModel snapshot, Map<String, ReportScenarioTiming> timings) {
         List<ReportExecutionModel.Scenario> scenarios = snapshot.scenarios();
         var html = new StringBuilder();
         html.append(AtfReportHtmlVocabulary.openTag(AtfReportHtmlVocabulary.Tag.SECTION,
@@ -57,12 +64,12 @@ public final class HtmlReportTestsView {
                 .append(AtfReportHtmlVocabulary.openTag(AtfReportHtmlVocabulary.Tag.ASIDE))
                 .append(AtfReportHtmlVocabulary.element(AtfReportHtmlVocabulary.Tag.H2,
                         AtfReportHtmlVocabulary.FallbackTab.TESTS.label()));
-        scenarios.forEach(scenario -> html.append(scenarioLink(scenario)));
+        scenarios.forEach(scenario -> html.append(scenarioLink(scenario, timings.get(scenario.id()))));
         html.append(AtfReportHtmlVocabulary.closeTag(AtfReportHtmlVocabulary.Tag.ASIDE))
                 .append(AtfReportHtmlVocabulary.openTag(AtfReportHtmlVocabulary.Tag.DIV,
                         AtfReportHtmlVocabulary.classAttribute(
                                 AtfReportHtmlVocabulary.CssClass.TEST_CONTENT)));
-        scenarios.forEach(scenario -> renderScenario(html, scenario));
+        scenarios.forEach(scenario -> renderScenario(html, scenario, timings.get(scenario.id())));
         return html.append(AtfReportHtmlVocabulary.closeTag(
                                 AtfReportHtmlVocabulary.Tag.DIV))
                 .append(AtfReportHtmlVocabulary.closeTag(
@@ -72,12 +79,11 @@ public final class HtmlReportTestsView {
                 .toString();
     }
 
-    private String scenarioLink(ReportExecutionModel.Scenario scenario) {
+    private String scenarioLink(ReportExecutionModel.Scenario scenario, ReportScenarioTiming timing) {
         String label = escape(scenario.scenario())
                 + AtfReportHtmlVocabulary.element(AtfReportHtmlVocabulary.Tag.SMALL,
                 escape(scenario.testClass()));
-        var duration = ReportPhaseDurations.scenario(scenario);
-        if (duration.isPresent()) label += ReportPhaseTimingMarkup.badge(duration.getAsLong(), "Sum of measured phase execution");
+        label += scenarioBadges(scenario, timing);
         label += status(scenario.status());
         return AtfReportHtmlVocabulary.element(AtfReportHtmlVocabulary.Tag.A, label,
                 AtfReportHtmlVocabulary.classAttribute(
@@ -87,7 +93,7 @@ public final class HtmlReportTestsView {
                         "#" + scenario.id()));
     }
 
-    private void renderScenario(StringBuilder html, ReportExecutionModel.Scenario scenario) {
+    private void renderScenario(StringBuilder html, ReportExecutionModel.Scenario scenario, ReportScenarioTiming timing) {
         html.append(AtfReportHtmlVocabulary.openTag(AtfReportHtmlVocabulary.Tag.ARTICLE,
                         AtfReportHtmlVocabulary.idAttribute(scenario.id()),
                         AtfReportHtmlVocabulary.classAttribute(
@@ -98,14 +104,19 @@ public final class HtmlReportTestsView {
                 .append(AtfReportHtmlVocabulary.element(AtfReportHtmlVocabulary.Tag.H2,
                         escape(scenario.scenario())))
                 .append(status(scenario.status()))
-                .append(ReportPhaseDurations.scenario(scenario).isPresent()
-                        ? ReportPhaseTimingMarkup.badge(ReportPhaseDurations.scenario(scenario).getAsLong(),
-                                "Sum of measured phase execution") : "")
+                .append(scenarioBadges(scenario, timing))
                 .append(AtfReportHtmlVocabulary.closeTag(AtfReportHtmlVocabulary.Tag.DIV));
         scenario.phases().forEach(phase -> html.append(ReportPhaseDiagnosticMarkup.render(
                 ReportPhaseDiagnostic.from(phase.name(), phase.details(), phase.status()), redactor, assertionPreviewLimit)));
         scenario.phases().forEach(phase -> renderPhase(html, phase));
         html.append(AtfReportHtmlVocabulary.closeTag(AtfReportHtmlVocabulary.Tag.ARTICLE));
+    }
+
+    private static String scenarioBadges(ReportExecutionModel.Scenario scenario, ReportScenarioTiming timing) {
+        if (timing != null) return ReportScenarioTimingMarkup.badges(timing);
+        var execution = ReportPhaseDurations.scenario(scenario);
+        return execution.isPresent()
+                ? ReportPhaseTimingMarkup.badge(execution.getAsLong(), "Sum of measured phase execution") : "";
     }
 
     private void renderPhase(StringBuilder html, ReportExecutionModel.Phase phase) {

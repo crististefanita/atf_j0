@@ -69,8 +69,39 @@ function durationDecision(card, children) {
     : actions !== null ? { value: actions, source: 'aggregated' }
     : { value: measured, source: 'measured' };
 }
+function publishScenarioClock(card) {
+  if (!card.hasAttribute('data-atf-scenario-id')) return null;
+  var marker = q('[data-atf-scenario-elapsed-ms]', card).find(node => node.closest('.card') === card);
+  var elapsed = durationNumber(marker, 'data-atf-scenario-elapsed-ms');
+  if (elapsed === null) return null;
+  var row = marker.closest('tr.event-row');
+  if (row) {
+    var table = row.closest('table');
+    card.appendChild(marker);
+    row.remove();
+    if (table && !table.querySelector('tbody tr')) table.remove();
+  }
+  var badge = durationBadge(card), steps = durationNumber(marker, 'data-atf-step-total-ms');
+  publishLabeledDuration(badge, elapsed, 'scenario-elapsed', 'Scenario elapsed');
+  markDuration(card, elapsed, 'scenario-elapsed');
+  if (steps !== null) {
+    durationAttr(card, 'data-atf-step-total-ms', steps);
+    if (badge && badge.parentElement) {
+      var stepBadge = badge.parentElement.querySelector('.atf-step-duration');
+      if (!stepBadge) {
+        stepBadge = document.createElement('span');
+        stepBadge.className = 'badge atf-step-duration';
+        badge.after(stepBadge);
+      }
+      publishLabeledDuration(stepBadge, steps, 'recorded-steps', 'Recorded step total');
+    }
+  }
+  return elapsed;
+}
 function aggregateNodeDuration(card) {
-  var decision = durationDecision(card, aggregateChildDurations(card));
+  var children = aggregateChildDurations(card), elapsed = publishScenarioClock(card);
+  if (elapsed !== null) return elapsed;
+  var decision = durationDecision(card, children);
   setNodeDuration(card, decision.value, decision.source);
   return decision.value;
 }

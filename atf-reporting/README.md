@@ -293,6 +293,8 @@ The code keeps two models of immutable with distinct local responsibilities link
 <a id="ora-afișată-și-timestamp-ul-fișierului"></a>
 ### Time displayed and file timestamp
 
+[Scenario elapsed and recorded steps](../docs/reporting/ATF_Large_Report_Navigation.md#scenario-duration)
+
 - The visible time uses `HH:mm:ss`, without `AM/PM`, in the navbar, Overview, Tests,
   Logs and Categories; the full date / time uses `yyyy-MM-dd HH:mm:ss`.
 - `ExtentReportTimestampReporter` only adapts the presentation of Spark, including

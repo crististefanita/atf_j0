@@ -1,6 +1,9 @@
 package atf.reporting.semantic;
 
+import atf.reporting.model.timing.ReportScenarioTiming;
+
 import java.util.Collection;
+import java.util.Map;
 
 /**
  * Mutable lifecycle state for the renderer-neutral semantic population.
@@ -15,6 +18,10 @@ final class AtfReportSemanticLifecycle {
     AtfReportSemanticState.ScenarioState startScenario(String testClass, String testPackage,
                                                        String scenario, Collection<String> tags) {
         return state.startScenario(testClass, testPackage, scenario, tags);
+    }
+
+    Map<String, ReportScenarioTiming> scenarioTimings() {
+        return state.scenarioTimings();
     }
 
     AtfReportSemanticSnapshot snapshot() {

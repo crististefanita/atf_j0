@@ -11,41 +11,47 @@ function publishDuration(element, value, source) {
   if (text(element, '') !== formatted) element.textContent = formatted;
   markDuration(element, value, source);
 }
+function publishLabeledDuration(element, value, source, label) {
+  if (!element) return;
+  publishDuration(element, value, source);
+  var caption = label + ' ' + atfFormatDuration(value);
+  durationAttr(element, 'data-duration-label', label);
+  durationAttr(element, 'title', caption);
+  durationAttr(element, 'aria-label', caption);
+}
 function classDurationSummary(root) {
-  var summary = { total: 0, count: 0 },
-    cards = isClassRoot(root)
-      ? directScenarioCards(root).filter(durationChildVisible)
-      : [];
+  var summary = {total: 0, count: 0, elapsedCount: 0, steps: 0, stepCount: 0},
+    cards = isClassRoot(root) ? directScenarioCards(root).filter(durationChildVisible) : [];
   cards.forEach(function (card) {
-    var duration = durationBadge(card),
-      value = atfDurationValue(text(duration, ''));
-    if (value !== null) {
-      summary.total += value;
-      summary.count++;
-      markDuration(duration, value, 'aggregated');
-      markDuration(card, value, 'aggregated');
-    }
+    var value = durationNumber(card, 'data-duration-ms');
+    if (value === null) return;
+    summary.total += value;
+    summary.count++;
+    if (card.getAttribute('data-duration-source') !== 'scenario-elapsed') return;
+    summary.elapsedCount++;
+    var steps = durationNumber(card, 'data-atf-step-total-ms');
+    if (steps !== null) { summary.steps += steps; summary.stepCount++; }
   });
   return summary;
 }
-function publishClassDuration(root, total) {
-  var labels = q('.test-detail .text-sm > span', root).filter(function (e) {
-    return !e.classList.contains('badge');
+function publishClassDuration(root, summary) {
+  var labels = q('.test-detail .text-sm > span', root).filter(e => !e.classList.contains('badge'));
+  var detail = root.querySelector('.detail-head .info > .badge-default:not(.uri-anchor):not(.pointer)');
+  var elapsed = summary.elapsedCount === summary.count, source = elapsed ? 'scenario-elapsed-sum' : 'aggregated';
+  [labels.length > 1 ? labels[labels.length - 1] : null, detail].forEach(field => {
+    if (elapsed) publishLabeledDuration(field, summary.total, source, 'Scenario elapsed sum');
+    else publishDuration(field, summary.total, source);
   });
-  if (labels.length > 1)
-    publishDuration(labels[labels.length - 1], total, 'aggregated');
-  var detail = root.querySelector(
-    '.detail-head .info > .badge-default:not(.uri-anchor):not(.pointer)'
-  );
-  publishDuration(detail, total, 'aggregated');
-  markDuration(root, total, 'aggregated');
+  markDuration(root, summary.total, source);
+  if (elapsed && summary.stepCount) durationAttr(root, 'data-atf-step-total-ms', summary.steps);
+  else root.removeAttribute('data-atf-step-total-ms');
 }
 function aggregateClassDurations() {
   testItems();
   aggregateNodeDurations();
   classItems().forEach(function (root) {
     var summary = classDurationSummary(root);
-    if (summary.count) publishClassDuration(root, summary.total);
+    if (summary.count) publishClassDuration(root, summary);
   });
   normalizeProjectedDurations();
   normalizeHeaderMetadata();

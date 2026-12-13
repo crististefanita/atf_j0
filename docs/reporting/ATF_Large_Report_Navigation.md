@@ -20,6 +20,21 @@ Large HTML reports retain every supplied comparison and original inline PNG. Nav
 
 The report stays self-contained. This change does not move evidence to another file, virtualize away owners, remove screenshots or substitute observations for assertion rows.
 
+<a id="scenario-duration"></a>
+<a id="durata-scenariului"></a>
+## Scenario duration
+
+| Value | Clock and projection |
+|---|---|
+| Scenario elapsed | Monotonic time from opening the scenario to completion. Tests keeps waits outside steps in this value. |
+| Recorded step total | Sum of direct request and assertion-step intervals. Nested evidence belongs to its parent step. The badge appears when a step was measured. |
+| Phase execution | Supplied explicitly by the caller. The phase keeps its own timing alongside transport and publication metadata. |
+| Overview | Sum of completed scenario times, with the recorded step total shown separately. Concurrent runs can overlap. |
+
+Extent and fallback read the same scenario measurements. Expansion and navigation preserve the labels and values.
+
+[Scenario duration verification](../../release/reporting-scenario-duration/README.md)
+
 <a id="permanent-verification"></a>
 <a id="verificare-permanentă"></a>
 ## Permanent verification

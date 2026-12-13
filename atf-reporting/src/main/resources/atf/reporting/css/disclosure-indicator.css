@@ -36,3 +36,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.badge[data-duration-label]::after {
+  content: " " attr(data-duration-label);
+  margin-inline-start: 4px;
+  font-weight: normal;
+}
+.atf-step-duration { margin-inline-start: 6px; }

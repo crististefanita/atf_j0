@@ -48,7 +48,6 @@ This table orders scored Reporting maintenance findings. Priority combines impac
 
 | Finding | Priority / 100 | Remaining check |
 |---|---:|---|
-| [Scenario elapsed time](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Distinguish elapsed scenario time from the sum of steps. |
 | [Release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verify the declared toolchain and external distribution metadata. |
 | [UI observation profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Bind the screenshot to its declared action and scope. |
 | [Fallback result badge](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Measure the WARNING badge in the result cell. |
