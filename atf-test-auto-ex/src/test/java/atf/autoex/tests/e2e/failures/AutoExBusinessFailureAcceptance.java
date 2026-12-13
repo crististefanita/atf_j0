@@ -7,6 +7,8 @@ import atf.testkit.channel.AtfTestChannel;
 import atf.testkit.channel.TestChannel;
 import atf.testkit.evidence.*;
 import atf.testkit.scope.TestRunScope;
+import atf.testkit.lifecycle.FailureAwareCleanup;
+import atf.testkit.lifecycle.ScopedAcceptanceRun;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -14,8 +16,11 @@ import com.microsoft.playwright.Page;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.platform.engine.DiscoverySelector;
+import org.junit.platform.engine.discovery.ClassSelector;
+import org.junit.platform.engine.discovery.MethodSelector;
 import org.junit.platform.launcher.core.*;
 import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
+import org.junit.platform.launcher.listeners.TestExecutionSummary;
 import org.junit.platform.suite.api.*;
 import java.nio.file.*;
 import static atf.autoex.tests.e2e.failures.AutoExBusinessArtifactAudit.*;
@@ -34,7 +39,7 @@ public abstract class AutoExBusinessFailureAcceptance {
     private static final String OPT_IN = "atf.business.failures.live.enabled";
     private AutoExBusinessFailureAcceptance() { }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) throws Throwable {
         if(args.length==2 && args[0].equals("audit")) { auditExisting(Path.of(args[1])); return; }
         assertEquals("true", System.getProperty(OPT_IN), "controlled business failures require their own live opt-in");
         assertEquals("true", System.getProperty("atf.autoex.e2e.enabled"), "the consumer E2E opt-in remains independent");
@@ -60,7 +65,7 @@ public abstract class AutoExBusinessFailureAcceptance {
         atf.console.AtfConsoleReporter.configuredStdout().info("BUSINESS_FAILURE_ACCEPTANCE=PASS; launches="+RESULTS.size());
     }
 
-    private static void launch(String label, DiscoverySelector selector, long failures, long successes) throws Exception {
+    private static void launch(String label, DiscoverySelector selector, long failures, long successes) throws Throwable {
         Path root = Path.of(System.getProperty("atf.business.probe.root", ".")).toAbsolutePath().normalize();
         assertTrue(Files.isRegularFile(root.resolve("atf-ui/pom.xml")), "launch from the reactor root or pass atf.business.probe.root");
         Path directory = Files.createDirectories(root.resolve("artifacts/reports/business-failures/autoex/"+label+"-"+UUID.randomUUID()));
@@ -70,15 +75,47 @@ public abstract class AutoExBusinessFailureAcceptance {
         ((ObjectNode) consumer.path("reports")).put("uiBaseDirectory", root.relativize(directory.resolve("reports")).toString());
         Path configuration = directory.resolve("consumer.yaml"); yaml.writeValue(configuration.toFile(), document);
         OBSERVATIONS.clear();
-        var execution = atf.testkit.lifecycle.ScopedAcceptanceRun.execute("atf.autoex.config", configuration.toString(), directory, () -> {
-            var listener = new SummaryGeneratingListener();
-            LauncherFactory.create().execute(LauncherDiscoveryRequestBuilder.request().selectors(selector)
-                    .configurationParameter("junit.jupiter.execution.parallel.enabled", "false").build(), listener);
-            return listener.getSummary();
-        }, path -> path.toString().endsWith(".html") && !path.toString().contains(".atf-extent-session-"));
+        runAcceptance(selector, configuration, directory,
+                (selection, execution) -> verifyLaunch(label, root, directory, failures, successes, selection, execution));
+    }
+
+    @FunctionalInterface
+    interface Diagnostics {
+        void publish(DiscoverySelector selection, ScopedAcceptanceRun.Result<TestExecutionSummary> execution) throws Exception;
+    }
+
+    static void runAcceptance(DiscoverySelector selector, Path configuration, Path directory, Diagnostics diagnostics) throws Throwable {
+        var listener = new SummaryGeneratingListener();
+        try {
+            var execution = ScopedAcceptanceRun.execute("atf.autoex.config", configuration.toString(), directory, () -> {
+                LauncherFactory.create().execute(LauncherDiscoveryRequestBuilder.request().selectors(selector)
+                        .configurationParameter("junit.jupiter.execution.parallel.enabled", "false").build(), listener);
+                return listener.getSummary();
+            }, path -> !Files.isSymbolicLink(path) && path.toString().endsWith(".html")
+                    && !path.toString().contains(".atf-extent-session-"));
+            diagnostics.publish(selector, execution);
+        } catch (Exception | Error failure) {
+            var summary = listener.getSummary();
+            if (summary == null) throw failure;
+            var recorded = summary.getFailures();
+            if (recorded.isEmpty() || recorded.stream().anyMatch(result -> result.getException() == failure)) throw failure;
+            throw FailureAwareCleanup.combine(recorded.getFirst().getException(), failure);
+        }
+    }
+
+    private static void verifyLaunch(String label, Path root, Path directory, long failures, long successes,
+                                     DiscoverySelector selector, ScopedAcceptanceRun.Result<TestExecutionSummary> execution) throws Exception {
         var result = execution.outcome();
         result.getFailures().forEach(f -> atf.console.AtfConsoleReporter.configuredStdout().info("OBSERVED_CAUSE="+f.getException().getClass().getName()+": "+f.getException().getMessage()));
         var row = new LinkedHashMap<String,Object>();
+        if (selector instanceof ClassSelector selectedClass) {
+            row.put("selection", selectedClass.getClassName());
+        } else if (selector instanceof MethodSelector selectedMethod) {
+            row.put("selection", selectedMethod.getClassName() + "#" + selectedMethod.getMethodName());
+        }
+        row.put("containers", result.getContainersFoundCount());
+        row.put("containerFailures", result.getContainersFailedCount());
+        row.put("tests", result.getTestsFoundCount());
         row.put("launch",label); row.put("expectedFailures",failures); row.put("failures",result.getTestsFailedCount());
         row.put("successes",result.getTestsSucceededCount()); row.put("skipped",result.getTestsSkippedCount());
         List<Path> reports = execution.artifacts();

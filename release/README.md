@@ -8,3 +8,4 @@
 - [Reporting distribution](reporting/README.md)
 - [Maintenance guide review](documentation-maintenance/README.md)
 - [Source admission](source-admission/README.md)
+- [Test Kit acceptance and parallel ownership](test-kit-acceptance/README.md)

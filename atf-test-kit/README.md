@@ -143,6 +143,10 @@ The scanner supplies lexical checks; each consumer owns the inventory and gate.
 
 The consumer provides the launcher, configuration, file filter and business oracles. `ScopedAcceptanceRun` imports neither JUnit, Reporting nor Playwright and neither creates directories nor interprets HTML. [ScopedAcceptanceRunTest](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java) remains a unit test; the consumer owns Extent acceptance.
 
+Shop and AutoEx retain the JUnit selection, container and test counts, and the original failure. If evidence collection or publication fails after a recorded failure, the adapter attaches the later error to the original cause. Each adapter selects finished reports from its own run directory.
+
+Under parallel Jupiter execution, class ownership shares a resource within one class. Suite ownership shares it across the selected classes. Each invocation keeps its own audit and publication. A reader outside the acceptance scope can see the temporary JVM property while the callback runs.
+
 <a id="neutral-declaration-for-recovery-be"></a>
 <a id="declarația-neutră-pentru-recuperare-be"></a>
 ### Neutral declaration for recovery BE
