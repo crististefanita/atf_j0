@@ -5,3 +5,4 @@
 - [Complete UI assertions](reporting-ui-assertions/README.md)
 - [External observation ownership](reporting-observation-owner/README.md)
 - [Failure evidence and keyboard return](reporting-failure-audit/README.md)
+- [Reporting distribution](reporting/README.md)

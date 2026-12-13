@@ -1,0 +1,1013 @@
+{
+  "runs": [
+    {
+      "route": "producer",
+      "source": "f2443476fd20fcec57704cee78ccc0b3fbf21691",
+      "runId": "1537b545-0064-4813-84a3-4e572a0a48ff",
+      "packageSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+      "exitCode": 0,
+      "tests": 128,
+      "launchSha256": "29e014afdba6267a51e89bc56c148bd958a25f3c2f3f64533e9e37d9d54a4ac9",
+      "suites": [
+        {
+          "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+          "tests": 5,
+          "originalSha256": "ce86b55bc60c1e6408221ef44d1cadb7724e0790fd30e161435029150206e39d",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "aScenarioCannotConcealAFailedPhase"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "anEmptyInventoryCannotDefineAProfile"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "aPhaseCannotConcealAFailedComparison"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "advisoryAndSkippedVerdictsRemainExplicit"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "callerCollectionsCannotAlterAnAcceptedIntent"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+          "tests": 6,
+          "originalSha256": "9638f2844e01f0072ff8c5c73a51d064b28b4db5cb510aabef431aae07e12541",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "absentDiagnosticCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "emptyEvidenceCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "onePassingCheckCannotReplaceTheDeclaredLegacyInventory"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "duplicateDiagnosticCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "completeConsistentResultKeepsCallerCollectionsImmutable"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "contradictoryDiagnosticCannotPass"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+          "tests": 5,
+          "originalSha256": "0389c29e9b19a0b066b6209ecc677be5486ad491a49377bf3620648f5214541a",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "rejectsEscapesFromEitherSelectedBase"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "configurationRelativeOutputRemainsTheDefault"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "discoversProjectOutputWithoutAnIdeOverride(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "discoversProjectOutputWithoutAnIdeOverride(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "rejectsUnknownBasesAndProjectModeOutsideTheDeclaredLayout"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+          "tests": 8,
+          "originalSha256": "d1c2572a2ca961780c8610fc2c260d832537eb0df9effe815e2b2a76bca2b5aa",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "distinctShortJsonAssertionsStayDistinctAndInvalidTextStaysAuthored"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "keepsDuplicatePublicAndSensitiveFieldOccurrences"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[6]"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+          "tests": 4,
+          "originalSha256": "b780bdf3e2c9a51d560c28d912f3ee5c17922fd73d10790f9e89d9cebf482185",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "restoresExactUnicodeBoundariesDuplicatesAndShortPayloads"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "writerFailureRetainsItsCauseAndCleansOwnedStorage"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "textWithoutPayloadsAndPartialPrefixesRemainUnchanged"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "truncatedPrivateStorageCannotBecomeASuccessfulArtifact"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+          "tests": 6,
+          "originalSha256": "1776a20f975090f86802b28b075dd200c8951a07a2a4cdee714321a757a04236",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "emptyCapturedUiValuesKeepTheExistingNullContract"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "genericRedactorCoversCredentialVariantsInTextQueryAndPath"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "typedStatusAndDurationContractsAreAvailableStandalone"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "capturedUiValuesPreserveSignificantWhitespaceForBothSources"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "genericRedactorMasksStructuredCredentialFieldsAndHeaderAliases"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "sensitiveValuesAreRedactedWithoutAnAtfAdapter"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+          "tests": 3,
+          "originalSha256": "c0d3382c0b4811f9ae926362294e197649e8f7a8975c4bdbf9229e88a5d21008",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "productionSourceDoesNotImportAnotherAtfModule"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "reportingPomDoesNotInheritTheWholeAtfReactor"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "reportingPomDoesNotDeclareAtfModuleDependencies"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+          "tests": 4,
+          "originalSha256": "e5920f2cad800c25732651568234561f500192f006524435ba346a959ed158fb",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "fallbackPublishesCommonFactsWithItsOwnRendererIdentity"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "publishesClientAsBrowserMetadataWithoutPublishingTestIdentity"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "closedFallbackRefusesMetadataUpdatesWithoutRewritingTheArtifact"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "fallbackOverridesAreAllowlistedRedactedAndIndependentFromComputedFacts"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneEvidenceLayoutTest",
+          "tests": 1,
+          "originalSha256": "f09075b93283c7fab6d9de12ed0b3c6b3b23a5aee24227ce2b7a1e7740e27dcf",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEvidenceLayoutTest",
+              "name": "liveExtentEvidenceRowsSuppressOnlyHorizontalStatusSeparators"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+          "tests": 5,
+          "originalSha256": "2372bebc6a3b919dae7597d991367f18b496d7b5f98b4434d9923d99230f2833",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "redactionPrecedesPreviewAndNoMaskedLocationSurvivesInHiddenHref"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "completeTextKeepsInitialLineBreaksAndTrailingWhitespace"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "preformattedEvidenceCannotInterpretLiteralEntitiesOrMarkupAsStructure"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "activeOrCredentialBearingArtifactLocationsAreRejected"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "observationIsDefensivelyCopiedAndHasNoVerdictInput"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+          "tests": 28,
+          "originalSha256": "c8fcbc2ff4b0f5c1deb607136657a760e08ec1821416f2ffba5336c981763482",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "rejectsAnUnpublishableExchangeBeforeItCanDisappearFromTheReport"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "hiddenActionAndAnUnrecordedExceptionRetainANavigableCause"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "effectiveRowPolicyPreservesSkipInfoWarningAndExpectedExceptionSuccess(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "effectiveRowPolicyPreservesSkipInfoWarningAndExpectedExceptionSuccess(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "replacingUnpublishedRowsKeepsTheRenderedAndSemanticPopulationIdentical(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "replacingUnpublishedRowsKeepsTheRenderedAndSemanticPopulationIdentical(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "componentAuditRespectsAnExplicitSkipInsteadOfRecomputingRawComparison(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "componentAuditRespectsAnExplicitSkipInsteadOfRecomputingRawComparison(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "rejectsAnExplicitPassForAFailedComparisonWithoutForbiddingLegitimateSkip"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "terminalDiagnosticAndIndependentComparisonWithTheSameLabelKeepSeparateRoles"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "aVisibleIndependentObservationDoesNotReplaceTheHiddenTerminalAction"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedRowsDominateCallerPassSkipAndMissingStatusThroughNestedScopes(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedRowsDominateCallerPassSkipAndMissingStatusThroughNestedScopes(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "capturedResponseKeepsCompatibilityWithoutInterpretingHttpBusinessPolicy"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedAndSkippedAssertionsCannotBeOverwrittenByAnExplicitPass"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "semanticRecorderUsesTheSameEvidencePolicyWithoutKeepingRawValues"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+          "tests": 29,
+          "originalSha256": "28efbb2c05a66700fcfbb32350439b53cb9ae497f2fd87b360cb5e018977f9d1",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[7]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[8]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[9]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[10]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[11]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[12]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[13]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[14]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[15]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[16]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[17]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[18]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[19]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[20]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[7]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[8]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "canonicalScreenshotMustBeUniqueAndEmbedded"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+          "tests": 7,
+          "originalSha256": "cba64bf8cd37dc36d8eaf30d258c4566572ccb7c145ad76d8e65f712db57fc74",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "nativeThemeFacadesContainNoInlineCssAssembly"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "lifecycleCollaboratorsOwnCompletionGuardsAndEvidencePublication"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "compositionRootContainsOrderOnlyAndSemanticLayersOwnCssBlocks"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "durationSeamsAreNativeAssetFacades"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "publicFacadeDelegatesLifecycleStateToFocusedCollaborators"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "coreFacadeDoesNotReassembleBrowserFunctionsInJava"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "baseCssFacadeContainsNoInlineRuleAssembly"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+          "tests": 8,
+          "originalSha256": "7e609bbf43643d53a4e9386ee02d1b6ac6fba10926c27806e1c0a2ac1ebe281a",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "parentAndAtfDependenciesCannotHideBehindWhitespaceOrNamespacePrefixes"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "reportingImportsAndVendorDependenciesAreIndependentOfTheReactor"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+          "tests": 3,
+          "originalSha256": "7b9636d415c63de2a91422d30bf072a0b2f847998b0b75e965a35912302b9094",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "nullAndBlankTagsRemainEmptyAtBothEntryPoints"
+            },
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "compatibilitySurfaceIsOnePublicStaticMethodWithNoRemovalCommitment"
+            },
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "legacyAndSemanticEntryPointsPreserveValuesOrderAndImmutableResults"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+          "tests": 2,
+          "originalSha256": "47a083bf0f14c23c07b7f7560309723ea5c89d2a1236027a6b3ef0eabb10b169",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+              "name": "aCapturedZeroRemainsAnExplicitTransportMeasurement"
+            },
+            {
+              "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+              "name": "missingTransportTimeDoesNotInventAZero"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+          "tests": 4,
+          "originalSha256": "e1194cb027cdb694e02e924a82de6fbbe3e056eaf61b48d02c746bf1f8f66747",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "emptyApiValidationDoesNotInventAnEmptyDisclosureOrTable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "physical",
+      "source": "f2443476fd20fcec57704cee78ccc0b3fbf21691",
+      "runId": "05d8643b-5f22-49dd-8c4c-b93268d19361",
+      "packageSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+      "exitCode": 0,
+      "tests": 11,
+      "launchSha256": "7e3683a697e80ac324bf2ba503047a8a50c82e8324e615bfdfba3b41d86659a0",
+      "suites": [
+        {
+          "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+          "tests": 4,
+          "originalSha256": "3d4e9d79b907001513abb3af025b4a6a6f9dbfa3a68199e93995a1c5d51fbaaf",
+          "cases": [
+            {
+              "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+              "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[1]"
+            },
+            {
+              "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+              "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[2]"
+            },
+            {
+              "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+              "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[3]"
+            },
+            {
+              "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+              "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[4]"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.ui.values.UiFullValueComponentTest",
+          "tests": 2,
+          "originalSha256": "50018f1912f7fadcb7049cd4803e3a23cc6d1ecf8e7dbe7b5f68ed820b41f329",
+          "cases": [
+            {
+              "class": "atf.reporting.ui.values.UiFullValueComponentTest",
+              "name": "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[1]"
+            },
+            {
+              "class": "atf.reporting.ui.values.UiFullValueComponentTest",
+              "name": "bothRenderersPreserveTheFailedComparisonAndItsFullRedactedOperands(boolean)[2]"
+            }
+          ]
+        },
+        {
+          "class": "atf.ui.tests.extent.component.assertions.AssertionAuditObservationDisclosureComponentTest",
+          "tests": 1,
+          "originalSha256": "af67dfcc0b09a47d5b114f2abc98eea1bc1c294e8c9b09221a11bf8b0b933618",
+          "cases": [
+            {
+              "class": "atf.ui.tests.extent.component.assertions.AssertionAuditObservationDisclosureComponentTest",
+              "name": "phaseObservationStaysIndependentFromBulkTreeExpansion"
+            }
+          ]
+        },
+        {
+          "class": "atf.ui.tests.extent.component.failurecontext.PublishedFailureNavigationEdgeComponentTest",
+          "tests": 2,
+          "originalSha256": "1dd3dc950aba3713c715b9160d7988cb9f1d83a326116e006492e89aab6551c3",
+          "cases": [
+            {
+              "class": "atf.ui.tests.extent.component.failurecontext.PublishedFailureNavigationEdgeComponentTest",
+              "name": "returningToFailsRestoresTheOriginalLinkFocus(boolean)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.failurecontext.PublishedFailureNavigationEdgeComponentTest",
+              "name": "returningToFailsRestoresTheOriginalLinkFocus(boolean)[2]"
+            }
+          ]
+        },
+        {
+          "class": "atf.ui.tests.extent.component.values.UiFullValueBrowserComponentTest",
+          "tests": 2,
+          "originalSha256": "ccac1eddd0d5c1e247a60e35a6acc485af561d19052cb339741f00326695a50c",
+          "cases": [
+            {
+              "class": "atf.ui.tests.extent.component.values.UiFullValueBrowserComponentTest",
+              "name": "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.values.UiFullValueBrowserComponentTest",
+              "name": "exactCellsSurviveKeyboardNestedTogglingAndNarrowPanel(boolean)[2]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "j1",
+      "source": "2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0",
+      "runId": "ca18e041-544e-4f6d-8e77-54950636a92a",
+      "packageSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+      "exitCode": 0,
+      "tests": 56,
+      "launchSha256": "be76bc4b65d47f1edd9735400781f89df9e6bb12a55559301bfc16086f2a49c8",
+      "suites": [
+        {
+          "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+          "tests": 12,
+          "originalSha256": "440fbcd92c812c765f47ab80e87d45f640e5d1abfb998f56e4b5512b323ab0d4",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[1]"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[2]"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "alteredPublishedBytesCannotReuseTheOriginalProvenance(String)[3]"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "flatDistributionCannotSubstituteANestedArtifact"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "aRehashedButMissingNativeCatalogIsRejected"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "coherentPackagingDoesNotAuthorizeAnAtfProductionDependency"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "liveReportingUsesItsDeclaredSurface"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "aCoherentButWrongCoordinateIsRejectedBeforeLoading"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "theMinimalLibraryKeepsJarPomAndProvenanceTogether"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "undeclaredCoreReferencesAreDetectedInTheBytecode"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "packagedOwnershipAndLoadedIdentityAreIndependentControls"
+            },
+            {
+              "class": "atf.api.tests.governance.distribution.ReportingGovernanceSurfaceTest",
+              "name": "aDirectoryCannotSatisfyARequiredSourceFile"
+            }
+          ]
+        },
+        {
+          "class": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+          "tests": 2,
+          "originalSha256": "16423d75bed4fe3c965f6c30521cf65cfed215a979c41a2f22ce5a0091a45681",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+              "name": "annotatedDocumentsPassAllDocumentationGovernanceModules"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+              "name": "testChangeReadersReachCurrentDecisionsAndOriginalEvidenceBeforeTheArchive"
+            }
+          ]
+        },
+        {
+          "class": "atf.api.tests.governance.layers.AtfTestLayerArchitectureTest",
+          "tests": 1,
+          "originalSha256": "de633207f6f5635229db44359858f1b55cb11ce5950f2371a3dcb4f229b047f0",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.layers.AtfTestLayerArchitectureTest",
+              "name": "standaloneReportingUsesAFormalIndependentPolicy"
+            }
+          ]
+        },
+        {
+          "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+          "tests": 13,
+          "originalSha256": "c3f358d4771f64ca8a88b6b9570dc9ffdf2c9358195487f47af6c3118e5c579a",
+          "cases": [
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "classLifecycleFailuresRemainVisibleWithoutFabricatedAssertions"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "distinctSuitesInOneLauncherKeepSeparateReportOwners"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "unitSelectionRemainsOutsideTheComponentAudit"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "concurrentClassesKeepOneReportAndIndependentInvocations"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "mixedResultsKeepTheFailureAndAbortInTheSharedArtifact"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[1]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[2]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[3]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[4]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[5]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[6]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "individualMethodClassAndRepeatedLaunchesOwnTheirArtifacts"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "actualSuiteOwnsOneArtifactIncludingParameterizedInvocations"
+            }
+          ]
+        },
+        {
+          "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+          "tests": 15,
+          "originalSha256": "4f2fef8f03f4ff0491096f9c0e653c349d2a9a76a19f6df50d122da429b30701",
+          "cases": [
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[1]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[2]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[3]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[4]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[5]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[6]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[7]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[8]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[9]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[10]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[11]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[12]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[13]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[14]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "clearingOrderDoesNotClearAPaymentSiblingAndDisabledApiNeverWaitsOnPage(RecordedAssertions)"
+            }
+          ]
+        },
+        {
+          "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+          "tests": 13,
+          "originalSha256": "a472283b42834f2694a3a42b752cf5fbe342afb2bf2b2354620b630e46308cff",
+          "cases": [
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "classLifecycleFailuresRemainVisibleWithoutFabricatedAssertions"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "distinctSuitesInOneLauncherKeepSeparateReportOwners"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "unitSelectionRemainsOutsideTheComponentAudit"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "concurrentClassesKeepOneReportAndIndependentInvocations"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "mixedResultsKeepTheFailureAndAbortInTheSharedArtifact"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[1]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[2]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[3]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[4]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[5]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[6]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "individualMethodClassAndRepeatedLaunchesOwnTheirArtifacts"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "actualSuiteOwnsOneArtifactIncludingParameterizedInvocations"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -301,17 +301,7 @@ testChanges:
 
 ## Qualified release evidence dossier
 
-**Open · Priority 86/100** (impact 35 · gap 26 · feasibility 17 · documentation debt 8).
-
-| Owner | Evidence |
-|---|---|
-| J0 Reporting | Qualify a producer dossier that ties the source, Maven coordinates, JAR/POM identity and native selection to the original reports and receipts. |
-| J1 | Maintains consumer acceptance. The full Shop component suite has a retained qualification and AutoEx has evidence for selected cases. Follow the [consumer retention rules](../../execution/ATF_Workspace_Synchronization.md#release-evidence-retention). |
-| J4 | The Android producer owns its report and APK evidence. Its catalog provides the navigation example. |
-
-Close the J0 item after an intentional retention policy admits a fresh qualified set. The release index points to the current and preceding dossiers, then to the report and its execution receipt.
-
-The gate must reject mismatched source, artifact or run identities, unreconciled counts, broken links, duplicate evidence and a stale current pointer. Keep intermediate and exploratory results in staging and verify the release indexes in both language editions.
+The [Reporting catalog](../../../release/reporting/README.md) connects the current JAR/POM to its source, native verdicts and J1 acceptance. Its verifier rejects changed bytes, mismatched identities or counts, duplicate cases, broken links and stale release pointers.
 
 <a id="report-browser-sdk-handshake"></a>
 ## REPORT-BROWSER-SDK-HANDSHAKE — cold setup qualification
