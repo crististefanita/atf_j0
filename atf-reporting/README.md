@@ -1434,6 +1434,8 @@ flowchart LR
 <a id="proiecția-sigură-a-aserțiunilor"></a>
 ## Proiecția sigură a aserțiunilor
 
+Checkpoint-urile UI păstrează valorile lungi Expected și Actual în rândurile lor. Capturează valorile redactate complet înainte de previzualizare. Reporting gestionează previzualizarea și extinderea în Extent și fallback. [Contractul de afișare al aserțiunilor](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget)
+
 <details>
 <summary><strong>Proiecția sigură a aserțiunilor</strong></summary>
 

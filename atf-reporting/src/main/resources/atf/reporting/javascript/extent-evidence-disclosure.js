@@ -58,7 +58,7 @@ function normalizeEvidenceDisclosures() {
         var row = rows[i],
           next = rows[i + 1],
           label = text(row.cells[2], '').trim();
-        if (row.querySelector('details')) continue;
+        if (row.querySelector('details:not(.atf-ui-value)')) continue;
         if (next && /^Execution evidence/.test(label)) {
           var executionBody = document.createElement('div');
           executionBody.className = 'execution-evidence-body';
@@ -135,7 +135,7 @@ function normalizeEvidenceDisclosures() {
             row,
             'assertion-evidence',
             'Assertions · ' + count,
-            assertionContainer || assertion
+            assertion.closest('.atf-ui-assertions') || assertionContainer || assertion
           );
         }
       }

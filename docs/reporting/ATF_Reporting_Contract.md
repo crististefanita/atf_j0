@@ -449,12 +449,13 @@ Relațiile, verdictul și identitatea erorii originale se păstrează, fără re
 <a id="bugetul-valorilor-de-aserțiune"></a>
 ### Bugetul valorilor de aserțiune
 
-- `assertionMaxDisplayCharacters` limitează valoarea completă afișată, inclusiv `…`;
-  implicit 240, atât în Tests cât și în Fails, în Extent și fallback.
-- Redactarea valorii integrale precede tăierea; valoarea brută nu revine prin
-  tooltip sau atribut. Verdictul rămâne cel evaluat pe datele integrale.
-- Body-urile JSON își păstrează bugetul și marcajul propriu; calea absolută
-  notificată după publicarea artifactului nu este o valoare de aserțiune.
+| Suprafață | Ce vede cititorul |
+|---|---|
+| Tests · checkpoint UI | Expected și Actual au o previzualizare. Extinde o valoare lungă ca să citești textul integral redactat în rândul ei. |
+| Fails și celelalte tabele de aserțiuni | Previzualizarea redactată trimite către dovada originală. |
+| Corpuri HTTP | Folosesc propriul buget de afișare. |
+
+`assertionMaxDisplayCharacters` include elipsa și are valoarea implicită 240 în Extent și fallback. Enter deschide valoarea, End ajunge la ultima linie, iar Escape închide valoarea și readuce focalizarea pe rezumatul ei.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":6,"diagramPadding":20}}}%%
@@ -462,13 +463,16 @@ flowchart LR
     Raw["Valoare integrală"] -->|evaluează| Verdict["Verdict"]
     Raw -->|redactează| Safe["Text sigur"]
     Safe -->|limitează| Preview["Preview ≤ limită"]
-    Preview -->|afișează| Views["Tests / Fails / HTML"]
+    Preview -->|afișează| Views["Tests / Fails"]
+    Safe -->|extinde| Cell["Celula UI din checkpoint"]
 ```
 
 <details>
 <summary><strong>Legendă — valoarea publicată și verdictul</strong></summary>
 
-Verdictul folosește valoarea integrală. Rendererele și proiecția Fails primesc numai text sigur, limitat; expandarea și backlink-ul nu reconstruiesc valoarea brută. Diagnosticul typed prioritizează acțiunea eșuată și timpul măsurat.
+- **Verdictul** provine din comparația originală.
+- **Previzualizarea** folosește valorile redactate și bugetul sesiunii.
+- **Celula UI** păstrează textul integral furnizat de apelant și afișat ca text literal.
 
 </details>
 

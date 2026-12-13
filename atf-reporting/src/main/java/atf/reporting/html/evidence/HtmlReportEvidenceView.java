@@ -29,6 +29,8 @@ import atf.reporting.ui.network.ReportNetworkInspector;
 import atf.reporting.ui.model.AtfUiActionRecord;
 import atf.reporting.ui.model.AtfUiEvidenceSource;
 import atf.reporting.evidence.ui.ExtentUiActionRenderer;
+import atf.reporting.evidence.ui.UiEvidenceValueMarkup;
+import atf.reporting.contract.evidence.ReportEvidenceOwner;
 import atf.reporting.evidence.ui.ExtentUiObservationRenderer;
 import atf.reporting.markup.ExtentReportAssets;
 
@@ -221,7 +223,7 @@ public final class HtmlReportEvidenceView {
                 (compactUi ? AtfReportHtmlVocabulary.CssClass.ATF_UI_ASSERTIONS
                         : AtfReportHtmlVocabulary.CssClass.ASSERTION_EVIDENCE).value(),
                 AtfReportLabels.assertions(validation.assertions().size())));
-        renderAssertions(html, validation.assertions());
+        renderAssertions(html, validation.assertions(), validation.evidenceOwner() == ReportEvidenceOwner.UI);
         if (discloseAssertions) html.append(ReportEvidenceMarkup.disclosureEnd());
         validation.children().forEach(child -> {
             if (child instanceof ReportExecutionModel.Request request) {
@@ -232,6 +234,10 @@ public final class HtmlReportEvidenceView {
     }
 
     public void renderAssertions(StringBuilder html, java.util.List<AtfAssertion> assertions) {
+        renderAssertions(html, assertions, false);
+    }
+
+    private void renderAssertions(StringBuilder html, java.util.List<AtfAssertion> assertions, boolean fullUiValues) {
         if (!assertions.isEmpty()) {
             html.append(ReportTableViewport.ASSERTIONS.open())
                 .append(openTag(TABLE, classAttribute(ASSERTIONS)))
@@ -244,16 +250,19 @@ public final class HtmlReportEvidenceView {
             for (AtfAssertion row : assertions) {
                 html.append(openTag(TR)).append(openTag(TD)).append(escape(redactor.redactText(row.name())))
                         .append(closeTag(TD)).append(openTag(TD))
-                        .append(escape(ExtentReportNodeSupport.display(
-                                redactor.redactField(row.name(), row.expected()), settings))).append(closeTag(TD))
-                        .append(openTag(TD)).append(escape(ExtentReportNodeSupport.display(
-                                redactor.redactField(row.name(), row.actual()), settings)))
+                        .append(assertionValue(row.name(), row.expected(), fullUiValues)).append(closeTag(TD))
+                        .append(openTag(TD)).append(assertionValue(row.name(), row.actual(), fullUiValues))
                         .append(closeTag(TD)).append(openTag(TD))
                         .append(ReportEvidenceMarkup.statusBadge(row.resultStatus()))
                         .append(closeTag(TD)).append(closeTag(TR));
             }
             html.append(closeTag(TBODY)).append(closeTag(TABLE)).append(closeTag(DIV));
         }
+    }
+
+    private String assertionValue(String name, String value, boolean fullUiValues) {
+        return fullUiValues ? UiEvidenceValueMarkup.renderAssertion(name, value, settings, redactor)
+                : escape(ExtentReportNodeSupport.display(redactor.redactField(name, value), settings));
     }
 
     private void renderUiEvidence(StringBuilder html, ReportExecutionModel.Validation validation) {

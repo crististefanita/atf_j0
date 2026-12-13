@@ -450,7 +450,7 @@ Comanda selectează proba numită și construiește dependențele; nu declară t
 <a id="proiecția-integrală-opțională"></a>
 ### Proiecția integrală opțională
 
-AssertionValueDisplay poate primi un observer Projection pentru expected/actual după redactare și înainte de preview. Captura nu reevaluează comparația; consumerul deține retenția și publicarea valorilor, iar limita implicită rămâne 240.
+`AssertionValueDisplay.retainingComparisons(limit, sanitizer)` păstrează ambele valori redactate în rândul comparației. Folosește-l când previzualizarea aparține publicării, de exemplu la [un checkpoint UI](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget). Afișarea implicită păstrează rânduri scurte și poate notifica în continuare un observator `Projection`. JUnit evaluează valorile originale o singură dată.
 
 <a id="required-audit-in-test-body"></a>
 <a id="audit-obligatoriu-în-corpul-testului"></a>

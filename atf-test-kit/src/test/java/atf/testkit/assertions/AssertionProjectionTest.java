@@ -21,6 +21,26 @@ class AssertionProjectionTest {
         assertEquals("MASK-" + "x".repeat(30), observed.getFirst().fullText());
     }
 
+    @Test void optInRetainsSanitizedOperandsOnTheFailedRow() {
+        var seen = new java.util.ArrayList<String>();
+        var recorder = new RecordedAssertions(AssertionValueDisplay.retainingComparisons(240, (field, text) -> {
+            if (field != null) seen.add(text);
+            return text.replace("synthetic-secret", "MASK");
+        }));
+        String common = "x".repeat(238) + "😀synthetic-secret";
+        String expected = common + "—expected";
+        String actual = common + "—observed";
+        var failure = assertThrows(org.opentest4j.AssertionFailedError.class,
+                () -> recorder.equals("screen text", expected, actual));
+
+        var row = recorder.checks().getFirst();
+        assertSame(failure, recorder.failure());
+        assertFalse(row.passed());
+        assertEquals(List.of(expected, actual), seen);
+        assertEquals(expected.replace("synthetic-secret", "MASK"), row.expected());
+        assertEquals(actual.replace("synthetic-secret", "MASK"), row.actual());
+    }
+
     @Test void aBrokenProjectionObserverCannotReplaceTheOriginalFailureOrBeRetriedByAGroup() {
         var capture = new IllegalStateException("Evidence receiver failed");
         var calls = new java.util.concurrent.atomic.AtomicInteger();

@@ -194,7 +194,7 @@ public final class ReportAssetComposer {
 
     public static String fallbackNavigationScript() {
         return LOADER.loadForPublication(ReportAsset.FALLBACK_NAVIGATION_JS) + extentEvidenceTableLayoutScript()
-                + LOADER.loadForPublication(ReportAsset.SCREENSHOT_VIEWER_JS);
+                + sharedEvidenceNavigationScript();
     }
 
     public static String extentEvidenceRolesScript() {
@@ -203,6 +203,11 @@ public final class ReportAssetComposer {
 
     public static String extentEvidenceDisclosureScript() {
         return LOADER.loadForPublication(ReportAsset.EXTENT_EVIDENCE_DISCLOSURE_JS)
+                + sharedEvidenceNavigationScript();
+    }
+
+    private static String sharedEvidenceNavigationScript() {
+        return LOADER.loadForPublication(ReportAsset.UI_VALUE_DISCLOSURE_JS)
                 + LOADER.loadForPublication(ReportAsset.SCREENSHOT_VIEWER_JS);
     }
 

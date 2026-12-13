@@ -69,6 +69,8 @@ public enum ReportAsset {
             "extent-categories"),
     FALLBACK_NAVIGATION_JS("/atf/reporting/javascript/fallback-navigation.js", Format.JAVASCRIPT,
             "fallback-navigation"),
+    UI_VALUE_DISCLOSURE_JS("/atf/reporting/javascript/ui-value-disclosure.js", Format.JAVASCRIPT,
+            "ui-value-disclosure"),
     EXTENT_EVIDENCE_ROLES_JS("/atf/reporting/javascript/extent-evidence-roles.js", Format.JAVASCRIPT,
             "extent-evidence-roles"),
     EXTENT_EVIDENCE_DISCLOSURE_JS("/atf/reporting/javascript/extent-evidence-disclosure.js", Format.JAVASCRIPT,
