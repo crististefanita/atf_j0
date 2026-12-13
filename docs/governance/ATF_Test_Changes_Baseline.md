@@ -3220,3 +3220,34 @@ testChanges:
 ```
 
 </details>
+
+<a id="external-observation-owner"></a>
+
+<details>
+<summary><strong>Ownerul observației externe</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-EXTERNAL-OBSERVATION-EN
+    status: VERIFIED
+    evidenceSha256: 93c83facc0ff55662c243e7d047a9b6b2275bfd198200e60bf28097c0f0f29cc
+    base: c45c84c74733d6b499c5931b45a5d7a0d53a456d
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+  - id: REPORT-EXTERNAL-OBSERVATION-RO
+    status: VERIFIED
+    evidenceSha256: a00fe4860828905ed9ff1c6fc298305fb34602e47fa49dbfc8160198a6ac6fa9
+    base: d3fd1e6d39d1d335e5730e53c469e08e04ee90b1
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+```
+
+</details>
