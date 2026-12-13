@@ -139,13 +139,17 @@ Scannerul oferă verificarea lexicală; fiecare consumer deține inventarul și 
 <a id="lansarea-scoped-a-acceptanței"></a>
 ### Lansarea scoped a acceptanței
 
-[ScopedAcceptanceRun](src/main/java/atf/testkit/lifecycle/ScopedAcceptanceRun.java) este partea neutră folosită de CLI-urile Shop și AutoEx: override temporar, callback sincron și colecție imutabilă de artifacte. Serializează apelurile cooperante; nu oferă izolare față de scriitori externi ai proprietății JVM.
+[ScopedAcceptanceRun](src/main/java/atf/testkit/lifecycle/ScopedAcceptanceRun.java) aplică o setare temporară JVM pe durata unui apel sincron. Restaurează valoarea anterioară înainte de a colecta fișierele selectate.
 
-Consumerul furnizează launcherul, configurația, filtrul fișierelor și oracolele business. ScopedAcceptanceRun nu importă launcherul JUnit, Reporting ori Playwright, nu creează directorul și nu interpretează HTML-ul. Testul [ScopedAcceptanceRunTest](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java) rămâne unitar; contractul Extent aparține acceptanței consumerului.
+| Domeniu | Responsabilitate |
+|---|---|
+| Adaptor JUnit | Shop și AutoEx selectează testele, furnizează configurația și verifică rezultatele de business. |
+| Eșec și dovezi | Fiecare adaptor păstrează selecția, numărul de containere și teste și rapoartele finalizate din directorul rulării. O eroare ulterioară de colectare sau publicare rămâne atașată cauzei inițiale. |
+| Clasă în paralel | Testele clasei partajează o resursă. Fiecare invocare publică propriul audit. |
+| Suită în paralel | Testele din clasele selectate partajează o resursă. Fiecare invocare publică propriul audit. |
+| Setare JVM | Apelurile care folosesc același mecanism se execută pe rând. Alți cititori din JVM pot vedea valoarea temporară pe durata apelului. |
 
-Shop și AutoEx păstrează selecția JUnit, numărul de containere și teste și cauza inițială. Dacă strângerea sau publicarea dovezilor eșuează după un eșec deja înregistrat, adaptorul atașează eroarea ulterioară cauzei inițiale. Fiecare adaptor selectează rapoartele finalizate din propriul director de rulare.
-
-În execuția paralelă cu Jupiter, clasa își poate partaja resursa între metode, iar suita între clasele selectate. Fiecare invocare păstrează propriul audit și propria publicare. Un cititor din afara domeniului de acceptanță poate vedea proprietatea temporară a JVM pe durata apelului.
+[Teste pentru domeniul apelului și restaurare](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java)
 
 <a id="neutral-declaration-for-recovery-be"></a>
 <a id="declarația-neutră-pentru-recuperare-be"></a>
