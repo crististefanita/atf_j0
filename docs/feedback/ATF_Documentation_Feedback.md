@@ -105,20 +105,3 @@ testChanges:
 ```
 
 </details>
-
-<details>
-<summary><strong>Documentation target parity</strong></summary>
-
-```yaml
-testChanges:
-  - id: DOC-EDITION-TARGET-ORDER-RO
-    status: ACTIVE
-    base: e4671ab52b4bc8e02cc8de7d31aff179d441178f
-    expires: 2027-01-03
-    reason: Match the shared documentation target registration order across the English and Romanian editions.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
-```
-
-</details>
