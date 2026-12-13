@@ -34,11 +34,12 @@ public record ReportArtifactProfile(Renderer renderer, List<Scenario> scenarios)
             for (var node : evidence) {
                 if (node instanceof Assertions assertions) requireParent(status, assertions.status());
                 else if (node instanceof HttpExchange exchange) requireParent(status, exchange.status());
+                else if (node instanceof UiObservation observation) requireParent(status, observation.status());
             }
         }
     }
 
-    public sealed interface Evidence permits Assertions, HttpExchange, Observation { String title(); }
+    public sealed interface Evidence permits Assertions, HttpExchange, Observation, UiObservation { String title(); }
 
     /** Original comparison names and independently evaluated verdicts; no secret values enter the profile. */
     public record Comparison(String name, AtfReportStatus status) {
@@ -65,6 +66,31 @@ public record ReportArtifactProfile(Renderer renderer, List<Scenario> scenarios)
 
     public record Observation(String title, List<String> fieldNames, List<String> bodyLabels) implements Evidence {
         public Observation { title = required(title, "observation title"); fieldNames = names(fieldNames); bodyLabels = names(bodyLabels); }
+    }
+
+    /** A visual checkpoint with a single observed action under its declared validation. */
+    public record UiObservation(String title, String validationTitle, AtfReportStatus status,
+                                List<Comparison> comparisons, ObservedScreenshot screenshot) implements Evidence {
+        public UiObservation {
+            title = required(title, "checkpoint title");
+            validationTitle = required(validationTitle, "validation title");
+            Objects.requireNonNull(status, "status");
+            comparisons = List.copyOf(comparisons);
+            for (var comparison : comparisons) requireParent(status, comparison.status());
+            Objects.requireNonNull(screenshot, "screenshot");
+        }
+    }
+
+    /** Identity authored from the captured action and PNG bytes before inspecting the HTML. */
+    public record ObservedScreenshot(int sequence, String operation, String target, String caption, String pngSha256) {
+        public ObservedScreenshot {
+            if (sequence < 1) throw new IllegalArgumentException("sequence must be positive");
+            operation = required(operation, "observed operation");
+            target = required(target, "observed target");
+            caption = required(caption, "screenshot caption");
+            pngSha256 = Objects.requireNonNull(pngSha256, "pngSha256").toLowerCase(java.util.Locale.ROOT);
+            if (!pngSha256.matches("[0-9a-f]{64}")) throw new IllegalArgumentException("Expected SHA-256 of the PNG bytes");
+        }
     }
 
     private static <T> List<T> nonempty(List<T> input, String name) {

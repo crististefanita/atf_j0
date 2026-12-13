@@ -94,11 +94,12 @@ Viewerul expandat folosește viewport-ul disponibil, controale mici cu limite ex
 
 Implementarea probelor este în [Reporting Tests](../../atf-reporting-tests/README.md).
 
-## Composite screenshot evidence
+<a id="composite-screenshot-evidence"></a>
+## Captura în dovezile compuse
 
 Un checkpoint păstrează acțiunile furnizate, comparațiile, observațiile și captura originală sub propriul scenariu, fază și ordinal. Callerul deține captura și evaluarea; Reporting deține publicarea fidelă și navigarea.
 
-Capturile doar de observație folosesc ruta uiValidationAsMedia explicită. Matricea THEN/flow-mode fără comparații rămâne caracterizată separat în feedback; un overload generic de pas nu implică suport media.
+Folosește uiValidation pentru checkpointul observat și captura sa inline. Ruta uiValidationAsMedia rămâne disponibilă pentru dovezile publicate ca media.
 
 | Boundary | Stable contract |
 |---|---|
@@ -113,7 +114,29 @@ Capturile doar de observație folosesc ruta uiValidationAsMedia explicită. Matr
 
 Capturile web păstrează contextul la nivelul de zoom declarat de 70%. Capturile Android acoperă întregul ecran. Fiecare consumator își califică captura în mediul de execuție relevant.
 
-## Composite evidence acceptance
+<a id="observed-png-ownership"></a>
+### Ownerul capturii observate
+
+~~~mermaid
+flowchart LR
+A["Scenariu"] -->|conține| B["Fază"]
+B["Fază"] -->|deține| C["Validare originală"]
+C["Validare originală"] -->|identifică| D["Acțiune observată"]
+C["Validare originală"] -->|deține| E["PNG original"]
+~~~
+
+<details>
+<summary><strong>Legendă pentru PNG observat</strong></summary>
+
+- Apelantul declară ordinalul, operația și ținta, legenda capturii și SHA-256 al octeților originali.
+- Validarea deține un rând OBSERVE și un link PNG. O referință Extent poate partaja octeții cu un PNG identic și își păstrează legenda locală.
+
+</details>
+
+[API-ul profilului](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) · [Probe permanente pe sursă și JAR](../../atf-reporting-tests/README.md#probe-inspector-timing-și-indicator-assertions)
+
+<a id="composite-evidence-acceptance"></a>
+## Acceptanța dovezilor compuse
 
 | Neutral fixture | Required evidence | Independent negative |
 |---|---|---|

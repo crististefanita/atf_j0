@@ -6,9 +6,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Acest feedback deține corectitudinea probelor din `atf-reporting-tests`: oracol, fixture, classpath, navigare și acceptanța browserului. [Implementarea bibliotecii](../ATF_Reporting_Feedback.md) păstrează lifecycle-ul, API-ul public, publicarea și release-ul; un test reparat nu închide implicit acel criteriu.
-
-Un candidat de bibliotecă cere și probele canonice afectate, cu ieșirea integrală păstrată în staging. O selecție focalizată verde nu certifică inventarul rezidual.
+Registrul urmărește lucrările deschise la fixture-uri, dovezi și acceptanța în browser. [Ghidul Reporting Tests](../../../atf-reporting-tests/README.md) deține probele permanente, iar [feedbackul bibliotecii](../ATF_Reporting_Feedback.md) urmărește implementarea.
 
 | Decizie obligatorie | Refuzul unei închideri premature |
 |---|---|
@@ -27,6 +25,7 @@ Un candidat de bibliotecă cere și probele canonice afectate, cu ieșirea integ
 | Probă permanentă | Ce verifică |
 |---|---|
 | [Observația externă](../../../release/reporting-observation-owner/README.md) | Identifică observația și câmpul în scenariul publicat. Refuză eliminarea și mutarea. |
+| [PNG observat](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Verifică ordinalul, ownerul validării, legenda și octeții PNG. Respinge schimbul de imagini valide între checkpointuri cu același titlu. |
 | [Mutații în dovada publicată](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Citește ACTION, OBSERVE, captura de ecran și comparația la ownerul lor. Refuză modificările independente de captură, ownership, valori și verdict. |
 | [Revenirea în Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Readuce focusul pe linkul exact după Back în browser sau revenirea din tastatură la filă, inclusiv pentru etichete repetate. |
 

@@ -12,3 +12,4 @@
 - [Pornirea browserului la rece](reporting-browser-startup/README.md)
 - [Compatibilitatea API Reporting](reporting-public-api/README.md)
 - [Durata scenariului și suma pașilor](reporting-scenario-duration/README.md)
+- [Ownerul capturii PNG observate](reporting-observed-png/README.md)

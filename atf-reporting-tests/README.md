@@ -1070,6 +1070,7 @@ Același fixture neutru rulează pe JAR-ul fizic. Nu folosește Android, ASR ori
 | Probă permanentă | Oracol și controale negative |
 |---|---|
 | `ReportArtifactProfileComponentTest` | Extent/fallback, individual/agregat, assertion/observation-only și HTTP obligatoriu; owner, rând final, status, script/theme, request, tabel mutat/eliminat și rezultat reconstruit incomplet |
+| `ObservedScreenshotProfileComponentTest` | Două PNG-uri valide, checkpointuri cu același titlu, ordinalul acțiunii și ownerul validării originale. Respinge eliminarea, schimbarea legendei sau a ownerului, schimbul de imagini și o referință către alt PNG canonic. |
 | `ReportProfileLabelsComponentTest` | Extent/fallback, titluri literale cu canar script, etichete multiline, corp complet cu CRLF și FAIL după preview 240. Titlul marcat cu același text vizibil este refuzat. |
 | `RecordedPublicationTimingComponentTest` | barieră de publicare după capturare, fără sleep-uri; execuție 11 ms, transport 7 ms și ceas de publicare distinct, fără însumare sau clamp |
 | `ScenarioDurationComponentTest` | așteptare în afara pașilor, execuție de fază independentă și total pe clasă; Tests și Overview păstrează etichetele la extindere |

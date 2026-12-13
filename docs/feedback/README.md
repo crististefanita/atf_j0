@@ -48,7 +48,6 @@ Tabelul ordonează constatările de mentenanță Reporting care au deja o notă.
 
 | Constatare | Prioritate / 100 | Verificare rămasă |
 |---|---:|---|
-| [Profilul de observație UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Leagă captura de acțiunea și contextul declarate. |
 | [Insigna de rezultat în rendererul de rezervă](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Măsoară insigna WARNING în celula cu rezultatul. |
 | [Proiecția dovezilor pe faze](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verifică ordinea fazelor, responsabilul, cauzele și timpii în ambele renderere. |
 

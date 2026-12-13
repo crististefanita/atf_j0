@@ -1912,6 +1912,8 @@ Declarați un [ReportArtifactProfile](src/main/java/atf/reporting/artifact/Repor
 - Verdicturile și API-ul legacy se păstrează; reconstruirea folosește `ProfileInspection`.
 - Resursele și dovezile operative externe sunt refuzate, cu owner/atribut/referință în diagnostic; căile text și linkurile de documentare rămân valide. PNG-urile deduplicate cer o țintă inline unică.
 
+Pentru un PNG observat, declară `UiObservation` cu titlul checkpointului, titlul validării, verdictul și comparațiile originale. `ObservedScreenshot` declară ordinalul acțiunii, operația, ținta, legenda și SHA-256 al octeților PNG. [Contractul de ownership al PNG-ului](../docs/reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership)
+
 <a id="titles-and-profile-labels"></a>
 <a id="titluri-și-etichete-ale-profilului"></a>
 ### Titluri și etichete ale profilului

@@ -10,6 +10,8 @@ import org.jsoup.nodes.Element;
 
 /** DOM-only autonomy policy shared by published Extent and fallback inspections; never fetches a resource. */
 public final class ReportArtifactResources {
+    private static final String PNG_URI = "data:image/png;base64,";
+
     private ReportArtifactResources() { }
 
     public static Inspection inspect(String html) { return inspect(Jsoup.parse(html == null ? "" : html)); }
@@ -63,12 +65,33 @@ public final class ReportArtifactResources {
 
     private static void screenshot(java.util.Map<String, List<Element>> ids, Element element, String attribute, String reference, List<Violation> violations) {
         if (!element.hasAttr("data-atf-screenshot-ref") || ResourceReferences.embedded(reference)) return;
-        String ref = element.attr("data-atf-screenshot-ref"), id = "atf-screenshot-" + ref;
-        var targets = ids.getOrDefault(id, List.of());
-        boolean valid = reference.equals("#" + id) && targets.size() == 1
-                && targets.getFirst().attr("data-atf-screenshot-ref").equals(ref)
-                && targets.getFirst().attr("href").startsWith("data:image/png;base64,");
-        if (!valid) reject(element, attribute, reference, "Screenshot reference needs one canonical inline PNG", violations);
+        String ref = element.attr("data-atf-screenshot-ref");
+        if (canonicalPng(reference, ref, ids.getOrDefault("atf-screenshot-" + ref, List.of())).isEmpty())
+            reject(element, attribute, reference, "Screenshot reference needs one canonical inline PNG", violations);
+    }
+
+    /** Resolves the local link to an inline PNG payload without following an external or chained reference. */
+    public static String inlineScreenshotPayload(Element anchor) {
+        String href = anchor.attr("href");
+        if ("base64".equals(anchor.attr("data-atf-screenshot")) && href.startsWith(PNG_URI)) {
+            return href.substring(PNG_URI.length());
+        }
+        String ref = anchor.attr("data-atf-screenshot-ref");
+        if (ref.isEmpty() || anchor.ownerDocument() == null) return "";
+        String id = "atf-screenshot-" + ref;
+        var matches = anchor.ownerDocument().getElementsByAttributeValue("id", id).stream()
+                .filter(element -> element.id().equals(id)).toList();
+        if (matches.size() != 1 || !matches.getFirst().normalName().equals("a")
+                || !"base64".equals(matches.getFirst().attr("data-atf-screenshot"))) return "";
+        return canonicalPng(href, ref, matches);
+    }
+
+    private static String canonicalPng(String href, String ref, List<Element> targets) {
+        if (!href.equals("#atf-screenshot-" + ref) || targets.size() != 1) return "";
+        var target = targets.getFirst();
+        String inline = target.attr("href");
+        return target.attr("data-atf-screenshot-ref").equals(ref) && inline.startsWith(PNG_URI)
+                ? inline.substring(PNG_URI.length()) : "";
     }
 
     private static void reject(Element element, String attribute, String reference, String reason, List<Violation> violations) {

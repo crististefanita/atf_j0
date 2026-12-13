@@ -25,7 +25,6 @@ Reporting deține publicarea neutră, sumarul sigur, query-ul typed și proiecț
 |---:|---|---|
 | 1 | porturile declară capabilitățile și compatibilitatea susținută; nicio dovadă cerută nu dispare într-un default fără efect | consumer JAR și contracte neutre |
 | 2 | flow-ul păstrează owner, cauze, timing și ordinal înainte/peste faze | comparație semantică, Extent/fallback și controale negative |
-| 3 | profilul poate declara și verifica screenshot-ul UI cu owner și acțiune explicite | source/JAR, Extent/fallback și controale negative |
 
 Constructorul refuzat eliberează publicația, iar lifecycle-ul rendererelor este la [contractul sesiunii](../../atf-reporting/README.md#publicare-și-ieșire). Assets respectă inventarul executabil; aceste probe nu închid automat release-ul extern.
 
@@ -35,25 +34,7 @@ Fiecare extracție păstrează fațada și compatibilitatea necesară callerilor
 <a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
 ## REPORT-OBSERVATION-CONTRACT — domeniul validatorului de artefact
 
-**Prioritate: 72/100** = impact 29 + lacună 20 + lucrabil 16 + documentare 7. **Owner:** profilul și inspectorul în Reporting; fixture-ul și controalele în Reporting Tests.
-
-- **Acoperire existentă.** `ReportArtifactProfile` declară etichetele, verdicturile
-  și inventarul independent pentru observații și aserțiuni fără HTTP în Extent și fallback. `ReportArtifactProfileComponentTest` respinge rânduri omise, status degradat, dovezi mutate și renderer greșit. [Contractul inspectorului](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită)
-- **Referințe PNG.** `ReportArtifactResources` și `ScreenshotReferenceComponentTest`
-  verifică referințele canonice și octeții. Legarea capturii de intenția independentă a unui scenariu rămâne deschisă.
-- **Lacună.** Pentru `uiValidation` cu `AtfUiEvidenceSource.OBSERVE`, profilul
-  trebuie să declare acțiunea, ownerul, caption-ul și identitatea PNG. Inspectorul trebuie să confrunte captura cu pasul declarat, într-un test fără browser, HTTP sau Android.
-
-- Extindeți profilul cu o dovadă UI tipizată numai dacă păstrează inventarul
-  independent de HTML și leagă explicit acțiunea, ownerul și caption-ul imaginii.
-- Prin JAR fizic, publicați Extent și fallback dintr-un setup local cu
-  `OBSERVE`, `uiValidation` și PNG controlat; nu inventați request-uri ori pași.
-- Controalele negative elimină imaginea, schimbă referința/caption-ul, înlocuiesc
-  octeții PNG ori leagă captura de alt owner; toate trebuie refuzate separat. Folosiți două capturi PNG valide și schimbați-le între două acțiuni `OBSERVE`, păstrând etichetele și inventarul resurselor. Verificați că diagnosticul indică acțiunea afectată și identitatea imaginii așteptate.
-- Păstrați verificările existente pentru observations generice, comparații,
-  resurse autonome și inventarul exact. O regulă UI nouă nu relaxează contractul generic și nu derivă expected-urile din HTML-ul inspectat.
-
-**Închidere:** intenția PNG este independentă de raport, iar source/JAR inspectează aceeași dovadă UI în ambele renderere și refuză fiecare mutant.
+[Contractul capturii observate](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Verificarea în release](../../release/reporting-observed-png/README.md)
 
 <a id="order-of-preparation"></a>
 <a id="ordinea-pregătirii"></a>
@@ -69,7 +50,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | lipsește un oracol geometric al badge-ului WARNING în celula RESULT |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | calculul proiecției și protocolul publicării rămân amestecate |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | negativ permanent pentru căi consumerDistribution opționale vechi; octeții curenți sunt deja corecți |
@@ -319,3 +299,28 @@ Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără sc
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Admiterea probei pentru PNG observat</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-OBSERVED-PNG-EN
+    status: ACTIVE
+    base: 48d41a6559a286dbe2cafb4d7b7191f4fd089471
+    expires: 2027-01-05
+    reason: Verifică acțiunea, ownerul validării, legenda și identitatea PNG în raportul publicat.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+  - id: REPORT-OBSERVED-PNG-RO
+    status: ACTIVE
+    base: 6e0aa6d7a0f460bee5179bbf96b600931590bee7
+    expires: 2027-01-05
+    reason: Verifică acțiunea, ownerul validării, legenda și identitatea PNG în raportul publicat.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+```
+
+</details>
