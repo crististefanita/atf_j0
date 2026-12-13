@@ -1,0 +1,78 @@
+{
+  "criteria": [
+    "KIT-ACCEPTANCE-DIAGNOSTICS-123",
+    "KIT-CONCURRENCY-152"
+  ],
+  "sourceBase": "79d7b14077e0fc9862f0b5efe9e6417fee34d097",
+  "code": [
+    {
+      "path": "atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExAcceptanceDiagnosticsTest.java",
+      "blob": "0d0bf642bd90064d0d3eb4b96634f02a3475fbea"
+    },
+    {
+      "path": "atf-test-auto-ex/src/test/java/atf/autoex/tests/e2e/failures/AutoExBusinessFailureAcceptance.java",
+      "blob": "1d06ae8cf89b6b07d721c466020e25d0c06afa2d"
+    },
+    {
+      "path": "atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java",
+      "blob": "a4618ab693d0af88fa2acd334e2abb1f1fd12896"
+    },
+    {
+      "path": "atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java",
+      "blob": "9d174ac4d46ceebcb664989e9f7362cdd28c7bb5"
+    },
+    {
+      "path": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/failures/ShopAcceptanceDiagnosticsTest.java",
+      "blob": "dc13ee120b353186931f247faf5f3ce0c0b4dbbd"
+    },
+    {
+      "path": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/failures/ShopBusinessFailureAcceptance.java",
+      "blob": "3f17c920b299067ea338dd711e3d2d1efb17e414"
+    }
+  ],
+  "passingCases": 25.0,
+  "nativeResults": [
+    {
+      "module": "atf-test-kit",
+      "test": "atf.testkit.assertions.ScopedComponentAuditExtensionComponentTest",
+      "cases": 7,
+      "sha256": "ca09e08b329c86d7e77e735654566a361aded3d7070f7fa3f468fedaec9f0e1b"
+    },
+    {
+      "module": "atf-test-kit",
+      "test": "atf.testkit.lifecycle.ScopedAcceptanceRunTest",
+      "cases": 4,
+      "sha256": "02fb5cca55f340f2f57e55e91e62818b957d6a21b6cc0dc119df3d6b5abf5715"
+    },
+    {
+      "module": "atf-test-kit",
+      "test": "atf.testkit.lifecycle.FailureAwareCleanupTest",
+      "cases": 10,
+      "sha256": "569b1d405116a2906dcb483541b541fe0a70e33b31e7c652c6bbb7471daa55ea"
+    },
+    {
+      "module": "atf-test-practice-shop",
+      "test": "atf.shop.tests.e2e.failures.ShopAcceptanceDiagnosticsTest",
+      "cases": 2,
+      "sha256": "6c5d918cd19db6c53049cee0693adfee9285f2a1e3009a464385a6d086f60b6c"
+    },
+    {
+      "module": "atf-test-auto-ex",
+      "test": "atf.autoex.tests.e2e.failures.AutoExAcceptanceDiagnosticsTest",
+      "cases": 2,
+      "sha256": "f2a0498d7812e9ceb839e71e710fff438bc58ad5a2499f93abe75e472b8058be"
+    }
+  ],
+  "controlledRefusals": [
+    {
+      "test": "atf.autoex.tests.e2e.failures.AutoExAcceptanceDiagnosticsTest",
+      "rejectedCase": "collectionFailureKeepsTheUnexpectedErrorAndRestoresConfiguration(Path)",
+      "sha256": "99763b609b7927f4de16010d21fb184504e70d17bbabfb0d5e9d0dc8751d6455"
+    },
+    {
+      "test": "atf.shop.tests.e2e.failures.ShopAcceptanceDiagnosticsTest",
+      "rejectedCase": "publicationFailureKeepsTheOriginalAssertionAndBoundedReportList(Path)",
+      "sha256": "c889e27e789171cf9e4852e3106fd48941092b991699880e4fde1fc14e513851"
+    }
+  ]
+}
