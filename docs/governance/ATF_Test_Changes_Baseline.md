@@ -3165,3 +3165,23 @@ testChanges:
       - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
 ```
+
+<a id="documentation-target-parity"></a>
+
+<details>
+<summary><strong>Paritatea listei de documente verificate</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-EDITION-TARGET-ORDER-RO
+    status: VERIFIED
+    base: e4671ab52b4bc8e02cc8de7d31aff179d441178f
+    expires: 2027-01-03
+    reason: Match the shared documentation target registration order across the English and Romanian editions.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    evidenceSha256: 74b895bb2c33a56327fbd2eaf02fb89de7680530f0ec883bbd28e034b2e958c5
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>
