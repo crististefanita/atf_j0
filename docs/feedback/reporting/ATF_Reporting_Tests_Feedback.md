@@ -20,31 +20,20 @@ Un candidat de bibliotecă cere și probele canonice afectate, cu ieșirea integ
 
 <a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
 <a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
-## REPORT-TEST-AUDIT-60 — o dovadă identificabilă pentru fiecare scenariu
+## REPORT-TEST-AUDIT-60 — dovada din scenariul selectat
 
-**Prioritate: 80/100** = impact 31 + lacună 24 + lucrabil 18 + documentare 7. **Owner:** Reporting Tests pentru fixture-ul neutru și oracol; consumerii pentru asocierea fault-ului și expected-ul aplicației.
+**Prioritate 80/100** (impact 31 · lacună 24 · fezabilitate 18 · documentare 7). Reporting Tests deține oracolul generic. Consumatorul furnizează dovada așteptată.
 
-Căutarea unui marker în întregul HTML poate găsi template-ul JavaScript ori dovada altui scenariu. Un raport comun cu mai multe negative cere identificarea scenariului, fazei, ownerului, ordinalului și capturii originale.
+`Owner → Scenariu → Fază → Observație → Câmp`
 
-- Auditul Shop confirmă și copii DOM ascunse după navigarea runtime: numărarea
-  globală poate găsi 270 de rânduri, deși flow-ul activ afișează corect 135. Oracolul trebuie să identifice ownerul activ și comparația originală; vizibilitatea singură nu înlocuiește identitatea sau inventarul semantic.
+Proba externă caută aceste etichete în raportul publicat și verifică valoarea așteptată în rândul ei. Proba neutră repetă etichetele sub alt owner și în alt scenariu. Mutarea observației în altă fază sau eliminarea ei trebuie să dea un refuz la adresa inițială.
 
-Regresiile permanente acoperă ordinalele originale ACTION/OBSERVE/comparison, etichetele de eșec repetate, navigarea inversă și reload. Păstrați [contractul catalogului](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java) și [testele de navigare publicată](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java); nu relistați acoperirea nominală ca lacună.
+| Criteriu deschis | Acceptanță |
+|---|---|
+| Mutațiile rămase | Completează matricea sursă/JAR pentru modificări de captură și verdict. Schimbă câte un element și verifică diagnosticul exact. |
+| Focus în Fails | Verifică revenirea focusului pe linkul original din Fails. Probele existente acoperă Enter și redeschiderea comparației după reîncărcare. |
 
-- [ ] Reconciliați matricea de mutații sursă/JAR rămasă pentru fiecare dovadă și scenariu; identificați degradarea de captură/owner/valoare fără refuz independent înaintea unui fixture nou.
-- **Limitare păstrată a probei externe generice:** [AssertionAuditObservationDisclosureProbe.verify(Path)](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java) selectează primul owner/disclosure al raportului, apoi cere necondiționat textul fixture-ului `not captured`. Rularea pe raportul JUnit curent al Shop a trecut navigarea în browser, izolarea stării colapsate și deschiderea rândurilor de observație; proba a eșuat ulterior numai la această așteptare de text, fără legătură cu randarea. Modul local cu fixture intern trece 1/1. Nu indică un defect de randare al consumerului, ci faptul că modul pentru rapoarte externe nu selectează ownerul/scenariul intenționat înainte să aplice un oracol specific fixture-ului.
-Acceptanța browser deținută de J1 verifică acum ambele rapoarte Maven reale. Această livrare nu schimbă selecția primului owner din proba generică de mai sus și nu închide matricea neutră de mutații.
-
-- [ ] Faceți acceptanța raportului extern să identifice ownerul, faza și observația așteptate înaintea verificării conținutului. Înlocuiți markerul necondiționat din primul disclosure cu un contract explicit, neutru față de fixture; negativele trebuie să mute sau să elimine doar dovada selectată și să fie refuzate pentru motivul respectiv.
-- [ ] Controlul negativ elimină numai captura unui caz, mută dovada la un
-      sibling sau inversează numai verdictul lui; oracolul trebuie să refuze fiecare variantă fără să fie satisfăcut de script ori de alt scenariu.
-- [ ] Verificați explicit focusul linkului Fails la navigarea cu tastatura.
-      Probele existente folosesc deja Enter în Extent și fallback și verifică revenirea la comparația exactă după reload. Space rămâne pentru disclosure.
-- [ ] Păstrați preview-ul implicit 240 și bugetele configurate; comparația
-      integrală precede redacția. Un mismatch după limita preview-ului rămâne FAIL fără publicarea integrală a valorilor ori expunerea unui secret.
-
-**Închidere:** fiecare degradare focalizată are refuz observabil și diagnostic cu identitatea dovezii. [Proba business a consumerilor](../../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) rămâne la aplicație; fixture-ul neutru nu aduce Shop/AutoEx în Reporting Tests.
-
+Acoperirea existentă include [identitatea în catalog](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java), [navigarea publicată](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) și [valorile UI integrale](../../reporting/ATF_Reporting_Contract.md#assertion-value-budget).
 <a id="proof-required-for-handoff"></a>
 <a id="dovada-cerută-pentru-handoff"></a>
 ## Dovada cerută pentru handoff
@@ -336,3 +325,30 @@ Verificarea trebuie să respingă identități incompatibile pentru sursă, arte
 - Profilele statice sursă/JAR și randarea Chromium independentă califică limite diferite. Ele nu transformă workerul SDK eșuat într-o poartă canonică verde.
 - Diagnostichează handshake-ul inițial folosind stack-ul workerului și inventarul proceselor proprii. Păstrează [bugetele fazelor](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), cauzele originale și cleanup-ul limitat la procesele proprii.
 - Închide numai după ce workerii reci pe sursă și JAR fizic inițializează, navighează și expandează aserțiunile auditate în limitele existente de 30/60/5 s, fără retry sau praguri mărite.
+
+<details>
+<summary><strong>Ownerul observației externe</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-EXTERNAL-OBSERVATION-EN
+    status: ACTIVE
+    base: c45c84c74733d6b499c5931b45a5d7a0d53a456d
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+  - id: REPORT-EXTERNAL-OBSERVATION-RO
+    status: ACTIVE
+    base: d3fd1e6d39d1d335e5730e53c469e08e04ee90b1
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+```
+
+</details>

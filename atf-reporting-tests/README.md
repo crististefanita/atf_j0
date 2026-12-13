@@ -1041,6 +1041,16 @@ Regresia pe JAR rulează într-un harness TMP fără implementare Reporting. Con
 
 Aceleași oracole independente de disclosure rulează pe sursă și JAR fizic. Coruperea vizibilității trebuie refuzată fără schimbarea valorilor capturate sau a atributelor de expandare; regresiile generice rămân în J0.
 
+Pentru un raport Extent extern, rulează `AssertionAuditObservationDisclosureComponentTest` cu proprietățile `-Datf.reporting.observation…` de mai jos. Folosește etichetele publicate în raport.
+
+| Sufix | Selecție |
+|---|---|
+| `Report` | Fișierul HTML |
+| `Owner`, `Scenario`, `Phase` | Etichetele exacte ale ownerului și scenariului, apoi `SETUP`, `TEST_BODY` sau `TEARDOWN` |
+| `Title`, `Field`, `Value` | Titlul observației, eticheta și valoarea așteptată dintr-un rând |
+
+Proba refuză observația sau câmpul absent ori ambiguu. Pentru acceptanța binară, folosește [poarta pe JAR fizic](#gate-ul-bibliotecii-distribuite).
+
 <a id="system-metadata-and-fallback-index-contracts"></a>
 <a id="contractele-metadatelor-system-și-ale-indexului-fallback"></a>
 ## Contractele metadatelor System și ale indexului fallback
