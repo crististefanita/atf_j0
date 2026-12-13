@@ -3185,3 +3185,38 @@ testChanges:
 ```
 
 </details>
+
+<a id="complete-ui-comparisons"></a>
+
+<details>
+<summary><strong>Complete UI comparisons</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-UI-COMPARISONS-EN
+    status: VERIFIED
+    evidenceSha256: d480edc5be83801ebe8e4ff8690ed362e36bb353dd21a0d486a74e2f657b981e
+    base: 548082ec0a6f22d493000d40bfa7bf4cadc6c019
+    expires: 2027-01-03
+    reason: Capture complete sanitized UI operands and qualify their owned disclosure and rejection controls.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/AssertionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/values/UiFullValueFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/values/UiFullValueComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/values/UiFullValueBrowserComponentTest.java
+  - id: REPORT-UI-COMPARISONS-RO
+    status: VERIFIED
+    evidenceSha256: 414a2cbd10e6df9e1b270c3304fa0a6e79029000dbd481f14eee908a3d0fd011
+    base: 9683d7e5210f4bdb7fcf5c501ee9ad6a069e6f7e
+    expires: 2027-01-03
+    reason: Capture complete sanitized UI operands and qualify their owned disclosure and rejection controls.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/AssertionProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/support/values/UiFullValueFixture.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/values/UiFullValueComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/values/UiFullValueBrowserComponentTest.java
+```
+
+</details>
