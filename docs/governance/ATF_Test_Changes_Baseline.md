@@ -3251,3 +3251,36 @@ testChanges:
 ```
 
 </details>
+
+<a id="failure-evidence-return-focus"></a>
+
+<details>
+<summary><strong>Auditul dovezii și focusul la revenire</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FAILURE-AUDIT-EN
+    status: VERIFIED
+    evidenceSha256: 9f50f3678add7e30153e7659ab321077be5498cf78dbd4da742cb4e9474d7d41
+    base: 585c39e54fd0cd6c3b1ff648fae7884f45b48e21
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+  - id: REPORT-FAILURE-AUDIT-RO
+    status: VERIFIED
+    evidenceSha256: 652fa142f7eda3affb957afb3116ac1c322da46b196eba785ee61a05d0af3f9c
+    base: d8b81d11a96f16a07cc7554deefc505e9fb3d20f
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+```
+
+</details>
