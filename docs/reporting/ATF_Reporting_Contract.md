@@ -452,7 +452,8 @@ Relațiile, verdictul și identitatea erorii originale se păstrează, fără re
 | Suprafață | Ce vede cititorul |
 |---|---|
 | Tests · checkpoint UI | Expected și Actual au o previzualizare. Extinde o valoare lungă ca să citești textul integral redactat în rândul ei. |
-| Fails și celelalte tabele de aserțiuni | Previzualizarea redactată trimite către dovada originală. |
+| Fails | Previzualizarea redactată duce la rândul original. |
+| Celelalte tabele de aserțiuni | Valorile folosesc previzualizarea redactată. |
 | Corpuri HTTP | Folosesc propriul buget de afișare. |
 
 `assertionMaxDisplayCharacters` include elipsa și are valoarea implicită 240 în Extent și fallback. Enter deschide valoarea, End ajunge la ultima linie, iar Escape închide valoarea și readuce focalizarea pe rezumatul ei.
