@@ -50,7 +50,9 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 The [source-language rule](../practices/README_Atf_CodeBestPractices.md#source-language-rule) defines the maintained contract and scanner ownership.
 
 <a id="source-language-adoption-2026-11-24"></a>
-## SOURCE-LANGUAGE-ADOPTION-2026-11-24 — remaining ATF consumers
+<a id="source-language-adoption"></a>
+
+## Source-language adoption in ATF consumers
 
 **Status: Open.** J0/J1 establish the shared Java/MJS rule. Other ATF owners need a verified local gate before the rule can be called universal.
 
@@ -67,7 +69,7 @@ Close per consumer only after its source inventory, diagnostics, suite enrollmen
 **Status: Open. Owner:** source-library documentation.
 
 - Separate project/module orientation from detailed contracts; retain useful commands and a clear owner route without reducing contracts to unverifiable summaries.
-- Close after semantic EN/RO review of unnatural passages, including headings such as `auditorials` and `al assertions`, while preserving stable anchors, executable examples, diagrams and documentation checks.
+- Close when the Reporting and execution guides use consistent terms for scope, assertions and publication in both editions. Keep stable anchors, working examples, diagrams and documentation checks.
 
 [Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Reporting guide](../../atf-reporting/README.md)
 
@@ -100,6 +102,23 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Documentation target parity</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-EDITION-TARGET-ORDER-RO
+    status: ACTIVE
+    base: e4671ab52b4bc8e02cc8de7d31aff179d441178f
+    expires: 2027-01-03
+    reason: Match the shared documentation target registration order across the English and Romanian editions.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
 ```
 
 </details>

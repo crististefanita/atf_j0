@@ -487,9 +487,9 @@ Official documentation describes the current API, ownership, configuration, limi
 
 Branch `main` contains English documentation; `main_RO` contains its Romanian counterpart. Code and configuration remain identical apart from the declared documentation language. Preserve commands, API identifiers, paths and anchors when translating prose and diagram labels.
 
-The comparator checks the full Markdown inventory, structure, destinations of links and joint implementation. The revised inventories are fixed on Git commits in config / documentation-editions.json; the identity of the current artifacts remains in library-provenance.json.
+Use the three commands at different points in the review. The compared Markdown inventory is recorded in `config/documentation-editions.json`. Package identity lives in `lib/library-provenance.json`.
 
-- Directory comparison and commit inspection apply the same structure and destination rules.
+- `compare` checks both working copies, including shared code and configuration. `inspect` compares the Markdown in two named commits before publication. `verify` compares the reviewed English commit with the current Romanian branch on `origin`.
 - Links to the maintained editions of `atf_j1`, `whist` and `chess` select `main` in English and `main_RO` in Romanian.
 - Host, repository and document-path differences remain errors.
 

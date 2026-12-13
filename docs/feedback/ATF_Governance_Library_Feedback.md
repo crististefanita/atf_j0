@@ -6,8 +6,8 @@ The producer owns the shared algorithms and their distribution. Record each fail
 
 The [library contract](../governance/ATF_Governance_Library.md) documents delivered rules. The [verified baseline](../governance/ATF_Test_Changes_Baseline.md) records qualification.
 
-- **GOV-008 · Chess legends.** J0's [strict g6 profile](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) rejects a wrapped bullet that starts its next line with `View` in the Chess web guide.
-  - **Acceptance.** Accept the inline code span and its following link. Reject detached text after a blank line and report a real block fence at its original line.
+- **GOV-008 · Wrapped legend bullets.** The [strict legend parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) treats an indented continuation starting with an inline code span as invalid prose.
+  - **Acceptance.** Accept the code span and following link in the same bullet. Keep rejecting detached text and report a real code fence on its source line.
 
 - **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
 
@@ -41,20 +41,10 @@ testChanges:
 
 </details>
 
-## Delivered
+<a id="delivered"></a>
+<a id="livrat"></a>
 
-- **GOV-CLI-OUTPUT · Console owns process streams.** The library accepts caller streams and returns the exit status. J0 qualifies both launchers with native process tests. [Console commands](../../atf-console/README.md)
-
-- **GOV-DOC-EXTENDED · Readability and edition checks.** Shorten dense sections and keep approved YAML reasons intact. The increment diagram identifies J1 as the reference consumer. [Increment protocol](../execution/ATF_Workspace_Synchronization.md#increment-protocol)
-
-- **GOV-PYTEST · Original pytest receipts.** Governance Kit g17 checks the xunit1 source and case, suite stamp and native rejection message. [Producer review](../governance/ATF_Test_Changes_Baseline.md)
-
-- **GOV-EVIDENCE-ADOPTION · Toolkit and ATF_TS.** The [g2-t5 publication](../../lib/README.Governance.md) passed 34 producer checks per edition. Both archives are byte-identical. An isolated loader measured the packaged inventory and refused linked evidence.
-  - **Consumer proof.** ATF_TS uses the pinned ZIP for Shop qualification and replay. The accepted replay retains five original passing cases and three measured files per engine. [Consumer report catalog](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
-
-- **GOV-KIT-LAYER.** The exact standalone inventory includes `EvidenceTableRulesTest`, `NativeChangeReportsTest`, and `TestChangeGateTest`. The 185 producer tests and the reactor test-layer checks passed with the reconciled inventory.
-
-- **GOV-012 · Native Node evidence.** Qualify the original `node:test` report, run stamp, exact case and denied path through the shared Git gate. ATF_TS owns the consumer proof.
+Delivered contracts and their qualification are indexed in the [Governance Kit guide](../governance/ATF_Governance_Library.md), the [Console guide](../../atf-console/README.md) and the [pinned package record](../../lib/README.Governance.md).
 
 <details>
 <summary><strong>Native Node test evidence</strong></summary>

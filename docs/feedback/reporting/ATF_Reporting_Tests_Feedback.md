@@ -112,7 +112,7 @@ J2 then adopts the new candidate and extends its own 18 report matrix SQL with q
 
 <a id="concrete-inputs-for-j0-components---2026-11-01"></a>
 <a id="intrări-concrete-pentru-componentele-j0--2026-11-01"></a>
-### Concrete inputs for J0 components - 2026-11-01
+### Inputs for J0 component tests
 
 - J2 Matrix now provides query / binds / scheme / rows typed and controlled errors in 12 Extent / fallback. Add permanent neutral fixtures for each family above without copying H2 or JDBC suite in Reporting Tests.
 - Keep the query negatives absent, ID different from metadata, DECIMAL rounded and row / duplicate column lost. Add cross-owner with identical titles and SQL-ally without HTTP; the denial of J10 legacy is historic; J12 provides the explicit profile and J2 acceptors adopt it separately.
@@ -310,27 +310,21 @@ testChanges:
 </details>
 
 <a id="report-qualified-release-dossier-2026-11-24"></a>
-## REPORT-QUALIFIED-RELEASE-DOSSIER-2026-11-24 — versioned, navigable report evidence
+<a id="report-qualified-release-dossier"></a>
 
-**Status: Open. Priority: 86/100** = impact 35 + gap 26 + workability 17 + documentation debt 8. **Owner:** J0 owns the generic report/receipt contract and producer qualification; J1 owns consumer acceptance for the exact JARs and scenarios it runs.
+## Qualified release evidence dossier
 
-| Boundary | Current state and remaining gap |
+**Open · Priority 86/100** (impact 35 · gap 26 · feasibility 17 · documentation debt 8).
+
+| Owner | Evidence |
 |---|---|
-| J4 navigation model | Release index → current/previous dossiers → report index → Extent HTML and execution receipts. |
-| J1 consumer | A narrow dossier binds selected component evidence to source/library identities and report hashes. Full Shop/AutoEx suite qualification and the Shop aggregate remain open. |
-| J0 producer | A qualified dossier is still missing. Producer qualification requires the source-bound Reporting receipt contract. |
+| J0 Reporting | Qualify a producer dossier that ties the source, Maven coordinates, JAR/POM identity and native selection to the original reports and receipts. |
+| J1 | Maintains consumer acceptance. The full Shop component suite has a retained qualification and AutoEx has evidence for selected cases. Follow the [consumer retention rules](../../execution/ATF_Workspace_Synchronization.md#release-evidence-retention). |
+| J4 | The Android producer owns its report and APK evidence. Its catalog provides the navigation example. |
 
-- Define and govern a narrow persistent-evidence exception before creating a dossier.
-- Keep intermediate, failed and exploratory runs in TMP.
-- Promote only the report set selected by a completed qualification into a versioned top-level `release/` catalog, with concise README indexes and stable relative links.
-- Keep Android/APK claims with the J4 owner and omit redundant loose files.
+Close the J0 item after an intentional retention policy admits a fresh qualified set. The release index points to the current and preceding dossiers, then to the report and its execution receipt.
 
-- **J0 dossier:** bind report-library qualification to the source commit, Maven coordinates, JAR/POM identity, exact suite/run IDs, reconciled counts, limits, direct Extent links, and machine-readable receipts. Keep J0's generic Reporting proof separate from J1's Shop/AutoEx application acceptance.
-- **J1 dossier:** bind consumer acceptance to the J1 commit and the physical J0 artifacts selected, including Maven coordinate/version, JAR/POM hashes, exact consumer suites/run IDs, counts, limits, and direct Extent/receipt links. Never combine Maven and IntelliJ runs, different commits, or unrelated artifacts into one synthetic PASS.
-- **Navigation:** one root `release/README.md` points to current and immediate predecessor; each dossier has an overview and report README; component/E2E indexes link to the exact Extent HTML and receipt. The project README gets one concise release-evidence link; generic test strategy stays version-neutral.
-- **Governance:** negative checks reject missing/broken links, orphan reports or receipts, source/JAR/run/hash mismatches, unreconciled totals, duplicate or substituted evidence, and a stale `current` pointer. EN `main` and RO `main_RO` documents must retain structural/link parity.
-
-Do not promote existing ignored local reports by copying them. First qualify a fresh run and explicitly update the retention/documentation policy so this dossier is an intentional exception to TMP-only intermediate-output rules.
+The gate must reject mismatched source, artifact or run identities, unreconciled counts, broken links, duplicate evidence and a stale current pointer. Keep intermediate and exploratory results in staging and verify the release indexes in both language editions.
 
 <a id="report-browser-sdk-handshake"></a>
 ## REPORT-BROWSER-SDK-HANDSHAKE — cold setup qualification

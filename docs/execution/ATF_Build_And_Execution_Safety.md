@@ -170,11 +170,19 @@ flowchart LR
 - **Baseline**: the manifest contains only approved files and relative paths.
 - **Staging**: the build and tests run separately from the live checkout.
 - **Guard**: drift found during baseline prevalidation stops the batch before the first file; the destination is also revalidated on every copy.
-- **Sync**: replacement is atomic per approved file; the batch is not transactional and does not implement rollback or implicit deletion.
+- **Sync** replaces one approved file at a time.
 
-The protocol above also has an executable mechanism, not just an operational convention. Before editing, the composition root captures approved files with `AtfPromotionManifest.capture(liveRoot, approvedFiles)` and can write the JSON manifest for process auditing. After the staging gate, `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` checks for parallel drift and atomically replaces each file in the manifest. A change or creation detected during the initial check stops the batch before the first file; a path absent from the baseline is the only explicit approval to create a new file. There is no unapproved overwrite, reset, or implicit deletion. The manifest stores only relative paths, presence, sizes, and digests, not absolute local paths, and is not included in the HTML report.
+Capture the approved paths with `AtfPromotionManifest.capture(liveRoot, approvedFiles)` before editing. The JSON manifest records relative paths, presence, sizes and digests for reconciliation.
 
-The guard prevalidates the entity plan before the first writing: regular, eligible and open sources for reading, with the steps reconciled with the manifest. A subsequent source absent or ineligible or an existing parent of the destination that is not the director refugees the lot without live changes. The pretending does not create missing parents; the directories are created Only for the executed file. The execution revalidates each destination; a subsequent I / O times drift may leave a partially promoted lot. remains per file, without the batch rollback; the permanent samples are at [Core](../../atf-core/README.md#manifest-și-promovare-guarded).
+After the staging checks pass, call `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)`. The guard stops the batch on initial drift and creates only paths approved as absent in the manifest.
+
+| Phase | Promotion contract |
+|---|---|
+| Preflight | Check every approved source for eligibility and readability. Refuse an invalid destination parent before the first live file changes. |
+| Copy | Recheck the destination against the manifest and create missing directories for this file. Attempt an atomic move and use a replace move if the filesystem lacks atomic moves. |
+| Recovery | A late I/O error or concurrent edit can leave a partial promotion. Reconcile live against the manifest before retrying. |
+
+[Core promotion contract and tests](../../atf-core/README.md#manifest-și-promovare-guarded)
 
 - Verify and reread the actual state after any error; do not interpret
   an exception as proof that no files changed.
@@ -238,20 +246,21 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legend - two independent geese</strong></summary>
+<summary><strong>Legend — two independent checks</strong></summary>
 
-- **Reactor gate**: `mvn -pl <consumer> -am test`; recommend the changed module with consumers on the same stage.
-- **Standalone gate**: `mvn -f atf-reporting/pom.xml test`; check the isolated reporting without consumers.
-- **Proof**: the result must come from the sources of the stage, not from an old local JAR.
-
-When a test module consumes API exchanged into `atf-core`, `atf-ui` or other reactor modules, the check is run with `-am` (e.g. `mvn -pl atf-reporting-tests -am test`). For the standalone library, `mvn -f atf-reporting/pom.xml test` is the intentionally isolated gear; an isolated `mvn -pl atf-reporting-tests test` can solve a previously installed JAR from the local repository and can report missing builders / methods that do not exist in the source of the stagecoach. Isolated result is only acceptable after a green build reactor or if the dependencies used are explicitly constructed from the same stage; otherwise there is no evidence for live code.
-
-After a re-sync at the same staging, the timestamps kept by copying may be older than already compiled classes, even if the signature of the source has changed. A Maven `Nothing to compile` message does not then prove source / class equivalence. Use a new staging or `clean test` only at private staging after completion of its own building; live checkout and The output of other executions is not being cleaned. The artifacts already produced remain separate from `target`.
-
-- An interrupted compilation can leave incomplete `.class` files even if Maven considers them current. `ClassFormatError` requires checking the compiled output before changing the source or assertions.
-- After your execution finishes, rebuild the affected output in new or private staging, then repeat the complete affected verification; tests run with incomplete bytecode do not certify the live sources.
+- **Reactor** builds the consumer and the modules it depends on.
+- **Standalone** tests Reporting as an isolated library.
+- **Evidence** comes from the source set or package chosen for the check.
 
 </details>
+
+| Check | Selection |
+|---|---|
+| Changes used by Reporting Tests | `mvn -pl atf-reporting-tests -am test` builds the dependencies in the same staging checkout. |
+| Reporting library in isolation | `mvn -f atf-reporting/pom.xml test` verifies the library itself. |
+| Consumer test without `-am` | First build the dependencies from the same staging checkout and confirm the test loads those artifacts. |
+
+After staging is refreshed, preserved timestamps can leave older compiled classes in place. If Maven skips changed sources or an interrupted build leaves `ClassFormatError`, rebuild in a fresh staging checkout or run `clean test` in your private staging checkout. Retain the report artifacts outside `target`.
 
 <a id="periodic-feedback-and-build-sync-loop"></a>
 <a id="bucla-periodică-de-sync-pentru-feedback-și-build"></a>

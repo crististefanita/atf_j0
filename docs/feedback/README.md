@@ -34,32 +34,32 @@ J0 owns Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit im
 <a id="guvernanța-mentenanței"></a>
 ## Maintenance governance
 
-[Workspace feedback](libraries/ATF_Maintenance_Feedback.md) keeps the ownership of the whole- reactor gates and J0 / J1. The combined point entry, readonly checks and closing criteria are executable and related to process documentation.
-
-Source-library editorial criteria belong to [documentation feedback](ATF_Documentation_Feedback.md); shared consumer criteria remain with J1. Adoption of the English-source rule beyond J1 remains open there until each applicable owner adds and verifies its own language-aware gate.
+| Area | Open criteria |
+|---|---|
+| Workspaces | [Reactor and consumer checks](libraries/ATF_Maintenance_Feedback.md) |
+| Documentation | [Source guides, native admission and language rollout](ATF_Documentation_Feedback.md) |
+| Governance Kit | [Legend parsing, early admission and consumer rollout](ATF_Governance_Library_Feedback.md) |
 
 <a id="active-maintenance-priorities"></a>
 <a id="priorități-de-mentenanță-activă"></a>
 ## Active maintenance priorities
 
-Scores express priority, rather than quality or coverage: impact/40 + gap/30 + workability/20 + documentation debt/10. The criterion and its evidence remain with the owner.
+This table orders scored Reporting maintenance findings. Priority combines impact (40), remaining gap (30), feasibility (20) and documentation debt (10).
 
-| Order | Owner and criterion | Priority / 100 | Actual retention |
-|---:|---|---:|---|
-| 1 | [Full UI values](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | capture before the caller’s preview and safe disclosure; ACTION / OBSERVE is already delivered |
-| 2 | [Qualified release evidence dossier](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier-2026-11-24) | 86 | controlled persistence of only qualified report sets, linked to source, package identity and execution receipts |
-| 3 | [Supported public API](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitation of the surface, adaptor capabilities and compatibility |
-| 4 | [Reporting test oracle](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | exact identification of the evidence, selection of the owner in the external sample and remaining negative matrix |
-| 5 | [release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | declared toolchain automatic gate and external distribution metadata |
-| 6 | [UI Observation Profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | PNG intent and its association to the action / owner declared |
+| Finding | Priority / 100 | Remaining check |
+|---|---:|---|
+| [Full UI values](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | Capture complete values before the caller's preview and verify safe disclosure. |
+| [Qualified release evidence dossier](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier) | 86 | Qualify a source-bound Reporting dossier in J0. |
+| [Cold browser startup](reporting/ATF_Reporting_Tests_Feedback.md#report-browser-sdk-handshake) | 85 | Qualify the source and JAR workers within the existing phase limits. |
+| [Supported public API](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | Declare the supported API, adapter capabilities and compatibility. |
+| [Reporting test oracle](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | Bind each proof to its scenario and cover the remaining refusal cases. |
+| [Scenario elapsed time](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Distinguish elapsed scenario time from the sum of steps. |
+| [Release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verify the declared toolchain and external distribution metadata. |
+| [UI observation profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Bind the screenshot to its declared action and scope. |
+| [Fallback result badge](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Measure the WARNING badge in the result cell. |
+| [Flow evidence projection](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verify phase order, ownership, causes and time in both renderers. |
 
-The extension of SQL requested, [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), remains separate from the maintenance note of the delivered behaviour.
-
-[Redaction of assertions labels](reporting/Whist_Assertion_Redaction_Feedback.md) follows the point case in which the business text with `basic` loses a word. The closing probe must also preserve masking of real Basic credentials.
-
-Literal redaction, MIME, correlation and lifecycle contracts retain their evidence. Core separately verifies the cancellation of HttpClient and URLConnection; the acceptance of each consumer remains distinct.
-
-Do not enter functionality just to achieve a note; prioritise the proven correctness, auditability and ownership.
+Other open Reporting work stays in the [library register](ATF_Reporting_Feedback.md) and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). The [SQL extension](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) follows its own design and acceptance criteria. The [Whist label finding](reporting/Whist_Assertion_Redaction_Feedback.md) tracks preservation of ordinary text and masking of Basic credentials.
 
 <a id="checked-contracts-and-controls"></a>
 <a id="contracte-și-controale-verificate"></a>

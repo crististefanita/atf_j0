@@ -24,7 +24,7 @@ Reporting holds neutral publication, safe summary, typed query and projection of
 | Order | Implementation and closing sample | Owner of the Oracle |
 |---:|---|---|
 | 1 | ports declare their capabilities and their sustained compatibility; no evidence required disappears in a default without effect | JAR consumer and neutral contracts |
-| 2 | the flower keeps owner, causes, timing and ordinary forward / over phases | Semantic comparison, Extent / fallback and negative controls |
+| 2 | Evidence keeps its owner, cause, timing and phase across both renderers. | Compare Extent and fallback with negative controls. |
 | 3 | distribution declares API and the Java / supported vendor matrix | release gates and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
 | 4 | profile can declare and check UI screenshot with owner and explicit action | source / JAR, Extent / fallback and negative controls |
 
@@ -36,7 +36,7 @@ Each extraction retains the facade and the compatibility required for real calle
 <a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
 ## REPORT-OBSERVATION-CONTRACT - the domain of the artifact validator
 
-**Priority: 72/100** = impact 29 + 20 + Labored 16 + 7 documentation. **Owner:** profile and inspector in Reporting; fixture and controls in Reporting Tests.
+**Priority: 72/100** (impact 29 · gap 20 · feasibility 16 · documentation debt 7). **Owner:** profile and inspector in Reporting; fixture and controls in Reporting Tests.
 
 - **Existing coverage.** `ReportArtifactProfile` says labels, verdicts
   and the independent observation/assertion inventory without HTTP in Extent and fallback. `ReportArtifactProfileComponentTest` rejects omitted rows, degraded status, moved evidence and an incorrect renderer. [The inspector's contract](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită)
@@ -108,7 +108,7 @@ flowchart LR
 <a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
 ## REPORT-PUBLIC-API-43 - sustained area and ownership
 
-**Priority: 81/100** = impact 31 + 24 + Laboble 17 + 9 documentation. **Owner:** facades `AtfReportPorts`, `ExtentReportSession`, `HtmlReportSession`, `UiExtentReportSession`, public models and adapters.
+**Priority: 81/100** (impact 31 · gap 24 · feasibility 17 · documentation debt 9). **Owner:** facades `AtfReportPorts`, `ExtentReportSession`, `HtmlReportSession`, `UiExtentReportSession`, public models and adapters.
 
 Java `public` access also includes implementation: `ReportAssetComposer`, `ReportPublicationScope`, `ExtentReportTree` and the Spark timestamp adapter. The whole Namespace cannot automatically become a promise of compatibility.
 
@@ -138,7 +138,7 @@ Java `public` access also includes implementation: `ReportAssetComposer`, `Repor
 <a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
 ## REPORT-RELEASE-CONTRACT-45 - what contains and what promises the package
 
-**Priority: 73/100** = impact 25 + 22 + Laboble 17 + 9 documentation. **Owner:** [POM Reporting](../../atf-reporting/pom.xml), the asset manifest and release process.
+**Priority: 73/100** (impact 25 · gap 22 · feasibility 17 · documentation debt 9). **Owner:** [POM Reporting](../../atf-reporting/pom.xml), the asset manifest and release process.
 
 JAR inspected contains the production classes and all CSS / JS resources in the finished manifest; the loader reads them from the classSPath. No lack of asset is demonstrated in the current artifact and we do not propose moving them to Java or in a new module.
 
@@ -208,7 +208,7 @@ The distribution gate checks Extent and fallback evidence after the move and ref
 <a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
 ## REPORT-FALLBACK-RESULT-WIDTH-101 - geometric regression for badge
 
-**Priority: 64/100** = impact 24 + 19 + Laboble 15 + documentation 6. **Owner:** Reporting for layout; Reporting tests for neutral component.
+**Priority: 64/100** (impact 24 · gap 19 · feasibility 15 · documentation debt 6). **Owner:** Reporting for layout; Reporting tests for neutral component.
 
 The J7 report retains a historical witness: the RESULT column measured about 56,9 px and the Warning badge 61,8 px, with slight overflow at a 1280 px viewport. Current source has dynamic allocation and browser geometry checks for other families, but the permanent allocation fixture does not publish WARNING in RESULT. The older witness does not establish a defect in current source or JAR.
 
@@ -236,7 +236,7 @@ J8 revalidation keeps 101 criterion open: on the medium-warning ratio J2, TAB MC
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
-## REPORT-SQL-STEPS-116 - queries and auditorials
+## REPORT-SQL-STEPS-116 — auditable queries and results
 
 **Priority: 88/100** = impact 35 + gap 26 + feasibility 18 + documentation 9. **Owner:** Reporting own the neutral contract and both renderers; Reporting Tests owns [evidence](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). This is a requested increment, without a delivered implementation or JAR version.
 
@@ -316,9 +316,9 @@ The J2 SQL contract owns typed capture and execution identity; Reporting receive
 
 <a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
-## Diagnostic bound al assertions - criterion separate from verdict
+## Assertion previews and verdicts
 
-The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) preserves the original verdict and preview 240. A bounded caller value cannot reconstruct a missing suffix; [criterion 133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the remaining capture/disclosure boundary.
+The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) defines the verdict and the 240-character preview. [Full value capture](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) covers the evidence a caller must keep before shortening it.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>

@@ -48,9 +48,9 @@ flowchart LR
 
 | Change | Owner and limit |
 |---|---|
-| renderer, assets and generic regressions Reporting | J0; native samples and harness remain near implementation |
+| Reporting renderers, assets and generic regressions | J0 keeps the native tests and fixtures beside the implementation. |
 | Application scenarios, fixtures and adapters | The consumer owns its domain contracts and oracles |
-| joint infrastructure | Owner of behaviour and affected consumers; selective reconciliation, without mirroring or exclusive ownership of the entire ATF |
+| Shared infrastructure | The owner and affected consumers reconcile only the approved changes. |
 
 <a id="delivered-changes"></a>
 <a id="ce-se-propagă"></a>
@@ -66,8 +66,7 @@ flowchart LR
 | Validation / UI or Shop / AutoEx adapters | only sources and samples selected for the same behaviour | comparison with local changes and owner tests; a new JAR Reporting is not by default necessary |
 | documentation or reference movement | contracts and links adapted to the deployment | Documentary governance; without new binary version solely for renaming a directory |
 
-- `lib` keeps one version per library: one JAR / POM straight into the folder.
-  The native hashes and catalogue are in `library-provenance.json`, at the root.
+- Each selected library has one JAR/POM pair under `lib`. The [provenance manifest](../../lib/library-provenance.json) records the package identities and hashes.
 - POM reactor, `.git`, `testChanges` bases, local configurations,
   caches, outputs and reports are not copied by mirror.
 - J0 owns shared library feedback. Consumer feedback covers local integration and product acceptance.
