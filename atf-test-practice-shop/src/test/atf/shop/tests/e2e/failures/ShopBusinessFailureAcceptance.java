@@ -16,6 +16,8 @@ import com.microsoft.playwright.Page;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.platform.engine.DiscoverySelector;
+import org.junit.platform.engine.discovery.ClassSelector;
+import org.junit.platform.engine.discovery.MethodSelector;
 import org.junit.platform.launcher.core.*;
 import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
@@ -107,9 +109,9 @@ public abstract class ShopBusinessFailureAcceptance {
         var result = execution.outcome();
         result.getFailures().forEach(f -> atf.console.AtfConsoleReporter.configuredStdout().info("OBSERVED_CAUSE="+f.getException().getClass().getName()+": "+f.getException().getMessage()));
         var row = new LinkedHashMap<String,Object>();
-        if (selector instanceof org.junit.platform.engine.discovery.ClassSelector selectedClass) {
+        if (selector instanceof ClassSelector selectedClass) {
             row.put("selection", selectedClass.getClassName());
-        } else if (selector instanceof org.junit.platform.engine.discovery.MethodSelector selectedMethod) {
+        } else if (selector instanceof MethodSelector selectedMethod) {
             row.put("selection", selectedMethod.getClassName() + "#" + selectedMethod.getMethodName());
         }
         row.put("containers", result.getContainersFoundCount());

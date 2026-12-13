@@ -9,6 +9,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 
 import org.junit.platform.launcher.core.*;
 import org.junit.platform.launcher.listeners.*;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -65,7 +66,7 @@ class ScopedComponentAuditExtensionComponentTest {
             AuditedAssertions.assertEquals(owners, probe.opened.get());
             AuditedAssertions.assertEquals(owners, probe.closed.get());
             AuditedAssertions.assertEquals(3, probe.results.size());
-            var values = new java.util.HashSet<String>();
+            var values = new HashSet<String>();
             for (var result : probe.results) {
                 AuditedAssertions.assertEquals(1, result.phases().size());
                 var phase = result.phases().getFirst();
@@ -172,12 +173,12 @@ class ScopedComponentAuditExtensionComponentTest {
                 }, (owner, context) -> {
                     if (owner.probe.arrivals != null) owner.probe.arrivals.await(15, TimeUnit.SECONDS);
                     return new ComponentAuditExtension.Publication() {
-                    public AssertionValueDisplay display() { return new AssertionValueDisplay(240, (field, value) -> value); }
-                    public void publish(ComponentAssertionAudit.Result result) {
-                        owner.probe.results.add(result);
-                        if (owner.probe.failPublication) throw new IllegalStateException("publication failed");
-                    }
-                    public void close() { }
+                        public AssertionValueDisplay display() { return new AssertionValueDisplay(240, (field, value) -> value); }
+                        public void publish(ComponentAssertionAudit.Result result) {
+                            owner.probe.results.add(result);
+                            if (owner.probe.failPublication) throw new IllegalStateException("publication failed");
+                        }
+                        public void close() { }
                     };
                 });
         public ComponentAuditExtension auditExtension() { return audit; }
