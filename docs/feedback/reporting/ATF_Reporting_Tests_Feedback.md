@@ -301,7 +301,7 @@ testChanges:
 
 ## Dosarul de dovezi pentru release
 
-[Catalogul Reporting](../../../release/reporting/README.md) leagă perechea JAR/POM curentă de sursă, verdictele native și acceptanța J1. Verificarea refuză octeții modificați, identitățile și totalurile diferite, cazurile duplicate, linkurile rupte și referința depășită la versiunea curentă.
+Verificatorul urmărește sursa, octeții perechii Maven, ambii furnizori Java și rularea clientului API public. Verifică identitatea dependențelor și după mutarea dosarului. [Catalogul Reporting](../../../release/reporting/README.md)
 
 <a id="report-browser-sdk-handshake"></a>
 

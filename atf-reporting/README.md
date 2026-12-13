@@ -90,6 +90,37 @@ public final class ReportExample {
 
 JAR-ul autonom are un [API public declarat](#supported-public-api). [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) deține probele independente pe JAR și în browser.
 
+<a id="reporting-publication"></a>
+<a id="publicarea-reporting"></a>
+### Publicarea Reporting
+
+| Rută | Calificare |
+|---|---|
+| Producător | Temurin 21 pe Windows x64, două builduri curate cu JAR și POM identice octet cu octet |
+| Consumator Maven pe JAR fizic | Temurin 21 și Microsoft OpenJDK 21 pe Windows x64, cu aceeași pereche Maven |
+| Compatibilitate | Rulează clientul compilat cu JAR-ul anterior și apoi recompilat cu noul JAR. Verifică perechea în J1. |
+
+~~~mermaid
+flowchart LR
+A["Sursă fixată în Git"] -->|intră în| B["Două builduri curate"]
+B["Două builduri curate"] -->|produc| C["JAR și POM"]
+C["JAR și POM"] -->|alimentează| D["Consumatori independenți"]
+B["Două builduri curate"] -->|confirmă| E["Octeți identici"]
+D["Consumatori independenți"] -->|emit| F["Recipisă de release"]
+~~~
+
+<details>
+<summary><strong>Legendă pentru publicare</strong></summary>
+
+- Octeții identici califică producătorul.
+- Rezultatele consumatorilor susțin recipisa de release.
+
+</details>
+
+J0 publică două fișiere, JAR-ul subțire și POM-ul autonom. Recipisa indică sursa din Git, iar acest ghid este referința API. Câmpul de licență rămâne necompletat în POM.
+
+La schimbarea versiunii Java sau a unui furnizor, repetă buildurile curate cu instrumentele declarate, rulează toate probele de consum și consemnează acoperirea în dosarul de release. [Pachetul curent, operatorul și dovezile](../release/reporting/README.md)
+
 <a id="supported-public-api"></a>
 <a id="api-public-sustinut"></a>
 ## API public susținut
@@ -1778,7 +1809,7 @@ Comanda selectează proba numită și construiește dependențele; nu declară t
 |---|---|
 | generic inspector | callerul declară profilul artefactului și rendererul prin [intenția inspecției](#inspecția-artifactului-cu-intenție-explicită); un default HTTP legacy nu certifică orice structură de raport |
 | captured/publication timing | [durate înregistrate](#originea-duratelor-sub-o-fază-capturată) separă execuția, transportul și publicarea; un verdict corect nu certifică atribuirea duratei |
-| API și distribuție | [criteriile de release](../docs/feedback/ATF_Reporting_Feedback.md) rămân distincte de compilarea ori consumarea candidatului JAR |
+| API și distribuție | [contractul de publicare](#publicarea-reporting) rămân distincte de compilarea ori consumarea candidatului JAR |
 
 Contractele livrate sunt descrise în secțiunile ownerilor. Lacunele rămân în feedback, cu [regresii permanente](../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) înaintea corecției și a unui nou JAR.
 <a id="public-comments-without-transport"></a>

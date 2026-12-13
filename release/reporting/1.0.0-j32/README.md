@@ -12,4 +12,7 @@ Producătorul a obținut aceiași octeți în două builduri Java 21 din arborel
 
 Deschide un raport în Fails și urmează ultimul link spre Tests. Back în browser readuce focusul pe acel link.
 
-[Sursa Reporting fixată](https://github.com/crististefanita/atf_j0/tree/f2443476fd20fcec57704cee78ccc0b3fbf21691/atf-reporting) · [Revizia J1 verificată](https://github.com/crististefanita/atf_j1/commit/2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0)
+[Sursa Reporting fixată][reporting-source] · [Revizia J1 verificată][j1-source]
+
+[reporting-source]: https://github.com/crististefanita/atf_j0/tree/f2443476fd20fcec57704cee78ccc0b3fbf21691/atf-reporting
+[j1-source]: https://github.com/crististefanita/atf_j1/commit/2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0

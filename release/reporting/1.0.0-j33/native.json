@@ -1,0 +1,1574 @@
+{
+  "runs": [
+    {
+      "route": "producer",
+      "source": "830513c9bf08bac750efe38514d4fd777d1912aa",
+      "runId": "54dc11cb-5f61-4221-a246-ba168226ecab",
+      "packageSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "exitCode": 0,
+      "tests": 133,
+      "launchSha256": "5a28cc1f943f9489f9cb4863717be64b9bf2f64c1bc69ef8f2e36c12bb6a1e7a",
+      "java": {
+        "feature": "21",
+        "vendor": "Eclipse Adoptium",
+        "runtime": "21.0.12.1+1-LTS",
+        "vendorVersion": "Temurin-21.0.12.1+1",
+        "os": "Windows 11",
+        "architecture": "amd64",
+        "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+        "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+        "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+      },
+      "classpaths": {
+        "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087": [
+          {
+            "name": "jsoup-1.23.2.jar",
+            "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+          },
+          {
+            "name": "jackson-dataformat-yaml-2.17.2.jar",
+            "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+          },
+          {
+            "name": "jackson-databind-2.17.2.jar",
+            "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+          },
+          {
+            "name": "jackson-annotations-2.17.2.jar",
+            "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+          },
+          {
+            "name": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+          },
+          {
+            "name": "jackson-core-2.17.2.jar",
+            "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+          },
+          {
+            "name": "extentreports-5.1.2.jar",
+            "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+          },
+          {
+            "name": "rxjava-3.1.6.jar",
+            "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+          },
+          {
+            "name": "reactive-streams-1.0.4.jar",
+            "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+          },
+          {
+            "name": "lombok-1.18.26.jar",
+            "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+          },
+          {
+            "name": "gson-2.10.1.jar",
+            "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+          },
+          {
+            "name": "junit-jupiter-5.11.0.jar",
+            "sha256": "234fe3f9118628d6de625ecc3d69140515e786fdf3cef037fc6ec94823c23ab6"
+          },
+          {
+            "name": "junit-jupiter-api-5.11.0.jar",
+            "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+          },
+          {
+            "name": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+          },
+          {
+            "name": "junit-platform-commons-1.11.0.jar",
+            "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+          },
+          {
+            "name": "apiguardian-api-1.1.2.jar",
+            "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+          },
+          {
+            "name": "junit-jupiter-params-5.11.0.jar",
+            "sha256": "92ccae2d72e8cc7ac4d3a912fd1a8fecc5e3040a62ac6c667a07a6f55b8023eb"
+          },
+          {
+            "name": "junit-jupiter-engine-5.11.0.jar",
+            "sha256": "7012423383d0c79d0347c5cf2bd1996c30a12240fb729e0cdfa954852ec693cc"
+          },
+          {
+            "name": "junit-platform-engine-1.11.0.jar",
+            "sha256": "a7e67279c651c516949512b506916475a6d9e284cd4f4c30d029b4ad73a944d8"
+          },
+          {
+            "name": "freemarker-2.3.32.jar",
+            "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+          }
+        ]
+      },
+      "suites": [
+        {
+          "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+          "tests": 5,
+          "originalSha256": "47ef952d15a736bc001a18295a38733827a14570292ca217dcd4978e521c9a0a",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "aScenarioCannotConcealAFailedPhase"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "anEmptyInventoryCannotDefineAProfile"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "aPhaseCannotConcealAFailedComparison"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "advisoryAndSkippedVerdictsRemainExplicit"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneArtifactProfileTest",
+              "name": "callerCollectionsCannotAlterAnAcceptedIntent"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+          "tests": 6,
+          "originalSha256": "f0409d1ca9464f5f5c527937e76a0be4bc91a5375365273d45ec454c1f3bb5ec",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "absentDiagnosticCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "emptyEvidenceCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "onePassingCheckCannotReplaceTheDeclaredLegacyInventory"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "duplicateDiagnosticCannotPass"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "completeConsistentResultKeepsCallerCollectionsImmutable"
+            },
+            {
+              "class": "atf.reporting.standalone.artifact.ReportingStandaloneInspectionResultTest",
+              "name": "contradictoryDiagnosticCannotPass"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+          "tests": 5,
+          "originalSha256": "3c13b20bbf3b7d563be82997f83f520a9a07e05628393bc920cdf8577d27938d",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "rejectsEscapesFromEitherSelectedBase"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "configurationRelativeOutputRemainsTheDefault"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "discoversProjectOutputWithoutAnIdeOverride(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "discoversProjectOutputWithoutAnIdeOverride(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.configuration.ReportConfigurationLayoutTest",
+              "name": "rejectsUnknownBasesAndProjectModeOutsideTheDeclaredLayout"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "tests": 4,
+          "originalSha256": "daa7f1a028bea125e16728c72828c2bb44357715b1c648d65fb7bfbb50f7adfa",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+          "tests": 1,
+          "originalSha256": "92d8506e9343088b8caf9e33f70adcecfe6a41feb1b6145e0a4e7b9bf8cd86bc",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+              "name": "declaredBinarySymbolsArePublicAndPresent"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+          "tests": 8,
+          "originalSha256": "df3b6aa72327d92081495a275c9cc87db29683bda20ba81a11d3ae77ade2f4d2",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "distinctShortJsonAssertionsStayDistinctAndInvalidTextStaysAuthored"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "keepsDuplicatePublicAndSensitiveFieldOccurrences"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.json.ReportingStandaloneJsonFidelityTest",
+              "name": "redactionAndPrettyPrintKeepExactPublicNumericTokens(String)[6]"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+          "tests": 4,
+          "originalSha256": "49e96968a23f7d5def0526147215081ad4d17741432ffb42e154d33d9017214d",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "restoresExactUnicodeBoundariesDuplicatesAndShortPayloads"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "writerFailureRetainsItsCauseAndCleansOwnedStorage"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "textWithoutPayloadsAndPartialPrefixesRemainUnchanged"
+            },
+            {
+              "class": "atf.reporting.standalone.publication.ReportingStandaloneInlinePayloadTest",
+              "name": "truncatedPrivateStorageCannotBecomeASuccessfulArtifact"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+          "tests": 6,
+          "originalSha256": "e2d7f80608d966a1726d01744b61eb8074c5e95828dc078932175aad91bedfce",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "emptyCapturedUiValuesKeepTheExistingNullContract"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "genericRedactorCoversCredentialVariantsInTextQueryAndPath"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "typedStatusAndDurationContractsAreAvailableStandalone"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "capturedUiValuesPreserveSignificantWhitespaceForBothSources"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "genericRedactorMasksStructuredCredentialFieldsAndHeaderAliases"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneContractTest",
+              "name": "sensitiveValuesAreRedactedWithoutAnAtfAdapter"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+          "tests": 3,
+          "originalSha256": "40b52d5c88e5f3c4904018e95b71377abea25db179da50b4eee36966dc5e7cf0",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "productionSourceDoesNotImportAnotherAtfModule"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "reportingPomDoesNotInheritTheWholeAtfReactor"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneDependencyTest",
+              "name": "reportingPomDoesNotDeclareAtfModuleDependencies"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+          "tests": 4,
+          "originalSha256": "ef3bb8663b9ca6b72db3362a3e0b9e6a53f8ac24bb1ff9385b1eaa39bfd6264a",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "fallbackPublishesCommonFactsWithItsOwnRendererIdentity"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "publishesClientAsBrowserMetadataWithoutPublishingTestIdentity"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "closedFallbackRefusesMetadataUpdatesWithoutRewritingTheArtifact"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEnvironmentSnapshotTest",
+              "name": "fallbackOverridesAreAllowlistedRedactedAndIndependentFromComputedFacts"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneEvidenceLayoutTest",
+          "tests": 1,
+          "originalSha256": "9a9473c34b0433b6a5ca69f747901bbcb6f7174a3f4ab6a35f76fc3247a3440e",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneEvidenceLayoutTest",
+              "name": "liveExtentEvidenceRowsSuppressOnlyHorizontalStatusSeparators"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+          "tests": 5,
+          "originalSha256": "9b7d48bd75064114b1442caf05800ba1ee78c3bee1cc46c1aa15c159ec0cf5f4",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "redactionPrecedesPreviewAndNoMaskedLocationSurvivesInHiddenHref"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "completeTextKeepsInitialLineBreaksAndTrailingWhitespace"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "preformattedEvidenceCannotInterpretLiteralEntitiesOrMarkupAsStructure"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "activeOrCredentialBearingArtifactLocationsAreRejected"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneObservationTest",
+              "name": "observationIsDefensivelyCopiedAndHasNoVerdictInput"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+          "tests": 28,
+          "originalSha256": "3f969080d960d23d8c72e479d2992446055e99aa9fd5ec55b3a7304d1e1f5880",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "rejectsAnUnpublishableExchangeBeforeItCanDisappearFromTheReport"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "hiddenActionAndAnUnrecordedExceptionRetainANavigableCause"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "effectiveRowPolicyPreservesSkipInfoWarningAndExpectedExceptionSuccess(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "effectiveRowPolicyPreservesSkipInfoWarningAndExpectedExceptionSuccess(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "replacingUnpublishedRowsKeepsTheRenderedAndSemanticPopulationIdentical(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "replacingUnpublishedRowsKeepsTheRenderedAndSemanticPopulationIdentical(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "evaluatedAssertionsSupplyTheVerdictAndNeverLeakToSiblings(AtfReportStatus)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "componentAuditRespectsAnExplicitSkipInsteadOfRecomputingRawComparison(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "componentAuditRespectsAnExplicitSkipInsteadOfRecomputingRawComparison(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "rejectsAnExplicitPassForAFailedComparisonWithoutForbiddingLegitimateSkip"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "terminalDiagnosticAndIndependentComparisonWithTheSameLabelKeepSeparateRoles"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "aVisibleIndependentObservationDoesNotReplaceTheHiddenTerminalAction"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "absentResponseRequiresAnExplicitVerdictEvenWithOnlyInformationalAssertions(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedRowsDominateCallerPassSkipAndMissingStatusThroughNestedScopes(Renderer)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedRowsDominateCallerPassSkipAndMissingStatusThroughNestedScopes(Renderer)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "callerStatusIsPreservedWithoutInterpretingTheTerminalOutcome(AtfReportStatus)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "capturedResponseKeepsCompatibilityWithoutInterpretingHttpBusinessPolicy"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "failedAndSkippedAssertionsCannotBeOverwrittenByAnExplicitPass"
+            },
+            {
+              "class": "atf.reporting.standalone.ReportingStandaloneVerdictComponentTest",
+              "name": "semanticRecorderUsesTheSameEvidencePolicyWithoutKeepingRawValues"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+          "tests": 29,
+          "originalSha256": "db42c8a86406aa372e2dbbf4d9597f7099ef3737134736644ea599c9175ace51",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[7]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[8]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[9]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[10]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[11]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[12]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[13]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[14]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[15]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[16]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[17]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[18]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[19]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "operativeDependenciesAreRefused(String)[20]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[7]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "embeddedResourcesAndLiteralPathsRemainValid(String)[8]"
+            },
+            {
+              "class": "atf.reporting.standalone.resources.ReportingStandaloneResourceAutonomyTest",
+              "name": "canonicalScreenshotMustBeUniqueAndEmbedded"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+          "tests": 7,
+          "originalSha256": "fd719133f552fcdf6e4e24ef3c8466c345d58b95011445f1a576058ee8158df7",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "nativeThemeFacadesContainNoInlineCssAssembly"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "lifecycleCollaboratorsOwnCompletionGuardsAndEvidencePublication"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "compositionRootContainsOrderOnlyAndSemanticLayersOwnCssBlocks"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "durationSeamsAreNativeAssetFacades"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "publicFacadeDelegatesLifecycleStateToFocusedCollaborators"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "coreFacadeDoesNotReassembleBrowserFunctionsInJava"
+            },
+            {
+              "class": "atf.reporting.standalone.source.ReportingSourceArchitectureTest",
+              "name": "baseCssFacadeContainsNoInlineRuleAssembly"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+          "tests": 8,
+          "originalSha256": "091c06a8e93cd6633619acbce518eba8faad2d04881049d64cc51fe93e938039",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "parentAndAtfDependenciesCannotHideBehindWhitespaceOrNamespacePrefixes"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[4]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[5]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "allExternalAtfNamespacesAreRejectedIncludingStaticImports(String)[6]"
+            },
+            {
+              "class": "atf.reporting.standalone.StandaloneBoundaryRulesTest",
+              "name": "reportingImportsAndVendorDependenciesAreIndependentOfTheReactor"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+          "tests": 3,
+          "originalSha256": "058aea45f022ba8711a06647cb30bd660cc73d22c2ce3f1b335326803e4da195",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "nullAndBlankTagsRemainEmptyAtBothEntryPoints"
+            },
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "compatibilitySurfaceIsOnePublicStaticMethodWithNoRemovalCommitment"
+            },
+            {
+              "class": "atf.reporting.standalone.tags.ReportingStandaloneTagCompatibilityTest",
+              "name": "legacyAndSemanticEntryPointsPreserveValuesOrderAndImmutableResults"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+          "tests": 2,
+          "originalSha256": "0d21a62712214436f0c5f02a01730738f6dd9454cdc52d4447fe67fcb0155003",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+              "name": "aCapturedZeroRemainsAnExplicitTransportMeasurement"
+            },
+            {
+              "class": "atf.reporting.standalone.timing.ReportingStandaloneTransportTimingTest",
+              "name": "missingTransportTimeDoesNotInventAZero"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+          "tests": 4,
+          "originalSha256": "b63b5b2461000ab12ec62dab17b34ce4611ead764931656734b38a2cd7faa4ab",
+          "classpathSha256": "954768c3c0d7742a1c91c90881ce645d6384af203c25c66db872eab6965d7087",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "nonemptyApiValidationUsesTheSharedClosedAssertionShell(AtfReportStatus)[3]"
+            },
+            {
+              "class": "atf.reporting.standalone.validation.ReportingStandaloneValidationDisclosureTest",
+              "name": "emptyApiValidationDoesNotInventAnEmptyDisclosureOrTable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "physical",
+      "source": "830513c9bf08bac750efe38514d4fd777d1912aa",
+      "runId": "ff90c968-84d6-4b24-9dcd-2cf2ef339f1a",
+      "packageSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "exitCode": 0,
+      "tests": 5,
+      "launchSha256": "40f6157f8562ee4b3e5b81d024d6afb055f81af97bfacc613e3678bb8970e1c9",
+      "java": {
+        "feature": "21",
+        "vendor": "Eclipse Adoptium",
+        "runtime": "21.0.12.1+1-LTS",
+        "vendorVersion": "Temurin-21.0.12.1+1",
+        "os": "Windows 11",
+        "architecture": "amd64",
+        "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+        "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+        "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+      },
+      "classpaths": {
+        "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2": [
+          {
+            "name": "atf-reporting-1.0.0-j33.jar",
+            "sha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502"
+          },
+          {
+            "name": "jsoup-1.23.2.jar",
+            "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+          },
+          {
+            "name": "jackson-dataformat-yaml-2.17.2.jar",
+            "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+          },
+          {
+            "name": "jackson-databind-2.17.2.jar",
+            "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+          },
+          {
+            "name": "jackson-annotations-2.17.2.jar",
+            "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+          },
+          {
+            "name": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+          },
+          {
+            "name": "jackson-core-2.17.2.jar",
+            "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+          },
+          {
+            "name": "extentreports-5.1.2.jar",
+            "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+          },
+          {
+            "name": "rxjava-3.1.6.jar",
+            "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+          },
+          {
+            "name": "reactive-streams-1.0.4.jar",
+            "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+          },
+          {
+            "name": "lombok-1.18.26.jar",
+            "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+          },
+          {
+            "name": "gson-2.10.1.jar",
+            "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+          },
+          {
+            "name": "freemarker-2.3.32.jar",
+            "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+          },
+          {
+            "name": "junit-jupiter-5.11.0.jar",
+            "sha256": "234fe3f9118628d6de625ecc3d69140515e786fdf3cef037fc6ec94823c23ab6"
+          },
+          {
+            "name": "junit-jupiter-api-5.11.0.jar",
+            "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+          },
+          {
+            "name": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+          },
+          {
+            "name": "junit-platform-commons-1.11.0.jar",
+            "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+          },
+          {
+            "name": "apiguardian-api-1.1.2.jar",
+            "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+          },
+          {
+            "name": "junit-jupiter-params-5.11.0.jar",
+            "sha256": "92ccae2d72e8cc7ac4d3a912fd1a8fecc5e3040a62ac6c667a07a6f55b8023eb"
+          },
+          {
+            "name": "junit-jupiter-engine-5.11.0.jar",
+            "sha256": "7012423383d0c79d0347c5cf2bd1996c30a12240fb729e0cdfa954852ec693cc"
+          },
+          {
+            "name": "junit-platform-engine-1.11.0.jar",
+            "sha256": "a7e67279c651c516949512b506916475a6d9e284cd4f4c30d029b4ad73a944d8"
+          }
+        ]
+      },
+      "suites": [
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "tests": 4,
+          "originalSha256": "2feebe2dc8c140c6a96a43405a9c7ebccf8ba0e96b0356646232b233e695e735",
+          "classpathSha256": "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+          "tests": 1,
+          "originalSha256": "c8fa58fdef9a799bb9dc4555a2f6c456667502ee35f296e5b8ff7a6ba7c5e57f",
+          "classpathSha256": "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+              "name": "declaredBinarySymbolsArePublicAndPresent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "j1",
+      "source": "45da2f374b67aca4f5d742692ab312fa2e8204d2",
+      "runId": "506ba7e7-d4e8-4576-b78b-875c7a4b486f",
+      "packageSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "exitCode": 0,
+      "tests": 41,
+      "launchSha256": "dc28dbc2a213c380207b01b5eb7271e121bee4a32f07389f87b34d0b8fa04e38",
+      "java": {
+        "feature": "21",
+        "vendor": "Eclipse Adoptium",
+        "runtime": "21.0.12.1+1-LTS",
+        "vendorVersion": "Temurin-21.0.12.1+1",
+        "os": "Windows 11",
+        "architecture": "amd64",
+        "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+        "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+        "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+      },
+      "classpaths": {
+        "f3c45c52208b40862b90e027b589f148b23d8b22c0a6134299a1034ab57e14e8": [
+          {
+            "name": "atf-core-1.0.0-c6.jar",
+            "sha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+          },
+          {
+            "name": "jackson-databind-2.17.2.jar",
+            "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+          },
+          {
+            "name": "jackson-annotations-2.17.2.jar",
+            "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+          },
+          {
+            "name": "atf-console-1.0.0-c3.jar",
+            "sha256": "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+          },
+          {
+            "name": "junit-jupiter-api-5.11.0.jar",
+            "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+          },
+          {
+            "name": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+          },
+          {
+            "name": "junit-platform-commons-1.11.0.jar",
+            "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+          },
+          {
+            "name": "apiguardian-api-1.1.2.jar",
+            "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+          },
+          {
+            "name": "atf-test-kit-1.0.0-k6.jar",
+            "sha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+          },
+          {
+            "name": "atf-reporting-1.0.0-j33.jar",
+            "sha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502"
+          },
+          {
+            "name": "jsoup-1.23.2.jar",
+            "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+          },
+          {
+            "name": "extentreports-5.1.2.jar",
+            "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+          },
+          {
+            "name": "rxjava-3.1.6.jar",
+            "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+          },
+          {
+            "name": "reactive-streams-1.0.4.jar",
+            "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+          },
+          {
+            "name": "lombok-1.18.26.jar",
+            "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+          },
+          {
+            "name": "gson-2.10.1.jar",
+            "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+          },
+          {
+            "name": "freemarker-2.3.32.jar",
+            "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+          },
+          {
+            "name": "jna-platform-5.19.1.jar",
+            "sha256": "3b3864f5b449e9c3c24b16861524b622b086563f44e0cd8384c8efc5a6052f82"
+          },
+          {
+            "name": "jna-5.19.1.jar",
+            "sha256": "4fb141dd8ef6b0585ffceea4bc49602fbc6312fa977e2c488794ea3e6aafecae"
+          },
+          {
+            "name": "playwright-1.49.0.jar",
+            "sha256": "e30a312f31efacab23f606447e6f130d71ae5554840c775e3bc63d135df6cbff"
+          },
+          {
+            "name": "driver-1.49.0.jar",
+            "sha256": "11e9ad53d59a885bc765804a9c84f8f613adbfc2f06bd5050e3533431f2fd419"
+          },
+          {
+            "name": "driver-bundle-1.49.0.jar",
+            "sha256": "9daf56421e746bc55e7be4ddff7f9ea887901ddaec4b7b8b0361134927e0455f"
+          },
+          {
+            "name": "jackson-dataformat-yaml-2.17.2.jar",
+            "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+          },
+          {
+            "name": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+          },
+          {
+            "name": "jackson-core-2.17.2.jar",
+            "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+          },
+          {
+            "name": "junit-jupiter-5.11.0.jar",
+            "sha256": "234fe3f9118628d6de625ecc3d69140515e786fdf3cef037fc6ec94823c23ab6"
+          },
+          {
+            "name": "junit-jupiter-params-5.11.0.jar",
+            "sha256": "92ccae2d72e8cc7ac4d3a912fd1a8fecc5e3040a62ac6c667a07a6f55b8023eb"
+          },
+          {
+            "name": "junit-jupiter-engine-5.11.0.jar",
+            "sha256": "7012423383d0c79d0347c5cf2bd1996c30a12240fb729e0cdfa954852ec693cc"
+          },
+          {
+            "name": "junit-platform-engine-1.11.0.jar",
+            "sha256": "a7e67279c651c516949512b506916475a6d9e284cd4f4c30d029b4ad73a944d8"
+          },
+          {
+            "name": "junit-platform-suite-1.11.0.jar",
+            "sha256": "10fbe6e9d63b8776c7d578eb5bf51f72a2e34fb3e171987531b30dee2c577c5d"
+          },
+          {
+            "name": "junit-platform-suite-api-1.11.0.jar",
+            "sha256": "4e007a34fabc491f4c460ad7430bd9a7bd2cc00b5ad579067c3e7d19ca1af944"
+          },
+          {
+            "name": "junit-platform-suite-engine-1.11.0.jar",
+            "sha256": "f818fd53a13dfa341bb3205ce5baf78a768904db639b8ec751ae63339c697da7"
+          },
+          {
+            "name": "junit-platform-suite-commons-1.11.0.jar",
+            "sha256": "18d4deb308c8aa47886b6a5fe95439ac6d8480f450da1722fb670527cc8e4854"
+          },
+          {
+            "name": "junit-platform-launcher-1.11.0.jar",
+            "sha256": "a44535e639814236844e2247204f89247d13af0cebdea53a42314100dfde19ce"
+          }
+        ],
+        "eaa73f57fb6e8faea9542668068a60fc8239311944dbc9e8d55b9a3b1c40bb1d": [
+          {
+            "name": "atf-core-1.0.0-c6.jar",
+            "sha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6"
+          },
+          {
+            "name": "jackson-databind-2.17.2.jar",
+            "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+          },
+          {
+            "name": "jackson-annotations-2.17.2.jar",
+            "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+          },
+          {
+            "name": "jackson-core-2.17.2.jar",
+            "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+          },
+          {
+            "name": "jackson-dataformat-yaml-2.17.2.jar",
+            "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+          },
+          {
+            "name": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+          },
+          {
+            "name": "atf-console-1.0.0-c3.jar",
+            "sha256": "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649"
+          },
+          {
+            "name": "junit-jupiter-api-5.11.0.jar",
+            "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+          },
+          {
+            "name": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+          },
+          {
+            "name": "junit-platform-commons-1.11.0.jar",
+            "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+          },
+          {
+            "name": "apiguardian-api-1.1.2.jar",
+            "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+          },
+          {
+            "name": "atf-test-kit-1.0.0-k6.jar",
+            "sha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248"
+          },
+          {
+            "name": "atf-reporting-1.0.0-j33.jar",
+            "sha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502"
+          },
+          {
+            "name": "jsoup-1.23.2.jar",
+            "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+          },
+          {
+            "name": "extentreports-5.1.2.jar",
+            "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+          },
+          {
+            "name": "rxjava-3.1.6.jar",
+            "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+          },
+          {
+            "name": "reactive-streams-1.0.4.jar",
+            "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+          },
+          {
+            "name": "lombok-1.18.26.jar",
+            "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+          },
+          {
+            "name": "gson-2.10.1.jar",
+            "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+          },
+          {
+            "name": "freemarker-2.3.32.jar",
+            "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+          },
+          {
+            "name": "jna-platform-5.19.1.jar",
+            "sha256": "3b3864f5b449e9c3c24b16861524b622b086563f44e0cd8384c8efc5a6052f82"
+          },
+          {
+            "name": "jna-5.19.1.jar",
+            "sha256": "4fb141dd8ef6b0585ffceea4bc49602fbc6312fa977e2c488794ea3e6aafecae"
+          },
+          {
+            "name": "playwright-1.49.0.jar",
+            "sha256": "e30a312f31efacab23f606447e6f130d71ae5554840c775e3bc63d135df6cbff"
+          },
+          {
+            "name": "driver-1.49.0.jar",
+            "sha256": "11e9ad53d59a885bc765804a9c84f8f613adbfc2f06bd5050e3533431f2fd419"
+          },
+          {
+            "name": "driver-bundle-1.49.0.jar",
+            "sha256": "9daf56421e746bc55e7be4ddff7f9ea887901ddaec4b7b8b0361134927e0455f"
+          },
+          {
+            "name": "junit-jupiter-5.11.0.jar",
+            "sha256": "234fe3f9118628d6de625ecc3d69140515e786fdf3cef037fc6ec94823c23ab6"
+          },
+          {
+            "name": "junit-jupiter-params-5.11.0.jar",
+            "sha256": "92ccae2d72e8cc7ac4d3a912fd1a8fecc5e3040a62ac6c667a07a6f55b8023eb"
+          },
+          {
+            "name": "junit-jupiter-engine-5.11.0.jar",
+            "sha256": "7012423383d0c79d0347c5cf2bd1996c30a12240fb729e0cdfa954852ec693cc"
+          },
+          {
+            "name": "junit-platform-engine-1.11.0.jar",
+            "sha256": "a7e67279c651c516949512b506916475a6d9e284cd4f4c30d029b4ad73a944d8"
+          },
+          {
+            "name": "junit-platform-suite-1.11.0.jar",
+            "sha256": "10fbe6e9d63b8776c7d578eb5bf51f72a2e34fb3e171987531b30dee2c577c5d"
+          },
+          {
+            "name": "junit-platform-suite-api-1.11.0.jar",
+            "sha256": "4e007a34fabc491f4c460ad7430bd9a7bd2cc00b5ad579067c3e7d19ca1af944"
+          },
+          {
+            "name": "junit-platform-suite-engine-1.11.0.jar",
+            "sha256": "f818fd53a13dfa341bb3205ce5baf78a768904db639b8ec751ae63339c697da7"
+          },
+          {
+            "name": "junit-platform-suite-commons-1.11.0.jar",
+            "sha256": "18d4deb308c8aa47886b6a5fe95439ac6d8480f450da1722fb670527cc8e4854"
+          },
+          {
+            "name": "junit-platform-launcher-1.11.0.jar",
+            "sha256": "a44535e639814236844e2247204f89247d13af0cebdea53a42314100dfde19ce"
+          }
+        ]
+      },
+      "suites": [
+        {
+          "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+          "tests": 13,
+          "originalSha256": "eb95dd0160672e09639f9d4fc9a20466ec6f5ef726649776ce3028afe2ae6597",
+          "classpathSha256": "f3c45c52208b40862b90e027b589f148b23d8b22c0a6134299a1034ab57e14e8",
+          "cases": [
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "classLifecycleFailuresRemainVisibleWithoutFabricatedAssertions"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "distinctSuitesInOneLauncherKeepSeparateReportOwners"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "unitSelectionRemainsOutsideTheComponentAudit"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "concurrentClassesKeepOneReportAndIndependentInvocations"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "mixedResultsKeepTheFailureAndAbortInTheSharedArtifact"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[1]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[2]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[3]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[4]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[5]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[6]"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "individualMethodClassAndRepeatedLaunchesOwnTheirArtifacts"
+            },
+            {
+              "class": "atf.autoex.tests.component.reporting.AutoExComponentReportScopeComponentTest",
+              "name": "actualSuiteOwnsOneArtifactIncludingParameterizedInvocations"
+            }
+          ]
+        },
+        {
+          "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+          "tests": 15,
+          "originalSha256": "f79268abd23eb30b101fc347769376f88b5f2932f109ffbb36d82d951ed9b90b",
+          "classpathSha256": "eaa73f57fb6e8faea9542668068a60fc8239311944dbc9e8d55b9a3b1c40bb1d",
+          "cases": [
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[1]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[2]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[3]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[4]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[5]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[6]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[7]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[8]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[9]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[10]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[11]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[12]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[13]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "selectedEvidenceAndChecksDescribeTheSameCurrentOperation(String, OrderCase, RecordedAssertions)[14]"
+            },
+            {
+              "class": "atf.shop.tests.component.api.ShopOrderEvidenceComponentTest",
+              "name": "clearingOrderDoesNotClearAPaymentSiblingAndDisabledApiNeverWaitsOnPage(RecordedAssertions)"
+            }
+          ]
+        },
+        {
+          "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+          "tests": 13,
+          "originalSha256": "5c98e8254f337e1033dcd7b51c37252a1d49ae5abce3ac8e19f4a1e43584f295",
+          "classpathSha256": "eaa73f57fb6e8faea9542668068a60fc8239311944dbc9e8d55b9a3b1c40bb1d",
+          "cases": [
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "classLifecycleFailuresRemainVisibleWithoutFabricatedAssertions"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "distinctSuitesInOneLauncherKeepSeparateReportOwners"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "unitSelectionRemainsOutsideTheComponentAudit"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "concurrentClassesKeepOneReportAndIndependentInvocations"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "mixedResultsKeepTheFailureAndAbortInTheSharedArtifact"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[1]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[2]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[3]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[4]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[5]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "theConfiguredPreviewReachesTheCollectorIndividuallyAndThroughASuite(int, boolean)[6]"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "individualMethodClassAndRepeatedLaunchesOwnTheirArtifacts"
+            },
+            {
+              "class": "atf.shop.tests.component.reporting.ShopComponentReportScopeComponentTest",
+              "name": "actualSuiteOwnsOneArtifactIncludingParameterizedInvocations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "physical-microsoft",
+      "source": "830513c9bf08bac750efe38514d4fd777d1912aa",
+      "runId": "97089e94-cc12-4ffd-a01a-c696843e07ec",
+      "packageSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "exitCode": 0,
+      "tests": 5,
+      "launchSha256": "55ae88d54cffbf9baee6131da90ba33c248dfbc63cc60978d5dcd44211476e80",
+      "java": {
+        "feature": "21",
+        "vendor": "Microsoft",
+        "runtime": "21.0.13.1+2-LTS",
+        "vendorVersion": "Microsoft-16142612",
+        "os": "Windows 11",
+        "architecture": "amd64",
+        "javaSha256": "0a3e449ccda6d2608b8adecc37bf3252a5791a6588c28897bf60fc3aa94b5410",
+        "javacSha256": "af4a1bd9ddf35fa0de96bfb95af5d9b32ff1ac648312919b4d3d48152611d981",
+        "modulesSha256": "7b1493fc1f67bbf68c7ba0605406db78e3839f4019ae9bcd10b2b0cede23fa01"
+      },
+      "classpaths": {
+        "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2": [
+          {
+            "name": "atf-reporting-1.0.0-j33.jar",
+            "sha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502"
+          },
+          {
+            "name": "jsoup-1.23.2.jar",
+            "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+          },
+          {
+            "name": "jackson-dataformat-yaml-2.17.2.jar",
+            "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+          },
+          {
+            "name": "jackson-databind-2.17.2.jar",
+            "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+          },
+          {
+            "name": "jackson-annotations-2.17.2.jar",
+            "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+          },
+          {
+            "name": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+          },
+          {
+            "name": "jackson-core-2.17.2.jar",
+            "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+          },
+          {
+            "name": "extentreports-5.1.2.jar",
+            "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+          },
+          {
+            "name": "rxjava-3.1.6.jar",
+            "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+          },
+          {
+            "name": "reactive-streams-1.0.4.jar",
+            "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+          },
+          {
+            "name": "lombok-1.18.26.jar",
+            "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+          },
+          {
+            "name": "gson-2.10.1.jar",
+            "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+          },
+          {
+            "name": "freemarker-2.3.32.jar",
+            "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+          },
+          {
+            "name": "junit-jupiter-5.11.0.jar",
+            "sha256": "234fe3f9118628d6de625ecc3d69140515e786fdf3cef037fc6ec94823c23ab6"
+          },
+          {
+            "name": "junit-jupiter-api-5.11.0.jar",
+            "sha256": "42aa202fc862f76cc5af65b47b1c0b1961cdd79cd2216405a6dfa2bd20b20974"
+          },
+          {
+            "name": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+          },
+          {
+            "name": "junit-platform-commons-1.11.0.jar",
+            "sha256": "609333a4545f9018eb0c59071efd30663a9e9fdce528121b65a04c27e5fc26a7"
+          },
+          {
+            "name": "apiguardian-api-1.1.2.jar",
+            "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+          },
+          {
+            "name": "junit-jupiter-params-5.11.0.jar",
+            "sha256": "92ccae2d72e8cc7ac4d3a912fd1a8fecc5e3040a62ac6c667a07a6f55b8023eb"
+          },
+          {
+            "name": "junit-jupiter-engine-5.11.0.jar",
+            "sha256": "7012423383d0c79d0347c5cf2bd1996c30a12240fb729e0cdfa954852ec693cc"
+          },
+          {
+            "name": "junit-platform-engine-1.11.0.jar",
+            "sha256": "a7e67279c651c516949512b506916475a6d9e284cd4f4c30d029b4ad73a944d8"
+          }
+        ]
+      },
+      "suites": [
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "tests": 4,
+          "originalSha256": "588bb1f737e60f3d6ad0c8e1d3770bb85fb19b8c40984e66fe6776e95bbbe449",
+          "classpathSha256": "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]"
+            },
+            {
+              "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+              "name": "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+            }
+          ]
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+          "tests": 1,
+          "originalSha256": "d1c5653d3fabc7084386437f5c6bc692ecc4e66a527c8dbe78c186a2e7176da7",
+          "classpathSha256": "b676e27723d97d61f1df20ff33660618a46e151559919b757e9685a5d16454c2",
+          "cases": [
+            {
+              "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+              "name": "declaredBinarySymbolsArePublicAndPresent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

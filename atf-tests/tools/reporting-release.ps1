@@ -3,9 +3,10 @@ param(
     [string]$Catalog
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'reporting-qualification-common.ps1')
 if (-not $Catalog) { $Catalog = Join-Path $Repository 'release/reporting' }
-$utf8 = [System.Text.UTF8Encoding]::new($false)
 $versionPattern = '^1\.0\.0-j([1-9][0-9]*)$'
+$digestPattern = '^[a-f0-9]{64}$'
 
 function Assert-Release($condition, [string]$diagnostic) {
     if (-not $condition) { throw $diagnostic }
@@ -25,8 +26,13 @@ function Assert-ReleaseFile([string]$file, [string]$digest, [string]$diagnostic)
 }
 
 function Assert-ReleaseLink([string]$markdown, [string]$destination) {
-    $pattern = '\]\(' + [regex]::Escape($destination) + '\)'
-    Assert-Release ([regex]::Matches($markdown, $pattern).Count -eq 1) "RELEASE-LINK: $destination"
+    $escaped = [regex]::Escape($destination)
+    $count = [regex]::Matches($markdown, '\]\(' + $escaped + '\)').Count
+    foreach ($definition in [regex]::Matches($markdown, '(?m)^\[([a-z0-9-]+)\]:[ \t]+' + $escaped + '[ \t]*\r?$')) {
+        $id = [regex]::Escape($definition.Groups[1].Value)
+        $count += [regex]::Matches($markdown, '\]\[' + $id + '\]').Count
+    }
+    Assert-Release ($count -eq 1) "RELEASE-LINK: $destination"
 }
 
 function Get-ReleaseEntryHash($entry) {
@@ -37,6 +43,7 @@ function Get-ReleaseEntryHash($entry) {
 
 function Assert-NativeRuns($receipt, $native) {
     $required = @('producer', 'physical', 'j1')
+    if ($receipt.schema -eq 2) { $required += 'physical-microsoft' }
     Assert-Release ($receipt.runs.Count -eq $required.Count -and $native.runs.Count -eq $required.Count) 'RELEASE-RUNS'
     $ids = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     for ($i = 0; $i -lt $required.Count; $i++) {
@@ -66,6 +73,86 @@ function Assert-NativeRuns($receipt, $native) {
     }
 }
 
+function Assert-ReleaseJava($java, [string]$vendor) {
+    Assert-Release ($java.feature -ceq '21' -and $java.vendor -ceq $vendor -and
+        $java.runtime -cmatch '^21[.0-9+\-A-Za-z]+$' -and $java.os -clike 'Windows *' -and
+        $java.architecture -ceq 'amd64' -and $java.javaSha256 -cmatch $digestPattern -and
+        $java.javacSha256 -cmatch $digestPattern -and $java.modulesSha256 -cmatch $digestPattern) 'RELEASE-TOOLCHAIN'
+}
+
+function Assert-QualifiedBuild($receipt, $native, $qualification, $baseline) {
+    Assert-Release ($qualification.source -ceq $receipt.source.revision -and
+        $qualification.moduleTree -ceq $receipt.source.moduleTree -and
+        $qualification.version -ceq $receipt.version -and $qualification.git -clike 'git version *' -and
+        $qualification.maven -clike 'Apache Maven *' -and $qualification.builds.Count -eq 2) 'RELEASE-BUILD-RECORD'
+    Assert-ReleaseJava $qualification.java 'Eclipse Adoptium'
+    $build = $qualification.builds
+    Assert-Release ($build[0].route -ceq 'producer' -and $build[1].route -ceq 'repeat' -and
+        $build[0].runId -cmatch '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' -and
+        $build[0].runId -cne $build[1].runId -and $build[1].runId -ceq $native.runs[0].runId -and
+        $build[1].logSha256 -ceq $native.runs[0].launchSha256) 'RELEASE-BUILD-RUN'
+    foreach ($attempt in $build) {
+        Assert-Release ($attempt.archiveSha256 -ceq $receipt.build.sourceArchiveSha256 -and
+            $attempt.jarSha256 -ceq $receipt.package.jarSha256 -and $attempt.pomSha256 -ceq $receipt.package.pomSha256 -and
+            $attempt.logSha256 -cmatch $digestPattern) 'RELEASE-BUILD-BYTES'
+    }
+
+    $compat = $qualification.compatibility
+    Assert-Release ($baseline -and $compat.baseline -ceq $baseline.version -and
+        $compat.previousJarSha256 -ceq $baseline.package.jarSha256 -and $compat.candidateJarSha256 -ceq $receipt.package.jarSha256 -and
+        $compat.previousSymbols -gt 0 -and $compat.retainedSymbols -eq $compat.previousSymbols -and
+        $compat.candidateSymbols -ge $compat.retainedSymbols -and $compat.outputs.Count -eq 6 -and
+        $compat.outputs['previous-client/PublicApiClient.class'] -cmatch $digestPattern -and
+        $compat.outputs['candidate-client/PublicApiClient.class'] -cmatch $digestPattern) 'RELEASE-API-REPLAY'
+    foreach ($key in $qualification.java.Keys) {
+        Assert-Release ($compat.java[$key] -ceq $qualification.java[$key]) 'RELEASE-TOOLCHAIN-BINDING'
+    }
+    foreach ($sample in $receipt.samples) {
+        Assert-Release ($compat.outputs["unchanged-client-html/$($sample.name)"] -ceq $sample.sha256 -and
+            $compat.outputs["recompiled-client-html/$($sample.name)"] -cmatch $digestPattern) 'RELEASE-API-REPLAY'
+    }
+
+    $jarName = "atf-reporting-$($receipt.version).jar"
+    foreach ($run in $native.runs) {
+        $microsoft = $run.route -ceq 'physical-microsoft'
+        $vendor = if ($microsoft) { 'Microsoft' } else { 'Eclipse Adoptium' }
+        Assert-ReleaseJava $run.java $vendor
+        if (!$microsoft) {
+            foreach ($key in $qualification.java.Keys) {
+                Assert-Release ($run.java[$key] -ceq $qualification.java[$key]) 'RELEASE-TOOLCHAIN-BINDING'
+            }
+        }
+        Assert-Release ($run.launchSha256 -cmatch $digestPattern -and $run.classpaths.Count -gt 0) 'RELEASE-CLASSPATH'
+        foreach ($suite in $run.suites) {
+            Assert-Release ($run.classpaths.Contains($suite.classpathSha256)) 'RELEASE-CLASSPATH'
+        }
+        foreach ($classpath in $run.classpaths.GetEnumerator()) {
+            $entries = $classpath.Value
+            Assert-Release ($entries.Count -gt 0 -and
+                @($run.suites | Where-Object classpathSha256 -CEQ $classpath.Key).Count -gt 0 -and
+                (Get-QualificationClasspathHash $entries) -ceq $classpath.Key) 'RELEASE-CLASSPATH'
+            foreach ($entry in $entries) {
+                Assert-Release ($entry.name -cmatch '^[\w.\-]+\.jar$' -and $entry.sha256 -cmatch $digestPattern) 'RELEASE-CLASSPATH'
+            }
+            if ($run.route -cne 'producer') {
+                $jar = @($entries | Where-Object name -CLike 'atf-reporting-*.jar')
+                Assert-Release ($jar.Count -eq 1 -and $jar[0].name -ceq $jarName -and
+                    $jar[0].sha256 -ceq $receipt.package.jarSha256) 'RELEASE-CLASSPATH-PACKAGE'
+            }
+        }
+    }
+    $physical = @($native.runs | Where-Object route -CLike 'physical*')
+    $expected = 'atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest,atf.reporting.standalone.contract.ReportingPublicApiContractTest'
+    foreach ($run in $physical) {
+        Assert-Release ((($run.suites.class | Sort-Object) -join ',') -ceq $expected) 'RELEASE-RUNTIME-MATRIX'
+    }
+    foreach ($suite in $physical[0].suites) {
+        $other = $physical[1].suites | Where-Object class -CEQ $suite.class
+        Assert-Release ($suite.classpathSha256 -ceq $other.classpathSha256 -and
+            (ConvertTo-Json -Compress -InputObject $suite.cases) -ceq (ConvertTo-Json -Compress -InputObject $other.cases)) 'RELEASE-RUNTIME-PARITY'
+    }
+}
+
 $index = Read-ReleaseJson (Join-Path $Catalog 'index.json')
 Assert-Release ($index.schema -eq 1 -and $index.releases.Count -gt 0) 'RELEASE-INDEX'
 $names = @($index.releases | ForEach-Object { $_.version })
@@ -77,13 +164,15 @@ $directories = @(Get-ChildItem -LiteralPath $Catalog -Directory | Select-Object 
 Assert-Release (($directories -join ',') -ceq (($names | Sort-Object) -join ',')) 'RELEASE-INVENTORY'
 $readme = [IO.File]::ReadAllText((Join-Path $Catalog 'README.md'))
 
-foreach ($row in $index.releases) {
+$baseline = $null
+foreach ($row in ($index.releases | Sort-Object { [long](($_.version -split '-j')[1]) })) {
     $dir = Join-Path $Catalog $row.version
     Assert-ReleaseLink $readme "$($row.version)/README.md"
     $receiptFile = Join-Path $dir 'receipt.json'
     Assert-ReleaseFile $receiptFile $row.receiptSha256 'RELEASE-RECEIPT:'
     $receipt = Read-ReleaseJson $receiptFile
-    Assert-Release ($receipt.schema -eq 1 -and $receipt.version -ceq $row.version -and
+    Assert-Release (($receipt.schema -eq 2 -or ($receipt.schema -eq 1 -and $row.version -ceq '1.0.0-j32')) -and
+        $receipt.version -ceq $row.version -and
         $receipt.source.revision -cmatch '^[0-9a-f]{40}$' -and $receipt.source.moduleTree -cmatch '^[0-9a-f]{40}$') 'RELEASE-SOURCE'
     $identity = $receipt.source.revision + ':atf-reporting'
     $actualTree = (& git -C $Repository rev-parse --verify $identity | Out-String).Trim()
@@ -116,7 +205,14 @@ foreach ($row in $index.releases) {
 
     $native = Join-Path $dir 'native.json'
     Assert-ReleaseFile $native $receipt.nativeSha256 'RELEASE-NATIVE:'
-    Assert-NativeRuns $receipt (Read-ReleaseJson $native)
+    $nativeRun = Read-ReleaseJson $native
+    Assert-NativeRuns $receipt $nativeRun
+    if ($receipt.schema -eq 2) {
+        Assert-ReleaseLink $page 'qualification.json'
+        $qualified = Join-Path $dir 'qualification.json'
+        Assert-ReleaseFile $qualified $receipt.qualificationSha256 'RELEASE-QUALIFICATION:'
+        Assert-QualifiedBuild $receipt $nativeRun (Read-ReleaseJson $qualified) $baseline
+    }
 
     $samples = Join-Path $dir 'samples.zip'
     Assert-ReleaseFile $samples $receipt.samplesSha256 'RELEASE-SAMPLES:'
@@ -131,4 +227,5 @@ foreach ($row in $index.releases) {
         }
     } finally { $archive.Dispose() }
     "Verified Reporting $($row.version) from $($receipt.source.revision)"
+    $baseline = $receipt
 }

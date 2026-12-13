@@ -1,0 +1,63 @@
+{
+  "source": "830513c9bf08bac750efe38514d4fd777d1912aa",
+  "moduleTree": "7b968e5238f7368fbde2b481b5449ca2b35b0b7f",
+  "version": "1.0.0-j33",
+  "git": "git version 2.45.1.windows.1",
+  "maven": "Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)",
+  "java": {
+    "feature": "21",
+    "vendor": "Eclipse Adoptium",
+    "runtime": "21.0.12.1+1-LTS",
+    "vendorVersion": "Temurin-21.0.12.1+1",
+    "os": "Windows 11",
+    "architecture": "amd64",
+    "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+    "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+    "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+  },
+  "builds": [
+    {
+      "route": "producer",
+      "runId": "91c66884-6edd-4a8d-9a16-c5ce0d08fcc7",
+      "archiveSha256": "74438f85b41543b93ce248f8d7f6454d17683604fb53c2f6ffe7fc7e6bb8823a",
+      "jarSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "pomSha256": "7bd453669fb2ed2cd2a46b70a84b8c078c4d45a4003373282c155ef2325b0fc1",
+      "logSha256": "c715578246a750966573eb63eb1d507d1566916f930490cdc27fdb83fc9fae9f"
+    },
+    {
+      "route": "repeat",
+      "runId": "54dc11cb-5f61-4221-a246-ba168226ecab",
+      "archiveSha256": "74438f85b41543b93ce248f8d7f6454d17683604fb53c2f6ffe7fc7e6bb8823a",
+      "jarSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "pomSha256": "7bd453669fb2ed2cd2a46b70a84b8c078c4d45a4003373282c155ef2325b0fc1",
+      "logSha256": "5a28cc1f943f9489f9cb4863717be64b9bf2f64c1bc69ef8f2e36c12bb6a1e7a"
+    }
+  ],
+  "compatibility": {
+    "previousJarSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+    "candidateJarSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+    "java": {
+      "feature": "21",
+      "vendor": "Eclipse Adoptium",
+      "runtime": "21.0.12.1+1-LTS",
+      "vendorVersion": "Temurin-21.0.12.1+1",
+      "os": "Windows 11",
+      "architecture": "amd64",
+      "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+      "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+      "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+    },
+    "outputs": {
+      "previous-client/PublicApiClient.class": "facaba82e3aa5ec80ee13392d1cb8a8f08a0fb7faefb092ecdb2e2d2fad6be07",
+      "candidate-client/PublicApiClient.class": "facaba82e3aa5ec80ee13392d1cb8a8f08a0fb7faefb092ecdb2e2d2fad6be07",
+      "unchanged-client-html/extent.html": "04baca207923551505bb42c5e51b4475c2fd76db8a735c37d047d400c8102462",
+      "unchanged-client-html/fallback.html": "5664c0aba22610bf589ecd7ad144bbdaba4cf467cdb2d9aa161244e529f5eb3f",
+      "recompiled-client-html/extent.html": "aa26cfefb14d42d15f9a97762afe211edf1633a1676f7326aa733eaab93f5d8e",
+      "recompiled-client-html/fallback.html": "d52ba3715c0336c419c0355e55930457db3daf9db41454553f03fa62c5f3fae1"
+    },
+    "baseline": "1.0.0-j32",
+    "previousSymbols": 399,
+    "retainedSymbols": 399,
+    "candidateSymbols": 414
+  }
+}

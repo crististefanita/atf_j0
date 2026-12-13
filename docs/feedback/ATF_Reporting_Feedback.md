@@ -25,8 +25,7 @@ Reporting deține publicarea neutră, sumarul sigur, query-ul typed și proiecț
 |---:|---|---|
 | 1 | porturile declară capabilitățile și compatibilitatea susținută; nicio dovadă cerută nu dispare într-un default fără efect | consumer JAR și contracte neutre |
 | 2 | flow-ul păstrează owner, cauze, timing și ordinal înainte/peste faze | comparație semantică, Extent/fallback și controale negative |
-| 3 | distribuția declară API-ul și matricea Java/vendor susținută | gate de release și [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
-| 4 | profilul poate declara și verifica screenshot-ul UI cu owner și acțiune explicite | source/JAR, Extent/fallback și controale negative |
+| 3 | profilul poate declara și verifica screenshot-ul UI cu owner și acțiune explicite | source/JAR, Extent/fallback și controale negative |
 
 Constructorul refuzat eliberează publicația, iar lifecycle-ul rendererelor este la [contractul sesiunii](../../atf-reporting/README.md#publicare-și-ieșire). Assets respectă inventarul executabil; aceste probe nu închid automat release-ul extern.
 
@@ -70,7 +69,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | matricea runtime/vendor, operatorul repetabil și metadatele externe nu sunt încă o politică completă |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | lipsește un oracol geometric al badge-ului WARNING în celula RESULT |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | calculul proiecției și protocolul publicării rămân amestecate |
@@ -109,31 +107,9 @@ flowchart LR
 <a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
 ## REPORT-RELEASE-CONTRACT-45 — ce conține și ce promite pachetul
 
-**Prioritate: 73/100** = impact 25 + lacună 22 + lucrabil 17 + documentare 9. **Owner:** [POM Reporting](../../atf-reporting/pom.xml), manifestul de assets și procesul de release.
+Contractul de publicare este în ghidul bibliotecii. Catalogul de release păstrează perechile calificate și recipisele pentru instrumente și classpath.
 
-JAR-ul inspectat conține clasele de producție și toate resursele CSS/JS din manifestul finit; loaderul le citește din classpath. Nu este demonstrată o lipsă de asset în artefactul curent și nu propunem mutarea lor în Java sau într-un modul nou.
-
-- POM-ul fixează compiler/Surefire/JAR, timestamp-ul arhivei și dependențele
-  directe, inclusiv FreeMarker. Sources/JavaDoc și metadatele de licență/SCM cer încă o decizie explicită pentru distribuția externă.
-- Adaptorul timestamp citește un template intern Spark. Compatibilitatea
-  Extent trebuie urmărită; macro-ul refuză expresia vendorului schimbată.
-
-Inventarul bibliotecilor verifică amprentele JAR/POM distribuite. Ghidurile executabile califică binarele fizice. Automatizarea operațiunilor și metadatele de compatibilitate rămân deschise.
-
-**Același increment:**
-
-- [ ] Declarați matricea Java/vendor și politica versiunilor susținute. POM-ul
-      curent declară Java 21, JAR thin și dependențe directe; compatibilitatea pentru fiecare runtime/vendor trebuie să aibă probă proprie.
-- [ ] Automatizați la owner un release gate repetabil: două build-uri curate
-      din intrări identice, toolchain declarată, byte identity și proveniență. Operatorul menținut la owner reia probele native și sursă/JAR și verifică POM-ul încorporat și identitatea intrărilor, independent de scripturile TMP.
-- [ ] La reluarea calificării pachetului, verificați identitatea toolchain-ului și
-      classpath-ul probei care a produs dovada. Componentele refuză receipt-ul produs cu alt runtime sau alt classpath și acceptă mutarea aceleiași dovezi între două directoare externe. [Verificarea relocării](../execution/ATF_Build_And_Execution_Safety.md)
-- [ ] Decideți distribuția Sources/JavaDoc și metadatele SCM/licență fără a
-      deduce o licență; rezolvați POM-ul publicat într-un consumer extern înainte de a promova versiunea.
-
-Ghidul consumerului este livrat în `lib` și verificat prin `ReportingLibraryGuideIT` pe JAR-ul fizic, într-un classpath fără Core, Kit sau sursa producătorului. Instalarea, exemplele și preview-ul 240 au contract în [README-ul de utilizare](../../lib/README.Reporting.md); documentația internă detaliată rămâne la owner în J0.
-
-Gate-ul de distribuție verifică dovezile Extent și fallback după mutare și refuză raportul absent, HTML-ul înlocuit și receipt-ul din altă rulare. Verdictul istoric rămâne separat de starea verificării. [Contractul și probele permanente](../../atf-reporting-tests/README.md#receipt-portabil-pentru-dovezile-publicării)
+[Contractul de publicare](../../atf-reporting/README.md#publicarea-reporting) · [Catalogul de release](../../release/reporting/README.md)
 
 <a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
 <a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
