@@ -4,6 +4,7 @@ import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
 import atf.reporting.extent.session.ExtentReportTree;
+import atf.reporting.evidence.timing.ReportScenarioTimingMarkup;
 import atf.reporting.semantic.AtfReportSemanticRecorder;
 import atf.reporting.model.diagnostic.ReportPhaseDiagnostic;
 
@@ -48,6 +49,7 @@ public final class ExtentScenarioScope implements AtfReportPorts.Scenario {
         ensureScenarioOpen();
         var effective = statuses.resolve(status);
         semantic.complete(effective);
+        test.info(ReportScenarioTimingMarkup.metadata(semantic.timing()));
         tree.complete(test, effective);
         tree.markEnded(test);
         tree.markEnded(tree.classRoot(className));

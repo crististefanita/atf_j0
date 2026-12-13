@@ -1,0 +1,189 @@
+{
+  "criterion": "REPORT-DURATION-SCENARIO-WALL-141",
+  "sourceBase": "fd54271adf210b7e4195fcc37ca5f4008852936e",
+  "code": [
+    {
+      "path": "atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java",
+      "blob": "5c64e8a91158afaf5244ce867136abef13c09acc"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/evidence/timing/ReportScenarioTimingMarkup.java",
+      "blob": "904032f83c835fa2ea072093a8172e4a4c298a01"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/extent/ExtentScenarioScope.java",
+      "blob": "2827c33bcd08443d246785abfe7406e6f4dcb17e"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/HtmlReportOverviewView.java",
+      "blob": "421c8f8857ed92c2957464222951063deed9dbff"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/HtmlReportSession.java",
+      "blob": "b043e29ae7154d1e9ac8fe425b037f2df9c21844"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/html/HtmlReportTestsView.java",
+      "blob": "e0d6f2d53069a50b8f14265b5b542c6c787a6f2b"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/markup/vocabulary/AtfReportHtmlVocabulary.java",
+      "blob": "d3b5b2ca5bdd0ae4a16ef42e95880383e4706377"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/model/timing/ReportScenarioTiming.java",
+      "blob": "f06684ab51dd2e4c95ec98169d02f89cc36925e4"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/semantic/AtfReportSemanticLifecycle.java",
+      "blob": "6ad92d5c420efa6bb15d8f0201f079019d6fbd00"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/semantic/AtfReportSemanticRecorder.java",
+      "blob": "10d4e3dcea5c0fa166a45df7a2feb38c9f8d25fd"
+    },
+    {
+      "path": "atf-reporting/src/main/java/atf/reporting/semantic/AtfReportSemanticState.java",
+      "blob": "f1f4e5dc3ecb0ecc27c389c307a1d28337dcbe71"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/atf/reporting/css/disclosure-indicator.css",
+      "blob": "07a6ccae988bc0acef3121884e139982aede8d11"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/atf/reporting/javascript/duration-aggregation.js",
+      "blob": "693ef14a1b9984d8ac92ae475352c401ee37dc0c"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/atf/reporting/javascript/duration-parsing.js",
+      "blob": "32339292d7b62aa00a16a391733dafec439d7681"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/atf/reporting/javascript/duration-projection-publication.js",
+      "blob": "5fde75f9dda7f92931882a1babb8e31c5cb36fdd"
+    },
+    {
+      "path": "atf-reporting/src/main/resources/atf/reporting/javascript/duration-projection-views.js",
+      "blob": "60bab039b0feaa33aef3018d87ae42ce6b2fc01f"
+    }
+  ],
+  "previousJ7Package": {
+    "version": "1.0.0-j25",
+    "jarSha256": "e27f0293ec6b8d3ac824d00dc1ffcb4c19685c5d12f80e8e00d0333c2c145026",
+    "pomSha256": "0f193e28c30598a94d319bcb6eb32272030de65eca6b110b338f2b273dcf20d3"
+  },
+  "candidate": {
+    "version": "1.0.0-SNAPSHOT",
+    "jarSha256": "9fd5978072dec22eb84fd213b241918ea6a85a248fe374b37cddb55a69c1e7f5",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+  },
+  "native": {
+    "source": [
+      {
+        "class": "atf.reporting.html.HtmlReportViewsTest",
+        "cases": [
+          "fallbackUsesTheSharedPrettyJsonProjectionForRequestAndResponseBodies",
+          "projectionsReadTheSameSemanticDocumentWithoutRebuildingVerdicts",
+          "fallbackPublishesPhaseFailureCauseWithTheSameRedactionBoundary",
+          "fallbackViewsShareTypedSectionIdsAndTabPanelShell",
+          "fallbackOmitsAnEmptyNetworkAggregateLikeExtent",
+          "fallbackUsesTheCanonicalEvidenceTableMarkupForRequestAndResponseDetails",
+          "executionEvidenceUsesTheSameRedactionBoundaryAsTheOtherRequestEvidence"
+        ],
+        "sha256": "411ffa112fb850c22d2f7ac9f10df33915381b8ef0cbc8f213ddf6d53a4c3749"
+      },
+      {
+        "class": "atf.ui.tests.extent.component.inspection.duration.OverviewDurationProjectionComponentTest",
+        "cases": [
+          "measuredClassesReplaceStaleNativeTimelineInBothMetadataAndChart",
+          "zeroIsMeasuredAndOnlyMissingCanonicalDurationsUseNativeFallback",
+          "existingReportAuditRejectsNumericMarkersWithDifferentTimelineTotals"
+        ],
+        "sha256": "70c473e5d0b394a479c5fa996b43356b0fb35c6a6087c8c49477f56d0097cf4c"
+      },
+      {
+        "class": "atf.ui.tests.extent.component.timing.RecordedPublicationTimingComponentTest",
+        "cases": [
+          "publicationCannotBecomeCapturedExecutionOrTransport(boolean, boolean)[1]",
+          "publicationCannotBecomeCapturedExecutionOrTransport(boolean, boolean)[2]",
+          "publicationCannotBecomeCapturedExecutionOrTransport(boolean, boolean)[3]",
+          "publicationCannotBecomeCapturedExecutionOrTransport(boolean, boolean)[4]"
+        ],
+        "sha256": "cd10e8e03d4253a4783b415b4b7e3d20a2e185d8e2af8ef808783c9323da9972"
+      },
+      {
+        "class": "atf.ui.tests.extent.component.timing.ScenarioDurationComponentTest",
+        "cases": [
+          "scenarioElapsedAndStepTotalStaySeparateDuringExpansion(boolean, Path)[1]",
+          "scenarioElapsedAndStepTotalStaySeparateDuringExpansion(boolean, Path)[2]"
+        ],
+        "sha256": "d7c7513d293ebaee2442da31429ad70939a9b9c769e7495e9ca45f02278b36e4"
+      }
+    ],
+    "physical": [
+      {
+        "class": "atf.ui.tests.extent.component.timing.ScenarioDurationComponentTest",
+        "cases": [
+          "scenarioElapsedAndStepTotalStaySeparateDuringExpansion(boolean, Path)[1]",
+          "scenarioElapsedAndStepTotalStaySeparateDuringExpansion(boolean, Path)[2]"
+        ],
+        "sha256": "9f37e657cb7df1463b3f72d0463972f19deceea4e4d9f3c28dc365aee43cb785"
+      }
+    ]
+  },
+  "chessJ7": {
+    "revision": "f1d89903e8648ca835f67b941556fe0bea5ab4e7",
+    "webBundleSha256": "9377527128ce7a27b6f08fc72aa7fde92032cfcd57820dcd710088cb7bdca7ad",
+    "runs": [
+      {
+        "role": "previous",
+        "htmlSha256": "efc4f7b68eb2ad32aac41ea52f7d08212ba1e6457355e989d966dbbdd85f08d6",
+        "native": {
+          "class": "ro.atf.chess.web.evidence.match.ChessWebMatchListPlaywrightE2e",
+          "cases": [
+            "savedAndFinishedGamesRemainDistinctAfterMateAndReload"
+          ],
+          "sha256": "5bfeaecdcf831e52569caf8aab26f169fce3935679d7ca1c3a4c43db3dbe881c"
+        }
+      },
+      {
+        "role": "candidate",
+        "htmlSha256": "1520582bc2c82792d4f9ad77980b4f9e0b46aa0480b2cae486fb2c63ff9e0c13",
+        "native": {
+          "class": "ro.atf.chess.web.evidence.match.ChessWebMatchListPlaywrightE2e",
+          "cases": [
+            "savedAndFinishedGamesRemainDistinctAfterMateAndReload"
+          ],
+          "sha256": "2caf3fa86f437891e5e06b903de238a5327626d401cb817bbb3504c91ed06de8"
+        }
+      }
+    ],
+    "visibleTiming": {
+      "browser": "159.0.4402.55",
+      "previous": {
+        "measuredMillis": 28100,
+        "displayedMillis": 2191,
+        "source": "aggregated",
+        "rendererElapsedMillis": null,
+        "stepTotalMillis": null,
+        "caption": "aggregated 2.191 s",
+        "stepCaption": null,
+        "overviewMillis": 2191,
+        "overviewSource": "aggregated",
+        "overviewCaption": "Timeline duration 2.191 s"
+      },
+      "candidate": {
+        "measuredMillis": 48495,
+        "displayedMillis": 71893,
+        "source": "scenario-elapsed",
+        "rendererElapsedMillis": 71893,
+        "stepTotalMillis": 4684,
+        "caption": "Scenario elapsed 71.893 s",
+        "stepCaption": "Recorded step total 4.684 s",
+        "overviewMillis": 71893,
+        "overviewSource": "scenario-elapsed-sum",
+        "overviewCaption": "Scenario elapsed sum 71.893 s · Recorded step total 4.684 s"
+      }
+    }
+  }
+}

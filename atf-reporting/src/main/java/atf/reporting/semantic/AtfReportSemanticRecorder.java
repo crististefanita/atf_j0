@@ -3,9 +3,11 @@ import atf.reporting.contract.evidence.ReportEvidenceOwner;
 
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportStatus;
+import atf.reporting.model.timing.ReportScenarioTiming;
 import atf.reporting.ui.model.AtfUiActionRecord;
 
 import java.util.Collection;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -34,6 +36,10 @@ public final class AtfReportSemanticRecorder {
         return lifecycle.snapshot();
     }
 
+    public Map<String, ReportScenarioTiming> scenarioTimings() {
+        return lifecycle.scenarioTimings();
+    }
+
     public final class ScenarioHandle {
         public void ensureOpen() { ensureSessionOpen.run(); state.ensureOpen("scenario"); }
         public boolean isComplete() { return state.completed(); }
@@ -45,6 +51,7 @@ public final class AtfReportSemanticRecorder {
         }
 
         public String id() { return state.id(); }
+        public ReportScenarioTiming timing() { return state.timing(); }
 
         public PhaseHandle startPhase(String name) {
             ensureOpen();

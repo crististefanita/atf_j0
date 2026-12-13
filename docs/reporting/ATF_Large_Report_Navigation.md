@@ -20,6 +20,21 @@ Rapoartele HTML mari păstrează toate comparațiile furnizate și fiecare PNG o
 
 Raportul rămâne autonom. Această schimbare nu mută dovezile într-un alt fișier, nu elimină ownerii prin virtualizare, nu șterge capturi și nu înlocuiește rândurile de aserțiuni cu observații.
 
+<a id="scenario-duration"></a>
+<a id="durata-scenariului"></a>
+## Durata scenariului
+
+| Valoare | Măsurare și afișare |
+|---|---|
+| Timpul scenariului | Interval monoton de la deschidere până la încheiere. Tests include timpul de așteptare din afara pașilor. |
+| Suma pașilor | Însumează intervalele cererilor directe și ale pașilor de aserțiuni. Dovezile imbricate aparțin pasului părinte. Insigna apare când există un pas măsurat. |
+| Execuția fazei | Este furnizată explicit de apelant. Faza își păstrează timpul alături de datele despre transport și publicare. |
+| Overview | Însumează timpii scenariilor încheiate și afișează separat suma pașilor. Rulările paralele se pot suprapune. |
+
+Extent și fallback folosesc aceleași măsurători ale scenariului. Extinderea și navigarea păstrează etichetele și valorile.
+
+[Verificarea duratei scenariului](../../release/reporting-scenario-duration/README.md)
+
 <a id="permanent-verification"></a>
 <a id="verificare-permanentă"></a>
 ## Verificare permanentă

@@ -70,7 +70,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | timpul total al scenariului consumerului și suma afișată a pașilor necesită o distincție explicită |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | matricea runtime/vendor, operatorul repetabil și metadatele externe nu sunt încă o politică completă |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | lipsește un oracol geometric al badge-ului WARNING în celula RESULT |
@@ -324,18 +323,8 @@ Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără sc
 
 <a id="report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time"></a>
 <a id="report-duration-scenario-wall-141--timp-total-față-de-suma-pașilor"></a>
-## REPORT-DURATION-SCENARIO-WALL-141 - timp total față de suma pașilor
 
-**Prioritate: 76/100 = 30 + 23 + 16 + 7. Owner: Reporting runtime și Reporting Tests.**
-
-- Reproducere: proba J7 Saved/Finished în browser (`chess/atf-tests/src/test/java/ro/atf/chess/ChessWebMatchListPlaywrightE2e.java`), sursa Chess `8500f443a5f830e082aa0b41b7d061c3fe3b943e`, `atf-reporting:1.0.0-j25` publicat.
-- Observație: badge-urile brute ale scenariului și TEST BODY afișau aproximativ `01:31:508`, păstrând `data-atf-measured-duration-ms=91508`; după inițializarea runtime-ului, ambele badge-uri vizibile afișau suma duratelor copiilor `2.396 s`.
-- Limită: testul a trecut; constatarea privește prezentarea duratei. [Decizia de agregare](../../atf-reporting/src/main/resources/atf/reporting/javascript/duration-aggregation.js) preferă totalul copiilor atunci când aceștia există fără un marker explicit al execuției.
-
-Verificați mai întâi dacă un JAR calificat mai nou distinge deja timpul total de agregatul copiilor.
-
-- [ ] Într-un fixture înghețat Extent și fallback, păstrați separat intervalul total măsurat și agregatul copiilor. Etichetați valoarea vizibilă după sursă, astfel încât cititorul să nu confunde timpul publicării ori suma acțiunilor cu timpul total al scenariului; nu fabricați durata execuției dintr-un copil.
-- [ ] Adăugați un control în browser cu o așteptare lentă neinstrumentată în jurul unor pași rapizi înregistrați, altul cu durata explicită a execuției unei faze și unul pentru agregatul clasei. Verificați că Overview, Tests, tooltip/ARIA și expandarea completă exprimă același sens al fiecărei durate. Rerulați proba consumerului J7 pe JAR-ul publicat înainte de închidere.
+[Contractul de timp](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verificarea în release](../../release/reporting-scenario-duration/README.md)
 
 <a id="report-profile-labels---convention-of-visible-text"></a>
 <a id="report-profile-labels--convenția-textului-vizibil"></a>
@@ -354,3 +343,28 @@ Verificați mai întâi dacă un JAR calificat mai nou distinge deja timpul tota
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Probele pentru durata scenariului</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-SCENARIO-CLOCK-EN
+    status: ACTIVE
+    base: fd54271adf210b7e4195fcc37ca5f4008852936e
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+  - id: REPORT-SCENARIO-CLOCK-RO
+    status: ACTIVE
+    base: ddac4892203c9139d73f0750f5c8eee81e0f02c7
+    expires: 2027-01-05
+    reason: Verify scenario elapsed time and measured steps in both renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
+```
+
+</details>

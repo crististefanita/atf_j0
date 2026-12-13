@@ -292,6 +292,10 @@ testChanges:
 
 </details>
 
+<a id="reporting-scenario-duration-verification"></a>
+
+[Durata scenariului](../../reporting/ATF_Large_Report_Navigation.md#scenario-duration) leagă contractul din browser de [dovezile pe sursă, JAR fizic și J7](../../../release/reporting-scenario-duration/README.md).
+
 <a id="report-qualified-release-dossier-2026-11-24"></a>
 <a id="report-qualified-release-dossier"></a>
 

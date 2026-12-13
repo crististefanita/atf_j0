@@ -48,7 +48,6 @@ Tabelul ordonează constatările de mentenanță Reporting care au deja o notă.
 
 | Constatare | Prioritate / 100 | Verificare rămasă |
 |---|---:|---|
-| [Timpul total al scenariului](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Separă timpul total al scenariului de suma timpilor pe pași. |
 | [Contractul de publicare](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verifică instrumentele declarate și metadatele de distribuție. |
 | [Profilul de observație UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Leagă captura de acțiunea și contextul declarate. |
 | [Insigna de rezultat în rendererul de rezervă](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Măsoară insigna WARNING în celula cu rezultatul. |

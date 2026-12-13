@@ -294,6 +294,8 @@ Codul păstrează două modele immutable cu responsabilități locale distincte,
 <a id="ora-afișată-și-timestamp-ul-fișierului"></a>
 ### Ora afișată și timestamp-ul fișierului
 
+[Durata scenariului și suma pașilor](../docs/reporting/ATF_Large_Report_Navigation.md#scenario-duration)
+
 - Ora vizibilă folosește `HH:mm:ss`, fără `AM/PM`, în navbar, Overview, Tests,
   loguri și Categories; data/ora completă folosește `yyyy-MM-dd HH:mm:ss`.
 - `ExtentReportTimestampReporter` adaptează numai prezentarea Spark, inclusiv

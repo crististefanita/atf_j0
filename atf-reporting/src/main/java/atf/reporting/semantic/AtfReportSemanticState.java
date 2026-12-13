@@ -4,6 +4,7 @@ import atf.reporting.contract.evidence.ReportEvidenceOwner;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
+import atf.reporting.model.timing.ReportScenarioTiming;
 import atf.reporting.semantic.tags.ReportTags;
 import atf.reporting.ui.model.AtfUiActionRecord;
 
@@ -13,6 +14,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.OptionalLong;
+
+import static java.util.concurrent.TimeUnit.NANOSECONDS;
 
 /**
  * Mutable aggregate behind the semantic lifecycle boundary.
@@ -40,6 +44,13 @@ final class AtfReportSemanticState {
                 .map(ClassState::snapshot).toList());
     }
 
+    Map<String, ReportScenarioTiming> scenarioTimings() {
+        var timings = new LinkedHashMap<String, ReportScenarioTiming>();
+        classes.values().forEach(owner -> owner.scenarios.forEach(scenario -> {
+            if (scenario.completed()) timings.put(scenario.id(), scenario.timing);
+        }));
+        return Map.copyOf(timings);
+    }
     static final class ClassState {
         private final String name;
         private final String packageName;
@@ -67,7 +78,11 @@ final class AtfReportSemanticState {
         private final List<String> tags;
         private final List<PhaseState> phases = new ArrayList<>();
         private AtfReportStatus status = AtfReportStatus.INFO;
+        private final long startedAt = System.nanoTime();
         private boolean completed;
+        private ReportScenarioTiming timing;
+
+        ReportScenarioTiming timing() { return timing; }
 
         private ScenarioState(String id, String name, Collection<String> tags) {
             this.id = id;
@@ -87,12 +102,18 @@ final class AtfReportSemanticState {
 
         void complete(AtfReportStatus status) {
             ensureOpen("scenario");
+            long elapsedNanos = System.nanoTime() - startedAt;
             if (phases.stream().anyMatch(phase -> !phase.completed())) {
                 throw new IllegalStateException("Cannot complete scenario before all phases are complete");
             }
             var evidence = new ReportStatusAggregator();
             phases.forEach(child -> evidence.record(child.status));
             this.status = evidence.resolve(status);
+            var steps = phases.stream().flatMap(phase -> phase.nodes.stream())
+                    .mapToLong(NodeState::stepNanos).filter(value -> value >= 0).summaryStatistics();
+            var stepTotal = steps.getCount() == 0 ? OptionalLong.empty()
+                    : OptionalLong.of(NANOSECONDS.toMillis(steps.getSum()));
+            timing = new ReportScenarioTiming(NANOSECONDS.toMillis(elapsedNanos), stepTotal);
             completed = true;
         }
 
@@ -177,6 +198,7 @@ final class AtfReportSemanticState {
 
         boolean completed();
         AtfReportStatus status();
+        default long stepNanos() { return -1; }
     }
 
     private record ObservationState(AtfReportSemanticSnapshot.ObservationSnapshot value) implements NodeState {
@@ -193,7 +215,11 @@ final class AtfReportSemanticState {
         private final List<String> assertionNames = new ArrayList<>();
         private AtfReportStatus assertionStatus = AtfReportStatus.INFO;
         private AtfReportStatus status = AtfReportStatus.INFO;
+        private final long startedAt = System.nanoTime();
         private boolean completed;
+        private long elapsedNanos;
+
+        @Override public long stepNanos() { return elapsedNanos; }
 
         private AssertionStepState(String title) { this.title = title; }
 
@@ -208,9 +234,11 @@ final class AtfReportSemanticState {
 
         void complete(AtfReportStatus status) {
             ensureOpen();
+            long duration = System.nanoTime() - startedAt;
             var evidence = new ReportStatusAggregator();
             evidence.record(assertionStatus);
             this.status = evidence.resolve(status);
+            elapsedNanos = duration;
             completed = true;
         }
 
@@ -238,7 +266,11 @@ final class AtfReportSemanticState {
         private int uiActionCount;
         private int screenshotCount;
         private AtfReportStatus status = AtfReportStatus.INFO;
+        private final long startedAt = System.nanoTime();
         private boolean completed;
+        private long elapsedNanos;
+
+        @Override public long stepNanos() { return elapsedNanos; }
 
         private RequestState(String title, String method, String path) {
             this.title = title == null ? "" : title;
@@ -285,12 +317,14 @@ final class AtfReportSemanticState {
 
         void complete(AtfReportStatus status) {
             ensureOpen();
+            long duration = System.nanoTime() - startedAt;
             if (validations.stream().anyMatch(validation -> !validation.completed())) {
                 throw new IllegalStateException("Cannot complete request before all validations are complete");
             }
             var evidence = new ReportStatusAggregator();
             validations.forEach(child -> evidence.record(child.status));
             this.status = evidence.resolve(status);
+            elapsedNanos = duration;
             completed = true;
         }
 
