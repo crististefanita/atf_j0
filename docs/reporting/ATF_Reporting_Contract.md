@@ -414,7 +414,8 @@ Relations, verdict and identity of the original error shall be maintained, witho
 | Surface | What the reader sees |
 |---|---|
 | Tests · UI checkpoint | Expected and Actual use a preview. Expand a long value to read the complete redacted text in its own row. |
-| Fails and other assertion tables | The redacted preview links or leads to the original evidence. |
+| Fails | The redacted preview leads back to the original row. |
+| Other assertion tables | Values use the redacted preview. |
 | HTTP bodies | Their own display budget applies. |
 
 `assertionMaxDisplayCharacters` includes the ellipsis and defaults to 240 in Extent and fallback. Enter opens a value, End reaches its last line, and Escape closes it and returns focus to its summary.

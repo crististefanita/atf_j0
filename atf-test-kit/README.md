@@ -450,7 +450,9 @@ The command selects the sample called and builds the dependencies; does not decl
 <a id="proiecția-integrală-opțională"></a>
 ### Optional full projection
 
-`AssertionValueDisplay.retainingComparisons(limit, sanitizer)` keeps both sanitized operands in the original recorded check. Use it when the publisher owns the preview, such as a [UI checkpoint](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget). The default display keeps bounded rows and can still notify a `Projection` observer. JUnit evaluates the original operands once.
+- `AssertionValueDisplay.retainingComparisons(limit, sanitizer)` keeps both sanitized operands in the original recorded check. Use it when the publisher owns the preview, such as a [UI checkpoint](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget).
+- The default display keeps bounded rows and can still notify a `Projection` observer.
+- JUnit evaluates the original operands once.
 
 <a id="required-audit-in-test-body"></a>
 <a id="audit-obligatoriu-în-corpul-testului"></a>
