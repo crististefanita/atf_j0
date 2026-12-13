@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "testedSource": "13e97d102bddbb3ee60409c20556953a58303213",
+  "consumerDistributionCommit": "5f74890c34a22ed46e1afaa312d013aad53ed176",
+  "browser": "Playwright Java 1.49.0 / Chromium Headless Shell 131.0.6778.33",
+  "observation": {
+    "owner": "ShopOrderEvidenceComponentTest",
+    "scenario": "/invoices/guest · SUCCESS",
+    "phase": "TEST_BODY",
+    "title": "Order evidence",
+    "field": "ORDER EVIDENCE VERDICT",
+    "expected": "PASS",
+    "reportSha256": "6c3658d424230d5e2a979994206c135a73a860191e8ca52a9749598696e32f7b"
+  },
+  "neutralRefusals": [
+    "observation moved to another phase",
+    "observation removed from the selected phase"
+  ],
+  "native": [
+    {
+      "route": "source",
+      "class": "atf.ui.tests.extent.component.assertions.AssertionAuditObservationDisclosureComponentTest",
+      "case": "phaseObservationStaysIndependentFromBulkTreeExpansion",
+      "result": "PASS",
+      "nativeSha256": "eb330a3fafbf2e4a66fdc8bab6c2c99da177241d0f969a387fdae6ba6f151c17"
+    },
+    {
+      "route": "candidate",
+      "class": "atf.ui.tests.extent.component.assertions.AssertionAuditObservationDisclosureComponentTest",
+      "case": "phaseObservationStaysIndependentFromBulkTreeExpansion",
+      "result": "PASS",
+      "nativeSha256": "8fb3dd33b0f7656f2089bcf890e8c8550dcfae9e2a7d42d1b7ce8ff7b8f13dd0",
+      "coordinate": "atf.api:atf-reporting:1.0.0-SNAPSHOT",
+      "jarSha256": "936fbc2acbb7e966444305e391281c7dd4dcfe33c9ece53af381932eee0bef7f",
+      "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+    },
+    {
+      "route": "external",
+      "class": "atf.ui.tests.extent.component.assertions.AssertionAuditObservationDisclosureComponentTest",
+      "case": "phaseObservationStaysIndependentFromBulkTreeExpansion",
+      "result": "PASS",
+      "nativeSha256": "67fff39c45675714358c9365bb39ee6d24209924e6c9312494640c9067a9c2c7",
+      "coordinate": "atf.api:atf-reporting:1.0.0-j27",
+      "jarSha256": "3e9ad077928dad88a03e1d93ea2ed73a3191ae9e9fd9d6e4dba742a97975f25e",
+      "pomSha256": "783601b3337829ea8fce72a1d85c81d23cd73c2df0b5db9839f0aba4b4dc501b"
+    }
+  ]
+}
