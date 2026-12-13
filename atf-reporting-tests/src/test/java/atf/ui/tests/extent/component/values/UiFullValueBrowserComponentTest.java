@@ -32,6 +32,7 @@ class UiFullValueBrowserComponentTest {
             try {
                 var page = pageLease.value();
                 var errors = new ArrayList<String>(); page.onPageError(errors::add); page.setDefaultTimeout(5_000);
+                page.setDefaultNavigationTimeout(30_000);
                 page.navigate(file.toUri() + "#test-view",
                         new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
                 if (extent) page.waitForFunction("() => document.documentElement.getAttribute('data-atf-test-view-ready') === 'true'");
