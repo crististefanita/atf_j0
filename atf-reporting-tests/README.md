@@ -215,6 +215,8 @@ Phase markers retain the worker’s monotonic timestamps. If a watchdog check ra
 
 `ReportArtifactProfileComponentTest` separates static inspection from interactive verification. `BrowserProbeProcess` runs each probe in its own JVM; a factory blocked before navigation fails even when the input HTML satisfies static checks.
 
+For cold-start qualification, prepare the matching Playwright CLI and browser before launching the workers. Run the SDK smoke check and the artifact-profile matrix against reactor classes and the [physical JAR](#gate-ul-bibliotecii-distribuite). Each case starts a fresh worker with its own scratch directory. The matrix opens the assertion evidence and verifies the original rows in both renderers.
+
 | Boundary | Contract |
 |---|---|
 | Setup | 30 s for JVM/SDK startup, browser launch and `newPage`; no retry or relaxed threshold |

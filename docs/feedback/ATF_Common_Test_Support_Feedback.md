@@ -6,25 +6,23 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 holds the code, API, native tests, packaging and feedback Test Kit. J1 -J7 maintains their integration and oracles; consumes the verified pair from the lib, without parallel sources or native Kit. [Library contract](../architecture/ATF_Test_Kit_Library.md) describes the distinct distribution and acceptances.
-
 <a id="kit-library-151--distribuție-unică-fără-surse-paralele"></a>
 
-[Library contract](../architecture/ATF_Test_Kit_Library.md) maintains distribution, goals, local guide and independent acceptances. Code, natives and government of implementation remain in J0; consumers check their own binary and oracles.
+J0 owns the Test Kit source, API, native tests and package. Each consumer installs the verified JAR/POM pair and tests its own integration. [Library contract](../architecture/ATF_Test_Kit_Library.md)
 
 <a id="kit-assertion-overloads--compatibilitatea-capturii-cu-aserțiunea-originală"></a>
 
-[Contract of assertions](../../lib/README.TestKit.md#scope-și-integrare) maintains JUnit semantics, lazy diagnosis and adaptor scope; native regressions belong to J0.
+[Assertion contract](../../lib/README.TestKit.md#scope-și-integrare) covers JUnit semantics, deferred diagnostics and adapter responsibilities.
 
 <a id="kit-acceptance-diagnostics-123--reuse-scope-preserve-causes"></a>
 <a id="kit-acceptance-diagnostics-123--reutilizează-scope-ul-și-păstrează-cauzele"></a>
 ## KIT-ACCEPTANCE-DIAGNOSTICS-123 — reuse scope, preserve causes
 
-**P2 · Test Kit J0; lasers and oracles remain in the consumptions.** J2 SqlReportAcceptance displays some errors like DefaultFailure; Eventuate repeats save / restore, and J3 repeats scouts and may lose the diagnosis of the failed process. ScopedAcceptanceRun and FailureAwareCleanup are existing mechanisms; the first one retrieves property and collects artifacts only after normal return.
+**P2 · Test Kit J0.** Consumers own test launchers and expected results. J2 `SqlReportAcceptance` can report a generic `DefaultFailure`. Eventuate repeats configuration save and restore. J3 repeats launch scope handling and can lose the failed process's diagnostic. `ScopedAcceptanceRun` restores the previous property value even when execution fails and collects artifacts after a successful callback. `FailureAwareCleanup` preserves the primary cause during cleanup.
 
-- [ ] Prove two concrete adapters prior to expansion: neutral result with original cause, number of containers / tests, explicit selection and limited diagnostic references; exact restoration including Error, publication and collection failed.
-- [ ] Keep checks for zero tests, failed container, expected assertion, unexpected exception and failed sink diagnosis. The primary error remains the same; capture and cleanup are secondary.
-- [ ] JUnit launching remains at the adapter; do not enter renderer, Kafka / JDBC, ASR, global mutable context or new mode only for reuse of a loop. BoundedProcess and CleanupRegistry remain primitive production with other contracts.
+- [ ] Qualify two adapters before extending the API. Check that the neutral result preserves the original cause, container and test counts, explicit selection and bounded diagnostic references. Verify restoration after `Error`, failed publication and failed collection.
+- [ ] Cover zero tests, a failed container, an expected assertion failure, an unexpected exception and a failed diagnostic sink. Preserve the primary error and record capture and cleanup errors as suppressed exceptions.
+- [ ] Keep JUnit launching in each adapter. Reuse the existing lifecycle primitives within their current scope. Rendering, Kafka, JDBC and ASR stay with their owners. `BoundedProcess` and `CleanupRegistry` retain their own production contracts.
 
 <a id="comparison-retention---coordination-with-reporting"></a>
 <a id="retenția-comparațiilor--coordonare-cu-reporting"></a>
@@ -41,10 +39,10 @@ The [Test Kit capture contract](../../atf-test-kit/README.md#optional-full-proje
 <a id="kit-concurrency-152--calificare-jupiter-paralelă"></a>
 ## KIT-CONCURRENCY-152 - parallel Jupiter qualification
 
-**P2 · owner J0; Android adoption at J4.** Proba ScopedComponentAuditExtensionComponentTest disables Jupiter parallelism; competing controls of primitives do not qualify for the current cycle alone. The criterion is taken from J4 without declaring new implementation.
+**P2 · J0 owns qualification. J4 owns Android adoption.** `ScopedComponentAuditExtensionComponentTest` disables Jupiter parallel execution. Qualify the extension with parallel classes and methods as well as the existing tests of the individual primitives.
 
-- [ ] Competitive Jupiter classes and methods: creation / closure once per owner, separate audit per invoicing, original cause kept in preparation / failed publication. Keep class and suite owners separately.
-- [ ] ScopedAcceptanceRun only serializes its calls; the sample with the competing external reader and injected error must show the restoration and limitation of the insulation of global properties. Do not promise global isolation by a local monitor.
+- [ ] Verify that each owner creates and closes resources once. Keep a separate audit per invocation and preserve the original cause when preparation or publication fails. Check class and suite ownership separately.
+- [ ] Run `ScopedAcceptanceRun` with a concurrent external reader and an injected error. Verify restoration and show when the temporary JVM property is visible outside cooperating calls.
 
 
 <a id="kit-launch-plan---neutral-context-for-actual-selection"></a>

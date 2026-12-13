@@ -58,20 +58,19 @@ flowchart LR
 
 | Change in reference | Delivery to each consumer | Required evidence |
 |---|---|---|
-| Reporting Java, assets, API or POM | new version, JAR / POM and provenance; adoption documents | native, permanent regressions and gate on physical JAR |
-| Core Java, API or POM | new version, JAR/POM pair and provenance | Native, physical JAR and local acceptance checks for each affected consumer |
-| Reporting regression only | tests remain in J0; check relevance for the consumed version | negative reproduction and acceptance on affected binary; without copying the harness live |
-| Test Kit, Console or Mock | new version and JAR/POM pair only in explicitly adopting consumers; source and native tests remain in J0 | native, contracts on JAR and the acceptance of each consumer |
-| Debug UI | J0 owns module, native tests and shared feedback; consumer verifies the standalone pair | J0 source package tests, then consumer physical JAR/POM, provenance, scope and documentation acceptance |
-| Validation / UI or Shop / AutoEx adapters | only sources and samples selected for the same behaviour | comparison with local changes and owner tests; a new JAR Reporting is not by default necessary |
-| documentation or reference movement | contracts and links adapted to the deployment | Documentary governance; without new binary version solely for renaming a directory |
+| Reporting source, assets, API or POM | New JAR/POM version with provenance and adoption guide | Native regressions and tests against the physical JAR |
+| Core source, API or POM | New JAR/POM version with provenance | Native tests, physical JAR and acceptance by each affected consumer |
+| Reporting regression | J0 keeps the test harness and checks the affected version | Reproducer and acceptance on the affected binary |
+| Test Kit, Console or Mock | Adopting consumers receive the pair. J0 keeps source and native tests. | Native tests, JAR contract checks and consumer acceptance |
+| Debug UI | J0 owns source, native tests and shared feedback. Consumers verify the standalone pair. | Producer tests, package provenance, scope and consumer documentation |
+| Validation, UI, Shop or AutoEx adapters | Select source and fixtures that apply to the consumer. | Reconcile local changes and run the responsible module's tests. |
+| Documentation or moved reference | Update the affected contracts and links. | Run documentation governance. |
 
 - Each selected library has one JAR/POM pair under `lib`. The [provenance manifest](../../lib/library-provenance.json) records the package identities and hashes.
-- POM reactor, `.git`, `testChanges` bases, local configurations,
-  caches, outputs and reports are not copied by mirror.
+- Keep reactor POMs, `.git`, `testChanges` bases, local configuration,
+  caches, outputs and reports with their own checkout.
 - J0 owns shared library feedback. Consumer feedback covers local integration and product acceptance.
-  Each delivery names its consumers, and source and native tests stay in J0.
-  The consumer closes shared feedback after verifying the synchronized code locally.
+  Each delivery identifies its consumers. J0 records producer verification. Each consumer records acceptance against the installed package.
 
 <a id="maintenance-increment-protocol"></a>
 
@@ -101,14 +100,10 @@ flowchart LR
 <details>
 <summary><strong>Legend - a traceable increment with separate acceptance</strong></summary>
 
-- Feedback keeps a trigger and a closing criterion; the owner remains
-  to the module that holds the behavior.
-- The staggered sample shall be tested for the isolated change.
-  They reconcile before the promotion.
-- Only a library change produces a new pair JAR / POM.
-  The pairs check the ownership and artifacts; native consumer tests check project behaviour after adoption.
-- The dotted edges turn failure to feedback with the concrete gaping; do not close
-  automatic requirement at first green gate.
+- The module responsible for the behavior owns the reproducer and closure criterion.
+- Run the focused check in isolated staging and reconcile source, tests and documentation before publishing.
+- A library change produces a new JAR/POM pair. The producer qualifies the package and each consumer verifies it after adoption.
+- Dashed arrows return unmet criteria to the feedback register.
 - `Origin` receives only approved and reconciled files without outputs
   generated from staging.
 
@@ -149,8 +144,8 @@ The short labels shall be kept as follows:
 |---|---|
 | current owner | `maintenanceReference` indicates J0 and maintenance targets |
 | existing build | `producerDirectory`, commit, hashes and acceptance describe the original execution; never rewrite them as if that execution ran in J0 |
-| next build | record the actual snapshots in J0 and the executed acceptances, without inheriting earlier execution results |
-| CRLF / LF differences | Explain them separately; text equivalence does not replace byte-for-byte hashes of an artifact or its published inputs |
+| next build | Record the J0 snapshot and the acceptance checks that actually ran. |
+| CRLF / LF differences | Use the hashes of the physical artifact and its published inputs. |
 | Git controls | actual bases per checkout; historical checks are not based on text replacement |
 
 The building and promotion follow [isolated process](ATF_Build_And_Execution_Safety.md). The inventory contract is at [Owner of governance](../../atf-tests/README.md#inventarul-comun-al-surselor-java).

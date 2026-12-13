@@ -35,12 +35,10 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 - Cover a module added after the initial inventory, a missing or empty README, and a source link or redirect standing in for module documentation. Keep branch-specific headings configurable and verify the check in the default governance suite.
 - Use the Chess consumer check as the first adoption case and exercise the shared check on a fixture with a different module layout.
 
-## DOC-GUIDE-PROSE — remaining maintenance terminology
+<a id="doc-guide-prose--remaining-maintenance-terminology"></a>
+<a id="doc-guide-prose--terminologia-rămasă-a-mentenanței"></a>
 
-**Status: Open.** Review launcher/scope terminology in [active Test Kit feedback](ATF_Common_Test_Support_Feedback.md) and consumer/synchronization wording in the [workspace protocol](../execution/ATF_Workspace_Synchronization.md) against Romanian peers and live owners.
-
-- Preserve unresolved criteria, executable commands and original test-change bases; remove closed-result narration rather than translating it.
-- Close after the selected passages read naturally, preserve the same contract in both editions and pass documentation governance.
+[Test Kit feedback](ATF_Common_Test_Support_Feedback.md#kit-acceptance-diagnostics-123--reuse-scope-preserve-causes) and the [workspace protocol](../execution/ATF_Workspace_Synchronization.md#delivered-changes) describe launcher ownership, package adoption and local acceptance.
 
 <a id="source-language-english-2026-11-24"></a>
 <a id="source-language-en-2026-11-24--english-source-and-comments"></a>
