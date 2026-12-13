@@ -2,6 +2,7 @@ package atf.reporting.extent;
 import atf.reporting.duration.AtfDurationFormatter;
 import atf.reporting.model.timing.ReportPhaseTiming;
 import atf.reporting.console.AtfConsoleEvent;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
@@ -12,10 +13,17 @@ import atf.reporting.semantic.AtfReportSemanticRecorder;
 
 import com.aventstack.extentreports.ExtentTest;
 
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 
 final class ExtentPhaseScope implements AtfReportPorts.Phase {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.EXECUTION_TIMING, AtfReportCapability.OBSERVATION,
+            AtfReportCapability.ASSERTION_STEP, AtfReportCapability.PHASE_DIAGNOSTIC);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final ExtentReportTree tree;
     private final ExtentScenarioScope scenario;
     private final ExtentTest phase;

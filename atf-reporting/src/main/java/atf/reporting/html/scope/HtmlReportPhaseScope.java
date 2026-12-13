@@ -4,6 +4,7 @@ import atf.reporting.model.timing.ReportPhaseTiming;
 
 import atf.reporting.console.AtfConsoleEvent;
 import atf.reporting.console.AtfConsoleSink;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
@@ -11,10 +12,17 @@ import atf.reporting.html.HtmlReportSemanticDocument;
 import atf.reporting.markup.ExtentReportNodeSupport;
 import atf.reporting.semantic.AtfReportSemanticRecorder;
 
+import java.util.Set;
 import java.util.function.Consumer;
 
 /** Coordinates one scenario phase and exposes request-level reporting ports. */
 public final class HtmlReportPhaseScope implements AtfReportPorts.Phase {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.EXECUTION_TIMING, AtfReportCapability.OBSERVATION,
+            AtfReportCapability.ASSERTION_STEP, AtfReportCapability.PHASE_DIAGNOSTIC);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final HtmlReportSemanticDocument.PhaseModel model;
     private final String consoleName;
     private final AtfReportSemanticRecorder.PhaseHandle semantic;

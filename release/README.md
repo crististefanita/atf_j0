@@ -10,3 +10,4 @@
 - [Admiterea surselor](source-admission/README.md)
 - [Acceptanța Test Kit și responsabilitățile în paralel](test-kit-acceptance/README.md)
 - [Pornirea browserului la rece](reporting-browser-startup/README.md)
+- [Compatibilitatea API Reporting](reporting-public-api/README.md)

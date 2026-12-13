@@ -1,0 +1,76 @@
+import atf.reporting.audit.ReportAuditSnapshot;
+import atf.reporting.console.AtfConsoleSink;
+import atf.reporting.contract.AtfAssertion;
+import atf.reporting.contract.AtfReportPorts;
+import atf.reporting.extent.session.ExtentReportSession;
+import atf.reporting.html.HtmlReportSession;
+import atf.reporting.model.ReportExecutionEvidence;
+import atf.reporting.model.ReportField;
+import atf.reporting.model.ReportObservation;
+import atf.reporting.ui.UiExtentReportOptions;
+import atf.reporting.ui.UiExtentReportSession;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+
+import static atf.reporting.contract.AtfReportStatus.PASS;
+
+public final class PublicApiClient {
+    public static void main(String[] args) throws Exception {
+        Path expectedJar = Path.of(args[0]);
+        Path actualJar = Path.of(AtfReportPorts.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        if (!Files.isSameFile(expectedJar, actualJar)) throw new AssertionError("Wrong Reporting code source");
+        Path reports = Files.createDirectories(Path.of(args[1]));
+
+        var legacyRecord = new ReportAuditSnapshot.Failures(1, 1, 1, false);
+        if (legacyRecord.failedScenarioCount() != 1) throw new AssertionError("Legacy constructor changed");
+        recordReport(new HtmlReportSession(reports.resolve("fallback.html")));
+        recordReport(new ExtentReportSession(reports.resolve("extent.html")));
+        recordUi(UiExtentReportSession.openConfiguredResolved(reports, "ui-bridge.html", AtfConsoleSink.noOp()));
+        recordUi(UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(reports)
+                .fileName("ui-typed.html").timestampEnabled(false).build()));
+        System.out.println("REPORTING_CLIENT_OK fallback extent ui-bridge ui-typed");
+    }
+
+    private static void recordReport(AtfReportPorts.Session session) throws Exception {
+        try (session; var scenario = session.startScenario("PublicClient", "Compatible API scenario", List.of());
+             var phase = scenario.startPhase("Body")) {
+            phase.observation(observation());
+            try (var step = phase.startAssertionStep("External assertions")) {
+                step.assertions(List.of(new AtfAssertion("Compatible assertion", "OK", "OK", true)));
+                step.complete(PASS);
+            }
+            try (var request = phase.startRequest("External request", "GET", "/compatibility")) {
+                request.json("Portable response", "{\"proof\":true}");
+                request.execution((Object) new ReportExecutionEvidence(null, 1, Duration.ofMillis(4), List.of(), List.of(), null, null));
+                request.complete(PASS);
+            }
+            phase.complete(PASS);
+            scenario.complete(PASS);
+        }
+        checkReport(session.reportPath(), "Compatible assertion");
+    }
+
+    private static void recordUi(UiExtentReportSession session) throws Exception {
+        try (session; var scenario = session.startScenario("PublicClient", "example", "UI factory", List.of());
+             var phase = scenario.startPhase("Body")) {
+            phase.observation(observation());
+            phase.complete(PASS);
+            scenario.complete(PASS);
+        }
+        checkReport(session.reportPath(), "UI factory");
+    }
+
+    private static ReportObservation observation() {
+        return new ReportObservation("Public client observation", List.of(new ReportField("Mode", "external")), List.of(), List.of());
+    }
+
+    private static void checkReport(Path report, String expected) throws Exception {
+        String html = Files.readString(report);
+        if (!html.contains("Public client observation") || !html.contains(expected)) {
+            throw new AssertionError("Missing supported evidence in " + report.getFileName());
+        }
+    }
+}

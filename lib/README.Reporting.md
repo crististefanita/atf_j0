@@ -15,6 +15,7 @@ Reporting publică datele, comparațiile și verdictul callerului în Extent/fal
 | Ports / fallback | `AtfReportPorts` / `HtmlReportSession` |
 | HTTP observat | `request.execution(ReportExecutionEvidence)`, cu `ReportResponse` |
 | Capturi | `UiExtentReportSession`; PNG integral |
+| Semnături susținute și capabilități | [API public](../atf-reporting/README.md#supported-public-api) |
 
 <a id="minimal-example"></a>
 <a id="exemplu-minim"></a>

@@ -91,7 +91,7 @@ Testele consumerului păstrează expected independent și controale negative. Un
 | Previzualizare | [ReportingSettings](../atf-reporting/src/main/java/atf/reporting/configuration/ReportingSettings.java) are implicit 240; `ReportingPreviewConfigurationComponentTest` verifică override-uri 18/480, cu elipsa inclusă în limită |
 | Resursă lipsă | Fiecare renderer refuză JAR-ul fără `table-viewport.css`, păstrează raportul anterior și nu lasă workspace abandonat |
 
-Copiile, procesele și logurile rămân în TMP. Consumul artifactului nu califică întregul API public; [criteriile de release](../docs/feedback/ATF_Reporting_Feedback.md) rămân separate.
+[Compatibilitatea API public](../release/reporting-public-api/README.md) consemnează verificările pe sursă și rutele distincte de compilare și execuție pe JAR fizic. Proba de artefact verifică păstrarea dovezii declarate în HTML.
 
 <a id="portable-receipt-for-evidence-of-publication"></a>
 <a id="receipt-portabil-pentru-dovezile-publicării"></a>

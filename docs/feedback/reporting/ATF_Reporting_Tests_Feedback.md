@@ -115,13 +115,8 @@ J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu
 Probele permanente pentru inspector, timing, PNG, navigare și pornirea la rece sunt documentate la [ownerul testelor](../../../atf-reporting-tests/README.md), în [contractul de audit](../../reporting/ATF_Inline_Audit_Contract.md#acceptanță-permanentă) și în [contractul de navigare](../../reporting/ATF_Large_Report_Navigation.md#permanent-verification).
 <a id="public-adapter-and-api-client-boundary"></a>
 <a id="limita-adaptorului-public-și-a-clientului-api"></a>
-## Limita adaptorului public și a clientului API
 
-[Ghidul bibliotecii](../../../lib/README.Reporting.md) deține exemplul portabil; compatibilitatea API-ului susținut și capabilitățile adaptoarelor rămân deschise mai jos.
-
-- [ ] Caracterizați adaptoarele legacy ușoare: capturile, acțiunile, diagnosticele de execuție și agregatele obligatorii sunt publicate sau primesc un refuz explicit de capabilitate; un apel fără efect nu este dovadă auditabilă.
-- [ ] Exercitați un client declarat susținut contra JAR-ului fizic, fără clase
-      interne ale producerului; comparați separat semnăturile susținute și presupunerile runtime/vendor. Ghidul existent demonstrează numai exemplul documentat și publicarea de bază.
+[API public și capabilitățile adaptoarelor](../../../atf-reporting/README.md#supported-public-api) · [Verificarea clientului public și a adaptoarelor](../../../release/reporting-public-api/README.md)
 
 <a id="report-unit-baseline-149--restore-the-complete-existing-unit-gate"></a>
 

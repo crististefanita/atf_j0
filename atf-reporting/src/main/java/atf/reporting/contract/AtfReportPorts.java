@@ -11,6 +11,9 @@ import atf.reporting.ui.network.ReportNetworkInspector;
 import atf.reporting.evidence.profile.ReportUiActionDetailsMode;
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.EnumSet;
+import java.util.Set;
 
 /** Public renderer contract. Consumers provide data; reporting owns rendering. */
 public final class AtfReportPorts {
@@ -34,7 +37,25 @@ public final class AtfReportPorts {
         String id(); Phase startPhase(String name); void complete(AtfReportStatus status);
         boolean hasWarnings(); @Override void close();
     }
-    public interface Phase extends AutoCloseable {
+    /** Optional evidence declared by the adapter that owns this scope. */
+    public interface EvidencePort {
+        default Set<AtfReportCapability> capabilities() { return Set.of(); }
+
+        /** Check required evidence before submitting it to the adapter. */
+        default void requireCapabilities(AtfReportCapability... required) {
+            var missing = EnumSet.noneOf(AtfReportCapability.class);
+            Collections.addAll(missing, required);
+            missing.removeAll(capabilities());
+            if (!missing.isEmpty()) {
+                throw new UnsupportedOperationException("Required report evidence is unavailable: " + missing);
+            }
+        }
+    }
+
+    public interface Phase extends EvidencePort, AutoCloseable {
+        @Override default Set<AtfReportCapability> capabilities() {
+            return supportsObservations() ? Set.of(AtfReportCapability.OBSERVATION) : Set.of();
+        }
         /** Execution measured by the caller, independently of renderer publication. */
         default void executionTiming(atf.reporting.model.timing.ReportPhaseTiming timing) {
             throw new UnsupportedOperationException("Execution timing is not supported");
@@ -62,7 +83,7 @@ public final class AtfReportPorts {
         void complete(AtfReportStatus status);
         @Override void close();
     }
-    public interface Request extends ValidationSink, AutoCloseable {
+    public interface Request extends ValidationSink, EvidencePort, AutoCloseable {
         void detail(String name, String value); void json(String label, String json);
         /** Typed HTTP body channel; the legacy JSON seam remains source-compatible. */
         default void body(ReportJsonBody body) {
@@ -80,7 +101,7 @@ public final class AtfReportPorts {
         @Override Validation startValidation(String title);
         void complete(AtfReportStatus status); @Override void close();
     }
-    public interface Validation extends ValidationSink.Scope, AutoCloseable {
+    public interface Validation extends ValidationSink.Scope, EvidencePort, AutoCloseable {
         /** Explicit assertion channel; legacy lightweight sinks may ignore it. */
         default void evidenceOwner(ReportEvidenceOwner owner) { }
         /**

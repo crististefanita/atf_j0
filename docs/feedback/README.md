@@ -48,7 +48,6 @@ Tabelul ordonează constatările de mentenanță Reporting care au deja o notă.
 
 | Constatare | Prioritate / 100 | Verificare rămasă |
 |---|---:|---|
-| [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | Declară API-ul susținut, capabilitățile adaptoarelor și compatibilitatea. |
 | [Timpul total al scenariului](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Separă timpul total al scenariului de suma timpilor pe pași. |
 | [Contractul de publicare](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verifică instrumentele declarate și metadatele de distribuție. |
 | [Profilul de observație UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Leagă captura de acțiunea și contextul declarate. |

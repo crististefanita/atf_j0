@@ -1,5 +1,6 @@
 package atf.reporting.html.scope;
 import atf.reporting.model.ReportScreenshot;
+import java.util.Set;
 import java.util.ArrayList;
 import atf.reporting.evidence.policy.UiActionScreenshotPolicy;
 import atf.reporting.evidence.profile.ReportUiActionDetailsMode;
@@ -8,6 +9,7 @@ import atf.reporting.model.ReportExecutionEvidence;
 import atf.reporting.model.ReportJsonBody;
 import atf.reporting.console.AtfConsoleEvent;
 import atf.reporting.console.AtfConsoleSink;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.ui.model.AtfUiActionRecord;
@@ -22,6 +24,12 @@ import java.util.function.Consumer;
 
 /** Coordinates request evidence and its nested validation port. */
 public final class HtmlReportRequestScope implements AtfReportPorts.Request {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.SCREENSHOT, AtfReportCapability.UI_ACTIONS,
+            AtfReportCapability.REQUEST_EXECUTION, AtfReportCapability.NETWORK_AGGREGATE);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final HtmlReportSemanticDocument.RequestModel model;
     private final String consoleName;
     private final AtfReportSemanticRecorder.RequestHandle semantic;

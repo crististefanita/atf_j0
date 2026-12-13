@@ -2,6 +2,7 @@ package atf.reporting.extent;
 import atf.reporting.evidence.policy.UiActionScreenshotPolicy;
 import atf.reporting.model.ReportExecutionEvidence;
 import atf.reporting.console.AtfConsoleEvent;
+import atf.reporting.contract.AtfReportCapability;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
 import atf.reporting.contract.ReportStatusAggregator;
@@ -20,12 +21,19 @@ import atf.reporting.ui.model.AtfUiEvidenceSource;
 import atf.reporting.evidence.profile.ReportUiActionDetailsMode;
 import com.aventstack.extentreports.ExtentTest;
 
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
 
 final class ExtentRequestScope implements AtfReportPorts.Request {
+    private static final Set<AtfReportCapability> CAPABILITIES = Set.of(
+            AtfReportCapability.SCREENSHOT, AtfReportCapability.UI_ACTIONS,
+            AtfReportCapability.REQUEST_EXECUTION, AtfReportCapability.NETWORK_AGGREGATE);
+
+    @Override public Set<AtfReportCapability> capabilities() { return CAPABILITIES; }
+
     private final ExtentReportTree tree;
     private final ExtentPhaseScope phase;
     private final ExtentTest request;

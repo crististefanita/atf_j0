@@ -70,7 +70,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API-ul susținut, compatibilitatea și capabilitățile adaptoarelor nu sunt delimitate suficient |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | timpul total al scenariului consumerului și suma afișată a pașilor necesită o distincție explicită |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | matricea runtime/vendor, operatorul repetabil și metadatele externe nu sunt încă o politică completă |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
@@ -104,33 +103,8 @@ flowchart LR
 
 <a id="report-public-api-43---sustained-area-and-ownership"></a>
 <a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
-## REPORT-PUBLIC-API-43 — suprafață susținută și ownership
 
-**Prioritate: 81/100** = impact 31 + lacună 24 + lucrabil 17 + documentare 9. **Owner:** fațadele `AtfReportPorts`, `ExtentReportSession`, `HtmlReportSession`, `UiExtentReportSession`, modelele și adaptoarele publice.
-
-Accesul Java `public` include și implementare: `ReportAssetComposer`, `ReportPublicationScope`, `ExtentReportTree` și adaptorul timestamp Spark. Namespace-ul întreg nu poate deveni automat o promisiune de compatibilitate.
-
-- `AtfReportPorts` referă `ReportNetworkInspector.JourneyAggregate`, în timp ce
-  inspectorul de proiecție folosește contractele de assertions. Modelul de boundary rămâne legat de clasa care calculează sumarul.
-- Compatibilitatea `Object`/reflection și numeroasele overload-uri UI sunt
-  păstrate în producție. Schimbarea lor cere inventarul apelanților, inclusiv main-ul Shop/AutoEx; extragerea nu autorizează ștergerea acestor punți.
-- Unele porturi opționale au implementări implicite fără efect. Un adaptor
-  extern are nevoie să știe ce evidence este suportat înaintea publicării.
-- `ReportAuditSnapshot.Failures` are cinci componente pentru cauze și scenarii
-  distincte. Constructorul legacy și simbolurile binare sunt păstrate; un record pattern Java cu patru componente cere adaptare la recompilare, probată separat cu `javac`. Delimitați explicit evoluția recordurilor în API-ul susținut.
-
-**Același increment:**
-
-- [ ] Delimitați intrări susținute, modele publice, extensii, bridge-uri legacy
-      și implementare internă. Inventariați folosirile reale înainte de restrângerea vizibilității ori mutarea pachetelor; păstrați punțile necesare.
-- [ ] Evaluați separarea modelelor neutre de calculul lor și folosirea
-      `UiExtentReportOptions` ca intrare coerentă, cu overload-uri vechi delegante. Nu creați clase sau module numai pentru a reduce dimensiunea fișierelor.
-- [ ] Stabiliți capabilități și refuzuri explicite pentru adaptoare: timing,
-      assertion-step, screenshot, UI action, execution, aggregate și nested request. Proba distinge dovada publicată de refuzul explicit al unei capabilități obligatorii.
-- [ ] Automatizați compatibilitatea suprafeței susținute și politica versiunilor.
-      Consumerul extern și comparația binară a incrementului există; ele nu declară automat suport pentru fiecare clasă Java publică.
-- [ ] Fixați un contract versionat, citibil automat, pentru simbolurile
-      susținute, punțile de compatibilitate și capabilitățile obligatorii. Pe perechile JAR/POM precedentă și candidată, rulați separat apelantul deja compilat și recompilarea lui. Un overload susținut eliminat și un adaptor care acceptă o capabilitate obligatorie fără să publice dovada trebuie să eșueze explicit. Un simbol intern înlocuit, fără apelant susținut, rămâne controlul pozitiv. Confruntați verdictul cu HTML-ul produs prin porturile publice. [Porturile](../../atf-reporting/src/main/java/atf/reporting/contract/AtfReportPorts.java)
+[API public și capabilitățile adaptoarelor](../../atf-reporting/README.md#supported-public-api) · [Verificarea clientului public și a adaptoarelor](../../release/reporting-public-api/README.md)
 
 <a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
 <a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
@@ -380,3 +354,32 @@ Verificați mai întâi dacă un JAR calificat mai nou distinge deja timpul tota
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Verificările API public Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-PUBLIC-API-CONTRACT-EN
+    status: ACTIVE
+    base: 234775920cfaa71999dd154040aee3bb942d913c
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+  - id: REPORT-PUBLIC-API-CONTRACT-RO
+    status: ACTIVE
+    base: 2367218a7c373433465e10e5de189b6ab48c4613
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+```
+
+</details>

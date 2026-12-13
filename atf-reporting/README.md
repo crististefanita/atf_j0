@@ -88,7 +88,31 @@ public final class ReportExample {
 
 </details>
 
-JAR-ul fizic poate fi consumat separat de reactor. Pregătirea pentru release are [criterii active de consolidare](../docs/feedback/ATF_Reporting_Feedback.md) pentru API susținut, release și portabilitatea documentelor. Oracolele și integrarea JAR/browser au [owner distinct în Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md).
+JAR-ul autonom are un [API public declarat](#supported-public-api). [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) deține probele independente pe JAR și în browser.
+
+<a id="supported-public-api"></a>
+<a id="api-public-sustinut"></a>
+## API public susținut
+
+[Manifestul versionat](src/main/resources/META-INF/atf/reporting-api-v1.txt) enumeră semnăturile JVM susținute și este inclus în JAR.
+
+| Graniță | Contract |
+|---|---|
+| Puncte de intrare | Folosește sesiunile Extent sau HTML, fațada de audit al aserțiunilor și opțiunile UI tipizate. Apelantul deține datele, configurația și verdictul. |
+| Extensii | Porturile neutre primesc dovezi tipizate. Apelează `requireCapabilities(...)` pe portul care deține dovada obligatorie înainte de publicare. Refuzul `UnsupportedOperationException` enumeră capabilitățile lipsă. |
+| Punți de compatibilitate | Fabricile UI existente, JSON legacy, `execution(Object)` și constructorul `Failures` cu patru argumente își păstrează semnăturile. Pentru clienți noi folosește opțiuni UI și date de execuție tipizate. |
+| Modele | Manifestul include semnăturile modelelor publicate. `JourneyAggregate` păstrează numele binar existent. La recompilare, un record pattern urmează numărul și ordinea componentelor declarate. |
+| Implementarea rendererului | Manifestul delimitează compatibilitatea pentru consumatori. Compoziția randării, resursele și integrarea cu furnizorii evoluează odată cu implementarea. |
+
+| Port Extent și fallback | Dovezi opționale |
+|---|---|
+| Fază | Durata execuției, observație, pas de aserțiuni și diagnostic de execuție |
+| Cerere | Captură, acțiuni UI, execuția cererii și agregat de rețea |
+| Validare | Captură, captură multimedia, acțiuni UI și cerere imbricată |
+
+Un adaptor simplu pornește cu capabilitățile opționale nedeclarate și păstrează suportul existent pentru observații. Califică fiecare capabilitate declarată în HTML-ul final, pe profilul selectat.
+
+[Verificarea perechii](../atf-tests/tools/reporting-api-compatibility.ps1) rulează clientul deja compilat și îl recompilează pe candidat. O livrare păstrează semnăturile susținute și punțile versiunii anterioare. O rupere planificată cere versiune explicită de contract și rută de migrare înainte de livrare.
 
 <a id="choose-adoption-route"></a>
 <a id="alege-traseul-de-adopție"></a>
@@ -103,7 +127,7 @@ JAR-ul fizic poate fi consumat separat de reactor. Pregătirea pentru release ar
 
 Linkurile spre `../docs` și modulele vecine descriu integrarea în reactorul ATF. Intrarea portabilă folosește destinații interne bibliotecii; migrarea întregii documentații și livrarea ei în distribuție rămân criterii de release.
 
-Compilarea izolată, consumul JAR-ului fizic și randarea sunt dovezi distincte. Exemplul de mai sus demonstrează porturile folosite; nu declară întregul API drept stabil pentru release. [Delimitarea API-ului și compatibilitatea](../docs/feedback/ATF_Reporting_Feedback.md) rămân criterii explicite, chiar când artifactul candidat poate fi consumat.
+Compilarea izolată, consumul JAR-ului fizic și randarea au verificări distincte. [Contractul API public](#supported-public-api) definește garanțiile fiecărui punct de intrare susținut.
 
 <a id="limits-of-the-autonomous-library-and-the-canonical-consumer"></a>
 <a id="limitele-librăriei-autonome-și-consumatorul-canonic"></a>
