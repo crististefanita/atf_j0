@@ -299,28 +299,3 @@ Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără sc
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
-
-<details>
-<summary><strong>Admiterea probei pentru PNG observat</strong></summary>
-
-```yaml
-testChanges:
-  - id: REPORT-OBSERVED-PNG-EN
-    status: ACTIVE
-    base: 48d41a6559a286dbe2cafb4d7b7191f4fd089471
-    expires: 2027-01-05
-    reason: Verifică acțiunea, ownerul validării, legenda și identitatea PNG în raportul publicat.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
-  - id: REPORT-OBSERVED-PNG-RO
-    status: ACTIVE
-    base: 6e0aa6d7a0f460bee5179bbf96b600931590bee7
-    expires: 2027-01-05
-    reason: Verifică acțiunea, ownerul validării, legenda și identitatea PNG în raportul publicat.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
-```
-
-</details>
