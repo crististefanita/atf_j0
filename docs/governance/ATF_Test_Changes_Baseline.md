@@ -3455,3 +3455,39 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-result-badge-admission"></a>
+## Admiterea probei de geometrie RESULT
+
+[Verificarea în release](../../release/reporting-result-badge/README.md)
+
+<details>
+<summary><strong>Admiterea probei de geometrie RESULT</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-RESULT-BADGE-EN
+    status: VERIFIED
+    evidenceSha256: 010f206702f77022efcb1dfdbe21d98962b11e6c6dfcb02ec9e9ceff65ac6eed
+    base: 7b568008f2a855c62928971bfbe941d73dd6d4a6
+    expires: 2027-01-05
+    reason: Verifică geometria RESULT în ambele renderere și păstrează comparația și verdictul original.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=NarrowEvidenceReadabilityComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/ResultBadgeGeometryProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+  - id: REPORT-RESULT-BADGE-RO
+    status: VERIFIED
+    evidenceSha256: 65c9653d7f8067b7c6c6ebcc5a7aff83bfbe89ef13f050e54cc92e84bb437eb6
+    base: 373b96a98482736c655271fecba1fcd82d0f8ec3
+    expires: 2027-01-05
+    reason: Verifică geometria RESULT în ambele renderere și păstrează comparația și verdictul original.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=NarrowEvidenceReadabilityComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/ResultBadgeGeometryProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+```
+
+</details>
