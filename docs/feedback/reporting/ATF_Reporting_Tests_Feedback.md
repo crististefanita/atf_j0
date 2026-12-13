@@ -20,31 +20,20 @@ A library candidate also asks for the affected canonical samples, with the full 
 
 <a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
 <a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
-## REPORT-TEST-AUDIT-60 - identifiable evidence for each scenario
+## REPORT-TEST-AUDIT-60 — evidence owned by the selected scenario
 
-**Priority: 80/100** = impact 31 + 24 + workable 18 + documentation 7. **Owner:** Reporting tests for neutral and oracle fixture; consumers for the combination of fault and application expectation.
+**Priority 80/100** (impact 31 · gap 24 · feasibility 18 · documentation 7). Reporting Tests owns the generic oracle. The consumer provides the expected evidence.
 
-The search for a marker throughout HTML can find JavaScript template or proof of any other scenario. A joint report with several negative calls for identification of the scenario, phase, owner, order and original capture.
+`Owner → Scenario → Phase → Observation → Field`
 
-- Shop audit confirms and copies DOM hidden after runtime navigation: counting
-  The global 270 can be found by rows, although the active flower correctly displays 135. Oracle must identify the active host and the original comparison; visibility alone does not replace the semantic identity or inventory.
+The external probe matches those labels in the published report and checks the expected value in its row. The neutral fixture repeats the labels under another owner and scenario. Moving the observation to another phase or removing it must fail at the original location.
 
-Permanent regressions cover the original ACTION / OBSERVE / comparison orders, repeated failure labels, reverse navigation and reload. Keep [Catalogue contract](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java) and [published navigation tests](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java); do not reveal the nominal cover as a gap.
+| Open item | Acceptance |
+|---|---|
+| Remaining mutations | Complete the source/JAR matrix for capture and verdict changes. Change one item at a time and require its exact diagnostic. |
+| Fails keyboard focus | Check focus on the original Fails link when navigating back. Existing probes cover Enter and reopening the comparison after reload. |
 
-- [ ] Reconcile the remaining source/JAR mutation matrix per evidence kind and scenario; identify exactly which capture/owner/value degradation lacks an independent rejection before adding another fixture.
-- **Preserved limitation of generic external sample:** [AssertionAuditObservationDisclosureProbe.verify(Path)](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java) selects the first owner / discrete of the report, then unconditionally request `not captured` fixture text. Running on JUnit current Shop ratio has passed navigation in the browser, isolation of the collapsed state and opening of observation rows; the sample has subsequently failed only at this text waiting, unrelated to rendering. with internal fixture passes 1/1. It does not indicate a defect in the power supply, but that the module for external reports does not select the owner / scenario intentionally before applying a specific fixture oracle.
-The browser acceptance held by J1 now checks both real Maven reports. This delivery does not change the selection of the first owner from the generic sample above and does not close the neutral matrix of mutations.
-
-- [ ] Acceptance the external report to identify the host, phase and observation expected prior to the content verification. Replace the unconditionally marked mark from the first discourse with an explicit contract, neutral from fixture; the negatives must move or remove only the selected evidence and be refused for that reason.
-- [ ] Negative control only eliminates capture of a case, moves evidence to a
-      Sibling or only reversing its verdict; the oracle must refuse each variant without being satisfied by the script or any other scenario.
-- [ ] Explicit check the focus of the Fails link when browsing with the keyboard.
-      The existing samples already use Enter in Extent and fallback and check the return to exact comparison after reload. Space remains for disclosure.
-- [ ] Keep the default 240 preview and configured budgets; comparison
-      Full precedes the editorial. A mismatch by the limit of the preview remains FAIL without full publication of values or exposure of a secret.
-
-**Closure:** each focused degradation has observable refusal and diagnosis with the identity of the evidence. [Business sample of consumers](../../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) remains on application; neutral fixture does not bring Shop / AutoEx into Reporting Tests.
-
+Existing coverage includes [catalogue ownership](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java), [published navigation](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) and [full UI values](../../reporting/ATF_Reporting_Contract.md#assertion-value-budget).
 <a id="proof-required-for-handoff"></a>
 <a id="dovada-cerută-pentru-handoff"></a>
 ## Proof required for handoff
@@ -335,3 +324,30 @@ The gate must reject mismatched source, artifact or run identities, unreconciled
 - Static source/JAR profiles and independent Chromium rendering qualify different boundaries. They cannot turn the failed SDK worker into a green canonical browser gate.
 - Diagnose the initial driver handshake using the retained worker stack and owned-process inventory. Keep [phase budgets](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), original causes and cleanup of only owned processes.
 - Close only after cold source and physical-JAR workers initialize, navigate and expand audited assertions within the existing 30/60/5-second budgets, without retries or raised limits.
+
+<details>
+<summary><strong>External observation owner</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-EXTERNAL-OBSERVATION-EN
+    status: ACTIVE
+    base: c45c84c74733d6b499c5931b45a5d7a0d53a456d
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+  - id: REPORT-EXTERNAL-OBSERVATION-RO
+    status: ACTIVE
+    base: d3fd1e6d39d1d335e5730e53c469e08e04ee90b1
+    expires: 2027-01-03
+    reason: Select the original phase-owned observation and exercise its independent rejection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/assertions/AssertionAuditObservationDisclosureProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditObservationDisclosureComponentTest.java
+```
+
+</details>
