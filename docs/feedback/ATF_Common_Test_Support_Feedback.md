@@ -66,7 +66,7 @@ testChanges:
     base: 79d7b14077e0fc9862f0b5efe9e6417fee34d097
     expires: 2027-01-05
     reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-test-kit,atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
       - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
@@ -75,7 +75,7 @@ testChanges:
     base: d12af7162520126bd215f650599863bd7325bfc2
     expires: 2027-01-05
     reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-test-kit,atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
       - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
