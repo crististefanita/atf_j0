@@ -6,9 +6,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-This feedback holds the accuracy of the `atf-reporting-tests` samples: oracle, fixture, classpath, browsing and browser acceptance. [Implementation of the library](../ATF_Reporting_Feedback.md) keeps lifecycle, API publicly, publication and release; a repaired test does not necessarily close that criterion.
-
-A library candidate also asks for the affected canonical samples, with the full output kept in staging. A focused green selection does not certify the residual inventory.
+This register tracks open work on test fixtures, evidence and browser acceptance. The [Reporting Tests guide](../../../atf-reporting-tests/README.md) owns permanent checks and [library feedback](../ATF_Reporting_Feedback.md) owns open implementation work.
 
 | Mandatory decision | Refusal of a premature closure |
 |---|---|
@@ -27,6 +25,7 @@ A library candidate also asks for the affected canonical samples, with the full 
 | Permanent check | What it verifies |
 |---|---|
 | [External observation](../../../release/reporting-observation-owner/README.md) | Identifies the observation and field in the published scenario. Rejects removal and relocation. |
+| [Observed PNG](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Verifies the action ordinal, validation owner, caption and PNG bytes. Swapping valid images between equal-titled checkpoints is refused. |
 | [Published evidence mutations](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Reads the original ACTION, OBSERVE, screenshot and comparison under their assigned owners. Rejects independent changes to capture, ownership, values and verdict. |
 | [Return to Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Restores focus to the exact link after browser Back or keyboard return to the tab, including repeated labels. |
 

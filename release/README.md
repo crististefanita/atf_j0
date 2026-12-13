@@ -12,3 +12,4 @@
 - [Cold browser startup](reporting-browser-startup/README.md)
 - [Reporting API compatibility](reporting-public-api/README.md)
 - [Scenario elapsed and recorded steps](reporting-scenario-duration/README.md)
+- [Observed PNG ownership](reporting-observed-png/README.md)

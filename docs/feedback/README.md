@@ -48,7 +48,6 @@ This table orders scored Reporting maintenance findings. Priority combines impac
 
 | Finding | Priority / 100 | Remaining check |
 |---|---:|---|
-| [UI observation profile](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Bind the screenshot to its declared action and scope. |
 | [Fallback result badge](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Measure the WARNING badge in the result cell. |
 | [Flow evidence projection](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verify phase order, ownership, causes and time in both renderers. |
 

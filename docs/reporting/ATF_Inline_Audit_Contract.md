@@ -94,11 +94,12 @@ Closing, Escape and fit/zoom transitions must preserve the active invocation, di
 
 The implementation of the samples is in [Reporting Tests](../../atf-reporting-tests/README.md).
 
+<a id="composite-screenshot-evidence"></a>
 ## Composite screenshot evidence
 
 A checkpoint retains the supplied action sequence, comparisons, observations and original capture under its own scenario, phase and ordinal. The caller owns capture and evaluation; Reporting owns faithful publication and navigation.
 
-Observation-only screenshots use the explicit uiValidationAsMedia route. The empty-comparison THEN/flow-mode matrix remains separately characterized in feedback; a general step overload is not an implicit media capability.
+Use uiValidation for the observed checkpoint and its inline capture. The uiValidationAsMedia route remains available for visual evidence published as media.
 
 | Boundary | Stable contract |
 |---|---|
@@ -113,6 +114,28 @@ Observation-only screenshots use the explicit uiValidationAsMedia route. The emp
 
 Web captures preserve context at the declared 70% zoom. Android captures cover the full display. Each consumer qualifies its capture on the relevant runtime.
 
+<a id="observed-png-ownership"></a>
+### Observed PNG ownership
+
+~~~mermaid
+flowchart LR
+A["Scenario"] -->|contains| B["Phase"]
+B["Phase"] -->|owns| C["Original validation"]
+C["Original validation"] -->|identifies| D["Observed action"]
+C["Original validation"] -->|owns| E["Original PNG"]
+~~~
+
+<details>
+<summary><strong>Legend for observed PNG</strong></summary>
+
+- The caller supplies the action ordinal, operation and target, the caption, and SHA-256 of the original bytes.
+- The validation owns one OBSERVE row and one PNG link. An Extent reference may share the bytes with an identical PNG and keeps its local caption.
+
+</details>
+
+[Profile API](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) · [Permanent source and JAR probes](../../atf-reporting-tests/README.md#probe-inspector-timing-și-indicator-assertions)
+
+<a id="composite-evidence-acceptance"></a>
 ## Composite evidence acceptance
 
 | Neutral fixture | Required evidence | Independent negative |

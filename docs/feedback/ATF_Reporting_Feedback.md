@@ -25,7 +25,6 @@ Reporting holds neutral publication, safe summary, typed query and projection of
 |---:|---|---|
 | 1 | ports declare their capabilities and their sustained compatibility; no evidence required disappears in a default without effect | JAR consumer and neutral contracts |
 | 2 | Evidence keeps its owner, cause, timing and phase across both renderers. | Compare Extent and fallback with negative controls. |
-| 3 | profile can declare and check UI screenshot with owner and explicit action | source / JAR, Extent / fallback and negative controls |
 
 The refused builder releases the publication, and the renderer lifecycle is at [contract of the session](../../atf-reporting/README.md#publicare-și-ieșire). Assesses respect the executive inventory; these samples do not automatically close the external release.
 
@@ -35,25 +34,7 @@ Each extraction retains the facade and the compatibility required for real calle
 <a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
 ## REPORT-OBSERVATION-CONTRACT - the domain of the artifact validator
 
-**Priority: 72/100** (impact 29 · gap 20 · feasibility 16 · documentation debt 7). **Owner:** profile and inspector in Reporting; fixture and controls in Reporting Tests.
-
-- **Existing coverage.** `ReportArtifactProfile` says labels, verdicts
-  and the independent observation/assertion inventory without HTTP in Extent and fallback. `ReportArtifactProfileComponentTest` rejects omitted rows, degraded status, moved evidence and an incorrect renderer. [The inspector's contract](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită)
-- **PNG references.** `ReportArtifactResources` and `ScreenshotReferenceComponentTest`
-  check canon references and octets. Binding the catch to the independent intent of a scenario remains open.
-- **Lacuna.** for `uiValidation` with `AtfUiEvidenceSource.OBSERVE`, profile
-  must declare the action, the owner, the caption and identity of PNG. The inspector must confront the catch with the stated step, in a browser-free test, HTTP or Android.
-
-- Extend the profile with a printed UI proof only if it keeps the inventory
-  independent of HTML and explicitly links the action, the owner and the image caption.
-- By JAR physical, publish Extent and fallback from a local setup with
-  `OBSERVE`, `uiValidation` and PNG controlled; do not invent requests or steps.
-- Negative controls remove image, change reference / caption, replace
-  PNG bytes either link the catch to another owner; they must be rejected separately. Use two valid PNG catches and change them between two `OBSERVE` actions, keeping the labels and inventory of resources. Check that the diagnosis indicates the affected action and the identity of the expected image.
-- Keep existing checks for generic observations, comparisons,
-  A new UI rule does not relax the generic contract and does not derive the expectations from the HTML inspected.
-
-**Closure:** intended PNG is independent of the ratio and JAR inspects the same UI evidence in both renderers and refuses each mutant.
+[Observed PNG contract](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Verification in release](../../release/reporting-observed-png/README.md)
 
 <a id="order-of-preparation"></a>
 <a id="ordinea-pregătirii"></a>
@@ -69,7 +50,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profile declares generic observations, but not UI validation with screen shot and identity PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | Absence of a geometric oracle of WARNING badge in RESULT cell |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | the calculation of the projection and publication protocol remain mixed |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | permanent negative for stale optional consumerDistribution paths; current bytes are already correct |
@@ -319,3 +299,28 @@ The current metadata is corrected; the remaining criterion is guard coverage, wi
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Source admission for observed PNG</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-OBSERVED-PNG-EN
+    status: ACTIVE
+    base: 48d41a6559a286dbe2cafb4d7b7191f4fd089471
+    expires: 2027-01-05
+    reason: Verify action, validation owner, caption and PNG identity on the published report.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+  - id: REPORT-OBSERVED-PNG-RO
+    status: ACTIVE
+    base: 6e0aa6d7a0f460bee5179bbf96b600931590bee7
+    expires: 2027-01-05
+    reason: Verify action, validation owner, caption and PNG identity on the published report.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ObservedScreenshotProfileComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java
+```
+
+</details>

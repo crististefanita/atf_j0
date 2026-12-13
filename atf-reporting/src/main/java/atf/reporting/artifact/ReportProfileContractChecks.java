@@ -20,6 +20,7 @@ final class ReportProfileContractChecks {
     static ReportArtifactContractEvaluation evaluate(String html, ReportArtifactProfile profile) {
         var parsed = new ReportProfileDocument(html, profile.renderer());
         var checks = new LinkedHashMap<String, Boolean>();
+        var owners = new LinkedHashMap<String, String>();
         checks.put("html exists", !html.isBlank());
         checks.put("doctype", parsed.document.childNodes().stream().anyMatch(DocumentType.class::isInstance));
         boolean extent = parsed.document.selectFirst("#test-view") != null;
@@ -57,10 +58,10 @@ final class ReportProfileContractChecks {
                 checks.put(owner + " evidence inventory", nodes.size() == required.evidence().size());
                 for (int n = 0; n < required.evidence().size(); n++)
                     ReportProfileEvidenceChecks.evaluate(parsed, n < nodes.size() ? nodes.get(n) : null,
-                            required.evidence().get(n), owner + "/evidence[" + n + "]", checks);
+                            required.evidence().get(n), owner + "/evidence[" + n + "]", checks, owners);
             }
         }
-        var owners = new LinkedHashMap<String, String>(); checks.keySet().forEach(name -> owners.put(name, "declared-profile"));
+        checks.keySet().forEach(name -> owners.putIfAbsent(name, "declared-profile"));
         return new ReportArtifactContractEvaluation(checks, owners);
     }
 

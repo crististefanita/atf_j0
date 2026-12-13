@@ -1015,6 +1015,7 @@ Same neutral fixture runs on physical JAR. Do not use Android, ASR or invented H
 | Permanent sample | Oracle and negative controls |
 |---|---|
 | `ReportArtifactProfileComponentTest` | Extent / fallback, individual / aggregate, assertion / observation-only and HTTP mandatory; owner, final row, status, script / theme, request, moved / removed table and incomplete reconstructed result |
+| `ObservedScreenshotProfileComponentTest` | Two valid PNGs, equal-titled UI checkpoints, action ordinal and original validation owner. Rejects removal, changes to caption or owner, swapped images and a reference to a different canonical PNG. |
 | `ReportProfileLabelsComponentTest` | Extent / fallback, literal titles with script canary, multi-line labels, full body with CRLF and FAIL after preview 240. The title marked with the same visible text is refused. |
 | `RecordedPublicationTimingComponentTest` | post-capture publication barrier without sleeps; 11 ms execution, 7 ms transport and a separate publication clock, without summation or clamping |
 | `ScenarioDurationComponentTest` | a wait outside steps, independent phase execution and a class aggregate; Tests and Overview preserve source labels during expansion |

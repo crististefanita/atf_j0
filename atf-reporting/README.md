@@ -1758,6 +1758,8 @@ Declare a [ReportArtifactProfile](src/main/java/atf/reporting/artifact/ReportArt
 - Verdicts and API legacy are maintained; reconstruction uses `ProfileInspection`.
 - External operational resources/evidence are rejected with owner/attribute/reference diagnostics; text paths and documentation links remain valid. Deduplicated PNGs require one unique inline target.
 
+For an observed PNG, declare `UiObservation` with its checkpoint title, validation title, verdict and original comparisons. `ObservedScreenshot` supplies the action ordinal, operation, target, caption and SHA-256 of the PNG bytes. [PNG ownership contract](../docs/reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership)
+
 <a id="titles-and-profile-labels"></a>
 <a id="titluri-și-etichete-ale-profilului"></a>
 ### Titles and profile labels
