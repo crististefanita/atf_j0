@@ -139,13 +139,17 @@ The scanner supplies lexical checks; each consumer owns the inventory and gate.
 <a id="lansarea-scoped-a-acceptanței"></a>
 ### Scoped launch of acceptance
 
-[ScopedAcceptanceRun](src/main/java/atf/testkit/lifecycle/ScopedAcceptanceRun.java) is the neutral primitive used by the Shop and AutoEx CLI- routes: temporary override, synchronous callback and immutable artifact collection. It serializes cooperating calls; it does not isolate the JVM property from external writers.
+[ScopedAcceptanceRun](src/main/java/atf/testkit/lifecycle/ScopedAcceptanceRun.java) applies a temporary JVM property for a synchronous call. It restores the previous value before collecting the selected files.
 
-The consumer provides the launcher, configuration, file filter and business oracles. `ScopedAcceptanceRun` imports neither JUnit, Reporting nor Playwright and neither creates directories nor interprets HTML. [ScopedAcceptanceRunTest](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java) remains a unit test; the consumer owns Extent acceptance.
+| Scope | Responsibility |
+|---|---|
+| JUnit adapter | Shop and AutoEx select the tests, supply the configuration and check business expectations. |
+| Failure and evidence | Each adapter records the selection, container and test counts and finished reports from its run directory. A later collection or publication error is attached to the original failure. |
+| Parallel class | Tests in that class share one resource. Each invocation publishes its own audit. |
+| Parallel suite | Tests across the selected classes share one resource. Each invocation publishes its own audit. |
+| JVM property | Calls using the same scope serialize. Other readers in the JVM can see the temporary value while the callback runs. |
 
-Shop and AutoEx retain the JUnit selection, container and test counts, and the original failure. If evidence collection or publication fails after a recorded failure, the adapter attaches the later error to the original cause. Each adapter selects finished reports from its own run directory.
-
-Under parallel Jupiter execution, class ownership shares a resource within one class. Suite ownership shares it across the selected classes. Each invocation keeps its own audit and publication. A reader outside the acceptance scope can see the temporary JVM property while the callback runs.
+[Scope and restoration tests](src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java)
 
 <a id="neutral-declaration-for-recovery-be"></a>
 <a id="declarația-neutră-pentru-recuperare-be"></a>
