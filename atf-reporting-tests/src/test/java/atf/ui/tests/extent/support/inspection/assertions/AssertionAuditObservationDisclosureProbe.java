@@ -16,6 +16,7 @@ import atf.ui.tests.extent.support.locators.disclosure.ReportBulkDisclosureLocat
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import com.microsoft.playwright.options.WaitUntilState;
 import org.opentest4j.AssertionFailedError;
 
@@ -30,7 +31,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public final class AssertionAuditObservationDisclosureProbe {
     private static final ReportBulkDisclosureLocators TREE = new ReportBulkDisclosureLocators();
     private static final ReportUiLocators UI = new ReportUiLocators();
-    private static final String SCENARIOS = ".test-contents > .mt-4 > .accordion > .card";
     private static final String OBSERVATIONS = "[data-atf-node-role='observation'] > details.atf-observation-evidence";
     private static final Target FIXTURE = new Target("RecoveryOperations", "Selected recovery", Phase.TEST_BODY,
             "Backend recovery trace", new ReportField("ATTEMPT 1 · RESULT", "RECOVERED"));
@@ -77,10 +77,11 @@ public final class AssertionAuditObservationDisclosureProbe {
 
         var detail = TREE.detail(page);
         TREE.expand(page).click();
-        var scenarios = detail.locator(SCENARIOS).all().stream()
-                .filter(card -> target.scenario().equals(card.locator(":scope > .card-header .card-title > a.node")
-                        .textContent().trim())).toList();
-        var scenario = only(scenarios, "scenario " + target.owner() + " / " + target.scenario());
+        var title = page.locator(".card-title > a.node > span").and(
+                page.getByText(target.scenario(), new Page.GetByTextOptions().setExact(true)));
+        var scenarios = UI.scenarios(detail).filter(new Locator.FilterOptions().setHas(title));
+        scenarios.first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED));
+        var scenario = only(scenarios.all(), "scenario " + target.owner() + " / " + target.scenario());
         var phase = only(scenario.locator(ReportUiContract.phaseSelector(target.phase())).all(),
                 "phase " + identity(target));
         var evidence = observationIn(phase, target);
