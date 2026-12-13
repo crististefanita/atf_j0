@@ -49,14 +49,7 @@ Contractele și selecțiile sunt la [README-ul modulului](../../../atf-reporting
 <a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
 ## REPORT-TEST-FALLBACK-RESULT-WIDTH-101 — geometria celulei RESULT
 
-**Prioritate: 64/100.** [Criteriul bibliotecii](../ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) păstrează martorul istoric și cere măsurarea geometrică a codului/JAR-ului actual. Testele existente verifică alocarea dinamică și alte familii, dar nu publică WARNING ca badge în celula RESULT.
-
-- [ ] Extindeți fixture-ul geometric existent cu verdicturile PASS, FAIL și
-      WARNING plus header lung; măsurați lățimea reală a badge-ului, celulei și tabelului la viewport normal și îngust în Extent/fallback.
-- [ ] Refuzați mutantul care restrânge numai RESULT, apoi confirmați ultima
-      coloană/rând, wrapping și preview 240. Reutilizați fixture-ul existent dacă permite un oracol independent; nu impuneți o clasă nouă fără motiv.
-
-**Închidere:** regresia reproduce overflow-ul vechi și refuză mutantul, apoi verifică sursa și JAR-ul real. Proba de valori din consumer rămâne acolo; fixture-ul și oracolul generic de geometrie sunt deținute permanent în J0.
+[Proba permanentă de lizibilitate](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Dovezile browser în release](../../../release/reporting-result-badge/README.md)
 
 ## REPORT-TEST-SQL-STEPS-116 — probe dedicate SQL
 
@@ -107,7 +100,6 @@ J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu
 
 ## Current regression boundaries
 
-- SQL-STEPS-116 și geometria RESULT au criterii de închidere distincte.
 - [Test Kit](../ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. Coordonarea J1 păstrează integrarea în consumeri.
 - [Acceptanța pentru aplicația Android](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) acoperă captura pe dispozitiv și verdictul aplicației.
 

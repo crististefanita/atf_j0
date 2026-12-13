@@ -1726,7 +1726,7 @@ flowchart LR
 
 Lățimea ferestrei și lățimea disponibilă tabelului sunt măsurători diferite. Indentarea Extent poate lăsa un panou îngust chiar într-o fereastră desktop. `table-viewport.css` păstrează tabelul, antetul vizibil și celulele pe coloane; nu transformă rândurile în carduri la un breakpoint.
 
-Același allocator măsoară antetul, valorile, fontul și padding-ul în Extent și fallback, inclusiv majusculele/minusculele aplicate vizual prin CSS. Tabelul ocupă întreaga lățime disponibilă; coloanele tehnice rămân compacte, iar spațiul se distribuie întâi cererii de conținut nesatisfăcute, apoi proporțional coloanelor flexibile.
+Alocatorul comun măsoară antetele și conținutul din tabelul randat. Textul este măsurat cu fontul, transformarea și padding-ul celulei. Tabelul ocupă întreaga lățime disponibilă; coloanele tehnice rămân compacte, iar spațiul se distribuie întâi cererii de conținut nesatisfăcute, apoi proporțional coloanelor flexibile.
 
 Politica acoperă setup, assertions, Actions/Audit, dovezile API și tabelele Overview/Category/System. Acestea din urmă își reutilizează containerul, iar totalurile numerice rămân compacte; colgroup-urile existente urmează alocarea comună. Tabelele de failure adăugate ulterior de runtime primesc aceeași politică, inclusiv viewport-ul comun când markup-ul lor inițial nu are un container.
 
@@ -1738,8 +1738,13 @@ Tabelul scenariilor din Categories primește același viewport; `Status` și `Ti
 |---|---|
 | Date scurte în toate coloanele | tabel pe întreaga lățime, fără margine artificială la dreapta; surplusul revine coloanelor de conținut |
 | Unele valori sunt lungi | coloanele respective primesc spațiul rămas; statusul și timpul păstrează lățimea măsurată |
+| Un verdict are badge inline | Coloana de rezultat rezervă cel puțin lățimea badge-ului randat și padding-ul celulei. |
 | Panoul nu permite nici antetele și baza lizibilă | scroll orizontal local, cu antet și toate coloanele accesibile |
 | Redimensionare, text nou sau redeschidere | invalidare incrementală și recalculare, fără reevaluarea aserțiunilor |
+
+<a id="result-indicator-width"></a>
+
+Tabelul păstrează simbolul Extent sau badge-ul textual fallback în celula comparației. Când coloanele au nevoie de mai mult spațiu, folosește [derularea locală a tabelului](../docs/reporting/ATF_Reporting_Display_Contract.md#restabilirea-prezentării-tabelare-a-dovezilor).
 
 Antetul sticky, fontul comun și plafonul vertical se păstrează; un tabel scurt ocupă numai înălțimea conținutului său. Nu există lățimi minime de tabel impuse după numărul coloanelor.
 

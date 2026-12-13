@@ -50,7 +50,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | lipsește un oracol geometric al badge-ului WARNING în celula RESULT |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | calculul proiecției și protocolul publicării rămân amestecate |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | negativ permanent pentru căi consumerDistribution opționale vechi; octeții curenți sunt deja corecți |
 | [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | măsurare neutră pentru multe corpuri mici, cu inventarul complet al dovezilor |
@@ -135,30 +134,7 @@ Extragerea `ApiEvidencePublisher` și conservarea cauzei sunt livrate. `UiEviden
 <a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
 ## REPORT-FALLBACK-RESULT-WIDTH-101 — regresie geometrică pentru badge
 
-**Prioritate: 64/100** = impact 24 + lacună 19 + lucrabil 15 + documentare 6. **Owner:** Reporting pentru layout; Reporting Tests pentru componenta neutră.
-
-Raportul J7 a păstrat un martor istoric: coloana RESULT măsura aproximativ 56,9 px, iar badge-ul Warning 61,8 px, cu un overflow mic la viewport de 1280 px. Sursa curentă are alocare dinamică și probe browser pentru geometria altor familii, dar fixture-ul permanent de alocare nu publică WARNING în celula RESULT. Martorul vechi nu demonstrează că defectul persistă în codul sau JAR-ul curent.
-
-- [ ] Extindeți fixture-ul existent de geometrie cu PASS/FAIL/WARNING și header
-      sintetic lung; măsurați conținutul stilizat, celula și tabelul în Extent și fallback la lățime normală și îngustă.
-- [ ] Refuzați un mutant care restrânge numai RESULT sub badge, cu verdicturile
-      și valorile neschimbate. Păstrați wrapping, cele patru coloane, preview-ul 240 și accesul la ultima comparație; nu mascați overflow-ul.
-
-**Închidere:** geometria curentă este demonstrată pe ambele renderere, iar mutantul este refuzat independent de verdict. Nu se cere o clasă de test nouă dacă fixture-ul existent poate deține această probă.
-
-<details>
-<summary><strong>Reproducere consumer — fără schimbarea rendererului</strong></summary>
-
-- Increment TMP atf-j2-media-cd3973d608; media-matrix/fallback-media-warning.html.
-- HTML SHA-256: 59cccb14ff23d6fcb659591510e1e982e9a3b315f04a89b799bc2fe0d29f1ed4.
-- JAR J7 SHA-256: 569d2babe6b9ec091cb1df6e1207110c611327ea15f1521955e847c837d9eb2a.
-- Browser: Tests, patru rânduri; Content-Type JSON are WARNING și ceilalți trei PASS.
-- DOM măsurat: RESULT clientWidth 56, scrollWidth 65; badge width 61,8; tabel width 869,6 și scrollWidth 877.
-- Receipt-ul de valori/verdicturi trece; el nu certifică geometria, care cere regresia de componentă dedicată.
-
-</details>
-
-Revalidarea J8 păstrează criteriul 101 deschis: pe raportul media-warning J2, TAB MCP măsoară la viewport 1280 px RESULT 56,99 px și badge Warning 61,79 px (clientWidth 56, scrollWidth 65). Colapsarea și verdicturile sunt corecte; regresia geometrică neutră cerută rămâne distinctă de testele de disclosure.
+[Contractul indicatorului RESULT](../../atf-reporting/README.md#result-indicator-width) · [Verificarea în release](../../release/reporting-result-badge/README.md)
 
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>

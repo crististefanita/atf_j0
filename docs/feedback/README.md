@@ -48,7 +48,6 @@ Tabelul ordonează constatările de mentenanță Reporting care au deja o notă.
 
 | Constatare | Prioritate / 100 | Verificare rămasă |
 |---|---:|---|
-| [Insigna de rezultat în rendererul de rezervă](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Măsoară insigna WARNING în celula cu rezultatul. |
 | [Proiecția dovezilor pe faze](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verifică ordinea fazelor, responsabilul, cauzele și timpii în ambele renderere. |
 
 Celelalte puncte Reporting rămân în [registrul bibliotecii](ATF_Reporting_Feedback.md) și în [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). [Extensia SQL](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) are propriile criterii de proiectare și acceptare. [Constatarea din Whist](reporting/Whist_Assertion_Redaction_Feedback.md) urmărește păstrarea textului obișnuit și mascarea credențialelor Basic.

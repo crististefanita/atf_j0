@@ -948,6 +948,7 @@ Probele neutre nu importă Shop/AutoEx. Auditul PNG și secvențele Playwright a
 | Acces | ultimul rând și ultima coloană, Enter/Space și redeschiderea părintelui după Fails → Tests |
 | Probe de refuz | `TableViewportBrowserComponentTest` respinge antetul ascuns, celulele verticale și scroll-ul orizontal blocat, alături de cap, clipping și wrapper dublu |
 | Gate-uri independente | politica de înălțime și bugetele asset-urilor; navigare locală cu săgețile în Extent/fallback |
+| Indicator RESULT | Compară rendererele la 1280 și 392 px. Îngustarea coloanei RESULT trebuie să eșueze geometric și să păstreze verdictele PASS, WARNING și FAIL. |
 
 <a id="recoverable-refusal-of-the-scope"></a>
 <a id="refuz-recuperabil-al-scope-urilor"></a>

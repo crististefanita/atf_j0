@@ -13,3 +13,4 @@
 - [Compatibilitatea API Reporting](reporting-public-api/README.md)
 - [Durata scenariului și suma pașilor](reporting-scenario-duration/README.md)
 - [Ownerul capturii PNG observate](reporting-observed-png/README.md)
+- [Geometria badge-ului din RESULT](reporting-result-badge/README.md)

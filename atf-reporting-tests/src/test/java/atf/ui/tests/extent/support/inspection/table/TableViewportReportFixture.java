@@ -25,7 +25,9 @@ import java.time.Duration;
 import java.util.*;
 import java.util.stream.IntStream;
 
+import static atf.reporting.contract.AtfReportStatus.FAIL;
 import static atf.reporting.contract.AtfReportStatus.PASS;
+import static atf.reporting.contract.AtfReportStatus.WARNING;
 
 /** Neutral public-port fixtures, never application E2E data or DOM-cloned table rows. */
 public final class TableViewportReportFixture {
@@ -34,6 +36,8 @@ public final class TableViewportReportFixture {
     public static final List<String> FAMILIES = List.of("atf-setup-evidence-table", "execution-table",
             "helm-validation-table", "helm-request-table", "retry-history-table", "helm-trace-table",
             "future-consumer-table");
+    public static final String LONG_EXPECTED = "Recorded media type includes the required parameters. ".repeat(9);
+    public static final String FINAL_COMPARISON = "Final comparison";
 
     private TableViewportReportFixture() { }
 
@@ -77,6 +81,24 @@ public final class TableViewportReportFixture {
     private static String bareTable(int count, boolean tall) {
         String markup = AtfReportMarkup.tableHtml("helm-evidence-table", rows(count, tall));
         return markup.substring(markup.indexOf('>') + 1, markup.lastIndexOf("</div>"));
+    }
+
+    public static Path publishResultBadges(boolean fallback) {
+        Path path = TestReportPaths.report("result-badge-" + (fallback ? "fallback" : "extent") + ".html");
+        var assertions = List.of(new AtfAssertion("Completed comparison", "ready", "ready", true),
+                new AtfAssertion("Content-Type for the media payload returned by the local fixture",
+                        LONG_EXPECTED, "Missing required parameter", false, WARNING),
+                new AtfAssertion(FINAL_COMPARISON, "accepted", "rejected", false));
+        try (AtfReportPorts.Session session = fallback ? new HtmlReportSession(path) : new ExtentReportSession(path);
+             var scenario = session.startScenario("ResultBadgeFixture", "Mixed comparison verdicts", List.of("component"));
+             var phase = scenario.startPhase("TEST BODY");
+             var step = phase.startAssertionStep("Declared media checks")) {
+            step.assertions(assertions);
+            step.complete(FAIL);
+            phase.complete(FAIL);
+            scenario.complete(FAIL);
+        }
+        return path;
     }
 
     public static Path publish(boolean fallback) {

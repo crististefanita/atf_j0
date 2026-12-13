@@ -130,6 +130,7 @@ Politica comună păstrează coloanele și măsoară antetul, valorile și fontu
 
 - Tabelul ocupă întreaga lățime disponibilă, inclusiv când valorile sunt scurte;
   spațiul suplimentar revine proporțional coloanelor de conținut, cu statusul și timpul compacte, fără margine artificială la dreapta.
+- Indicatorul de rezultat încape în celula sa, inclusiv badge-ul WARNING în fallback. [Contractul de dimensionare](../../atf-reporting/README.md#result-indicator-width)
 - Aceeași regulă se aplică setup-ului și tabelelor Overview/Category/System;
   maximele reale ale textului concurează pentru spațiu, fără plafon în pixeli sau gutter rezervat când scrollbar-ul nu este necesar.
 - Păstrați wrapping-ul lizibil și înălțimea naturală; plafonul vertical și
