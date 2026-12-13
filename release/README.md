@@ -9,3 +9,4 @@
 - [Maintenance guide review](documentation-maintenance/README.md)
 - [Source admission](source-admission/README.md)
 - [Test Kit acceptance and parallel ownership](test-kit-acceptance/README.md)
+- [Cold browser startup](reporting-browser-startup/README.md)

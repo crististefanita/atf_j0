@@ -48,7 +48,6 @@ This table orders scored Reporting maintenance findings. Priority combines impac
 
 | Finding | Priority / 100 | Remaining check |
 |---|---:|---|
-| [Cold browser startup](reporting/ATF_Reporting_Tests_Feedback.md#report-browser-sdk-handshake) | 85 | Qualify the source and JAR workers within the existing phase limits. |
 | [Supported public API](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | Declare the supported API, adapter capabilities and compatibility. |
 | [Scenario elapsed time](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Distinguish elapsed scenario time from the sum of steps. |
 | [Release contract](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verify the declared toolchain and external distribution metadata. |

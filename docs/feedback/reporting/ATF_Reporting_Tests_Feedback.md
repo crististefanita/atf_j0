@@ -304,11 +304,5 @@ testChanges:
 The [Reporting catalog](../../../release/reporting/README.md) connects the current JAR/POM to its source, native verdicts and J1 acceptance. Its verifier rejects changed bytes, mismatched identities or counts, duplicate cases, broken links and stale release pointers.
 
 <a id="report-browser-sdk-handshake"></a>
-## REPORT-BROWSER-SDK-HANDSHAKE — cold setup qualification
 
-**Priority: 85/100** = impact 34 + gap 25 + feasibility 18 + documentation 8. **Owner:** Reporting Tests; production Reporting remains independent of the browser SDK.
-
-- The isolated worker reached its unchanged 30-second SETUP deadline inside `Playwright.create()` → `Connection.Root.initialize`, before Chromium creation. The driver bundle was prepared; the same failure remained without concurrent Maven builds.
-- Static source/JAR profiles and independent Chromium rendering qualify different boundaries. They cannot turn the failed SDK worker into a green canonical browser gate.
-- Diagnose the initial driver handshake using the retained worker stack and owned-process inventory. Keep [phase budgets](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), original causes and cleanup of only owned processes.
-- Close only after cold source and physical-JAR workers initialize, navigate and expand audited assertions within the existing 30/60/5-second budgets, without retries or raised limits.
+[Cold browser qualification in release](../../../release/reporting-browser-startup/README.md)

@@ -215,10 +215,11 @@ Phase markers retain the worker’s monotonic timestamps. If a watchdog check ra
 
 `ReportArtifactProfileComponentTest` separates static inspection from interactive verification. `BrowserProbeProcess` runs each probe in its own JVM; a factory blocked before navigation fails even when the input HTML satisfies static checks.
 
-For cold-start qualification, prepare the matching Playwright CLI and browser before launching the workers. Run the SDK smoke check and the artifact-profile matrix against reactor classes and the [physical JAR](#gate-ul-bibliotecii-distribuite). Each case starts a fresh worker with its own scratch directory. The matrix opens the assertion evidence and verifies the original rows in both renderers.
+Prepare the matching Playwright CLI and browser before launch. Each case starts a fresh worker with its own temporary directory.
 
 | Boundary | Contract |
 |---|---|
+| Selection | Run the SDK smoke check and artifact-profile matrix on reactor classes and the [physical JAR](#gate-ul-bibliotecii-distribuite). The matrix opens assertion evidence and verifies the original rows in both renderers. |
 | Setup | 30 s for JVM/SDK startup, browser launch and `newPage`; no retry or relaxed threshold |
 | Driver CLI | prepared once per host JVM, or reused from `playwright.cli.dir`; `driver-runtime.log` records its source and preparation time separately |
 | Verification | `BrowserProbeBudget.DEFAULT`: 60 s; `BrowserClassRun`: 120 s per verification scope with a 10 min class lifetime; 5 s action and 30 s navigation timeouts remain independent |
@@ -226,6 +227,7 @@ For cold-start qualification, prepare the matching Playwright CLI and browser be
 | Diagnostic | phase, PIDs, logs and timeout thread dumps; failed matrix/lifecycle probes retain their directories, and the original cause precedes cleanup failures |
 | Native TMP | short, unique, owner-marked directory shared by JVM and SDK; browser profiles do not leak into shared TMP |
 | Acceptance | terminal DONE, exit code 0 and closed resources; a missing verdict is not PASS |
+| Evidence | [Cold browser qualification](../release/reporting-browser-startup/README.md) |
 
 `BrowserProbeProcessComponentTest` covers noncooperative factories, blocked cleanup, suppressed causes and parent interruption while preserving an unrelated process. `BrowserProcessInventoryContractTest` rejects processes predating the worker and reused PIDs. The same SDK and probes run against reactor source and the physical JAR through `reporting-release`; the harness stays in J0 without adding Playwright to the standalone library or browser-free consumers.
 
