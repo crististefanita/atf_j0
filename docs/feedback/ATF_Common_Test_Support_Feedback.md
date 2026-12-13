@@ -16,13 +16,8 @@ J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare con
 
 <a id="kit-acceptance-diagnostics-123--reuse-scope-preserve-causes"></a>
 <a id="kit-acceptance-diagnostics-123--reutilizează-scope-ul-și-păstrează-cauzele"></a>
-## KIT-ACCEPTANCE-DIAGNOSTICS-123 — reutilizează scope-ul și păstrează cauzele
 
-**P2 · Test Kit J0.** Consumatorii răspund de lansarea testelor și de rezultatele așteptate. În J2, `SqlReportAcceptance` poate raporta eroarea generică `DefaultFailure`. Eventuate repetă salvarea și restaurarea configurației. J3 repetă gestionarea contextului de lansare și poate pierde diagnosticul procesului eșuat. `ScopedAcceptanceRun` restaurează valoarea anterioară a proprietății și la eșec. Colectarea artefactelor urmează după o execuție reușită. `FailureAwareCleanup` păstrează cauza principală în timpul curățării.
-
-- [ ] Califică două adaptoare înainte de a extinde API-ul. Verifică dacă rezultatul neutru păstrează cauza inițială, numărul de containere și teste, selecția explicită și referințele de diagnostic limitate. Verifică restaurarea după `Error`, publicare eșuată și colectare eșuată.
-- [ ] Acoperă rularea cu zero teste, un container eșuat, eșecul așteptat al unei aserțiuni, o excepție neașteptată și scrierea eșuată a diagnosticului. Păstrează eroarea principală și atașează erorile de captură și curățare ca excepții suprimate.
-- [ ] Păstrează lansarea JUnit în fiecare adaptor. Reutilizează mecanismele ciclului de viață în domeniul lor actual. Randarea, Kafka, JDBC și ASR rămân la responsabilii lor. `BoundedProcess` și `CleanupRegistry` își păstrează propriile contracte de producție.
+[Contractul Test Kit](../../atf-test-kit/README.md#scoped-launch-of-acceptance) · [Verificarea în release](../../release/test-kit-acceptance/README.md)
 
 <a id="comparison-retention---coordination-with-reporting"></a>
 <a id="retenția-comparațiilor--coordonare-cu-reporting"></a>
@@ -37,13 +32,8 @@ J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare con
 
 <a id="kit-concurrency-152---parallel-jupiter-qualification"></a>
 <a id="kit-concurrency-152--calificare-jupiter-paralelă"></a>
-## KIT-CONCURRENCY-152 — calificare Jupiter paralelă
 
-**P2 · J0 răspunde de calificare. J4 răspunde de adopția Android.** `ScopedComponentAuditExtensionComponentTest` dezactivează execuția paralelă în Jupiter. Califică extensia cu clase și metode paralele, pe lângă testele existente pentru mecanismele individuale.
-
-- [ ] Verifică dacă fiecare responsabil creează și închide resursele o singură dată. Păstrează auditul separat pentru fiecare invocare și cauza inițială dacă pregătirea sau publicarea eșuează. Verifică separat responsabilitățile clasei și suitei.
-- [ ] Rulează `ScopedAcceptanceRun` cu un cititor extern concurent și o eroare injectată. Verifică restaurarea și arată când proprietatea temporară a JVM este vizibilă în afara apelurilor care cooperează.
-
+[Contractul Test Kit](../../atf-test-kit/README.md#scoped-launch-of-acceptance) · [Verificarea în release](../../release/test-kit-acceptance/README.md)
 
 <a id="kit-launch-plan---neutral-context-for-actual-selection"></a>
 <a id="kit-launch-plan--context-neutru-pentru-selecția-reală"></a>
@@ -55,30 +45,3 @@ J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare con
 <a id="kit-source-admission--intrări-explicite-și-nevide-pentru-guvernanță"></a>
 
 [Politica de admitere a surselor](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md) · [Verificarea în release](../../release/source-admission/README.md)
-
-<details>
-<summary><strong>Verificările de acceptanță în paralel</strong></summary>
-
-```yaml
-testChanges:
-  - id: KIT-PARALLEL-ACCEPTANCE-EN
-    status: ACTIVE
-    base: 79d7b14077e0fc9862f0b5efe9e6417fee34d097
-    expires: 2027-01-05
-    reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
-    proof: 'mvn -B -ntp -pl atf-test-kit,atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
-      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
-  - id: KIT-PARALLEL-ACCEPTANCE-RO
-    status: ACTIVE
-    base: d12af7162520126bd215f650599863bd7325bfc2
-    expires: 2027-01-05
-    reason: Qualify parallel class and suite ownership and verify scoped restoration after an injected error.
-    proof: 'mvn -B -ntp -pl atf-test-kit,atf-tests -am -Dtest=ScopedComponentAuditExtensionComponentTest,ScopedAcceptanceRunTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
-      - atf-test-kit/src/test/java/atf/testkit/lifecycle/ScopedAcceptanceRunTest.java
-```
-
-</details>
