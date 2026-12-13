@@ -1,6 +1,7 @@
 package atf.api.tests.governance.layers;
 
 import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -27,11 +28,20 @@ public final class AtfJavaSourceInventory {
     /** Whole-project gates must inspect authored Java rather than accept an empty inventory. */
     public static List<Path> requireAllSources(Path project) throws Exception {
         var inventory = inventory(project);
-        try { return SourceInventory.requireFiles(inventory.project(), inventory.roots()); }
+        return requireSources(inventory.project(), inventory.roots());
+    }
+
+    public static List<Path> requireTestSources(Path project) throws Exception {
+        var inventory = inventory(project);
+        return requireSources(inventory.project(), inventory.roots().stream().filter(SourceRoot::test).toList());
+    }
+
+    private static List<Path> requireSources(Path project, List<SourceRoot> roots) throws IOException {
+        try { return SourceInventory.requireFiles(project, roots); }
         catch (IOException invalid) {
             if (!invalid.getMessage().startsWith("GOV-SOURCE-INVENTORY-EMPTY")) throw invalid;
             throw new IOException("SOURCE-INVENTORY-EMPTY: required Java source admission failed in "
-                    + project.toAbsolutePath().normalize() + ": " + invalid.getMessage(), invalid);
+                    + project + ": " + invalid.getMessage(), invalid);
         }
     }
 

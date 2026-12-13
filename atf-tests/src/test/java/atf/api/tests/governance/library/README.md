@@ -38,7 +38,8 @@ flowchart LR
 - O regulă locală rămâne lângă owner: descrie motivul, inventarul, diagnosticul și selecția din suită.
 - Un profil explicit poate configura limba sau legenda; nu ascunde un document lipsă ori un gate dezactivat.
 - Producătorul sursă păstrează navigarea spre indexul workspace-urilor; consumerii păstrează povestea proprie, inventarul modulelor și afirmațiile despre bibliotecile consumate.
-- Rădăcinile necunoscute și inventarele obligatorii goale sunt erori; inventarele opționale se cer separat.
+- Verificările de sursă cer o rădăcină de proiect recunoscută și fișiere Java ale proiectului. Controlul de limbă citește și scripturile modulului.
+- Controlul importurilor Reporting cere surse de test când reactorul deține suita Reporting. Un consumator binar poate omite suita prin declarația de distribuție.
 
 Profilul curent al producătorului sursă este `ADJACENT`: păstrează corpul legendelor aprobate și
 impune legenda colapsată imediat lângă diagramă. Consumerul folosește `COMPOSITE`, cu

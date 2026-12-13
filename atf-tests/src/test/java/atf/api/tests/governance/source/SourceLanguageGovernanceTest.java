@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoot;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Enforces English identifiers and comments across maintained ATF source roots. */
@@ -20,7 +19,7 @@ public class SourceLanguageGovernanceTest {
     @Test
     void maintainedJavaAndModuleScriptsUseEnglishIdentifiersAndComments() throws Exception {
         Path root = locateProjectRoot();
-        List<Path> sources = new ArrayList<>(AtfJavaSourceInventory.allSources(root));
+        List<Path> sources = new ArrayList<>(AtfJavaSourceInventory.requireAllSources(root));
         Path tools = root.resolve("atf-tests/tools");
         if (Files.isDirectory(tools)) {
             try (var paths = Files.walk(tools)) {
@@ -40,7 +39,6 @@ public class SourceLanguageGovernanceTest {
             }
         }
 
-        assertFalse(sources.isEmpty(), "The Maven source inventory must not silently become empty");
         assertTrue(violations.isEmpty(), () -> "Use English for developer-authored identifiers and comments: "
                 + violations);
     }

@@ -1,6 +1,8 @@
 package atf.api.tests.governance;
 
+import atf.api.tests.governance.distribution.ReportingHarnessOwnership;
 import atf.api.tests.governance.layers.AtfJavaSourceInventory;
+import atf.core.config.module.AtfModuleIds;
 import atf.core.files.AtfJavaSourceReferences;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.JavaSourceRules;
@@ -31,8 +33,11 @@ public class AtfSourceReadabilityGovernanceTest {
 
     @Test
     void reportingTestsDoNotUseFullyQualifiedAtfInvocationsInExpressions() throws Exception {
-        var violations = reportingViolations(locateProjectRoot());
-        assertTrue(violations.isEmpty(), () -> "Use normal or static imports for ATF invocations: " + violations);
+        Path root = locateProjectRoot();
+        ReportingHarnessOwnership.read(root).inspect(() -> {
+            var violations = reportingViolations(root);
+            assertTrue(violations.isEmpty(), () -> "Use normal or static imports for ATF invocations: " + violations);
+        });
     }
 
     @Test
@@ -116,6 +121,19 @@ public class AtfSourceReadabilityGovernanceTest {
     }
 
     @Test
+    void reportingBoundaryRequiresAuthoredTestSources(@TempDir Path root) throws Exception {
+        source(root, "atf-reporting-tests/pom.xml", "<project/>");
+        source(root, "atf-reporting-tests/src/main/java/Producer.java", "class Producer {}");
+        source(root, "atf-reporting-tests/target/generated-tests/Generated.java", "class Generated {}");
+        IOException empty = assertThrows(IOException.class, () -> reportingViolations(root));
+        assertTrue(empty.getMessage().contains("SOURCE-INVENTORY-EMPTY"));
+        assertTrue(empty.getMessage().contains("atf-reporting-tests"));
+
+        source(root, "atf-reporting-tests/src/test/java/RealTest.java", "class RealTest {}");
+        assertEquals(List.of(), reportingViolations(root));
+    }
+
+    @Test
     void legalOutputNamedPackagesRemainCompiledAndVisibleToTheGuard(@TempDir Path root) throws Exception {
         source(root, "module/pom.xml", "<project/>");
         var expected = new HashSet<Path>();
@@ -139,11 +157,10 @@ public class AtfSourceReadabilityGovernanceTest {
     }
 
     private static List<String> reportingViolations(Path project) throws Exception {
-        Path module = project.resolve("atf-reporting-tests");
+        Path module = project.resolve(AtfModuleIds.REPORTING_TESTS);
         Path sourceRoot = module.resolve("src/test/java");
         var violations = new ArrayList<String>();
-        if (!Files.isDirectory(module)) return violations;
-        for (Path file : AtfJavaSourceInventory.testSources(module)) inspect(file, sourceRoot, violations);
+        for (Path file : AtfJavaSourceInventory.requireTestSources(module)) inspect(file, sourceRoot, violations);
         return violations;
     }
 

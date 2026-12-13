@@ -3252,6 +3252,11 @@ testChanges:
 
 </details>
 
+<a id="source-admission-control"></a>
+<a id="controlul-admiterii-surselor"></a>
+
+[Verificarea admiterii surselor](../../release/source-admission/README.md)
+
 <a id="failure-evidence-return-focus"></a>
 
 <details>

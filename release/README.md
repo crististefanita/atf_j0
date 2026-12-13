@@ -7,3 +7,4 @@
 - [Dovada eșecului și revenirea din tastatură](reporting-failure-audit/README.md)
 - [Distribuția Reporting](reporting/README.md)
 - [Revizia ghidurilor de mentenanță](documentation-maintenance/README.md)
+- [Admiterea surselor](source-admission/README.md)

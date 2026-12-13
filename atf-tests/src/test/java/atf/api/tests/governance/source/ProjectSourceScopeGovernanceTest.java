@@ -88,7 +88,8 @@ public class ProjectSourceScopeGovernanceTest {
             assertEquals(0, child.exitValue(), Files.readString(output));
             String evidence = Files.readString(root.resolve("native-proof.txt"));
             for (String expected : List.of("UNKNOWN ROOT: rejected", "EMPTY INVENTORY: rejected",
-                    "INVALID SOURCE: rejected", "REPAIRED SOURCE: accepted")) {
+                    "INVALID SOURCE: rejected", "REPAIRED SOURCE: accepted",
+                    "SCRIPTS ONLY: rejected", "JAVA AND SCRIPTS: accepted")) {
                 assertTrue(evidence.contains(expected), evidence);
             }
         } finally {
@@ -104,26 +105,32 @@ public class ProjectSourceScopeGovernanceTest {
 
     /** A separate JVM exercises the real Jupiter methods without mutating the parent working directory. */
     public static final class NativeProbe {
+        private static final String READABILITY = "atf.api.tests.governance.AtfSourceReadabilityGovernanceTest";
+        private static final String IMPORTS = "projectJavaSourcesDoNotRepeatTheSameImport";
+        private static final String LANGUAGE = "maintainedJavaAndModuleScriptsUseEnglishIdentifiersAndComments";
+
         public static void main(String[] args) throws Exception {
             Path root = Path.of(System.getProperty("user.dir"));
-            verify("UNKNOWN ROOT", "GOV-ROOT", false);
+            verify("UNKNOWN ROOT", READABILITY, IMPORTS, "GOV-ROOT", false);
             project(root);
-            verify("EMPTY INVENTORY", "SOURCE-INVENTORY-EMPTY", false);
+            verify("EMPTY INVENTORY", READABILITY, IMPORTS, "SOURCE-INVENTORY-EMPTY", false);
             Files.writeString(root.resolve("atf-tests/pom.xml"), "<project/>");
+            Path tools = Files.createDirectories(root.resolve("atf-tests/tools"));
+            Files.writeString(tools.resolve("check.mjs"), "export const example = 1;\n");
+            verify("SCRIPTS ONLY", SourceLanguageGovernanceTest.class.getName(), LANGUAGE, "SOURCE-INVENTORY-EMPTY", false);
             Path source = Files.createDirectories(root.resolve("atf-tests/src/main/java")).resolve("Example.java");
             Files.writeString(source, "import java.util.List;\nimport java.util.List;\n"
                     + "class Example { void first() {} void second() {} }");
-            verify("INVALID SOURCE", "", false);
+            verify("INVALID SOURCE", READABILITY, IMPORTS, "Remove duplicate imports", false);
             Files.writeString(source, "import java.util.List;\nclass Example {}");
-            verify("REPAIRED SOURCE", "", true);
+            verify("REPAIRED SOURCE", READABILITY, IMPORTS, "", true);
+            verify("JAVA AND SCRIPTS", SourceLanguageGovernanceTest.class.getName(), LANGUAGE, "", true);
         }
 
-        private static void verify(String label, String diagnostic, boolean passes) throws Exception {
+        private static void verify(String label, String testClass, String method, String diagnostic, boolean passes) throws Exception {
             var listener = new SummaryGeneratingListener();
-            var request = LauncherDiscoveryRequestBuilder.request().selectors(
-                    DiscoverySelectors.selectMethod(
-                            "atf.api.tests.governance.AtfSourceReadabilityGovernanceTest",
-                            "projectJavaSourcesDoNotRepeatTheSameImport")).build();
+            var request = LauncherDiscoveryRequestBuilder.request()
+                    .selectors(DiscoverySelectors.selectMethod(testClass, method)).build();
             LauncherFactory.create().execute(request, listener);
             var summary = listener.getSummary();
             if (summary.getTestsFoundCount() != 1 || summary.getTestsSucceededCount() != (passes ? 1 : 0)
