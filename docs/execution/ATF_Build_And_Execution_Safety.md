@@ -172,11 +172,19 @@ flowchart LR
 - **Baseline**: manifestul conține numai fișiere aprobate și căi relative.
 - **Staging**: build-ul și testele rulează separat de checkout-ul live.
 - **Guard**: drift-ul prezent la prevalidarea baseline-ului oprește lotul înainte de primul fișier; destinația este revalidată și la fiecare copiere.
-- **Sync**: înlocuirea este atomică per fișier aprobat; lotul nu este tranzacțional și nu implementează rollback sau ștergere implicită.
+- **Sincronizarea** înlocuiește câte un fișier aprobat.
 
-Protocolul de mai sus are și un mecanism executabil, nu doar o convenție operațională. Înainte de editare, composition root-ul capturează fișierele aprobate prin `AtfPromotionManifest.capture(liveRoot, approvedFiles)` și poate scrie manifestul JSON pentru auditul procesului. După gate-ul din staging, `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)` verifică drift-ul paralel și înlocuiește atomic fiecare fișier din manifest. O modificare sau creare detectată la verificarea inițială oprește lotul înainte de primul fișier; o cale absentă în baseline este singura aprobare explicită pentru crearea unui fișier nou. Nu se face overwrite neaprobat, reset sau ștergere implicită. Manifestul stochează numai căi relative, prezență, dimensiuni și digest-uri, nu căi locale absolute și nu este inclus în raportul HTML.
+Înainte de editare, înregistrează căile aprobate cu `AtfPromotionManifest.capture(liveRoot, approvedFiles)`. Manifestul JSON păstrează căile relative, prezența fișierelor, dimensiunile și amprentele pentru reconciliere.
 
-Guard-ul prevalidează întregul plan înaintea primei scrieri: surse regulate, eligibile și deschizabile pentru citire, cu căile reconciliate cu manifestul. O sursă ulterioară absentă sau neeligibilă ori un părinte existent al destinației care nu este director refuză lotul fără modificări live. Preflight-ul nu creează părinții lipsă; directoarele se creează numai pentru fișierul executat. Execuția revalidează fiecare destinație; un eșec I/O ori drift apărut ulterior poate lăsa un lot parțial promovat. Atomicitatea rămâne per fișier, fără rollback al lotului; probele permanente sunt la [Core](../../atf-core/README.md#manifest-și-promovare-guarded).
+După verificările din spațiul de pregătire, apelează `AtfPromotionGuard.promote(stagingRoot, liveRoot, baseline)`. Verificarea oprește lotul dacă găsește diferențe de la început și creează numai căile aprobate ca absente în manifest.
+
+| Fază | Contractul promovării |
+|---|---|
+| Verificare inițială | Verifică dacă fiecare sursă aprobată este eligibilă și poate fi citită. Respinge un director părinte invalid înainte de prima modificare în live. |
+| Copiere | Verifică din nou destinația față de manifest și creează directoarele lipsă pentru fișier. Încearcă mutarea atomică și folosește înlocuirea dacă sistemul de fișiere nu o permite. |
+| Recuperare | O eroare de intrare sau ieșire ori o schimbare concurentă poate lăsa promovarea parțială. Compară din nou live cu manifestul înainte de reîncercare. |
+
+[Contractul de promovare și testele Core](../../atf-core/README.md#manifest-și-promovare-guarded)
 
 - Verificați și recitiți starea efectivă după orice eroare; nu interpretați
   excepția ca dovadă că niciun fișier nu s-a schimbat.
@@ -245,22 +253,21 @@ flowchart LR
 ```
 
 <details>
-<summary><strong>Legendă — două gate-uri independente</strong></summary>
+<summary><strong>Legendă — două verificări independente</strong></summary>
 
-- **Reactor gate**: `mvn -pl <consumer> -am test`; recompilă modulul schimbat împreună cu consumatorii din același stage.
-- **Standalone gate**: `mvn -f atf-reporting/pom.xml test`; verifică reporting-ul izolat, fără consumatori.
-- **Proof**: rezultatul trebuie să provină din sursele stage-ului, nu dintr-un JAR local vechi.
-
-Când un modul de test consumă API-uri schimbate în `atf-core`, `atf-ui` sau alte module ale reactorului, verificarea se rulează cu `-am` (de exemplu `mvn -pl atf-reporting-tests -am test`). Pentru librăria standalone, `mvn -f atf-reporting/pom.xml test` este gate-ul izolat intenționat; un `mvn -pl atf-reporting-tests test` izolat poate rezolva un JAR instalat anterior din repository-ul local și poate raporta constructori/metode lipsă care nu există în sursele stage-ului. Rezultatul izolat este acceptabil numai după un reactor build verde sau dacă dependențele folosite sunt explicit construite din același stage; altfel nu este dovadă pentru codul live.
-
-După un re-sync în același staging, timestamp-urile păstrate de copiere pot fi mai vechi decât clasele deja compilate, chiar dacă semnătura sursei s-a schimbat. Un mesaj Maven `Nothing to compile` nu dovedește atunci echivalența sursă/class. Folosește un staging nou sau `clean test` numai în staging-ul privat, după terminarea build-ului propriu; checkout-ul live și output-ul altor execuții nu se curăță. Artifactele deja produse rămân separat de `target`.
-
-- O compilare întreruptă poate lăsa fișiere `.class` incomplete, chiar dacă
-  Maven le consideră actuale. `ClassFormatError` cere verificarea output-ului compilat înaintea schimbării sursei sau a aserțiunilor.
-- După terminarea execuției proprii, reconstruiește output-ul afectat într-un
-  staging nou ori privat, apoi repetă verificarea completă afectată; testele executate cu bytecode incomplet nu certifică sursele live.
+- **Reactorul** compilează consumatorul și modulele de care depinde.
+- **Verificarea izolată** testează Reporting ca bibliotecă.
+- **Dovada** provine din sursele sau pachetul ales pentru verificare.
 
 </details>
+
+| Verificare | Selecție |
+|---|---|
+| Schimbări folosite de Reporting Tests | `mvn -pl atf-reporting-tests -am test` compilează dependențele în același spațiu de pregătire. |
+| Biblioteca Reporting în izolare | `mvn -f atf-reporting/pom.xml test` verifică biblioteca separat. |
+| Test al consumatorului fără `-am` | Compilează întâi dependențele din aceleași surse și confirmă că testul încarcă acele pachete. |
+
+După resincronizare, marcajele de timp păstrate la copiere pot lăsa în uz clase compilate mai vechi. Dacă Maven omite surse schimbate sau un build întrerupt lasă `ClassFormatError`, reconstruiește într-un checkout de pregătire nou sau rulează `clean test` în cel privat. Păstrează artefactele de raportare în afara `target`.
 
 <a id="periodic-feedback-and-build-sync-loop"></a>
 <a id="bucla-periodică-de-sync-pentru-feedback-și-build"></a>

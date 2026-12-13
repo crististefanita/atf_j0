@@ -48,9 +48,9 @@ flowchart LR
 
 | Schimbare | Owner și limită |
 |---|---|
-| renderer, assets și regresii generice Reporting | J0; probele native și harness-ul rămân lângă implementare |
+| Randarea, resursele și regresiile generice Reporting | J0 păstrează testele native și datele de probă lângă implementare. |
 | Scenarii, date de test și adaptoare de aplicație | Consumatorul răspunde de contractele domeniului și rezultatele așteptate |
-| infrastructură comună | ownerul comportamentului și consumatorii afectați; reconciliere selectivă, fără mirror sau proprietate exclusivă asupra întregului ATF |
+| Infrastructură comună | Responsabilul și consumatorii afectați reconciliază doar schimbările aprobate. |
 
 <a id="delivered-changes"></a>
 <a id="ce-se-propagă"></a>
@@ -66,8 +66,7 @@ flowchart LR
 | surse comune Validation/UI sau adaptoare Shop/AutoEx | numai sursele și probele selectate pentru același comportament | comparație cu schimbările locale și testele ownerului; un JAR Reporting nou nu este implicit necesar |
 | documentație ori mutarea referinței | contracte și linkuri adaptate deployment-ului | guvernanță documentară; fără versiune binară nouă numai pentru redenumirea directorului |
 
-- `lib` păstrează o singură versiune per bibliotecă: câte un JAR/POM direct în folder.
-  Hash-urile și catalogul native sunt în `library-provenance.json`, la rădăcină.
+- Fiecare bibliotecă selectată are o pereche JAR/POM în `lib`. [Manifestul de proveniență](../../lib/library-provenance.json) înregistrează identitățile și amprentele pachetelor.
 - POM-urile reactorului, `.git`, bazele `testChanges`, configurațiile locale,
   cache-urile, output-urile și rapoartele nu se copiază prin mirror.
 - J0 gestionează feedbackul bibliotecilor comune. Feedbackul consumatorului acoperă integrarea locală și acceptanța produsului.

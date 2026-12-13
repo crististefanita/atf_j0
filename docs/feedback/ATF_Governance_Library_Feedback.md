@@ -6,8 +6,8 @@ Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fieca
 
 [Contractul bibliotecii](../governance/ATF_Governance_Library.md) documentează regulile livrate. [Registrul verificat](../governance/ATF_Test_Changes_Baseline.md) păstrează rezultatele calificării.
 
-- **GOV-008 · Legende Chess.** [Profilul strict g6](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) din J0 respinge un punct din ghidul web Chess care începe pe rândul următor cu `View`.
-  - **Acceptanță.** Acceptă fragmentul de cod inline și linkul care urmează. Respinge textul separat printr-un rând gol și semnalează delimitatorul real al unui bloc la linia lui din sursă.
+- **GOV-008 · Puncte de legendă pe mai multe rânduri.** [Parserul strict pentru legende](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) respinge continuarea indentată care începe cu un fragment de cod inline.
+  - **Acceptare.** Acceptă fragmentul de cod și linkul care urmează în același punct. Respinge textul desprins de listă și indică linia delimitatorului pentru un bloc de cod real.
 
 - **GOV-011 · Selecție nativă și admitere timpurie.** Califică admiterea timpurie la producător și păstrează dovezile native originale ale reviziei.
 
@@ -41,20 +41,10 @@ testChanges:
 
 </details>
 
-## Livrat
+<a id="delivered"></a>
+<a id="livrat"></a>
 
-- **GOV-CLI-OUTPUT · Console deține fluxurile procesului.** Biblioteca primește fluxurile apelantului și întoarce codul de ieșire. J0 califică ambele lansatoare cu teste de proces. [Comenzile Console](../../atf-console/README.md)
-
-- **GOV-DOC-EXTENDED · Lizibilitate și verificarea edițiilor.** Scurtează secțiunile dense și păstrează motivele aprobate din YAML. Diagrama incrementului indică J1 drept consumator de referință. [Protocolul incrementului](../execution/ATF_Workspace_Synchronization.md#increment-protocol)
-
-- **GOV-PYTEST · Recipise pytest originale.** Governance Kit g17 verifică sursa și cazul xunit1, amprenta suitei și mesajul nativ de respingere. [Revizia producătorului](../governance/ATF_Test_Changes_Baseline.md)
-
-- **GOV-EVIDENCE-ADOPTION · Toolkit și ATF_TS.** [Publicația g2-t5](../../lib/README.Governance.md) a trecut 34 de verificări la producător în fiecare ediție. Arhivele sunt identice octet cu octet. Încărcătorul izolat a măsurat inventarul împachetat și a respins dovezile cu legături simbolice.
-  - **Dovada consumatorului.** ATF_TS folosește arhiva fixată la calificarea Shop și la reverificare. Perechea acceptată păstrează cele cinci verdicte originale de trecere și trei fișiere măsurate per motor. [Catalogul de rapoarte al consumatorului](https://github.com/crististefanita/atf_ts/tree/main/artifacts/reports)
-
-- **GOV-KIT-LAYER.** Inventarul exact al suitei autonome include `EvidenceTableRulesTest`, `NativeChangeReportsTest` și `TestChangeGateTest`. Cele 185 de teste ale producătorului și verificările nivelurilor din reactor au trecut cu inventarul reconciliat.
-
-- **GOV-012 · Dovezi native Node.** Califică raportul `node:test` original, amprenta rulării, cazul exact și calea respinsă prin controlul Git comun. ATF_TS deține dovada consumatorului.
+Contractele livrate și calificarea lor sunt indexate în [ghidul Governance Kit](../governance/ATF_Governance_Library.md), [ghidul Console](../../atf-console/README.md) și [fișa pachetului publicat](../../lib/README.Governance.md).
 
 <details>
 <summary><strong>Dovezile native ale testelor Node</strong></summary>

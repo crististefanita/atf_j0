@@ -34,32 +34,32 @@ J0 deține codul, contractele publice, testele native, împachetarea și feedbac
 <a id="guvernanța-mentenanței"></a>
 ## Guvernanța mentenanței
 
-[Feedback-ul workspace-urilor](libraries/ATF_Maintenance_Feedback.md) păstrează ownership-ul porților whole-reactor și J0/J1. Entry point-ul combinat, verificările read-only și criteriul de închidere sunt executabile și legate de documentația procesului.
-
-Criteriile editoriale ale bibliotecilor sursă și adopția regulii pentru limba sursei dincolo de J1 sunt urmărite în [feedback-ul documentației](ATF_Documentation_Feedback.md); rollout-ul rămâne deschis până când fiecare owner aplicabil adaugă și verifică un gate conștient de limbaj. Criteriile comune ale consumerilor rămân în J1.
+| Domeniu | Criterii deschise |
+|---|---|
+| Spații de lucru | [Verificările reactorului și ale consumatorilor](libraries/ATF_Maintenance_Feedback.md) |
+| Documentație | [Ghidurile sursă, admiterea nativă și adoptarea regulii de limbă](ATF_Documentation_Feedback.md) |
+| Governance Kit | [Interpretarea legendelor, admiterea timpurie și adoptarea la consumatori](ATF_Governance_Library_Feedback.md) |
 
 <a id="active-maintenance-priorities"></a>
 <a id="priorități-de-mentenanță-activă"></a>
 ## Priorități de mentenanță activă
 
-Scorurile sunt priorități, nu note de calitate sau procente de acoperire. Formula este impact /40 + lacună /30 + lucrabil /20 + datorie documentară /10; definiția și dovada rămân la owner.
+Tabelul ordonează constatările de mentenanță Reporting care au deja o notă. Prioritatea însumează impactul (40), lacuna rămasă (30), fezabilitatea (20) și documentația de completat (10).
 
-| Ordine | Owner și criteriu | Prioritate /100 | Restanță concretă |
-|---:|---|---:|---|
-| 1 | [Valori UI integrale](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | captură înaintea preview-ului callerului și disclosure sigur; ACTION/OBSERVE este deja livrat |
-| 2 | [Dosarul dovezilor de publicare calificate](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier-2026-11-24) | 86 | păstrarea controlată a seturilor calificate de rapoarte, legate de sursă, pachet și recipisele rulărilor |
-| 3 | [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | delimitarea suprafeței, capabilităților adaptoarelor și compatibilității |
-| 4 | [Oracolul testelor Reporting](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | identificarea exactă a dovezii, selecția ownerului în proba externă și matricea negativă rămasă |
-| 5 | [Contractul release-ului](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | gate automat cu toolchain declarată și metadate externe de distribuție |
-| 6 | [Profilul pentru observation UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | intenția PNG și asocierea ei la acțiunea/ownerul declarat |
+| Constatare | Prioritate / 100 | Verificare rămasă |
+|---|---:|---|
+| [Valori UI integrale](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) | 88 | Capturează valorile înainte de previzualizare și verifică afișarea sigură. |
+| [Dosarul de dovezi calificate](reporting/ATF_Reporting_Tests_Feedback.md#report-qualified-release-dossier) | 86 | Califică în J0 dosarul Reporting legat de sursă. |
+| [Pornirea browserului la rece](reporting/ATF_Reporting_Tests_Feedback.md#report-browser-sdk-handshake) | 85 | Califică probele din sursă și din JAR în limitele fazelor existente. |
+| [API public susținut](ATF_Reporting_Feedback.md#report-public-api-43--suprafață-susținută-și-ownership) | 81 | Declară API-ul susținut, capabilitățile adaptoarelor și compatibilitatea. |
+| [Oracolul testelor Reporting](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 | Leagă fiecare dovadă de scenariul său și acoperă cazurile de refuz rămase. |
+| [Timpul total al scenariului](ATF_Reporting_Feedback.md#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 | Separă timpul total al scenariului de suma timpilor pe pași. |
+| [Contractul de publicare](ATF_Reporting_Feedback.md#report-release-contract-45--ce-conține-și-ce-promite-pachetul) | 73 | Verifică instrumentele declarate și metadatele de distribuție. |
+| [Profilul de observație UI](ATF_Reporting_Feedback.md#report-observation-contract--domeniul-validatorului-de-artefact) | 72 | Leagă captura de acțiunea și contextul declarate. |
+| [Insigna de rezultat în rendererul de rezervă](ATF_Reporting_Feedback.md#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 | Măsoară insigna WARNING în celula cu rezultatul. |
+| [Proiecția dovezilor pe faze](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verifică ordinea fazelor, responsabilul, cauzele și timpii în ambele renderere. |
 
-Extinderea SQL solicitată, [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), rămâne separată de nota de mentenanță a comportamentului livrat.
-
-[Redactarea etichetelor de aserțiuni](reporting/Whist_Assertion_Redaction_Feedback.md) urmărește cazul punctual în care textul de business cu `basic` pierde un cuvânt. Proba de închidere păstrează și mascarea credențialelor Basic reale.
-
-Contractele de redactare literală, MIME, corelare și lifecycle își păstrează probele. Core verifică separat anularea HttpClient și URLConnection; acceptanța fiecărui consumer rămâne distinctă.
-
-Nu introduceți funcționalitate doar pentru a atinge o notă; prioritizați corectitudinea demonstrată, auditabilitatea și ownership-ul.
+Celelalte puncte Reporting rămân în [registrul bibliotecii](ATF_Reporting_Feedback.md) și în [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). [Extensia SQL](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) are propriile criterii de proiectare și acceptare. [Constatarea din Whist](reporting/Whist_Assertion_Redaction_Feedback.md) urmărește păstrarea textului obișnuit și mascarea credențialelor Basic.
 
 <a id="checked-contracts-and-controls"></a>
 <a id="contracte-și-controale-verificate"></a>

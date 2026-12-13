@@ -50,7 +50,9 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 [Regula limbii sursei](../practices/README_Atf_CodeBestPractices.md#source-language-rule) definește contractul întreținut și ownership-ul scannerului.
 
 <a id="source-language-adoption-2026-11-24"></a>
-## SOURCE-LANGUAGE-ADOPTION-2026-11-24 — ceilalți consumatori ATF
+<a id="source-language-adoption"></a>
+
+## Adoptarea regulii de limbă la consumatorii ATF
 
 **Stare: Deschis.** J0/J1 stabilesc regula comună Java/MJS. Ceilalți owneri ATF au nevoie de un gate local verificat înainte ca regula să fie declarată universală.
 
@@ -67,7 +69,7 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 **Stare:** deschis. **Responsabil:** documentația bibliotecilor sursă.
 
 - Separă orientarea în proiect și module de contractele detaliate. Păstrează comenzile utile și traseul către responsabil, cu criterii de verificare pentru contracte.
-- Închide după revizia semantică EN/RO a pasajelor nefirești, inclusiv titluri precum `auditorials` și `al assertions`. Păstrează ancorele stabile, exemplele executabile, diagramele și verificările de documentație.
+- Închide când ghidurile de raportare și execuție folosesc termeni consecvenți pentru perimetru, aserțiuni și publicare în ambele ediții. Păstrează ancorele stabile, exemplele executabile, diagramele și verificările.
 
 [Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Ghidul Reporting](../../atf-reporting/README.md)
 
@@ -100,6 +102,23 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-tests -Dtest=DocumentedBuildContractTest,TestChangeGovernanceTest test'
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Paritatea listei de documente verificate</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-EDITION-TARGET-ORDER-RO
+    status: ACTIVE
+    base: e4671ab52b4bc8e02cc8de7d31aff179d441178f
+    expires: 2027-01-03
+    reason: Match the shared documentation target registration order across the English and Romanian editions.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
 ```
 
 </details>

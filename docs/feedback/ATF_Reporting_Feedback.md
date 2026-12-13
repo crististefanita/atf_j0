@@ -236,7 +236,7 @@ Revalidarea J8 păstrează criteriul 101 deschis: pe raportul media-warning J2, 
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
-## REPORT-SQL-STEPS-116 — query-uri și rezultate auditabile
+## REPORT-SQL-STEPS-116 — interogări și rezultate auditabile
 
 **Prioritate: 88/100** = impact 35 + lacună 26 + lucrabil 18 + documentare 9. **Owner:** Reporting pentru contractul neutru și ambele renderere; Reporting Tests pentru [probele dedicate](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). Acesta este un increment cerut, fără implementare sau versiune JAR livrată.
 
@@ -316,7 +316,7 @@ Contractul SQL J2 deține captura tipizată și identitatea execuției; Reportin
 
 <a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
 <a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
-## Diagnostic bounded al assertions — criteriu separat de verdict
+## Previzualizarea aserțiunilor și verdictul
 
 [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](reporting/ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) deține limita de captură/disclosure rămasă.
 

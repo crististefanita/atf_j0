@@ -533,9 +533,9 @@ Documentația oficială descrie API curent, ownership-ul, configurația, limitel
 
 Ramura `main` conține documentația în engleză; `main_RO` conține ediția română corespondentă. Codul și configurația rămân identice, cu excepția limbii declarate a documentației. Păstrează comenzile, identificatorii API, căile și ancorele când traduci proza și etichetele diagramelor.
 
-Comparatorul verifică inventarul Markdown complet, structura, destinațiile linkurilor și implementarea comună. Inventarele revizuite sunt fixate pe commit-uri Git în config/documentation-editions.json; identitatea artefactelor curente rămâne în library-provenance.json.
+Folosește cele trei comenzi în etape diferite ale reviziei. Inventarul Markdown verificat este consemnat în `config/documentation-editions.json`. Identitatea pachetelor rămâne în `lib/library-provenance.json`.
 
-- Comparatorul pe directoare și inspectorul pe commituri aplică aceleași reguli de structură și destinație.
+- `compare` verifică ambele copii de lucru, inclusiv codul și configurația comună. `inspect` compară documentele Markdown din două commit-uri înainte de publicare. `verify` compară commit-ul EN revizuit cu ramura RO curentă din `origin`.
 - Linkurile către edițiile întreținute ale `atf_j1`, `whist` și `chess` selectează `main` în engleză și `main_RO` în română.
 - Diferențele de host, repository și cale a documentului rămân erori.
 
