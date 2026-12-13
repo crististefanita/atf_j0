@@ -411,12 +411,13 @@ Relations, verdict and identity of the original error shall be maintained, witho
 <a id="bugetul-valorilor-de-aserțiune"></a>
 ### Assertion value budget
 
-- `assertionMaxDisplayCharacters` limits the full displayed value, including `…`;
-  default is 240 in both Tests and Fails, in Extent and fallback.
-- Redact the full value before truncation; the raw value is not reintroduced through
-  a tooltip or attribute. The verdict remains the one evaluated against full data.
-- JSON bodies retain their own budget and marker; the absolute path
-  reported after artifact publication is not an assertion value.
+| Surface | What the reader sees |
+|---|---|
+| Tests · UI checkpoint | Expected and Actual use a preview. Expand a long value to read the complete redacted text in its own row. |
+| Fails and other assertion tables | The redacted preview links or leads to the original evidence. |
+| HTTP bodies | Their own display budget applies. |
+
+`assertionMaxDisplayCharacters` includes the ellipsis and defaults to 240 in Extent and fallback. Enter opens a value, End reaches its last line, and Escape closes it and returns focus to its summary.
 
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":24,"padding":6,"diagramPadding":20}}}%%
@@ -424,13 +425,16 @@ flowchart LR
     Raw["Full value"] -->|evaluates| Verdict["Verdict"]
     Raw -->|redacts| Safe["Safe text"]
     Safe -->|limits| Preview["Preview ≤ limit"]
-    Preview -->|displays| Views["Tests / Fails / HTML"]
+    Preview -->|displays| Views["Tests / Fails"]
+    Safe -->|discloses| Cell["Owned UI cell"]
 ```
 
 <details>
 <summary><strong>Legend — published value and verdict</strong></summary>
 
-The verdict uses the full value. Renderers and the Fails projection receive only safe, limited text; expansion and the backlink do not reconstruct the raw value. The typed diagnostic prioritizes the failed action and measured time.
+- **Verdict** comes from the original comparison.
+- **Preview** uses the redacted operands and the session budget.
+- **UI cell** holds the escaped full text supplied by the caller.
 
 </details>
 

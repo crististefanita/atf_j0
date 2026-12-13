@@ -15,7 +15,9 @@ function statusDisplay(value) {
   return map[key] || key;
 }
 function failureCells(row) {
-  return Array.from(row.cells || [], cell => text(cell.querySelector('.atf-ui-value pre') || cell));
+  var value = row.closest('table.helm-validation-table')
+    ? '.atf-ui-value > summary .se-title' : '.atf-ui-value pre';
+  return Array.from(row.cells || [], cell => text(cell.querySelector(value) || cell));
 }
 function failedAssertionRow(row) {
   var status = row.dataset.atfAssertionStatus;

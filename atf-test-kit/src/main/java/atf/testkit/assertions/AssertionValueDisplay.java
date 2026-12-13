@@ -9,6 +9,7 @@ public final class AssertionValueDisplay {
     public static final int DEFAULT_LIMIT = 240;
     private final int limit;
     private final BiFunction<String, String, String> sanitizer;
+    private final boolean retainComparisons;
     public enum Role { EXPECTED, ACTUAL }
     public record Projection(String name, Role role, String fullText, boolean truncated) { }
     private final java.util.function.Consumer<Projection> observer;
@@ -22,10 +23,22 @@ public final class AssertionValueDisplay {
 
     public AssertionValueDisplay(int limit, BiFunction<String, String, String> sanitizer,
                                  java.util.function.Consumer<Projection> observer) {
+        this(limit, sanitizer, observer, false);
+    }
+
+    /** Retains sanitized comparison operands for a publisher that owns its own preview. */
+    public static AssertionValueDisplay retainingComparisons(int limit,
+                                                               BiFunction<String, String, String> sanitizer) {
+        return new AssertionValueDisplay(limit, sanitizer, ignored -> { }, true);
+    }
+
+    private AssertionValueDisplay(int limit, BiFunction<String, String, String> sanitizer,
+                                  java.util.function.Consumer<Projection> observer, boolean retainComparisons) {
         if (limit <= 0) throw new IllegalArgumentException("display limit must be positive");
         this.limit = limit;
         this.sanitizer = Objects.requireNonNull(sanitizer, "sanitizer");
         this.observer = Objects.requireNonNull(observer, "observer");
+        this.retainComparisons = retainComparisons;
     }
 
     public String display(String field, Object value) {
@@ -46,7 +59,10 @@ public final class AssertionValueDisplay {
             // Never retry a broken toString/sanitizer or expose its potentially sensitive message.
             safe = "<display unavailable>";
         }
-        if (role != null) observer.accept(new Projection(field, role, safe, safe.length() > limit));
+        if (role != null) {
+            observer.accept(new Projection(field, role, safe, safe.length() > limit));
+            if (retainComparisons) return safe;
+        }
         return safe.length() <= limit ? safe : preview(safe);
     }
 

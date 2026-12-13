@@ -1313,6 +1313,8 @@ flowchart LR
 <a id="proiecția-sigură-a-aserțiunilor"></a>
 ## Safe projection of assertions
 
+UI checkpoints keep long Expected and Actual values in their own rows. Capture the complete sanitized operands before applying a preview. Reporting owns the preview and the disclosure in Extent and fallback. [Assertion display contract](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget)
+
 <details>
 <summary><strong>Safe projection of assertions</strong></summary>
 

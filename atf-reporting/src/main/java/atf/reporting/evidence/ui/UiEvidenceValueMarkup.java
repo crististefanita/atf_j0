@@ -7,10 +7,19 @@ import atf.reporting.security.SensitiveDataRedactor;
 import static atf.reporting.markup.vocabulary.AtfReportHtmlVocabulary.*;
 
 /** Short values remain plain cells; long values disclose their complete, already-redacted value. */
-final class UiEvidenceValueMarkup {
+public final class UiEvidenceValueMarkup {
     private UiEvidenceValueMarkup() { }
+
     static String render(String value, ReportingSettings settings, SensitiveDataRedactor redactor) {
-        String safe = redactor.redactText(value == null ? "" : value);
+        return renderRedacted(redactor.redactText(value == null ? "" : value), settings);
+    }
+
+    public static String renderAssertion(String name, String value, ReportingSettings settings,
+                                         SensitiveDataRedactor redactor) {
+        return renderRedacted(redactor.redactField(name, value), settings);
+    }
+
+    private static String renderRedacted(String safe, ReportingSettings settings) {
         String preview = ExtentReportNodeSupport.display(safe, settings);
         if (safe.equals(preview)) return text(safe);
         return ReportEvidenceMarkup.disclosureStart("atf-ui-value", preview)

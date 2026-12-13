@@ -7,6 +7,7 @@ import atf.ui.tests.extent.support.lifecycle.BrowserResources;
 import atf.reporting.support.values.UiFullValueFixture;
 import atf.testkit.AtfComponentTest;
 import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.WaitUntilState;
 import java.util.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -31,7 +32,8 @@ class UiFullValueBrowserComponentTest {
             try {
                 var page = pageLease.value();
                 var errors = new ArrayList<String>(); page.onPageError(errors::add); page.setDefaultTimeout(5_000);
-                page.navigate(file.toUri() + "#test-view");
+                page.navigate(file.toUri() + "#test-view",
+                        new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
                 if (extent) page.waitForFunction("() => document.documentElement.getAttribute('data-atf-test-view-ready') === 'true'");
                 else page.getByRole(com.microsoft.playwright.options.AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Tests").setExact(true)).click();
                 var root = page.locator(extent ? ".test-content-detail" : "#tests article.scenario").first();
@@ -68,6 +70,29 @@ class UiFullValueBrowserComponentTest {
                     }
                     source.locator(":scope > summary").press("Space"); assertNull(source.getAttribute("open"));
                 }
+                var table = root.locator(extent
+                        ? "[data-atf-evidence-owner=ui] table.helm-validation-table"
+                        : "[data-atf-evidence-owner=ui] table.assertions").first();
+                if (!table.isVisible()) {
+                    var assertionGroup = table.locator("xpath=ancestor::details[contains(@class,'assertion-evidence')][1]");
+                    if (assertionGroup.count() > 0) assertionGroup.locator(":scope > summary").click();
+                }
+                var row = table.locator("tbody > tr").first();
+                assertEquals(UiFullValueFixture.COMPARISON_NAME, row.locator("td").first().innerText());
+                var values = row.locator("details.atf-ui-value");
+                assertEquals(2, values.count());
+                var observed = values.last();
+                var summary = observed.locator(":scope > summary");
+                summary.press("Enter");
+                var body = observed.locator("pre");
+                assertEquals(UiFullValueFixture.comparisonValue(false, 1), body.textContent());
+                body.press("End");
+                page.waitForFunction("element => element.scrollTop + element.clientHeight >= element.scrollHeight - 1",
+                        body.elementHandle());
+                body.press("Escape");
+                assertNull(observed.getAttribute("open"));
+                assertEquals(true, summary.evaluate("element => document.activeElement === element"));
+                assertNull(values.first().getAttribute("open"));
                 assertTrue(errors.isEmpty(), errors.toString());
         
             } catch (Exception | Error reportingBrowserFailure) {
