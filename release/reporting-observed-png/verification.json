@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "source": {
+    "revision": "5a795aba5ae715953187fa131537ffb44adaa7ed",
+    "reportingTree": "06a88c81e6d40043cf604082fe30bdd4add46e7e",
+    "archiveSha256": "9c3f393771ca0270fb0da1920f36ae6c4415767f29ae33bcc0c2344856541f9d"
+  },
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-SNAPSHOT",
+    "jarSha256": "3c8fb7c8d4260291e5ae5a991cf69db6784a5e80cc90b5e67d6d07238d42a8ab",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5",
+    "embeddedPomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+  },
+  "producer": [
+    {
+      "suite": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+      "tests": 1,
+      "nativeXmlSha256": "deba71cf8f8a58ff5cf9aca7432204ab5e8ea0cf46fd677be13fb130d5fdf834",
+      "cases": [
+        {
+          "class": "atf.reporting.standalone.contract.ReportingPublicApiContractTest",
+          "name": "declaredBinarySymbolsArePublicAndPresent"
+        }
+      ]
+    },
+    {
+      "suite": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+      "tests": 4,
+      "nativeXmlSha256": "c809521b213b9ada8c39421906e04a3d3fbd7722363502cf0d3ae21ef5d2c99e",
+      "cases": [
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "name": "lightweightAdaptersRefuseMandatoryEvidenceAtTheOwningPort"
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[1]"
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "name": "declaredCapabilitiesReachThePublishedHtml(boolean, Path)[2]"
+        },
+        {
+          "class": "atf.reporting.standalone.contract.ReportingAdapterCapabilitiesTest",
+          "name": "declarationCannotSubstituteForTheMandatoryPublishedCapture(Path)"
+        }
+      ]
+    }
+  ],
+  "physical": {
+    "runId": "377a3c12-01fd-4624-af78-1ea8aa05c0df",
+    "source": "5a795aba5ae715953187fa131537ffb44adaa7ed",
+    "jarSha256": "3c8fb7c8d4260291e5ae5a991cf69db6784a5e80cc90b5e67d6d07238d42a8ab",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5",
+    "mavenLogSha256": "ce403473d17c98d242224a2a74c5eb28468a760b57d82e91134800238bb77f84",
+    "java": {
+      "feature": "21",
+      "vendor": "Eclipse Adoptium",
+      "runtime": "21.0.12.1+1-LTS",
+      "vendorVersion": "Temurin-21.0.12.1+1",
+      "os": "Windows 11",
+      "architecture": "amd64",
+      "javaSha256": "82051fdab26319d77d20cc0065045d05ec00b3e3d05f44935d7c06b96b621d55",
+      "javacSha256": "00f7c6f9ec89ebba4bb96cf8760403cccf1268df2eae8685900ba38e58a7aff9",
+      "modulesSha256": "cbcbf551210912063c7cb8384474d127568ffc8b4eef1ed57572ae7150591ec7"
+    },
+    "tests": [
+      {
+        "suite": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+        "tests": 4,
+        "nativeXmlSha256": "e268d7f9944ea9b57f29c1973989509c4f0a904cc5ad6d890c888465f7f578ae",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+            "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+            "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+            "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+            "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[2]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.reporting.ui.values.UiPhaseObservationComponentTest",
+        "tests": 2,
+        "nativeXmlSha256": "28463f9fbad5a8f8fab64cfbc7b2f12b2094014e6207d5a75178e7563a6e26d7",
+        "cases": [
+          {
+            "class": "atf.reporting.ui.values.UiPhaseObservationComponentTest",
+            "name": "observationsStayAtTheirPhaseWithoutCreatingAssertionsOrRequests(boolean)[1]"
+          },
+          {
+            "class": "atf.reporting.ui.values.UiPhaseObservationComponentTest",
+            "name": "observationsStayAtTheirPhaseWithoutCreatingAssertionsOrRequests(boolean)[2]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+        "tests": 5,
+        "nativeXmlSha256": "3cbbc79499256819e0e67a2c42576d3e063b9d147d0f32403a99c8949ff11ba8",
+        "cases": [
+          {
+            "class": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+            "name": "keepsTheLocalCaptionEscapedExactlyOnce"
+          },
+          {
+            "class": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+            "name": "explicitObservationMediaKeepsTheImageWithoutInventingAssertions(boolean)[1]"
+          },
+          {
+            "class": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+            "name": "explicitObservationMediaKeepsTheImageWithoutInventingAssertions(boolean)[2]"
+          },
+          {
+            "class": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+            "name": "everyReferenceRetainsItsOwnCaptionAndOriginalImage(boolean)[1]"
+          },
+          {
+            "class": "atf.reporting.observation.ScreenshotReferenceComponentTest",
+            "name": "everyReferenceRetainsItsOwnCaptionAndOriginalImage(boolean)[2]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+        "tests": 4,
+        "nativeXmlSha256": "26751bca5846203a83fe75382a5cb7a56a93d12ff09482cca3de0cb178ea74b1",
+        "cases": [
+          {
+            "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+            "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[1]"
+          },
+          {
+            "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+            "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[2]"
+          },
+          {
+            "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+            "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[3]"
+          },
+          {
+            "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+            "name": "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[4]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.ui.tests.extent.component.screenshot.ScreenshotViewerBrowserComponentTest",
+        "tests": 3,
+        "nativeXmlSha256": "8304859d1310eba648f9cd1125cae96b1c8907996ed5a34730ac503b9f730f88",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.screenshot.ScreenshotViewerBrowserComponentTest",
+            "name": "deduplicatedCaptureKeepsOwnerDisclosuresScrollAndFocus(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.screenshot.ScreenshotViewerBrowserComponentTest",
+            "name": "deduplicatedCaptureKeepsOwnerDisclosuresScrollAndFocus(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.screenshot.ScreenshotViewerBrowserComponentTest",
+            "name": "aViewportReflowPermitsOnlyTheExactLegalScrollClamp"
+          }
+        ]
+      }
+    ]
+  },
+  "apiCompatibility": {
+    "baseline": "1.0.0-j33",
+    "baselineJarSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+    "symbols": {
+      "previous": 414,
+      "retained": 414,
+      "candidate": 426
+    },
+    "nativeReplaySha256": "7b3d8549bb8c350c5c1828a433871fce1371f5e63bdfb7d551f85a8cafed9c1b"
+  },
+  "samples": [
+    {
+      "file": "extent.html",
+      "bytes": 2429595,
+      "sha256": "c6e427a7829869fc4a60a422e25c0eec7f33bad24e92abf63c21ebc8676918d3"
+    },
+    {
+      "file": "fallback.html",
+      "bytes": 59046,
+      "sha256": "05b269df3017625aedb876ed8ab82a087a7ceb5c8f378d412e55fa079bf0aec1"
+    }
+  ],
+  "samplesZipSha256": "3bf6c43ac2d072313ba8ed5b3a78335f78872f5e04b6396ab425485e898fbc23",
+  "sourceRuns": [
+    {
+      "edition": "en",
+      "revision": "5a795aba5ae715953187fa131537ffb44adaa7ed",
+      "linkSmoke": [
+        {
+          "suite": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+          "tests": 4,
+          "nativeXmlSha256": "798a422b385d6997c16eba796b9248385b32f97929fe845258c3bebde61a8d47",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "reportingOnlyJ8RoutesKeepOfflineTargetAndCheckoutGuards(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "rejectsCheckoutOnlyLinksMissingTargetsAndIncorrectPublishedNames(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "ownedGithubRoutesRetainOfflinePathAndFragmentCoverage(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "governedMarkdownKeepsResolvableLocalDestinationsAndFragments"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "suite": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+          "tests": 4,
+          "nativeXmlSha256": "594b0247a09ac91efe4fcd261a639e1be502517dfbeb26edf63fa241fe586aac",
+          "cases": [
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[2]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[2]"
+            }
+          ]
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+          "tests": 1,
+          "nativeXmlSha256": "a3f9c41be7e759a6bf0e0f8ce16fbe73d99a16ba3f545f96c02648dcbbbed1ff",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+              "name": "annotatedDocumentsPassAllDocumentationGovernanceModules"
+            }
+          ]
+        },
+        {
+          "suite": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+          "tests": 3,
+          "nativeXmlSha256": "e4c3041a18660d82776399d9b0a4392c1166842c6864ff97dc5b6de7de63e4e5",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "producerScopeDistinguishesReportingFixturesFromConsumerModules"
+            },
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "moduleTestChangesRequireAnExplicitControlRecord"
+            },
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "verifiedRegisterKeepsProducerPathsOnly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "edition": "ro",
+      "revision": "26ee6de1d1e7ce570b7303f041172ff15855f479",
+      "linkSmoke": [
+        {
+          "suite": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+          "tests": 4,
+          "nativeXmlSha256": "07e0dbb30d4ff098422afb881667d92cadc246009b1d8da91c1583032edfcf6a",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "reportingOnlyJ8RoutesKeepOfflineTargetAndCheckoutGuards(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "rejectsCheckoutOnlyLinksMissingTargetsAndIncorrectPublishedNames(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "ownedGithubRoutesRetainOfflinePathAndFragmentCoverage(Path)"
+            },
+            {
+              "class": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+              "name": "governedMarkdownKeepsResolvableLocalDestinationsAndFragments"
+            }
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "suite": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+          "tests": 4,
+          "nativeXmlSha256": "583f1872b5b25fbe3657ee4fbb5e6ee0edeb71064895c6f03c9905744d664581",
+          "cases": [
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "rejectsChangingTheCaptureActionOrOwnerIndependently(Renderer)[2]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[1]"
+            },
+            {
+              "class": "atf.ui.tests.extent.component.inspection.profile.ObservedScreenshotProfileComponentTest",
+              "name": "acceptsEachObservedActionAndItsOriginalPng(Renderer)[2]"
+            }
+          ]
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+          "tests": 1,
+          "nativeXmlSha256": "688b8ce92aeb4cc3697cd6589c12286e819b0a8bd70a8d13024956f02067d991",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest",
+              "name": "annotatedDocumentsPassAllDocumentationGovernanceModules"
+            }
+          ]
+        },
+        {
+          "suite": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+          "tests": 3,
+          "nativeXmlSha256": "8045c56f73a232c9b8c4ffb5978184ddb8bed8cd615bc925ca867bfd28edee49",
+          "cases": [
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "producerScopeDistinguishesReportingFixturesFromConsumerModules"
+            },
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "moduleTestChangesRequireAnExplicitControlRecord"
+            },
+            {
+              "class": "atf.api.tests.governance.changes.TestChangeGovernanceTest",
+              "name": "verifiedRegisterKeepsProducerPathsOnly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
