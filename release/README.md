@@ -7,3 +7,4 @@
 - [Failure evidence and keyboard return](reporting-failure-audit/README.md)
 - [Reporting distribution](reporting/README.md)
 - [Maintenance guide review](documentation-maintenance/README.md)
+- [Source admission](source-admission/README.md)

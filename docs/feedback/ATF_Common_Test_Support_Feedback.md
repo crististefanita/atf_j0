@@ -58,3 +58,34 @@ The [Test Kit capture contract](../../atf-test-kit/README.md#optional-full-proje
 - Close after wrong roots and empty mandatory inputs are refused, valid omitted modules stay explicitly scoped, and producer-native invalid/repaired probes protect the admission boundary.
 
 [Caller scope](../../atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java) · [Readability guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
+
+<details>
+<summary><strong>Source admission checks</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-SOURCE-ADMISSION-EN
+    status: ACTIVE
+    base: d9f02f1b9d4f164d1b767bdab88cca2cdd088406
+    expires: 2027-01-05
+    reason: Require authored Java and declared Reporting test sources before native source review.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
+  - id: KIT-SOURCE-ADMISSION-RO
+    status: ACTIVE
+    base: f3927670f1a5178f4bba94851331fc598afbac23
+    expires: 2027-01-05
+    reason: Require authored Java and declared Reporting test sources before native source review.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
+```
+
+</details>

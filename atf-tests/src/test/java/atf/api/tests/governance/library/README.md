@@ -38,7 +38,8 @@ flowchart LR
 - A local rule stays with its owner: document its reason, inventory, diagnostic and suite selection.
 - An explicit profile may configure language or legend style; it must not conceal a missing document or disabled gate.
 - The source producer retains workspace-index navigation; consumers retain their own narrative, module inventory and consumed-library claims.
-- Unknown roots and empty required inventories are errors; optional inventories are requested separately.
+- Source checks require a recognized project root and authored Java. The language check also reads module scripts.
+- The Reporting import check requires test sources when the reactor owns the harness. A binary consumer may omit it through the declared deployment.
 
 The current source-producer profile is `ADJACENT`: it preserves reviewed legend bodies while
 requiring an immediate collapsed legend. The consumer uses `COMPOSITE`, with flat bullets
