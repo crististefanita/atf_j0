@@ -3355,3 +3355,39 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-public-api-admission"></a>
+## Admiterea API public Reporting
+
+[Verificarea în release](../../release/reporting-public-api/README.md)
+
+<details>
+<summary><strong>Admiterea API public Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-PUBLIC-API-CONTRACT-EN
+    status: VERIFIED
+    evidenceSha256: 01f59d09cc9727cb97ceae68ba16507950623c8839702936d79017bae8696035
+    base: 234775920cfaa71999dd154040aee3bb942d913c
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+  - id: REPORT-PUBLIC-API-CONTRACT-RO
+    status: VERIFIED
+    evidenceSha256: 9c4dd87446336ff120f7b5c470474e12c262f37ea497718953a0dc2a1b1ff51c
+    base: 2367218a7c373433465e10e5de189b6ab48c4613
+    expires: 2027-01-05
+    reason: Bind the supported Reporting API to executable obligations and validate the external client.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-tests -am -Dtest=ReportingAdapterCapabilitiesTest,ReportingPublicApiContractTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingAdapterCapabilitiesTest.java
+      - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
+      - atf-reporting/src/test/resources/atf/reporting/standalone/contract/PublicApiClient.java.txt
+```
+
+</details>
