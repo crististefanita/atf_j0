@@ -37,7 +37,7 @@
       "tests": 56
     }
   ],
-  "nativeSha256": "8d60223b651df0d5d455e2bc3a849c1f9bdb8d2bc857b1f5a457413463ae69f9",
+  "nativeSha256": "cde181af4cee0c770f0e2d72c021b3b176fb2e53c2b1701512815edc31be502e",
   "samples": [
     {
       "name": "extent.html",

@@ -1,0 +1,5 @@
+# Preserve the package and receipt bytes sealed by the release catalog.
+*.json text eol=lf
+*.pom -text whitespace=-blank-at-eof,cr-at-eol
+*.jar -text
+*.zip -text
