@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "testedSource": "f436a78b79b7daa52a24a1cb48dd91d80a5593c9",
+  "browser": "Playwright Java 1.49.0 / Chromium Headless Shell 131.0.6778.33",
+  "candidatePackage": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-SNAPSHOT",
+    "jarSha256": "a3a719d75fa4118660206b92ec928d7f75dc3ffd35a41c99c4dc56a0eaa2a117",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+  },
+  "native": [
+    {
+      "route": "source",
+      "tests": 6,
+      "result": "PASS",
+      "suites": [
+        {
+          "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+          "tests": 4,
+          "cases": [
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[1]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[2]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[3]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[4]"
+          ],
+          "nativeSha256": "35719ab37ac1b73af44941f7e13196a7bf7e858d926494fa4fbea848e7595155"
+        },
+        {
+          "class": "atf.ui.tests.extent.component.failurecontext.PublishedFailureNavigationEdgeComponentTest",
+          "tests": 2,
+          "cases": [
+            "returningToFailsRestoresTheOriginalLinkFocus(boolean)[1]",
+            "returningToFailsRestoresTheOriginalLinkFocus(boolean)[2]"
+          ],
+          "nativeSha256": "4d661e145de6ce5dd9a1165e739c901a32cbd2391d50a38acb592c5c47976d16"
+        }
+      ]
+    },
+    {
+      "route": "candidate",
+      "tests": 6,
+      "result": "PASS",
+      "suites": [
+        {
+          "class": "atf.reporting.ui.contract.UiFailureMutationComponentTest",
+          "tests": 4,
+          "cases": [
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[1]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[2]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[3]",
+            "rejectsIndependentChangesToCapturedEvidence(boolean, boolean)[4]"
+          ],
+          "nativeSha256": "2efacc393d6d2a9ff563333a3849855cad2e6660c018cc9a6393165c12f786d1"
+        },
+        {
+          "class": "atf.ui.tests.extent.component.failurecontext.PublishedFailureNavigationEdgeComponentTest",
+          "tests": 2,
+          "cases": [
+            "returningToFailsRestoresTheOriginalLinkFocus(boolean)[1]",
+            "returningToFailsRestoresTheOriginalLinkFocus(boolean)[2]"
+          ],
+          "nativeSha256": "e27d97d8f8a8aab178b283d77d98460f73fd1661714567d9d84ba74df9768096"
+        }
+      ]
+    }
+  ],
+  "matrix": {
+    "renderers": [
+      "Extent",
+      "fallback"
+    ],
+    "owners": [
+      "request",
+      "checkpoint"
+    ],
+    "controls": [
+      "remove ACTION capture",
+      "invert ACTION verdict",
+      "move OBSERVE to sibling",
+      "invert OBSERVE verdict",
+      "remove screenshot",
+      "change comparison value",
+      "invert comparison verdict"
+    ]
+  },
+  "keyboard": [
+    "browser Back restores the original Fails link",
+    "keyboard return to Fails restores the original link",
+    "moving focus to the tab is rejected"
+  ],
+  "reports": [
+    {
+      "name": "extent.html",
+      "bytes": 2431810,
+      "sha256": "6ad420b591961158ea7689efc93e2305445dc2a036ba73ce0ffe3a9ffbdfc0ad"
+    },
+    {
+      "name": "fallback.html",
+      "bytes": 57712,
+      "sha256": "a5aa68380414bce8853888e4444dea98e320a785d48060f0618f5cdae373074e"
+    }
+  ],
+  "archiveSha256": "77589802d4ede26611e83078d5966b0981c6bb2247964f48b6a7ada4a9c0fa66"
+}
