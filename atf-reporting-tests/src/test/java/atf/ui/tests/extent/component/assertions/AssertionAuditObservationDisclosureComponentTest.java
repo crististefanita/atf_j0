@@ -6,6 +6,8 @@ import atf.reporting.ui.contract.ReportUiContract.Phase;
 import atf.testkit.AtfComponentTest;
 import atf.ui.tests.extent.support.inspection.assertions.AssertionAuditObservationDisclosureProbe;
 import atf.ui.tests.extent.support.inspection.assertions.AssertionAuditObservationDisclosureProbe.Target;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
@@ -13,24 +15,29 @@ import java.nio.file.Path;
 @AtfComponentTest
 @ReportBrowserTest
 class AssertionAuditObservationDisclosureComponentTest {
-    private static final String PREFIX = "atf.reporting.observation";
+    private static final String TARGET = "atf.reporting.observationTarget";
 
     @Test
     void phaseObservationStaysIndependentFromBulkTreeExpansion() throws Exception {
-        String publishedReport = System.getProperty(PREFIX + "Report");
-        if (publishedReport == null || publishedReport.isBlank()) {
+        String external = System.getProperty(TARGET);
+        if (external == null || external.isBlank()) {
+            if (System.getProperty("atf.reporting.observationReport") != null) {
+                throw new IllegalArgumentException("Select the observation with -D" + TARGET + "=<UTF-8 JSON file>");
+            }
             AssertionAuditObservationDisclosureProbe.verify();
             return;
         }
-        var target = new Target(required("Owner"), required("Scenario"), Phase.valueOf(required("Phase")),
-                required("Title"), new ReportField(required("Field"), required("Value")));
-        AssertionAuditObservationDisclosureProbe.verify(Path.of(publishedReport), target);
+        Path descriptor = Path.of(external).toAbsolutePath();
+        JsonNode input = new ObjectMapper().readTree(descriptor.toFile());
+        String phase = text(input, "phase");
+        var target = new Target(text(input, "owner"), text(input, "scenario"), Phase.valueOf(phase),
+                text(input, "title"), new ReportField(text(input, "field"), text(input, "value")));
+        AssertionAuditObservationDisclosureProbe.verify(descriptor.getParent().resolve(text(input, "report")), target);
     }
 
-    private static String required(String suffix) {
-        String property = PREFIX + suffix;
-        String value = System.getProperty(property);
-        if (value == null || value.isBlank()) throw new IllegalArgumentException("Missing -D" + property);
-        return value;
+    private static String text(JsonNode input, String field) {
+        JsonNode value = input.path(field);
+        if (!value.isTextual()) throw new IllegalArgumentException("Missing observation target field: " + field);
+        return value.textValue();
     }
 }

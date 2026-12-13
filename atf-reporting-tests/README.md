@@ -1041,13 +1041,13 @@ Regresia pe JAR rulează într-un harness TMP fără implementare Reporting. Con
 
 Aceleași oracole independente de disclosure rulează pe sursă și JAR fizic. Coruperea vizibilității trebuie refuzată fără schimbarea valorilor capturate sau a atributelor de expandare; regresiile generice rămân în J0.
 
-Pentru un raport Extent extern, rulează `AssertionAuditObservationDisclosureComponentTest` cu proprietățile `-Datf.reporting.observation…` de mai jos. Folosește etichetele publicate în raport.
+Pentru un raport Extent extern, rulează `AssertionAuditObservationDisclosureComponentTest` cu `-Datf.reporting.observationTarget=<fișier>`. Pune etichetele publicate într-un fișier JSON UTF-8.
 
-| Sufix | Selecție |
+| Chei JSON | Selecție |
 |---|---|
-| `Report` | Fișierul HTML |
-| `Owner`, `Scenario`, `Phase` | Etichetele exacte ale ownerului și scenariului, apoi `SETUP`, `TEST_BODY` sau `TEARDOWN` |
-| `Title`, `Field`, `Value` | Titlul observației, eticheta și valoarea așteptată dintr-un rând |
+| `report` | Fișierul HTML, cu cale absolută sau relativă la fișierul de selecție |
+| `owner`, `scenario`, `phase` | Etichetele exacte ale ownerului și scenariului, apoi `SETUP`, `TEST_BODY` sau `TEARDOWN` |
+| `title`, `field`, `value` | Titlul observației, eticheta și valoarea așteptată dintr-un rând |
 
 Proba refuză observația sau câmpul absent ori ambiguu. Pentru acceptanța binară, folosește [poarta pe JAR fizic](#gate-ul-bibliotecii-distribuite).
 
