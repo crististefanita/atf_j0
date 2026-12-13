@@ -50,44 +50,8 @@ J0 răspunde de sursa, API-ul, testele native și pachetul Test Kit. Fiecare con
 
 [Contractul selecției de lansare](../../atf-test-kit/README.md) definește contextul neutru și limitele sale; adopția aparține fiecărui consumer.
 
-## KIT-SOURCE-ADMISSION — intrări explicite și nevide pentru guvernanță
+<a id="kit-source-admission"></a>
+<a id="kit-source-admission--populated-and-explicit-governance-inputs"></a>
+<a id="kit-source-admission--intrări-explicite-și-nevide-pentru-guvernanță"></a>
 
-**Stare:** deschis. **Responsabili:** apelanții nativi ai guvernanței surselor.
-
-- Revizia sursei a găsit un mecanism de rezervă pentru localizarea proiectului și apelanți care pot admite un inventar obligatoriu gol. Reproduce selecția producătorului înainte de a declara calificarea.
-- Închide după ce rădăcinile greșite și intrările obligatorii goale sunt respinse, modulele omise legitim rămân explicit în afara domeniului, iar probele native de refuz și remediere protejează admiterea.
-
-[Domeniul apelanților](../../atf-tests/src/test/java/atf/api/tests/governance/AtfGovernanceTestSupport.java) · [Controlul lizibilității](../../atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java)
-
-<details>
-<summary><strong>Controalele de admitere a surselor</strong></summary>
-
-```yaml
-testChanges:
-  - id: KIT-SOURCE-ADMISSION-EN
-    status: ACTIVE
-    base: d9f02f1b9d4f164d1b767bdab88cca2cdd088406
-    expires: 2027-01-05
-    reason: Require authored Java and declared Reporting test sources before native source review.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
-      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
-  - id: KIT-SOURCE-ADMISSION-RO
-    status: ACTIVE
-    base: f3927670f1a5178f4bba94851331fc598afbac23
-    expires: 2027-01-05
-    reason: Require authored Java and declared Reporting test sources before native source review.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
-      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
-```
-
-</details>
+[Politica de admitere a surselor](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md) · [Verificarea în release](../../release/source-admission/README.md)

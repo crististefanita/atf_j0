@@ -3257,6 +3257,41 @@ testChanges:
 
 [Verificarea admiterii surselor](../../release/source-admission/README.md)
 
+<details>
+<summary><strong>Controalele de admitere a surselor</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-SOURCE-ADMISSION-EN
+    status: VERIFIED
+    evidenceSha256: 16f883697a7e85b82cc2aca3f56cbb4953c014377dc9fba5a2d83130dc011867
+    base: d9f02f1b9d4f164d1b767bdab88cca2cdd088406
+    expires: 2027-01-05
+    reason: Require authored Java and declared Reporting test sources before native source review.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
+  - id: KIT-SOURCE-ADMISSION-RO
+    status: VERIFIED
+    evidenceSha256: be4053106be9f03703865c5872887187f4417d86c29a1ae4f5d3f41aac0f4981
+    base: f3927670f1a5178f4bba94851331fc598afbac23
+    expires: 2027-01-05
+    reason: Require authored Java and declared Reporting test sources before native source review.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=AtfSourceReadabilityGovernanceTest,ProjectSourceScopeGovernanceTest,SourceLanguageGovernanceTest,ReportingHarnessOwnershipTest,GovernanceDeploymentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/AtfSourceReadabilityGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfJavaSourceInventory.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/README.md
+      - atf-tests/src/test/java/atf/api/tests/governance/source/ProjectSourceScopeGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/source/SourceLanguageGovernanceTest.java
+```
+
+</details>
+
 <a id="failure-evidence-return-focus"></a>
 
 <details>
