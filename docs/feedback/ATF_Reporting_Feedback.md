@@ -71,7 +71,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
 | `REPORT-PUBLIC-API-43` | 81 = 31 + 24 + 17 + 9 | API-ul susținut, compatibilitatea și capabilitățile adaptoarelor nu sunt delimitate suficient |
-| [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) | 80 = 31 + 24 + 18 + 7 | criteriu separat al consumerului: oracol per scenariu și containment fallback |
 | [REPORT-DURATION-SCENARIO-WALL-141](#report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time) | 76 = 30 + 23 + 16 + 7 | timpul total al scenariului consumerului și suma afișată a pașilor necesită o distincție explicită |
 | `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | matricea runtime/vendor, operatorul repetabil și metadatele externe nu sunt încă o politică completă |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profilul declară observations generice, dar nu UI validation cu screenshot și identitatea PNG |
@@ -195,7 +194,7 @@ Extragerea `ApiEvidencePublisher` și conservarea cauzei sunt livrate. `UiEviden
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
 
-[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la ownerul consumerului; matricea neutră în browser rămâne un [criteriu Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) independent.
+[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la ownerul consumerului; [regresiile de browser Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) verifică dovada din scenariul selectat.
 
 <a id="existing-contracts"></a>
 <a id="contracte-existente"></a>

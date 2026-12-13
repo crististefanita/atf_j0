@@ -10,10 +10,17 @@ document.addEventListener('toggle', event => {
 }, true);
 const tabs = nodes('.tab');
 const panels = nodes('.tab-panel');
+let fallbackFailureReturnHref;
 function activate(id) {
   tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
   panels.forEach(p => p.classList.toggle('active', p.id === id));
-  history.replaceState(null, '', '#' + id);
+  const returnHref = id === 'fails' &&
+    ((location.hash === '#fails' && history.state?.atfFailureReturnHref) || fallbackFailureReturnHref);
+  history.replaceState(returnHref ? { atfFailureReturnHref: returnHref } : null, '', '#' + id);
+  if (returnHref) {
+    fallbackFailureReturnHref = undefined;
+    nodes('#fails a.fail-row').find(link => link.getAttribute('href') === returnHref)?.focus();
+  }
 }
 function fallbackFailureTargets(scenario) {
   const diagnostics = nodes('.phase-diagnostics [data-atf-diagnostic-status=fail]', scenario);
@@ -46,7 +53,11 @@ function navigateFallback(hash) {
 }
 tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab)));
 document.querySelectorAll('.fail-row').forEach(link => link.addEventListener('click', event => {
-  event.preventDefault(); navigateFallback(link.getAttribute('href'));
+  event.preventDefault();
+  fallbackFailureReturnHref = link.getAttribute('href');
+  history.replaceState({ ...history.state, atfFailureReturnHref: fallbackFailureReturnHref }, '');
+  history.pushState(null, '', fallbackFailureReturnHref);
+  navigateFallback(fallbackFailureReturnHref);
 }));
 window.addEventListener('hashchange', () => navigateFallback(window.location.hash));
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => navigateFallback(location.hash), { once: true });

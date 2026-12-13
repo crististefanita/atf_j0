@@ -22,18 +22,16 @@ Un candidat de bibliotecă cere și probele canonice afectate, cu ieșirea integ
 <a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
 ## REPORT-TEST-AUDIT-60 — dovada din scenariul selectat
 
-**Prioritate 80/100** (impact 31 · lacună 24 · fezabilitate 18 · documentare 7). Reporting Tests deține oracolul generic. Consumatorul furnizează dovada așteptată.
+`Owner → Scenariu → Fază → Dovadă originală`
 
-`Owner → Scenariu → Fază → Observație → Câmp`
-
-Proba externă caută aceste etichete în raportul publicat și verifică valoarea așteptată în rândul ei. Proba neutră repetă etichetele sub alt owner și în alt scenariu. Mutarea observației în altă fază sau eliminarea ei trebuie să dea un refuz la adresa inițială.
-
-| Criteriu deschis | Acceptanță |
+| Probă permanentă | Ce verifică |
 |---|---|
-| Mutațiile rămase | Completează matricea sursă/JAR pentru modificări de captură și verdict. Schimbă câte un element și verifică diagnosticul exact. |
-| Focus în Fails | Verifică revenirea focusului pe linkul original din Fails. Probele existente acoperă Enter și redeschiderea comparației după reîncărcare. |
+| [Observația externă](../../../release/reporting-observation-owner/README.md) | Identifică observația și câmpul în scenariul publicat. Refuză eliminarea și mutarea. |
+| [Mutații în dovada publicată](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Citește ACTION, OBSERVE, captura de ecran și comparația la ownerul lor. Refuză modificările independente de captură, ownership, valori și verdict. |
+| [Revenirea în Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Readuce focusul pe linkul exact după Back în browser sau revenirea din tastatură la filă, inclusiv pentru etichete repetate. |
 
-Acoperirea existentă include [identitatea în catalog](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureCatalogueContractTest.java), [navigarea publicată](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) și [valorile UI integrale](../../reporting/ATF_Reporting_Contract.md#assertion-value-budget).
+J0 păstrează regresiile pe sursă și JAR fizic. [Dovezi de release](../../../release/reporting-failure-audit/README.md)
+
 <a id="proof-required-for-handoff"></a>
 <a id="dovada-cerută-pentru-handoff"></a>
 ## Dovada cerută pentru handoff
@@ -110,7 +108,7 @@ J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu
 
 ## Current regression boundaries
 
-- SQL-STEPS-116, matricea de mutații per dovadă și geometria RESULT au criterii de închidere distincte.
+- SQL-STEPS-116 și geometria RESULT au criterii de închidere distincte.
 - [Test Kit](../ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. Coordonarea J1 păstrează integrarea în consumeri.
 - [Acceptanța pentru aplicația Android](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) acoperă captura pe dispozitiv și verdictul aplicației.
 
@@ -325,3 +323,32 @@ Verificarea trebuie să respingă identități incompatibile pentru sursă, arte
 - Profilele statice sursă/JAR și randarea Chromium independentă califică limite diferite. Ele nu transformă workerul SDK eșuat într-o poartă canonică verde.
 - Diagnostichează handshake-ul inițial folosind stack-ul workerului și inventarul proceselor proprii. Păstrează [bugetele fazelor](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), cauzele originale și cleanup-ul limitat la procesele proprii.
 - Închide numai după ce workerii reci pe sursă și JAR fizic inițializează, navighează și expandează aserțiunile auditate în limitele existente de 30/60/5 s, fără retry sau praguri mărite.
+
+<details>
+<summary><strong>Auditul dovezii și focusul la revenire</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FAILURE-AUDIT-EN
+    status: ACTIVE
+    base: 585c39e54fd0cd6c3b1ff648fae7884f45b48e21
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+  - id: REPORT-FAILURE-AUDIT-RO
+    status: ACTIVE
+    base: d8b81d11a96f16a07cc7554deefc505e9fb3d20f
+    expires: 2027-01-03
+    reason: Prove each owned failure mutation and the original link focus on return to Fails.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/failurenavigation/FailureNavigationEdgeProbe.java
+```
+
+</details>

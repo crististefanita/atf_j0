@@ -551,6 +551,7 @@ flowchart LR
     Tests["Tests"] -->|indexează| Fails["Fails"]
     Fails -->|rezumă| Detail["Detail pane"]
     Detail -->|navighează| Open["Open in Tests"]
+    Open -->|readuce focusul| Detail
 ```
 
 <details>
@@ -560,7 +561,7 @@ flowchart LR
 - **Conținut minim**: status, test/scenario, phase/request, assertion/cause și durată.
 - **Link**: anchor intern stabil, independent de path-ul Windows sau de numele artifactului.
 - **Detail pane**: proiecție index-only; nu clonează `test-contents` și nu creează alt evidence tree.
-- **Open in Tests**: navighează la nodul original, fără să schimbe verdictul sau ownership-ul evidence-ului.
+- **Open in Tests**: navighează la nodul original, fără să schimbe verdictul sau ownership-ul evidence-ului. Back în browser și revenirea din tastatură în Fails readuc focusul pe linkul aceluiași eșec.
 - **Owner UI/API**: metadata tipizată a validării, nu titlul sau forma tabelului.
   Un eșec API păstrează `REQUEST` și checkpoint-ul Gherkin proprietar; unul UI păstrează `STEP`. Un exchange-soră PASS nu înlocuiește request-ul eșuat. Corelarea API invalidă cu exchange-uri PASS apare ca `API correlation`, fără durată de response atribuită artificial.
 - **Evidence complet**: request/response JSON, trace, response details și assertions rămân în `Tests`.
