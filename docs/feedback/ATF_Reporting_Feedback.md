@@ -25,8 +25,7 @@ Reporting holds neutral publication, safe summary, typed query and projection of
 |---:|---|---|
 | 1 | ports declare their capabilities and their sustained compatibility; no evidence required disappears in a default without effect | JAR consumer and neutral contracts |
 | 2 | Evidence keeps its owner, cause, timing and phase across both renderers. | Compare Extent and fallback with negative controls. |
-| 3 | distribution declares API and the Java / supported vendor matrix | release gates and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
-| 4 | profile can declare and check UI screenshot with owner and explicit action | source / JAR, Extent / fallback and negative controls |
+| 3 | profile can declare and check UI screenshot with owner and explicit action | source / JAR, Extent / fallback and negative controls |
 
 The refused builder releases the publication, and the renderer lifecycle is at [contract of the session](../../atf-reporting/README.md#publicare-și-ieșire). Assesses respect the executive inventory; these samples do not automatically close the external release.
 
@@ -70,7 +69,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| `REPORT-RELEASE-CONTRACT-45` | 73 = 25 + 22 + 17 + 9 | Runtime / vendor matrix, repeater and external metadata are not yet a complete policy |
 | `REPORT-OBSERVATION-CONTRACT` | 72 = 29 + 20 + 16 + 7 | profile declares generic observations, but not UI validation with screen shot and identity PNG |
 | [REPORT-FALLBACK-RESULT-WIDTH-101](#report-fallback-result-width-101--regresie-geometrică-pentru-badge) | 64 = 24 + 19 + 15 + 6 | Absence of a geometric oracle of WARNING badge in RESULT cell |
 | `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | the calculation of the projection and publication protocol remain mixed |
@@ -109,31 +107,9 @@ flowchart LR
 <a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
 ## REPORT-RELEASE-CONTRACT-45 - what contains and what promises the package
 
-**Priority: 73/100** (impact 25 · gap 22 · feasibility 17 · documentation debt 9). **Owner:** [POM Reporting](../../atf-reporting/pom.xml), the asset manifest and release process.
+The publication contract lives with the library. Verified pairs and their toolchain and classpath receipts live in the release catalog.
 
-JAR inspected contains the production classes and all CSS / JS resources in the finished manifest; the loader reads them from the classSPath. No lack of asset is demonstrated in the current artifact and we do not propose moving them to Java or in a new module.
-
-- POM fixes compiler / Surefire / JAR, archive timestamp and dependencies
-  direct, including FreeMarker. Sources / JavaDoc and license metadata / SCM require yet another explicit decision for external distribution.
-- The Timestamp Adapter reads an internal Spark template. Compatibility
-  Extent must be followed; the mackerel refuses to express the changed vendor.
-
-The library inventory checks the distributed JAR/POM hashes. The executable guides qualify the physical binaries. Automatic operator support and compatibility metadata remain open.
-
-**Same increment:**
-
-- [ ] Declare Java / vendor matrix and sustained version policy. POM
-      current declares Java 21, JAR thin and direct dependencies; compatibility for each runtime / vendor must have its own sample.
-- [ ] Automated to the owner a removable gate release: two clean buildings
-      The operator maintained in the owner shall resume the native and source samples / JAR and verify the built-in POM and the identity of the entries, independently of the TMP scripts.
-- [ ] When restarting the package qualification, check the identity of the toolchain and
-      The components refuse the receipt produced with another runtime or other classpath and accept the same evidence being moved between two external directors.[Relocation check](../execution/ATF_Build_And_Execution_Safety.md)
-- [ ] Decide the Sources / JavaDoc distribution and SCM metadata / license without a
-      deduct a license; solve POM published in an external consumer before promoting the version.
-
-The consumer guide is delivered in `lib` and verified by `ReportingLibraryGuideIT` on JAR physically, in a standstill without Core, Kit or manufacturer's source. The installation, examples and preview of 240 have a contract in [README for use](../../lib/README.Reporting.md); detailed internal documentation remains at the owner in J0.
-
-The distribution gate checks Extent and fallback evidence after the move and refuses the missing report, HTML replaced and the receipt from another run. The historical verdict remains separate from the status of the check. [Contract and permanent evidence](../../atf-reporting-tests/README.md#receipt-portabil-pentru-dovezile-publicării)
+[Publication contract](../../atf-reporting/README.md#reporting-publication) · [Release catalog](../../release/reporting/README.md)
 
 <a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
 <a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>

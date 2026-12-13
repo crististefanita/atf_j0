@@ -300,7 +300,7 @@ testChanges:
 
 ## Qualified release evidence dossier
 
-The [Reporting catalog](../../../release/reporting/README.md) connects the current JAR/POM to its source, native verdicts and J1 acceptance. Its verifier rejects changed bytes, mismatched identities or counts, duplicate cases, broken links and stale release pointers.
+The catalog verifier follows the source, paired Maven bytes, both Java vendors and the published API replay. It checks dependency identities after the dossier is moved. [Reporting release catalog](../../../release/reporting/README.md)
 
 <a id="report-browser-sdk-handshake"></a>
 

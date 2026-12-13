@@ -12,4 +12,7 @@ The producer built the same bytes twice from the pinned Reporting tree on Java 2
 
 Open a sample in Fails and follow the last link to Tests. Browser Back returns focus to that link.
 
-[Pinned Reporting source](https://github.com/crististefanita/atf_j0/tree/f2443476fd20fcec57704cee78ccc0b3fbf21691/atf-reporting) · [Tested J1 revision](https://github.com/crististefanita/atf_j1/commit/2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0)
+[Pinned Reporting source][reporting-source] · [Tested J1 revision][j1-source]
+
+[reporting-source]: https://github.com/crististefanita/atf_j0/tree/f2443476fd20fcec57704cee78ccc0b3fbf21691/atf-reporting
+[j1-source]: https://github.com/crististefanita/atf_j1/commit/2bc8dc3d87a98f43d3473aa9f56a7bee0f133af0

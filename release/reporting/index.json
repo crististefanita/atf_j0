@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "current": "1.0.0-j32",
+  "current": "1.0.0-j33",
   "releases": [
     {
       "version": "1.0.0-j32",
       "receiptSha256": "733be7b117270bf9beb7be4c3d8747d654758149ec8daa497338a3e47633b831"
+    },
+    {
+      "version": "1.0.0-j33",
+      "receiptSha256": "738ec0bd2d4c256df26322eca27bb207f2863c864b1a67d46aaee6f39a1e993c"
     }
   ]
 }

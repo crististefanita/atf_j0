@@ -91,6 +91,37 @@ public final class ReportExample {
 
 The standalone JAR has a declared [public API](#supported-public-api). [Reporting Tests](../docs/feedback/reporting/ATF_Reporting_Tests_Feedback.md) owns independent JAR and browser probes.
 
+<a id="reporting-publication"></a>
+<a id="publicarea-reporting"></a>
+### Reporting publication
+
+| Route | Qualification |
+|---|---|
+| Producer | Temurin 21 on Windows x64, two clean builds with matching JAR and POM bytes |
+| Physical Maven consumer | Temurin 21 and Microsoft OpenJDK 21 on Windows x64, using the same Maven pair |
+| Compatibility | Replay a client compiled against the previous JAR and compile it again against the candidate. Verify the pair in J1. |
+
+~~~mermaid
+flowchart LR
+A["Pinned Git source"] -->|enters| B["Two clean builds"]
+B["Two clean builds"] -->|produce| C["JAR and POM"]
+C["JAR and POM"] -->|feeds| D["Independent consumers"]
+B["Two clean builds"] -->|confirm| E["Matching bytes"]
+D["Independent consumers"] -->|record| F["Release receipt"]
+~~~
+
+<details>
+<summary><strong>Legend for publication</strong></summary>
+
+- Matching bytes qualify the producer.
+- Consumer results support the release receipt.
+
+</details>
+
+J0 publishes two files, the thin JAR and its standalone POM. The receipt links to the Git source and this guide is the API reference. The POM leaves license metadata unset.
+
+For a Java or vendor matrix change, repeat the clean builds with the declared producer toolchain, run every consumer row and record the coverage in the release dossier. [Current package, operator and evidence](../release/reporting/README.md)
+
 <a id="supported-public-api"></a>
 <a id="api-public-sustinut"></a>
 ## Supported public API
@@ -1624,7 +1655,7 @@ The command selects the sample called and builds the dependencies; does not decl
 |---|---|
 | generic inspector | the caller declares artifact profile and renderer through [inspection intent](#inspecția-artifactului-cu-intenție-explicită); a legacy HTTP default cannot certify every report structure |
 | captured/publication timing | [recorded timing](#originea-duratelor-sub-o-fază-capturată) separates execution, transport and publication; a correct verdict does not certify duration attribution |
-| API and distribution | [release criteria](../docs/feedback/ATF_Reporting_Feedback.md) remains distinct from compilation or consumption of JAR candidate |
+| API and distribution | [publication contract](#reporting-publication) remains distinct from compilation or consumption of JAR candidate |
 
 The contracts delivered are described in the sections of the owners. The gaps remain in feedback, with [permanent regression](../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) before correction and a new JAR.
 <a id="public-comments-without-transport"></a>

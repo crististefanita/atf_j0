@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string] $CandidateJar,
     [Parameter(Mandatory)][string] $CandidatePom,
     [Parameter(Mandatory)][string] $BuildDirectory,
-    [Parameter(Mandatory)][string] $EvidenceDirectory
+    [Parameter(Mandatory)][string] $EvidenceDirectory,
+    [switch] $RecordQualification
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,3 +75,18 @@ try {
     & javac --release 21 -proc:none -encoding UTF-8 -cp $candidate.Classpath -d $newClient $source
     & java -cp (@($newClient, $candidate.Classpath) -join $separator) PublicApiClient $candidate.Jar (Join-Path $evidence 'recompiled-client-html')
 } finally { Pop-Location }
+
+if ($RecordQualification) {
+    . (Join-Path $PSScriptRoot 'reporting-qualification-common.ps1')
+    $files = 'previous-client/PublicApiClient.class', 'candidate-client/PublicApiClient.class',
+        'unchanged-client-html/extent.html', 'unchanged-client-html/fallback.html',
+        'recompiled-client-html/extent.html', 'recompiled-client-html/fallback.html'
+    $outputs = [ordered]@{}
+    foreach ($file in $files) { $outputs[$file] = Get-QualificationHash (Join-Path $evidence $file) }
+    Write-QualificationJson (Join-Path $evidence 'replay.json') ([ordered]@{
+        previousJarSha256 = Get-QualificationHash $previous.Jar
+        candidateJarSha256 = Get-QualificationHash $candidate.Jar
+        java = Get-QualificationJava
+        outputs = $outputs
+    })
+}
