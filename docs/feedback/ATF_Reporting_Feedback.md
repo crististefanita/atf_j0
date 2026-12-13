@@ -275,3 +275,32 @@ The current metadata is corrected; the remaining criterion is guard coverage, wi
 - Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
 
 [Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Source admission for RESULT geometry</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-RESULT-BADGE-EN
+    status: ACTIVE
+    base: 7b568008f2a855c62928971bfbe941d73dd6d4a6
+    expires: 2027-01-05
+    reason: Verify RESULT geometry in both renderers and preserve the original comparison and verdict.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=NarrowEvidenceReadabilityComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/ResultBadgeGeometryProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+  - id: REPORT-RESULT-BADGE-RO
+    status: ACTIVE
+    base: 373b96a98482736c655271fecba1fcd82d0f8ec3
+    expires: 2027-01-05
+    reason: Verify RESULT geometry in both renderers and preserve the original comparison and verdict.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=NarrowEvidenceReadabilityComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/readability/NarrowEvidenceReadabilityComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/readability/ResultBadgeGeometryProbe.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/table/TableViewportReportFixture.java
+```
+
+</details>

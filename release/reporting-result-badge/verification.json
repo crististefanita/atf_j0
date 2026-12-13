@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "baseline": {
+    "revision": "7b568008f2a855c62928971bfbe941d73dd6d4a6",
+    "fallbackWarning": [
+      {
+        "viewportPx": 1280,
+        "cellPx": 56.953125,
+        "badgePx": 61.8125,
+        "rightGapPx": -12.359375
+      },
+      {
+        "viewportPx": 392,
+        "cellPx": 56.84375,
+        "badgePx": 61.8125,
+        "rightGapPx": -12.46875
+      }
+    ]
+  },
+  "source": {
+    "revision": "f6c8a3be18979c3c9d46cccd2b51c6e78d62e47e",
+    "moduleTree": "cf7215188ed7e602c537f2269f338bdeddb13a15",
+    "archiveSha256": "a3fae2aeccbb0ce723b5c176fa964fd516e063a21c500d00546c7854b05a7c1c",
+    "suites": [
+      {
+        "suite": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+        "tests": 5,
+        "nativeXmlSha256": "afe37fb13563185eb3b56417563646091f45736d0f516494c7d2b0205244c0e9",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "failedEvidenceRemainsReadableAfterKeyboardReopeningAndFailsNavigation"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "extentKeepsLabelsValuesAndFinalRowsReadableAtViewportAndPanelWidths"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "fallbackUsesTheSameReadablePresentationWithoutViewportOnlyBreakpoints"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "warningFitsItsResultCellAndTheOracleRejectsOnlyNarrowingTheResultColumn(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "warningFitsItsResultCellAndTheOracleRejectsOnlyNarrowingTheResultColumn(boolean)[2]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+        "tests": 10,
+        "nativeXmlSha256": "4a685e96eeee51026c52cd7e059c905c732739efeef5c90fa75470fb42b4d1c4",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "contentReclaimsSpaceFromShortColumnsWithoutLosingHeaders(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "contentReclaimsSpaceFromShortColumnsWithoutLosingHeaders(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "dashboardOwnersAndPreexistingColgroupsUseTheSameAllocation(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "dashboardOwnersAndPreexistingColgroupsUseTheSameAllocation(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "competingLongValuesUseRealGlyphWidthsIncludingSetupWithoutAnArtificialCap(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "competingLongValuesUseRealGlyphWidthsIncludingSetupWithoutAnArtificialCap(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "oracleRejectsEqualWidthWasteAndVerticalCellsEvenWithValidAuditMarkers(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "oracleRejectsEqualWidthWasteAndVerticalCellsEvenWithValidAuditMarkers(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "allocationFollowsChangedValuesResizeReopeningAndNewTableFamilies(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "allocationFollowsChangedValuesResizeReopeningAndNewTableFamilies(boolean)[2]"
+          }
+        ]
+      }
+    ]
+  },
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-SNAPSHOT",
+    "jarSha256": "6e2519dc226f38b0630d1f0321c5fc0f7fc90d87d79e37a4771127d2774fd3c1",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5",
+    "embeddedPomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5"
+  },
+  "physical": {
+    "runId": "99b9f378-47b2-41b1-a1e1-84f11cba9cb1",
+    "source": "f6c8a3be18979c3c9d46cccd2b51c6e78d62e47e",
+    "jarSha256": "6e2519dc226f38b0630d1f0321c5fc0f7fc90d87d79e37a4771127d2774fd3c1",
+    "pomSha256": "ddead802ff41b40ce4f42f4e37fcc3dd3178647323521f2db512d426384694e5",
+    "launchSha256": "7c77d06455b9224237b806407e421f2f057d1528428d57f1f546002e11c80ef0",
+    "suites": [
+      {
+        "suite": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+        "tests": 5,
+        "nativeXmlSha256": "097b6f4b9dba2fb31d26e9d5272446f3cd624e38bae9e7dfa30a953c74d5bed8",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "failedEvidenceRemainsReadableAfterKeyboardReopeningAndFailsNavigation"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "extentKeepsLabelsValuesAndFinalRowsReadableAtViewportAndPanelWidths"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "fallbackUsesTheSameReadablePresentationWithoutViewportOnlyBreakpoints"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "warningFitsItsResultCellAndTheOracleRejectsOnlyNarrowingTheResultColumn(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.readability.NarrowEvidenceReadabilityComponentTest",
+            "name": "warningFitsItsResultCellAndTheOracleRejectsOnlyNarrowingTheResultColumn(boolean)[2]"
+          }
+        ]
+      },
+      {
+        "suite": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+        "tests": 10,
+        "nativeXmlSha256": "b95de3023562b79a689160e39f93aba2b811334966d8748bcff449eba98536ac",
+        "cases": [
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "contentReclaimsSpaceFromShortColumnsWithoutLosingHeaders(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "contentReclaimsSpaceFromShortColumnsWithoutLosingHeaders(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "dashboardOwnersAndPreexistingColgroupsUseTheSameAllocation(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "dashboardOwnersAndPreexistingColgroupsUseTheSameAllocation(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "competingLongValuesUseRealGlyphWidthsIncludingSetupWithoutAnArtificialCap(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "competingLongValuesUseRealGlyphWidthsIncludingSetupWithoutAnArtificialCap(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "oracleRejectsEqualWidthWasteAndVerticalCellsEvenWithValidAuditMarkers(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "oracleRejectsEqualWidthWasteAndVerticalCellsEvenWithValidAuditMarkers(boolean)[2]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "allocationFollowsChangedValuesResizeReopeningAndNewTableFamilies(boolean)[1]"
+          },
+          {
+            "class": "atf.ui.tests.extent.component.layout.EvidenceColumnSizingComponentTest",
+            "name": "allocationFollowsChangedValuesResizeReopeningAndNewTableFamilies(boolean)[2]"
+          }
+        ]
+      }
+    ],
+    "chromium": {
+      "extent": {
+        "browserLaunchSha256": "0953933b8282801bf62db6b64c4e50d476aca6b43153a10227a2751ca394b2aa",
+        "measurements": [
+          {
+            "constrictedResult": {
+              "viewportPx": 1280,
+              "tablePx": 572.90625,
+              "tableScrollPx": 594,
+              "ownerClientPx": 604,
+              "ownerScrollPx": 604,
+              "documentClientPx": 1280,
+              "documentScrollPx": 1280,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                140.578125,
+                303,
+                108.328125,
+                20
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "✅",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                },
+                {
+                  "verdict": "⚠️",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                },
+                {
+                  "verdict": "❌",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 6
+            },
+            "original": {
+              "viewportPx": 1280,
+              "tablePx": 603.796875,
+              "tableScrollPx": 603,
+              "ownerClientPx": 604,
+              "ownerScrollPx": 604,
+              "documentClientPx": 1280,
+              "documentScrollPx": 1280,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                140.578125,
+                303,
+                108.328125,
+                50.890625
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "✅",
+                  "cellPx": 50.890625,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.78125,
+                  "rightGapPx": 10.796875,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                },
+                {
+                  "verdict": "⚠️",
+                  "cellPx": 50.890625,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.78125,
+                  "rightGapPx": 10.796875,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                },
+                {
+                  "verdict": "❌",
+                  "cellPx": 50.890625,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.78125,
+                  "rightGapPx": 10.796875,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 6
+            }
+          },
+          {
+            "constrictedResult": {
+              "viewportPx": 392,
+              "tablePx": 308.15625,
+              "tableScrollPx": 310,
+              "ownerClientPx": 241,
+              "ownerScrollPx": 310,
+              "documentClientPx": 392,
+              "documentScrollPx": 392,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                95.71875,
+                95.71875,
+                95.71875,
+                20
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "✅",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                },
+                {
+                  "verdict": "⚠️",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                },
+                {
+                  "verdict": "❌",
+                  "cellPx": 20,
+                  "badgePx": 17.3125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -8.8125,
+                  "clientPx": 19,
+                  "scrollPx": 22
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 23
+            },
+            "original": {
+              "viewportPx": 392,
+              "tablePx": 339,
+              "tableScrollPx": 339,
+              "ownerClientPx": 178,
+              "ownerScrollPx": 339,
+              "documentClientPx": 392,
+              "documentScrollPx": 392,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                95.71875,
+                95.71875,
+                95.71875,
+                50.84375
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "✅",
+                  "cellPx": 50.84375,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.765625,
+                  "rightGapPx": 10.765625,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                },
+                {
+                  "verdict": "⚠️",
+                  "cellPx": 50.84375,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.765625,
+                  "rightGapPx": 10.765625,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                },
+                {
+                  "verdict": "❌",
+                  "cellPx": 50.84375,
+                  "badgePx": 17.3125,
+                  "leftGapPx": 10.765625,
+                  "rightGapPx": 10.765625,
+                  "clientPx": 50,
+                  "scrollPx": 50
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 23
+            }
+          }
+        ]
+      },
+      "fallback": {
+        "browserLaunchSha256": "0953933b8282801bf62db6b64c4e50d476aca6b43153a10227a2751ca394b2aa",
+        "measurements": [
+          {
+            "constrictedResult": {
+              "viewportPx": 1280,
+              "tablePx": 866.09375,
+              "tableScrollPx": 910,
+              "ownerClientPx": 918,
+              "ownerScrollPx": 918,
+              "documentClientPx": 1280,
+              "documentScrollPx": 1280,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                190.265625,
+                532.515625,
+                122.3125,
+                20
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "Pass",
+                  "cellPx": 20,
+                  "badgePx": 37.890625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -25.390625,
+                  "clientPx": 19,
+                  "scrollPx": 41
+                },
+                {
+                  "verdict": "Warning",
+                  "cellPx": 20,
+                  "badgePx": 61.8125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -49.3125,
+                  "clientPx": 19,
+                  "scrollPx": 65
+                },
+                {
+                  "verdict": "Fail",
+                  "cellPx": 20,
+                  "badgePx": 33.015625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -20.515625,
+                  "clientPx": 19,
+                  "scrollPx": 36
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 3
+            },
+            "original": {
+              "viewportPx": 1280,
+              "tablePx": 918,
+              "tableScrollPx": 918,
+              "ownerClientPx": 918,
+              "ownerScrollPx": 918,
+              "documentClientPx": 1280,
+              "documentScrollPx": 1280,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                190.265625,
+                532.515625,
+                122.3125,
+                71.90625
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "Pass",
+                  "cellPx": 71.90625,
+                  "badgePx": 37.890625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 26.515625,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                },
+                {
+                  "verdict": "Warning",
+                  "cellPx": 71.90625,
+                  "badgePx": 61.8125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 2.59375,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                },
+                {
+                  "verdict": "Fail",
+                  "cellPx": 71.90625,
+                  "badgePx": 33.015625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 31.390625,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 3
+            }
+          },
+          {
+            "constrictedResult": {
+              "viewportPx": 392,
+              "tablePx": 308.203125,
+              "tableScrollPx": 353,
+              "ownerClientPx": 330,
+              "ownerScrollPx": 353,
+              "documentClientPx": 392,
+              "documentScrollPx": 392,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                95.734375,
+                95.734375,
+                95.734375,
+                20
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "Pass",
+                  "cellPx": 20,
+                  "badgePx": 37.890625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -25.390625,
+                  "clientPx": 19,
+                  "scrollPx": 41
+                },
+                {
+                  "verdict": "Warning",
+                  "cellPx": 20,
+                  "badgePx": 61.8125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -49.3125,
+                  "clientPx": 19,
+                  "scrollPx": 65
+                },
+                {
+                  "verdict": "Fail",
+                  "cellPx": 20,
+                  "badgePx": 33.015625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": -20.515625,
+                  "clientPx": 19,
+                  "scrollPx": 36
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 23
+            },
+            "original": {
+              "viewportPx": 392,
+              "tablePx": 360,
+              "tableScrollPx": 360,
+              "ownerClientPx": 330,
+              "ownerScrollPx": 360,
+              "documentClientPx": 392,
+              "documentScrollPx": 392,
+              "horizontalOverflow": "auto",
+              "headers": [
+                "ASSERTION",
+                "EXPECTED",
+                "ACTUAL",
+                "RESULT"
+              ],
+              "columnWidthsPx": [
+                95.734375,
+                95.734375,
+                95.734375,
+                71.796875
+              ],
+              "rowColumns": [
+                4,
+                4,
+                4
+              ],
+              "results": [
+                {
+                  "verdict": "Pass",
+                  "cellPx": 71.796875,
+                  "badgePx": 37.890625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 26.40625,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                },
+                {
+                  "verdict": "Warning",
+                  "cellPx": 71.796875,
+                  "badgePx": 61.8125,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 2.484375,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                },
+                {
+                  "verdict": "Fail",
+                  "cellPx": 71.796875,
+                  "badgePx": 33.015625,
+                  "leftGapPx": -0.5,
+                  "rightGapPx": 31.28125,
+                  "clientPx": 71,
+                  "scrollPx": 71
+                }
+              ],
+              "finalComparison": "Final comparison",
+              "finalCellReachable": true,
+              "preview": "Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type includes the required parameters. Recorded media type inc…",
+              "previewLines": 23
+            }
+          }
+        ]
+      }
+    }
+  },
+  "samples": [
+    {
+      "name": "extent.html",
+      "bytes": 2413932,
+      "sha256": "6953926c6e4f8b1862f0a548c46177210ea0bb62d9f625e44fcdfc213ffd9918"
+    },
+    {
+      "name": "fallback.html",
+      "bytes": 43498,
+      "sha256": "1cd3eafc0e40a13c0af39b51228f3f5993206469409f0e10357ef33d18a1d23e"
+    }
+  ],
+  "samplesZipSha256": "d4101b8b27390bca4fc2c07a212f52fc8a6e89bcf2f3ef0ce5c3ae6678c998bc"
+}
