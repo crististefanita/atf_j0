@@ -1,0 +1,98 @@
+{
+  "criterion": "REPORT-BROWSER-SDK-HANDSHAKE",
+  "harnessRevision": "14afd32726146f974b753f88df90e2f7b80c6caf",
+  "harnessTestTree": "275324cbdd6c9e866eb20c91fa16509df9082add",
+  "reportingSourceTree": "111dbc70a3aa8d50a137749fd78dc0ef71ee1b88",
+  "distribution": {
+    "version": "1.0.0-j32",
+    "jarSha256": "dd2568137c363925714a435f0cf5d2d1882ceff2168c2e571c2cb3902ac762b1",
+    "pomSha256": "6212387c6c7590b7e55cd7f7bad25ac39fc995eb6b85576e5e2e1ff530a539c6"
+  },
+  "runtime": {
+    "host": "Windows",
+    "java": 21,
+    "playwright": "1.49.0",
+    "driverPreparation": "prepared matching CLI and browser; routes run serially; fresh worker and isolated short temporary directory per case"
+  },
+  "phaseBudgetsMs": {
+    "setup": 30000,
+    "verification": 60000,
+    "cleanup": 5000
+  },
+  "runs": [
+    {
+      "route": "source",
+      "verdict": "PASSED",
+      "compiledTestsFrom": "14afd32726146f974b753f88df90e2f7b80c6caf",
+      "smokePhasesMs": {
+        "setup": 3029.1,
+        "verification": 287.4,
+        "cleanup": 132.8
+      },
+      "ownedProcessesExited": [
+        "Chromium",
+        "Playwright driver"
+      ],
+      "nativeResults": [
+        {
+          "file": "TEST-atf.ui.tests.extent.component.inspection.profile.ReportArtifactProfileComponentTest.xml",
+          "sha256": "e76435b59be9ff2f9fbc505e5f048d99d9fd685ca374f29e293a96a59d226bda",
+          "cases": [
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[1]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[2]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[3]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[4]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[5]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[6]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[7]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[8]"
+          ]
+        },
+        {
+          "file": "TEST-atf.ui.tests.extent.component.lifecycle.BrowserProbeProcessComponentTest.xml",
+          "sha256": "6a9cd378b55fa67217c1110c5565a54f477a041b8cc612c4eab74aa92abd7693",
+          "cases": [
+            "sameSdkCreatesANewPageAndClosesItsResources"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "physical",
+      "verdict": "PASSED",
+      "compiledTestsFrom": "0a7f1818df881fd5edd78a8e027a231a64596805",
+      "smokePhasesMs": {
+        "setup": 3484.1,
+        "verification": 446.2,
+        "cleanup": 164.9
+      },
+      "ownedProcessesExited": [
+        "Chromium",
+        "Playwright driver"
+      ],
+      "nativeResults": [
+        {
+          "file": "TEST-atf.ui.tests.extent.component.inspection.profile.ReportArtifactProfileComponentTest.xml",
+          "sha256": "dc1a64b27cf28a076572b95c8fe7cf0bc6c02ce6490ea272adf51c8f323506a6",
+          "cases": [
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[1]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[2]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[3]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[4]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[5]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[6]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[7]",
+            "declaredOwnersKeepTheirOriginalRowsAndRequiredEvidence(boolean, boolean, boolean)[8]"
+          ]
+        },
+        {
+          "file": "TEST-atf.ui.tests.extent.component.lifecycle.BrowserProbeProcessComponentTest.xml",
+          "sha256": "315d79932f6bfa339e090f797d921f79ff7ccd4ba65576ad823c2a143d1126e2",
+          "cases": [
+            "sameSdkCreatesANewPageAndClosesItsResources"
+          ]
+        }
+      ]
+    }
+  ]
+}

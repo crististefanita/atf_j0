@@ -305,11 +305,5 @@ testChanges:
 [Catalogul Reporting](../../../release/reporting/README.md) leagă perechea JAR/POM curentă de sursă, verdictele native și acceptanța J1. Verificarea refuză octeții modificați, identitățile și totalurile diferite, cazurile duplicate, linkurile rupte și referința depășită la versiunea curentă.
 
 <a id="report-browser-sdk-handshake"></a>
-## REPORT-BROWSER-SDK-HANDSHAKE — calificarea pornirii reci
 
-**Prioritate: 85/100** = impact 34 + lacună 25 + fezabilitate 18 + documentație 8. **Owner:** Reporting Tests; biblioteca Reporting de producție rămâne independentă de SDK-ul browserului.
-
-- Workerul izolat a atins limita existentă de 30 s pentru SETUP în `Playwright.create()` → `Connection.Root.initialize`, înaintea creării Chromium. Pachetul driverului era pregătit; aceeași eroare a rămas fără build-uri Maven concurente.
-- Profilele statice sursă/JAR și randarea Chromium independentă califică limite diferite. Ele nu transformă workerul SDK eșuat într-o poartă canonică verde.
-- Diagnostichează handshake-ul inițial folosind stack-ul workerului și inventarul proceselor proprii. Păstrează [bugetele fazelor](../../../atf-reporting-tests/src/test/java/atf/reporting/browser/lifecycle/BrowserProbeBudget.java), cauzele originale și cleanup-ul limitat la procesele proprii.
-- Închide numai după ce workerii reci pe sursă și JAR fizic inițializează, navighează și expandează aserțiunile auditate în limitele existente de 30/60/5 s, fără retry sau praguri mărite.
+[Calificarea pornirii la rece în release](../../../release/reporting-browser-startup/README.md)

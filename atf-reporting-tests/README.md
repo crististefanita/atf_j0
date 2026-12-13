@@ -219,10 +219,11 @@ Markerii de fază păstrează timpul monoton al workerului. La cursa dintre watc
 
 `ReportArtifactProfileComponentTest` păstrează separat inspecția statică și proba interactivă. `BrowserProbeProcess` execută fiecare probă într-un JVM propriu; un factory blocat înainte de navigare produce FAIL, inclusiv când HTML-ul este conform.
 
-Pentru calificarea pornirii la rece, pregătește CLI-ul Playwright și browserul compatibil înainte de lansarea workerilor. Rulează proba de pornire a SDK-ului și matricea de profiluri pe clasele reactorului și pe [JAR-ul fizic](#gate-ul-bibliotecii-distribuite). Fiecare caz pornește un worker nou, cu director temporar propriu. Matricea deschide dovezile aserțiunilor și verifică rândurile originale în ambele randări.
+Pregătește CLI-ul Playwright și browserul compatibil înainte de lansare. Fiecare caz pornește un worker nou, cu director temporar propriu.
 
 | Limită | Contract |
 |---|---|
+| Selecție | Rulează proba SDK și matricea de profiluri pe clasele reactorului și pe [JAR-ul fizic](#gate-ul-bibliotecii-distribuite). Matricea deschide dovezile aserțiunilor și verifică rândurile originale în ambele randări. |
 | Setup | 30 s pentru pornirea JVM/SDK, launch și `newPage`; fără retry sau prag relaxat |
 | Driver CLI | pregătit o dată per JVM host ori reutilizat din `playwright.cli.dir`; sursa și timpul sunt consemnate separat în `driver-runtime.log` |
 | Verificare | `BrowserProbeBudget.DEFAULT`: 60 s; `BrowserClassRun`: 120 s per scope de verificare și maximum 10 min per clasă; timeout-urile de acțiune 5 s și navigare 30 s rămân independente |
@@ -230,6 +231,7 @@ Pentru calificarea pornirii la rece, pregătește CLI-ul Playwright și browseru
 | Diagnostic | fază, PID-uri, log și stack-uri la timeout; matricea eșuată și controalele lifecycle păstrează directorul probei, iar cauza inițială precede erorile de cleanup |
 | TMP nativ | director scurt, unic și marcat cu owner; JVM și SDK primesc aceeași rădăcină, fără profil browser în TMP-ul comun |
 | Acceptanță | fază terminală DONE, exit 0 și resurse închise; lipsa verdictului nu este PASS |
+| Dovezi | [Calificarea pornirii la rece](../release/reporting-browser-startup/README.md) |
 
 `BrowserProbeProcessComponentTest` acoperă factory-ul necooperant, cleanup-ul blocat, cauzele suprimate și întreruperea părintelui; un proces independent trebuie să supraviețuiască. `BrowserProcessInventoryContractTest` refuză procese pornite înaintea workerului și PID-uri reutilizate. Același SDK și aceleași probe rulează pe sursa reactorului și pe JAR-ul fizic prin `reporting-release`. Harness-ul rămâne în J0, fără Playwright adăugat în biblioteca standalone ori în consumerii fără browser.
 
