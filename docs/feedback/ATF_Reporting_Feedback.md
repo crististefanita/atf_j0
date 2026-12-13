@@ -343,28 +343,3 @@ Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără sc
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
-
-<details>
-<summary><strong>Probele pentru durata scenariului</strong></summary>
-
-```yaml
-testChanges:
-  - id: REPORT-SCENARIO-CLOCK-EN
-    status: ACTIVE
-    base: fd54271adf210b7e4195fcc37ca5f4008852936e
-    expires: 2027-01-05
-    reason: Verify scenario elapsed time and measured steps in both renderers.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
-  - id: REPORT-SCENARIO-CLOCK-RO
-    status: ACTIVE
-    base: ddac4892203c9139d73f0750f5c8eee81e0f02c7
-    expires: 2027-01-05
-    reason: Verify scenario elapsed time and measured steps in both renderers.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ScenarioDurationComponentTest,DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/timing/ScenarioDurationComponentTest.java
-```
-
-</details>
