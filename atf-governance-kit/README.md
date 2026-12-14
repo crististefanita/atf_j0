@@ -5,7 +5,7 @@
 
 One producer owns portable governance mechanisms. Each project declares its required population, policy and native entry points. A wrapper adapts the result; it does not recreate a parser or dilute the original acceptance authority.
 
-The coordinate is `atf.api:atf-governance-kit:1.0.0-g19`, with the pinned `atf.api:atf-core:1.0.0-c6` dependency. Publication and consumer receipts qualify their exact source and binary inputs separately.
+The [binary guide](../lib/README.Governance.md) identifies the selected JAR/POM. The source POM declares the Core dependency used to build the kit.
 
 ## Ownership and execution
 
@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — implementation and accountability</summary>
+<summary><strong>Legend — implementation and accountability</strong></summary>
 
 - The library owns parsing, traversal and portable algorithms.
 - The profile supplies subjects, thresholds, exclusions and expected relations.

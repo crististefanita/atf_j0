@@ -1,8 +1,12 @@
 package atf.governance.documentation.diagram;
 
+import atf.governance.documentation.DocumentationGovernanceSupport.Violation;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.markdown.MarkdownChecks.Check;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -16,6 +20,47 @@ class DiagramProfilesTest {
             10, 2, 3, 45, new LegendBodyRules.Profile(true, false, true, true));
     private static final String BULLETS = "- Arrows show delegation.\n- Vendor details stay with the provider.\n";
     private static final String SUPPORT = "<details>\n<summary>Legend: ownership</summary>\n\n" + BULLETS + "\n</details>\n";
+    private static final String MERMAID = "```mermaid\nflowchart LR\nA -->|uses| B\n```\n";
+    private static final String HTML = "<figure><svg></svg></figure><details><summary>%s</summary><ul>"
+            + "<li>Arrows show delegation.</li><li>The provider owns resources.</li></ul></details>";
+
+    @Test void simpleMermaidAndStaticHtmlAcceptTheSameLocalizedLegendTitles() {
+        for (String title : List.of("Legend — ownership", "<strong>Legend — ownership</strong>",
+                "Legendă — responsabilitate", " <strong>Legendă — responsabilitate</strong> ")) {
+            String markdown = SUPPORT.replace("Legend: ownership", title);
+            assertEquals(List.of(), simpleLegendCodes(MERMAID + markdown), title);
+            assertEquals(List.of(), WordLegendRules.staticHtml(MERMAID, HTML.formatted(title), LEGEND), title);
+        }
+    }
+
+    @Test void bothLegendChecksRejectInvalidTitlesAndKeepStructuralDiagnostics() {
+        for (String title : List.of("", "<strong>More about ownership</strong>", "<strong>Legend — ownership",
+                "Legend — ownership</strong>", "<strong><strong>Legend — ownership</strong></strong>",
+                "<strong>Legend</strong> — ownership", "<strong></strong>")) {
+            String markdown = SUPPORT.replace("Legend: ownership", title);
+            assertEquals(List.of("DOC-DIAG-LEGEND"), simpleLegendCodes(MERMAID + markdown), title);
+            assertEquals(List.of("DOC-LIVING-LEGENDS"), htmlLegendCodes(HTML.formatted(title)), title);
+        }
+        String title = "<strong>Legend — ownership</strong>";
+        String markdown = SUPPORT.replace("Legend: ownership", title);
+        String html = HTML.formatted(title);
+        assertEquals(List.of("DOC-DIAG-LEGEND"), simpleLegendCodes(MERMAID + "An intervening paragraph.\n" + markdown));
+        assertEquals(List.of("DOC-DIAG-LEGEND-BULLETS"), simpleLegendCodes(MERMAID + markdown.replace(BULLETS, "")));
+        assertEquals(List.of("DOC-LIVING-LEGENDS"), htmlLegendCodes(html.replace("</figure>", "</figure><p>Intervening text</p>")));
+        assertEquals(List.of("DOC-LIVING-LEGENDS"), htmlLegendCodes(html.replace("<details>", "<details open>")));
+        assertEquals(List.of("DOC-LIVING-LEGENDS"), htmlLegendCodes(html.replaceAll("<li>.*?</li>", "")));
+    }
+
+    private static List<String> simpleLegendCodes(String markdown) {
+        var violations = new ArrayList<Violation>();
+        DocumentationLegendRules.validate(Path.of("README.md"), Path.of(""), markdown.lines().toList(), 3, violations);
+        return violations.stream().map(Violation::code).toList();
+    }
+
+    private static List<String> htmlLegendCodes(String html) {
+        return WordLegendRules.staticHtml(MERMAID, html, LEGEND).stream()
+                .map(Check::code).toList();
+    }
 
     @Test void executableStatementFactsPreservePhysicalLinesAndIgnoreCommentsAndInitialization() {
         for (String declaration : List.of("flowchart LR", "sequenceDiagram", "stateDiagram-v2", "classDiagram")) {
