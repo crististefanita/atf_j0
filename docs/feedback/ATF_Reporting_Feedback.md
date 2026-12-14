@@ -50,7 +50,6 @@ Auditul structurii sursei aparține build-ului producătorului. Probele runtime 
 | ID | Scor /100 | Criteriul care blochează închiderea |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | calculul proiecției și protocolul publicării rămân amestecate |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | negativ permanent pentru căi consumerDistribution opționale vechi; octeții curenți sunt deja corecți |
 | [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | măsurare neutră pentru multe corpuri mici, cu inventarul complet al dovezilor |
 
@@ -94,30 +93,7 @@ Contractul de publicare este în ghidul bibliotecii. Catalogul de release păstr
 <a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
 ## REPORT-FLOW-PROJECTION-36 — plan de dovezi separat de publicare
 
-**Prioritate: 62/100** = impact 24 + lacună 17 + lucrabil 16 + documentare 5. **Owner:** Reporting; oracolele neutre și browserul rămân în Reporting Tests.
-
-Extragerea `ApiEvidencePublisher` și conservarea cauzei sunt livrate. `UiEvidencePublisher.publishUnifiedFlow(...)` și `publishCrossPhaseUnifiedFlow(...)` reunesc încă selecția propoziției, compactarea, agregarea verdictelor UI/API, selectarea capturii și deschiderea/închiderea porturilor de publicare.
-
-| Motiv de schimbare | Boundary de păstrat |
-|---|---|
-| Modificarea grupării checkpoint-urilor | transformare pură peste intrările typed, cu ordine și identitate păstrate |
-| Politica screenshot/compact UI-only | decizie Reporting explicită; nicio captură nouă la renderer |
-| Failure la body/complete/close | publicare peste porturile existente, cu aceeași cauză și fără repetare |
-
-- [ ] Caracterizați independent rezultatul proiecției pentru o fază și peste
-      faze, UI/API/UI+API, compact și necompact. Păstrați faza sursă, titlul, ownership-ul, verdictul, ordinea comparațiilor și captura originală.
-- [ ] Extrageți numai calculul care poate fi probat fără porturi, HTML ori
-      browser, dacă acest lucru separă efectiv motivele de schimbare. Fațada rămâne stabilă; nu introduceți un API public, un modul sau o clasă numai pentru reducerea numărului de linii.
-- [ ] Publicarea consumă rezultatul typed și reutilizează publisherul API și
-      protocolul scope-urilor; nu reface decizia din textul compactat și nu schimbă păstrarea cauzelor pentru a simplifica bucla.
-- Regresiile `UiCrossPhaseCompactFlowComponentTest`,
-  `ExtentUnifiedFlowMultipleScreenshotTest` și `UiPublicationFailureComponentTest` există deja și rămân protejate; ele nu închid separat extracția proiecției.
-- [ ] Probați FAIL/SKIP într-o fază intermediară și checkpoint-uri cu API fără
-      UI, nu doar flow-ul final PASS, în ambele renderere și pe JAR-ul candidat.
-- [ ] Comparați Extent/fallback și navigarea între taburi pe același snapshot;
-      bugetul configurat, timing-ul, un singur artifact și toate expandările accesibile rămân criterii, inclusiv [backlink-ul exact](../../atf-reporting/README.md#revenirea-la-comparația-eșuată).
-
-**Închidere:** politica de grupare poate fi schimbată și probată separat de protocolul porturilor, cu ieșire observabilă identică și fără evaluări repetate.
+[Contractul fluxului unificat](../../atf-reporting/README.md#unified-flow-projection) · [Verificarea în release](../../release/reporting-flow-projection/README.md)
 
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>

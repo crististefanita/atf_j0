@@ -183,6 +183,7 @@ Proiecția contextului UI este verificată la componentă:
 | `TerminalExecutionProjectionTest` + `TerminalApiExecutionReportTest` | snapshot parțial strict, 503 urmat de status indisponibil, terminare typed în Execution evidence, fără Response details fabricat; Extent/fallback păstrează plafonul 240, bugetul configurat, redactarea, ultimul rând și Enter/Space; zero dispatch-uri nu declară rețea executată |
 | `UiTerminalExchangeReportComponentTest` | checkpoint, setup, final, trace și flow unificat în/peste faze păstrează exchange-ul fără response între doi vecini PASS; diagnostic, attempts, totaluri și tastatură în Extent/fallback, cu buget implicit și personalizat; probele fără verdict sunt deținute de `ReportingStandaloneVerdictComponentTest` în biblioteca standalone |
 | `ReportPhaseTimingComponentTest` | timing typed identic în snapshot-urile Extent/fallback; browserul păstrează 12/345/0 ms pe faze, totalurile scenariu/clasă/Overview fără dublare și sursa execuției după expandare; publicarea rămâne separată |
+| `UiUnifiedFlowProjectionTest` și `UiCrossPhaseProjectionComponentTest` | Verifică planul tipizat în librărie, apoi aceeași fațadă publică în Extent și fallback. Vezi [verificarea fluxului unificat](#unified-flow-verification). |
 | `BodyOnlyUnifiedFlowComponentTest` | un singur TEST BODY UI-only eligibil: un flow, actions/observations/assertions păstrate, preview 18/240 și mouse/Space/reload în Extent/fallback; contractele typed includ API mock PASS/FAIL și capturile multiple |
 | `ComponentExecutionDiagnosticReportTest` | eroare după comparații PASS sau înaintea primei comparații; Fails fără request/durată HTTP inventate ori comparație PASS atribuită erorii; faze măsurate goale și 42 de rânduri în Extent/fallback, cu plafon 240 și tastatură |
 | Regresii adiacente | `ExtentReportRuntimeScriptTest` păstrează sursele duratelor; `ExtentReportSessionContractTest` separă câmpurile API/UI în Fails; `AtfReportEvidenceCssTest` protejează containerul și fontul comun, completat de măsurătorile reale din `NarrowEvidenceReadabilityComponentTest` |
@@ -198,6 +199,17 @@ Proiecția contextului UI este verificată la componentă:
 | `UiPhaseExecutionTest` + `UiPhaseTimingLifecycleComponentTest` | execuție/capturi/publicare delimitate, clock controlat, cauza primară, zero/necunoscut, succes/FAIL/SKIP, setup incomplet, teardown eșuat și flow unificat peste faze |
 | `ReportPhaseDiagnosticTest` | conversie explicită, statusul fazei sursă, chei legacy delimitate, context nemodificat și rezultat imutabil; portul diagnostic nu creează HTTP |
 | `ReportPhaseAuditBrowserComponentTest` | Extent/fallback cu zero/unul/mai multe exchange-uri și cu/fără metadata; eșec JUnit, asociere lipsă, redacție și închiderea diagnosticului; Fails exclude notele fazei PASS; probe negative pentru bandă ascunsă, redenumită sau goală |
+
+<a id="unified-flow-verification"></a>
+### Verificarea fluxului unificat
+
+| Nivel | Ce verificăm |
+|---|---|
+| Proiecție JVM | Enunțul, ordinea dovezilor, verdictele UI/API distincte, compactarea și captura originală. |
+| Raport publicat | FAIL/SKIP intermediar, checkpoint exclusiv API, owner-ul exact, durata și imaginea originală în Extent și fallback. |
+| Publicare și browser | Identitatea cauzei la închiderea scope-urilor, preview-ul configurat, extinderea secțiunilor, revenirea cu tastatura la comparația exactă și paritatea pe JAR. |
+
+[Contractul Reporting](../atf-reporting/README.md#unified-flow-projection)
 
 Fixture-ul browser este local și determinist; nu cere o nouă achiziție în Practice Shop. Raportul timestamped este dovadă de componentă, iar stările FAIL/WARNING sunt date deliberate ale fixture-ului.
 

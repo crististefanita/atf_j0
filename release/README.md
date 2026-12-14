@@ -14,3 +14,4 @@
 - [Durata scenariului și suma pașilor](reporting-scenario-duration/README.md)
 - [Ownerul capturii PNG observate](reporting-observed-png/README.md)
 - [Geometria badge-ului din RESULT](reporting-result-badge/README.md)
+- [Proiecția fluxului unificat](reporting-flow-projection/README.md)

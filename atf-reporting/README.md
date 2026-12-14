@@ -451,6 +451,29 @@ Proba `UiPublicationFailureComponentTest` injectează erori prin fațada public�
 
 Regula comună de verificare este în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
 
+<a id="unified-flow-projection"></a>
+### Proiecția fluxului unificat
+
+Reporting grupează dovezile deja colectate într-o fază sau în scenariu. Alege enunțul, păstrează separat verdictele UI și API și aplică politica de captură înainte de publicare.
+
+```mermaid
+flowchart LR
+    Inputs["Checkpointuri ordonate și verdicte pe faze"] --> Plan["Proiecția grupează dovezile UI și API"]
+    Policy["Politica de captură"] --> Plan
+    Plan --> Publish["Publicarea deschide și închide scope-urile"]
+    Publish --> Extent["Extent"]
+    Publish --> Fallback["Fallback"]
+```
+
+| Regulă | Ce păstrează raportul |
+|---|---|
+| Într-o fază | Un enunț cu validări UI și API cu ownership distinct. |
+| Peste faze | Faza sursă, pasul, verdictul și ordinea comparațiilor. Un parcurs UI reușit poate folosi o singură validare dacă politica lasă cel mult o captură finală din TEST BODY. |
+| Publicare | Captura originală și valorile comparațiilor ajung în renderer. Erorile de publicare urmează protocolul existent al scope-urilor. |
+
+[Responsabilități în cod](src/main/java/atf/reporting/ui/README.md#pe-scurt) · [Strategia de verificare](../atf-reporting-tests/README.md#unified-flow-verification)
+
+
 <a id="contract-of-the-report"></a>
 <a id="contractul-raportului"></a>
 ## Contractul raportului
