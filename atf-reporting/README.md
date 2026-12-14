@@ -450,12 +450,20 @@ Reporting groups the evidence already collected by a phase or by the scenario. I
 
 ```mermaid
 flowchart LR
-    Inputs["Ordered checkpoints and phase verdicts"] --> Plan["Projection groups UI and API evidence"]
-    Policy["Capture policy"] --> Plan
-    Plan --> Publish["Publisher opens and closes report scopes"]
-    Publish --> Extent["Extent"]
-    Publish --> Fallback["Fallback"]
+    Inputs["Ordered checkpoints and phase verdicts"] -->|feed| Plan["Flow projection"]
+    Policy["Capture policy"] -->|filters| Plan
+    Plan -->|guides| Publish["Scope publication"]
+    Publish -->|writes| Extent["Extent"]
+    Publish -->|writes| Fallback["Fallback"]
 ```
+
+<details>
+<summary>Legend for unified flow</summary>
+
+- A checkpoint records the observed step, comparisons and any capture already collected.
+- Scope publication writes the plan through the selected renderer and closes each acquired request or validation.
+
+</details>
 
 | Rule | What the report preserves |
 |---|---|
