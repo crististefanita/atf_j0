@@ -44,6 +44,8 @@ Close with independent negative controls, Extent and fallback on source and phys
 <a id="report-test-setup-153--inițializare-browser-cu-termen-propriu"></a>
 [Public API and adapter checks](../../../release/reporting-public-api/README.md) · [Browser setup and verdict](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal) · [Verified controls](../../governance/ATF_Test_Changes_Baseline.md)
 
+The retained technical record identifies the original browser lifecycle review. Review a new change against its own Git base and evidence.
+
 <details>
 <summary><strong>Control tehnic — REPORT-BROWSER-LIFECYCLE-154-CONTROL</strong></summary>
 

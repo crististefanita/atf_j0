@@ -2,61 +2,46 @@
 <a id="atf--consumul-bibliotecilor-platformei"></a>
 # ATF — platform library consumption
 
-[Owner, feedback and timing](../../lib/README.md) describes the common flow with J0; this page details technical integration.
-
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-- J0 owns the source, native tests, packaging and shared feedback for the [common libraries](../../lib/README.md#maintenance-and-feedback).
-- Consumers select versioned JAR/POM pairs from a flat `lib` catalog. Application adapters, configuration and acceptance remain with each consumer.
-- J1 is the first Debug UI consumer. Every project adopts a pair through its own catalog and checks.
-
-Use the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) for project roles. The adoption guides in [lib](../../lib/README.md#consumer-guides) point to each consumer’s selected libraries.
+J0 maintains the shared source, verifies the package and publishes its provenance. Each consumer selects the pair in its own build and verifies that it works with its adapters and scenarios. Start with the [library index](../../lib/README.md) and the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map).
 
 <a id="debug-ui-ownership-and-acceptance"></a>
 ## Debug UI ownership and acceptance
 
-- J0 owns the `atf-debug-ui` source module, its native regression tests, the published JAR/POM contract and shared implementation feedback.
-- J1 is the first binary consumer. It selects one versioned pair from its flat `lib` catalog and uses the launcher only from the `atf-tests` test classpath.
-- J1 owns its launcher configuration and local inspection acceptance. It does not fork the implementation or certify report behavior.
-
-The Debug UI serves an already-generated HTML file over loopback for browser inspection. It does not produce reports, evaluate assertions or set the test verdict. See the [consumer usage guide](../../lib/README.DebugUi.md), [source module](../../atf-debug-ui/README.md) and [J0-owned feedback registry](../feedback/README.md#common-libraries).
+[Debug UI](../../lib/README.DebugUi.md) serves an existing HTML report over loopback so it can be inspected in a browser. J0 owns the [source and native tests](../../atf-debug-ui/README.md). J1 loads the published pair from the `atf-tests` test classpath and owns its launcher settings and local inspection checks.
 
 <a id="console-and-mock-limits"></a>
 <a id="limitele-console-și-mock"></a>
 ## Console and Mock limits
 
-| Library | Production dependencies | Responsibility |
+| Library | Production dependencies | Role |
 |---|---|---|
-| Console | Core, Jackson YAML, JUnit API; Test Kit optional for JUnit Brigade | Neutral event formation, configured stdout and JUnit life cycle projection |
-| Mock | Core and Jackson YAML; Kit and JUnit are for tests only | HTTP, JSON port determinist replacement and exact match of route / query / numerical values |
-| Reporting | No dependence on ATF modules | HTML / Extent / fallback, audit projection and rendering |
+| Console | Core, Jackson YAML and JUnit API, with an optional Test Kit bridge | Configured diagnostics and JUnit lifecycle events |
+| Mock | Core and Jackson YAML | Deterministic HTTP transport with locally authored fixtures |
+| Reporting | Standalone ATF library | Extent and fallback HTML from caller-supplied evidence |
 
-Console keeps the existing JUnit. Consumers using it declare Kit directly; an optional Maven dependency does not transmit Transient Kit. POM Console and Mock describe the current publications of these libraries, and POM selects Kit version separately.
-
-Console and Mock do not depend on Reporting, Validation or application modules. Business fixtures and YAML catalogues remain with the consumer.
+Declare Test Kit directly when using the optional Console bridge. The published POMs declare the dependency versions reviewed with each binary.
 
 <a id="source-binary-flow"></a>
 <a id="fluxul-sursăbinar"></a>
 ## Source-binary flow
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Source["J0 <br/>source + native tests"] -->|publishes| Pair["An applicant <br/> JAR + POM autonomic"]
-    Pair -->|adopt| Lib["Consumer<br/>Flat lib catalog"]
-    Lib -->|validate| Acceptance["Per Consumer <br/>contracts + Components"]
+    Source["J0<br/>Source and native tests"] -->|qualifies| Pair["JAR and POM<br/>Producer receipt"]
+    Pair -->|is selected by| Lib["Consumer<br/>Build pin and local manifest"]
+    Lib -->|runs| Acceptance["Consumer acceptance<br/>Local scenarios and results"]
 ```
 
 <details>
-<summary><strong>Legend - a publication, independent acceptance</strong></summary>
+<summary><strong>Legend — producer qualification and consumer acceptance</strong></summary>
 
-- The arrows show publication and acceptance, not additional Maven modules.
-- J0 maintains all native test classes; binary acceptance only reuses them in a owned TMP harness without production sources in the classSPath.
-- Each consumer retains its Git base and runs its own acceptance checks.
-- POM root properties select current coordinates. POM published fixes the Core dependency tested; its version is independent of the consumer reactor version.
-- When changing Core version, the Console / Mock pairs are also republished; do not just rewrite POM with an existing JAR.
+- J0 records the source, package identity and native verification in the [release dossier](../../release/README.md).
+- The consumer updates the build pin, physical pair and local manifest in one revision.
+- The consumer retains its acceptance evidence with the scenarios it ran.
 
 </details>
 
@@ -64,63 +49,55 @@ flowchart LR
 <a id="maven-și-intellij"></a>
 ## Maven and IntelliJ
 
-Run from the consumer's root in a copy of TMP owned:
+For a Maven consumer with the J1 bootstrap, run from its root in an isolated checkout.
 
 ```powershell
 mvn -B -ntp -N validate
 mvn -B -ntp -DskipTests test-compile
 ```
 
-- The J1 root POM's `validate` phase installs the selected POM/JAR pairs into the configured Maven repository, including `atf.debugui.version`.
-- Use the same settings and local repository in IntelliJ, then reload the root POM.
-- J1 declares Debug UI only in `atf-tests` test scope. Do not restore its source module to resolve imports.
-
-The native library controls run only in J0. Acceptance on a published JAR compiles native tests in TMP without copying production classes, checks the actual `CodeSource` and retains negative oracles. Do not select directly JUnit fixed-ups: their intentional failures are checked by the external test.
+`validate` installs the selected JAR/POM pairs into the configured Maven repository. Reload the root POM in IntelliJ with the same settings and repository. Use the consumer’s own bootstrap when adoption goes through a Java bridge.
 
 <a id="integrity-and-maintenance"></a>
 <a id="integritate-și-mentenanță"></a>
 ## Integrity and maintenance
 
-- The consumer keeps one JAR/POM pair per selected library and its usage guide directly in `lib`.
-- When changing the version of a library, first promote the new pair and the provenance through the guard; then withdraw the old JAR / POM by explicitly cleaning the two files after checking the hashes. The guard does not delete artifacts.
-- The consumer records each selected pair in `library-provenance.json`, with its coordinates, JAR and POM hashes, producer inputs and independent acceptance.
-- POM incorporated into JAR must be octet-octet with the next published POM. Consumer governance checks JAR physically, rejection of parallel sources, limit of dependence and flat inventory.
-- The manufacturer's building, cachets, recovery copies and final check note remain in the manufacturer's TMP staging. The official documentation describes contracts, not the history of increments.
-- Library changes are implemented and qualified in J0, then accepted independently by each affected consumer.
-- Consumer tests should keep report evidence auditable and assertion details easy to inspect. Offline checks do not certify devices, external brokers or speech services.
+| Check | Expected result |
+|---|---|
+| Selection | The build, companion guide and active provenance manifest identify the same pair. |
+| Bytes | The JAR and POM match the producer hashes. The embedded POM matches the published POM byte for byte. |
+| Runtime | `CodeSource` identifies the selected JAR. The consumer keeps one active pair per selected library. |
+| Changes | A change to a published POM or JAR requires a new qualified pair. Reviewed dependency substitutions follow the consumer’s policy. |
+| Evidence | Producer verification and consumer acceptance retain their own identity and scope. |
 
-See [synchronization of workspaces](../execution/ATF_Workspace_Synchronization.md) and [isolated execution](../execution/ATF_Build_And_Execution_Safety.md). The sources' Owners are [Console](../../atf-console/README.md) and [Mock](../../atf-mock/README.md).
+The [workspace protocol](../execution/ATF_Workspace_Synchronization.md) covers synchronization and the [isolated execution guide](../execution/ATF_Build_And_Execution_Safety.md) covers staging.
 
 <a id="executable-guides-on-binary-publication"></a>
 <a id="ghiduri-executabile-pe-publicația-binară"></a>
 ## Executable guides on binary publication
 
-Maven `library-guides` profile verifies the examples Java / YAML directly from the selected library guides in `lib`. Owners are `CoreLibraryGuideIT`, `ConsoleLibraryGuideIT` and `MockLibraryGuideIT` in native modules, `KitLibraryGuideIT` in Test Kit, and `ReportingLibraryGuideIT` in atf-reporting-tests. Debug UI is verified by J0's source tests and J1's physical-JAR boundary checks; it is an inspection tool, not a report producer.
-
-In a copy of J0 held in TMP, with the reposition Maven and the director of JVM temporarily own:
+The `library-guides` Maven profile runs the published Java and YAML examples for Core, Console, Mock, Test Kit and Reporting. Run it from an isolated J0 checkout with the consumer’s selected `lib` bundle.
 
 ```powershell
 mvn -B -ntp -DskipTests -pl atf-test-kit,atf-core,atf-console,atf-mock,atf-reporting-tests -am install
 mvn -B -ntp -Plibrary-guides "-Datf.guide.bundle=$env:ATF_STAGING_ROOT\consumer\lib" -pl atf-test-kit,atf-core,atf-console,atf-mock,atf-reporting-tests test
 ```
 
-Bundler is mandatory and contains JAR / POM pairs and associated guides. The first command prepares the runner; the second generated consumer declares only the tested library without parent ATF. Use `-Dmaven.repo.local=<cache TMP>` for runner and, if necessary, own Maven, `-Datf.guide.maven.settings=<settings.xml>` for isolated resolver; The evidence has its TMP cachet.
+The first command prepares the runner. The second builds a minimal consumer from the bundle with the tested library as its declared dependency.
 
-For CI offline add `-Datf.guide.maven.seed=<cache pregătit>`: copy only JAR / POM vendor, without artifacts ATF or tracking remote, then selected bundle pairs. Resolver runs `--offline`; an absence dependency or plugin produces FAIL with the same limit of 180 s per trial.
+- Use `-Dmaven.repo.local` for the runner and `-Datf.guide.maven.settings` when the isolated resolver needs custom settings.
+- For offline execution, point `-Datf.guide.maven.seed` at a prepared cache of third-party JARs and POMs. The resolver adds the selected ATF pairs from the bundle and fails if a dependency or plugin is missing.
 
-| Proof | Verified contract |
+| Probe | Contract |
 |---|---|
-| Publication | POM explicitly without parent identical to the embedded metadata; CodeSource and SHA-256 of the selected JAR |
-| Izolare | Compiles / runtime only with JAR solved POM; no parallel sources or application modules; only Kit sample includes Kit, and Reporting does not include Core |
-| Behavior | Core: strict URL, decimal and JSON matching; Mock: YAML catalog and fallback; Console: YAML and precedence; Reporting: PASS/FAIL/null, table and preview 240 |
-| Negative control | API withdrawn or library removed produce FAIL at compilation; Core refuses and lack of Jackson Transition |
+| Package and loading | Standalone POM matches the embedded copy. `CodeSource` and SHA-256 identify the loaded JAR. |
+| Executable examples | Strict Core values, Mock catalog matching, Console configuration, Test Kit ownership and Reporting publication. |
+| Negative controls | A missing library or unavailable API fails compilation. Core also rejects a missing Jackson dependency. |
 
-The profile requires present tests; the absent bundler or a failed / refused process does not become skip or PASS. Without profile, the existing native selections remain distinct. For one library select its module with the same profile and bundle.
-
-Logs, extracted sources and HTML remain in TMP; this check does not certify a real browser, device, broker or ASR.
+The profile requires the bundle and the selected tests. To qualify one library, select its module with the same profile. Debug UI has source tests in J0 and a physical-JAR check in J1.
 
 <a id="test-kit-as-library"></a>
 <a id="test-kit-ca-bibliotecă"></a>
 ## Test Kit as library
 
-J0 owns [Test Kit](ATF_Test_Kit_Library.md) code, native tests and feedback. J1–J7 consume the pair in lib and [local guide](../../lib/README.TestKit.md), checking the binary and integration without parallel Kit source. Console retains the optional bridge; products declare Kit only in test scope.
+Use the [Test Kit contract](ATF_Test_Kit_Library.md) and the [consumer guide](../../lib/README.TestKit.md) to adopt the pair in test scope. J0 maintains the library tests and each consumer qualifies its own integration.

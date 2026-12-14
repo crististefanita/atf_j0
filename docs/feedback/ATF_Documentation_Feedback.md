@@ -71,7 +71,7 @@ Close per consumer only after its source inventory, diagnostics, suite enrollmen
 
 ## DOC-DIAGRAM-BOLD-LEGEND — canonical summary markup
 
-The Governance Kit diagram rule reads a plain legend title. Whist uses a compatibility adapter while it consumes the pinned kit.
+The composite Markdown check already reads bold legend titles. The standalone diagram rule and the HTML legend check still expect plain text. Whist uses a compatibility adapter for its pinned Governance Kit.
 
 - Accept one `<strong>` wrapper around a valid `Legend` or `Legendă` title.
 - Keep rejecting missing titles, unmatched tags, misplaced legends and bodies without list items.

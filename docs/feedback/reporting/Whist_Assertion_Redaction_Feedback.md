@@ -17,4 +17,4 @@
 
 [Reporting redaction contract](../../../atf-reporting/src/main/java/atf/reporting/security/README.md#basic-credential-redaction) · [Verified label and credential evidence](../../../release/reporting-basic-redaction/README.md)
 
-Whist qualifies the adopted JAR in its own report flow.
+The library criterion is closed. Whist keeps its acceptance evidence with its release artifacts.

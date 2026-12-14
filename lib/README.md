@@ -36,7 +36,7 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance K
 | Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Feedback index](../docs/feedback/README.md#biblioteci-comune) |
 
-The [library feedback index](../docs/feedback/README.md#biblioteci-comune) routes shared findings. Generic Reporting composition and rendering regressions belong to [atf-reporting-tests](../atf-reporting-tests/README.md); other native tests stay beside their library implementation. J1 is the first binary Debug UI consumer; J2–J7 retain their existing local library catalogs until a separately reviewed delivery and local acceptance.
+The [library feedback index](../docs/feedback/README.md#biblioteci-comune) routes shared findings. Generic Reporting composition and rendering regressions belong to [atf-reporting-tests](../atf-reporting-tests/README.md); other native tests stay beside their library implementation.
 
 <a id="working-flow"></a>
 <a id="fluxul-de-lucru"></a>
@@ -79,9 +79,9 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Consumer inventory | J1 selects seven JAR/POM pairs, this index, and seven usage guides directly in `lib`; other consumers retain their own selected catalogs. No extra versions, nested repository or release notes. |
+| Consumer inventory | The consumer catalog keeps one current pair per selected library and its accompanying guide. |
 | Dependencies | Immutable Console c3 and Mock m3 retain Core c5 in their POMs. Local governance admits only their reviewed c5→c6 substitution; changing a publication still requires a new JAR/POM pair, never editing its POM alone. |
-| Identity | POM coordinates, hashes and root provenance agree; the embedded POM matches the published pair. |
+| Identity | The build pins and active local provenance agree with the physical JAR/POM and the embedded POM. |
 | Loading | CodeSource identifies the physical JAR; parallel library source and the native harness stay outside the consumer. |
 | Tests | [Executable JAR/POM examples](../docs/architecture/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) in J0; local consumer acceptance. |
 | Reporting | Default preview of 240 characters, auditable collapsible assertions and complete frames; a mock/component probe does not qualify a real device, broker or ASR. |
@@ -94,6 +94,11 @@ Project entry points are collected in the [workspace map](../docs/execution/ATF_
 
 ## Consumer documentation
 
-Each consumer documents installed versions, usage and acceptance in its own library catalog.
+Each consumer records the installed pair, its usage and local acceptance in its own catalog.
 
-Each guide describes its project’s library integration; versions, provenance and acceptance remain local.
+| Need | Start here |
+|---|---|
+| J0 bootstrap packages | [Local provenance](library-provenance.json) for Core and Governance Kit |
+| A qualified Reporting pair | [Producer distribution and receipt](../release/reporting/README.md) |
+| Governance toolkit assets | [Toolkit commands and storage contract](../atf-governance-kit/toolkit/README.md) |
+| A consumer’s selected libraries | [Workspace map](../docs/execution/ATF_Workspace_Synchronization.md#workspace-map) and the consumer’s catalog |
