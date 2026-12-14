@@ -4,6 +4,7 @@ import atf.ui.tests.extent.support.lifecycle.BrowserResources;
 
 import atf.reporting.evidence.ReportScreenshotPolicy;
 import atf.reporting.support.flow.BodyOnlyUnifiedFlowFixture;
+import atf.ui.tests.extent.support.locators.failurecontext.ReportFailureContextLocators;
 import atf.ui.tests.extent.support.locators.flow.BodyOnlyUnifiedFlowLocators;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
@@ -21,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Observes all original table rows and real disclosure actions for the body-only regression. */
 public final class BodyOnlyUnifiedFlowProbe {
     private static final BodyOnlyUnifiedFlowLocators LOCATORS = new BodyOnlyUnifiedFlowLocators();
+    private static final ReportFailureContextLocators VALUES = new ReportFailureContextLocators();
     private BodyOnlyUnifiedFlowProbe() { }
 
     public static void verify(boolean fallback, int limit, int width) throws Exception {
@@ -62,8 +64,11 @@ public final class BodyOnlyUnifiedFlowProbe {
                 assertEquals(List.of("Configuration retained", "Product retained", "Quantity retained", "Order retained"),
                         LOCATORS.rows(assertions).all().stream().map(row -> LOCATORS.cells(row).first().innerText()).toList());
                 var terminal = LOCATORS.rows(assertions).last();
-                assertEquals("v".repeat(limit - 1) + "…", LOCATORS.cells(terminal).nth(1).innerText());
-                assertEquals("v".repeat(limit - 1) + "…", LOCATORS.cells(terminal).nth(2).innerText());
+                for (int column : List.of(1, 2)) {
+                    var cell = LOCATORS.cells(terminal).nth(column);
+                    assertEquals("v".repeat(limit - 1) + "…", VALUES.preview(cell).innerText());
+                    assertEquals("v".repeat(600) + "source-tail", VALUES.fullValue(cell).textContent());
+                }
                 var detail = LOCATORS.assertionDisclosure(assertions);
                 assertEquals(1, detail.count(), "Assertions have a real collapsible owner");
                 LOCATORS.summary(detail).click();assertThat(assertions).not().isVisible();
