@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Cold browser qualification
 
+## At a glance
+
 | Route | What ran |
 |---|---|
 | Reactor classes | One SDK smoke check and eight artifact profiles. |

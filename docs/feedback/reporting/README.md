@@ -1,11 +1,12 @@
-# Reporting and consumer evidence feedback
+# Reporting feedback
 
 ## At a glance
 
-Open gaps cover Reporting Tests and evidence supplied by consumers.
+| Responsibility | Register |
+|---|---|
+| Library and distribution | [Reporting](../ATF_Reporting_Feedback.md) |
+| Neutral oracles | [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
+| Android evidence and adoption | [Android](ATF_Android_UI_Reporting_Feedback.md) |
+| Assertion label masking | [Whist](Whist_Assertion_Redaction_Feedback.md) |
 
-- [Android report evidence](ATF_Android_UI_Reporting_Feedback.md)
-- [Reporting Tests](ATF_Reporting_Tests_Feedback.md)
-- [Whist assertion redaction](Whist_Assertion_Redaction_Feedback.md)
-
-[Parent index](../README.md)
+[Feedback registry](../README.md)

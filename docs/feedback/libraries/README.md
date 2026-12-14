@@ -1,12 +1,13 @@
-# Library and maintenance feedback
+# Libraries and maintenance
 
 ## At a glance
 
-The library owners track reproducible issues and their closure criteria here.
+| Area | Route |
+|---|---|
+| Core | [Core](../ATF_Core_Feedback.md) |
+| Test Kit | [Test Kit](../ATF_Common_Test_Support_Feedback.md) |
+| Console / Mock | [MOCK-FAULT-SCRIPT-111](ATF_Console_Mock_Feedback.md#mock-fault-script-111--compare-the-two-existing-failure-fixtures-before-extracting) |
+| Maintenance | [Workspace protocol](ATF_Maintenance_Feedback.md) |
+| AI evaluation | [J1 owner route](README_AI_Evaluation.md) |
 
-- [Console and Mock](ATF_Console_Mock_Feedback.md)
-- [Mock behavior](ATF_Mock_Feedback.md)
-- [Maintenance process](ATF_Maintenance_Feedback.md)
-- [AI evaluation](README_AI_Evaluation.md)
-
-[Parent index](../README.md)
+[Feedback registry](../README.md)

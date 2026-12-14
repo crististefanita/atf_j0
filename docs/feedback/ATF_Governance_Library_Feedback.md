@@ -2,17 +2,13 @@
 
 ## At a glance
 
-The producer owns the shared algorithms and their distribution. Record each failure, the smallest repair and the native test that will close it.
+The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the delivered rules. The [technical baseline](../governance/ATF_Test_Changes_Baseline.md) owns verified test-change controls.
 
-The [library contract](../governance/ATF_Governance_Library.md) documents delivered rules. The [verified baseline](../governance/ATF_Test_Changes_Baseline.md) records qualification.
-
-- **GOV-008 · Wrapped legend bullets.** The [strict legend parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) treats an indented continuation starting with an inline code span as invalid prose.
-  - **Acceptance.** Accept the code span and following link in the same bullet. Keep rejecting detached text and report a real code fence on its source line.
-
-- **GOV-011 · Native selection and early admission.** Qualify early admission in the producer and retain the original native review evidence.
-
-- **GOV-EVIDENCE-ADOPTION · Remaining consumer rollout.** Earlier runner and release pilots retained native verdicts and refused linked evidence.
-  - **Acceptance.** Promote each remaining pilot in its owning project. Compare its published receipt with the native verdict, relative paths, byte counts and digests.
+| Open criterion | Closing proof |
+|---|---|
+| **GOV-008** | Accept an indented continuation starting with inline code and a following link. Reject detached prose and report real fences at the delimiter. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
+| **GOV-011** | Qualify the producer-level early admission route and its original native evidence. [Windows and guide cases](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
+| **GOV-EVIDENCE-ADOPTION** | Each remaining consumer reconciles its receipt with the native verdict, relative paths, size and digest. Qualify distinct path profiles in J1 and J8. |
 
 <details>
 <summary><strong>Local project documentation checks</strong></summary>
@@ -92,10 +88,7 @@ testChanges:
 </details>
 
 
-- **GOV-010.** Governance Kit 1.0.0-g12 combines Git admission and native test-change proof with published selection evidence. The [producer register](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) identifies the native refusal and approval in each edition. Java and .NET wrappers use the same release and own their protected paths and native selections.
-  - **Calibration.** J0 and J1 run Git change admission and register parsing inside their test modules. Publish a common gate in the Governance Kit using the J1 register and its source-bound execution proof as the calibration.
-  - **Producer scope.** Resolve the immutable Git base and changed paths. Validate unique controls, scope, expiry and explicit delete or rename handling. Bind a verified control to the exact source and the selected original native report results. Reuse the published Git and report primitives.
-  - **Acceptance.** Prove rejection and repair for a wrong or missing base, duplicate or expired control, unauthorized deletion and missing or stale proof. Qualify the JAR/POM. Demonstrate adoption with distinct J1 and J8 path profiles. Each consumer owns its test paths, acceptance cases and register history.
+The [shared test-change control](../governance/ATF_Test_Changes_Baseline.md#shared-test-change-gate) records the verified GOV-010 producer contract. Follow GOV-EVIDENCE-ADOPTION for remaining consumer acceptance.
 
 <details>
 <summary><strong>Native selection and early admission</strong></summary>

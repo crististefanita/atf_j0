@@ -16,7 +16,8 @@ pwsh -NoProfile -File atf-tests/tools/reporting-release.ps1
 <a id="reproducere"></a>
 ## Reproduce the qualification
 
-Use fresh directories outside the live checkout. Set `JAVA_HOME` and `PATH` for the JDK in each route. The Maven commands run offline with the dependency and plugin cache prepared in advance. Supply `-MavenCache` if it is outside the default Maven cache.
+- Use fresh directories outside the live checkout. Set `JAVA_HOME` and `PATH` for each JDK.
+- Prepare the dependency and plugin cache for offline Maven. Supply `-MavenCache` for a custom cache location.
 
 | Step | Operator | Evidence |
 |---|---|---|

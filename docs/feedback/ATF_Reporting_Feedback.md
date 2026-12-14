@@ -1,253 +1,110 @@
 <a id="atf-reporting---contracts-responsibilities-and-training-jar"></a>
 <a id="atf-reporting--contracte-responsabilități-și-pregătire-jar"></a>
-# ATF Reporting - contracts, responsibilities and training JAR
+# Reporting feedback
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
-## At a glance
-
-Reporting holds neutral publication, safe summary, typed query and projection of the terminal cause. Isolated source and physical JAR have separate gates in [Reporting Tests](../../atf-reporting-tests/README.md#gate-ul-bibliotecii-distribuite).
-
-- The preparation for the release keeps separate criteria: API sustained,
-  The `lib` guide has executable evidence on JAR; expectations, endpoints, business selection and capture Playwright remain with their owners.
-- Reporting Tests remains internal mode of verification. Each increment closes
-  together the code, the ownership. the sample and the documentation.
-
-<a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
-
-[The autonomy contract](../reporting/ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) describes the inspector's qualification; the collection and delivery of Android remains at the consumer.
-
 <a id="remaining-criteria-for-consolidation"></a>
 <a id="criterii-rămase-pentru-consolidare"></a>
-## Remaining criteria for consolidation
+## At a glance
 
-| Order | Implementation and closing sample | Owner of the Oracle |
-|---:|---|---|
-| 1 | ports declare their capabilities and their sustained compatibility; no evidence required disappears in a default without effect | JAR consumer and neutral contracts |
-| 2 | Evidence keeps its owner, cause, timing and phase across both renderers. | Compare Extent and fallback with negative controls. |
-
-The refused builder releases the publication, and the renderer lifecycle is at [contract of the session](../../atf-reporting/README.md#publicare-și-ieșire). Assesses respect the executive inventory; these samples do not automatically close the external release.
-
-Each extraction retains the facade and the compatibility required for real callers. Justify the reason for the change and the independent sample; a new class or a moving package does not constitute an improvement of architecture alone.
-
-<a id="report-observation-contract---the-domain-of-the-artifact-validator"></a>
-<a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
-## REPORT-OBSERVATION-CONTRACT - the domain of the artifact validator
-
-[Observed PNG contract](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Verification in release](../../release/reporting-observed-png/README.md)
+Reporting owns the report model, both renderers and the packaged library. [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) owns the neutral evidence checks.
 
 <a id="order-of-preparation"></a>
 <a id="ordinea-pregătirii"></a>
-## Order of preparation
+## Open criteria
 
-The audit of the source structure belongs to the manufacturer's building. Runtime samples and external Maven consumption check the same library as JAR; the contracts delivered are to their owners and the register only keeps the criteria still open.
-
-- The following provisions are decided by the following increment.
-  [THEIR OWNERS](#contracte-existente)-related; a focused gate does not automatically close the API compatibility or prepare the entire release.
-- The score is priority: impact / 40 + lacuna / 30 + actionability / 20 + debt
-  Documentary / 10. It is not a module note or a percentage coverage.
-
-| ID | Score / 100 | Closure blocking criterion |
+| Criterion | Priority | Remaining gap |
 |---|---:|---|
-| [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | permanent negative for stale optional consumerDistribution paths; current bytes are already correct |
-| [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | neutral measurement for many small bodies with complete evidence inventory |
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Gap["One criterion"] -->|correct| Code["Code and owner"]
-    Gap -->|demonstrate| Proof["Independent sample"]
-    Gap -->|line up| Docs["Contract README"]
-    Code -->|deliver| Gate["Same increment"]
-    Proof -->|validate| Gate
-    Docs -->|explain| Gate
-```
-
-<details>
-<summary><strong>Legend - joint closure of code and documentation</strong></summary>
-
-- Observed rule and owner decide to refactor; number of classes or lines
-  Not a reason enough for a helper times the new way.
-- The sample refuses previous behavior and consumes API or actual artifact.
-  README describes only the demonstrated result with the limits kept.
-- A criterion closes after the reconciliation of the three branches.
-  Moves to the owner and testing control in baseline; feedback only retains backups.
-
-</details>
-
-<a id="report-public-api-43---sustained-area-and-ownership"></a>
-<a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
-
-[Supported API and adapter capabilities](../../atf-reporting/README.md#supported-public-api) · [Public client and adapter verification](../../release/reporting-public-api/README.md)
-
-<a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
-<a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
-## REPORT-RELEASE-CONTRACT-45 - what contains and what promises the package
-
-The publication contract lives with the library. Verified pairs and their toolchain and classpath receipts live in the release catalog.
-
-[Publication contract](../../atf-reporting/README.md#reporting-publication) · [Release catalog](../../release/reporting/README.md)
-
-<a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
-<a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
-## REPORT-FLOW-PROJECTION-36 - separate evidence plan for publication
-
-[Unified flow contract](../../atf-reporting/README.md#unified-flow-projection) · [Verification in release](../../release/reporting-flow-projection/README.md)
-
-<a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
-<a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
-
-[Recovery observations](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) retain INFO separately from assertions and verdict. Deferred IntelliJ acceptance stays with the consumer owner; the [Reporting Tests browser regressions](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) protect the original evidence route.
-
-<a id="existing-contracts"></a>
-<a id="contracte-existente"></a>
-## Contract owners
-
-[Reporting](../../atf-reporting/README.md) owns runtime contracts and [Reporting Tests](../../atf-reporting-tests/README.md) owns generic regression procedures. Refactoring preserves those contracts and follows the [resource-owner probe rule](../execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); this backlog retains only the remaining criteria.
-
-<a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
-<a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
-## REPORT-FALLBACK-RESULT-WIDTH-101 - geometric regression for badge
-
-[Result indicator contract](../../atf-reporting/README.md#result-indicator-width) · [Verification in release](../../release/reporting-result-badge/README.md)
+| [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88/100 | Semantic SQL step and independent budgets |
+| [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2 | Permanent rejection of stale optional consumer paths |
+| [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | Controlled measurement for many short bodies |
+| [REPORT-COHESION-ADMISSION](#report-cohesion-admission--bound-reviewed-package-exceptions) | Unscored | Exact inventory for reviewed exceptions |
 
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
 ## REPORT-SQL-STEPS-116 — auditable queries and results
 
-**Priority: 88/100** = impact 35 + gap 26 + feasibility 18 + documentation 9. **Owner:** Reporting own the neutral contract and both renderers; Reporting Tests owns [evidence](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). This is a requested increment, without a delivered implementation or JAR version.
+**88/100 · Reporting.** The phase port publishes generic observations. The typed HTTP query model describes URI parameters. A SQL execution still needs its own semantic step and disclosure.
 
-J2 now has eight source modules, by explicitly adding the required atf-sql JDK-ally library: template, binds typed, orderly metadata and cells captured from the same execution. The old SqlEffectsSnapshot projection remains separate; the new public adapter for the time being JSON observations without the SQL semantic table.
-
-- AtfReportPorts.Phase does not have a semantic SQL step.
-- The typed query already in Reporting describes URI HTTP parameters, not SQL interrogations.
-
-| Responsibility | Contract required |
-|---|---|
-| consumer JDBC | capture a single execution, query template, orderly and typed binds, schematic and rows before closing resources |
-| Reporting | receives immutable facts and publishes the SQL collapse step at the same semantic level as UI / API without conducting queries |
-| assertions | Full comparison and verdict remain with the evaluator; same standard area with four columns and default 240 preview |
-| distribution | API with explicit capability and documented compatibility; JAR / POM and J2 acceptance after J0 release |
-
-Do not enter H2 / JDBC driver or Eventuate dependencies into Reporting. Do not keep Connection, Statement or ResultSet and do not resume the query, COUNT or comparison to complete the report. Expectees and business policy remain on the consumer.
-
-<details>
-<summary><strong>Contract of facts and rendering SQL</strong></summary>
-
-- A ID execution connects phase, query, parameters, results, timing and
-  the cause; the same titles with different bindings do not allow association by text.
-- Query template and bindings are separated; do not build SQL executable by
-  interpolation. Binds keep position / name, type, NULL and sensitivity policy; connection is an opaque alias without URL with credentials.
-- The scheme is an orderly list of the order, label and type.
-  do not become the Map keys that lose columns; the rows retain order and multiplication.
-- NULL, null text, empty string, binary and exact numbers are distinct.
-  BigDecimal and the whole sea do not pass through Double; the editorial and pretty- print respects [the number contract delivered](../../atf-reporting/src/main/java/atf/reporting/security/README.md).
-- Separate failed / cancelled execution, completely empty result, partial capture and
-  The total unknown number remains unknown without additional COUNT; a cut result is not shown as zero complete rows.
-- A expected SQL error may be a PASS test; the observation does not invent any
-  The verdict. Unintercepted failure remains FAIL; the caller and publication do not replace the original cause and do not cause rephrase.
-- The explicit timing separates the execution / capture of the publication, keeping the unknown
-  Do not close the contract of execution captured by a calculated duration of HTML.
-- Query, bindings, Results and Assertions have accessible disclosures and owner
-  Extent and fallback keep dynamic columns on the available width, scroll up to the last column / row, Enter / Space and Fails to the original step.
-- A legitimate SQL-only profile does not receive fictional HTTP for the inspector;
-  J12 explicit profile is declared to call; the legacy call remains strict.
-
-</details>
+- Receive immutable, already captured facts. Couple phase and execution identity to the template, typed binds, ordered schema and rows, timing and original cause. Keep duplicate labels, exact numbers, NULL, empty and partial capture distinct.
+- Publish query, parameters, results and assertions under their source execution. Both renderers must preserve verdict, ownership, keyboard disclosure and the exact Fails backlink.
 
 <a id="configurable-budgets-for-sql-payload"></a>
 <a id="bugete-configurabile-pentru-payload-ul-sql"></a>
-### Configurable budgets for SQL payload
+### Proposed SQL budgets
 
-The following values are proposed default for the new contract, not properties already available in J9. Query and results have independent configurations; the 240 limit of the previews of the assertions remains unchanged.
-
-| Budget | Proposed default | Unit and application |
+| Area | Proposed default | Units |
 |---|---:|---|
-| query | 4.096 | Visible characters for the execution template |
-| bind-uri | 2.048 | cumulative visible characters for execution parameters |
-| results | 16.384 | cumulative visible characters for the schematic and all the cells of an execution; not per cell |
-| payload SQL variable per ratio | 1.048.576 | serialized UTF-16 units for query / bindings / schema / cells / omissions including copies DOM / JSON and escaping; assets and standard identity / verdict metadata are excluded |
+| Query | 4,096 | Visible code points per execution |
+| Binds | 2,048 | Visible code points per execution |
+| Results | 16,384 | Visible code points for schema and rows |
+| Variable SQL payload | 1,048,576 | Serialized UTF-16 units per report |
 
-- Count the preview in code points Unicode after the editorial and formatting;
-  cutting keeps valid graphics / surrogates and does not exceed the chosen limit. The separate serialized budget prevents the amplification by escaping or children DOM.
-- Validate configuration prior to publication: whole positive, no overflow,
-  value-gap or default deactivation of the ceiling; capture the policy immutably when creating the session. The final names and accepted intervals are API J0.
-- Maximum numbers include the marker and omitting indicators in the area
-  Tapered. Book valid HTML structure, ID and minimal bound diagnosis; do not cut HTML / JSON serialized in the middle of the tag or value.
-- An exhaustion explicitly indicates displayed / original when the original is known,
-  How many lines / columns are omitted and the reason. Trunking of catch and presentation remain distinct; the full verdict is not reassessed on preview.
-- Cumulative ceiling has deterministic accounting per session and reservation
-  prior to serialization, including on competing publication. After exhaustion do not repeat a bulky marker for each step; book a bounded summary for omissions and keep your identity / verdict in standard metadata.
-- Prohibiting full payload hidden in script, attributes, DOM, base64 times
-  search index. A link to a complete external artifact requires explicit policy, hash and own editorial; no full version is automatically included in HTML.
-- Redact before measuring in all channels. Template and Bindars
-  be explicitly sensitive to the source; a regex does not certify the deletion of all secret literature from any SQL dialect.
-
-**Closure:** model and public capability, validated limits, Extent and fallback yields and neutral components above pass on source and JAR physical. Publish the compatibility and provenance of the candidate; then J2 captures query / bindings and adopts separately the contract with the actual witness H2. Until then, generic observations remain the delivered behaviour; This application does not certify SQL LIVE.
+- Redact before counting. Include omission markers and all serialized copies, including escaped data.
+- Reject invalid or overflowing settings. Reserve room for valid markup and a bounded omission summary when the report budget runs out.
 
 <a id="handoff-producer-j2--2026-11-01"></a>
 <a id="predare-de-la-producătorul-j2--2026-11-01"></a>
-### SQL producer boundary
+### SQL ownership and closure
 
-The J2 SQL contract owns typed capture and execution identity; Reporting receives a neutral projection without JDBC, H2 or consumer-module dependencies. Preserve the separate SQL budgets above and preview 240; neutral renderer fixtures certify neither saga behavior nor SQL dialects, and J2 adoption requires independent acceptance.
-
-<a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
-<a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
-## Assertion previews and verdicts
-
-The [safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) defines the verdict and the 240-character preview. [Full value capture](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) covers the evidence a caller must keep before shortening it.
+The consumer owns JDBC capture and application verdicts. Reporting publishes the supplied snapshot. Close with a declared API capability, [neutral source and JAR probes](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql) and separate J2 acceptance.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>
-## REPORT-DISTRIBUTION-METADATA-140 — bind optional adoption paths
+## REPORT-DISTRIBUTION-METADATA-140 — validate optional consumer paths
 
-**Priority: P2. Owner:** Reporting release/provenance in J0; deployment guards remain with their consumers.
-
-The J17 closing audit corrected stale J16 jar/pom paths in the current consumerDistribution objects of J1–J3. Native coordinates, hashes, Maven loading and binary behavior were already correct.
-
-- [ ] Add a permanent negative fixture with valid coordinate/hash and physical
-      JAR, but a stale optional consumerDistribution.jar or .pom path.
-- [ ] Require those fields, when present, to match the declared flat pair;
-      preserve the distinct J4 libraries/files schema and historical records.
-
-The current metadata is corrected; the remaining criterion is guard coverage, without a renderer change, new module or new library version.
+**P2 · Reporting distribution.** Add a permanent negative with a valid coordinate, checksum and physical pair, but stale optional `consumerDistribution.jar` or `consumerDistribution.pom`. When present, both fields must name the declared flat pair. Qualify the repaired fixture and preserve the distinct J4 schema and historical records.
 
 <a id="report-component-fragments---cost-of-many-small-bodies"></a>
 <a id="report-component-fragments--costul-multor-corpuri-mici"></a>
-## REPORT-COMPONENT-FRAGMENTS - cost of many small bodies
+## REPORT-COMPONENT-FRAGMENTS — cost of many short bodies
 
-**P2 · owner Reporting.** The consumer holds the partition of the input.
+**P2 · Reporting.** A prior consumer aggregation exhausted heap during rendering.
 
-- **Simptom.** Complete J4 aggregation produced `OutOfMemoryError` in `StringWriter`/FreeMarker with a 768 MiB heap. Smaller publications passed.
-- **Incoming.** Full text has been divided into many short bodies. The algorithmic cause and complexity remain to be demonstrated.
-- **Provenence.** Receipt not locally available at
-  `whist_back/maintenance/20261106-component-suite-aggregation/qualified-components/run.json`.
+- Publish the same text and comparisons with short and long partitions. Measure body and node counts, heap, elapsed time and HTML bytes.
+- Close with a measured budget or bounded refusal that preserves the required comparisons, full values and verdict.
 
-- [ ] Compare the same text and the same claims with small and large parts, on frozen input: characters, body count / nodes, heap, duration and octets HTML. Control separately the technical inventory of sources of mandatory comparison data.
-- [ ] Qualify a budget or an explicit refusal prior to memory exhaustion, without eliminating comparisons, changing the verdict or trunking the mandatory values. Do not increase the default 240 preview- to mask the problem.
-- [ ] Sharing the hashish manifestation and larger parts are input optimizations of the consumer; they do not prove that the renderer is qualified for any body cardinality. Generic natives and packaging stay here.
+<a id="report-cohesion-admission--bound-reviewed-package-exceptions"></a>
+## REPORT-COHESION-ADMISSION — bound reviewed package exceptions
+
+**Unscored · Reporting governance.** The [cohesion check](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) recognizes reviewed exceptions by name. Qualify exact type inventories that reject unrelated additions and same-size substitutions while preserving source and binary compatibility.
+
+<a id="existing-contracts"></a>
+<a id="contracte-existente"></a>
+## Contract owners
+
+<a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
+<a id="report-observation-contract---the-domain-of-the-artifact-validator"></a>
+<a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
+[Inline audit and capture contract](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Observed PNG evidence](../../release/reporting-observed-png/README.md)
+
+<a id="report-public-api-43---sustained-area-and-ownership"></a>
+<a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
+<a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
+<a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
+[Supported API](../../atf-reporting/README.md#supported-public-api) · [Reporting release catalog](../../release/reporting/README.md)
+
+<a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
+<a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
+[Unified flow contract](../../atf-reporting/README.md#unified-flow-projection) · [Verification in release](../../release/reporting-flow-projection/README.md)
+
+<a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
+<a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
+[Result indicator contract](../../atf-reporting/README.md#result-indicator-width) · [Verification in release](../../release/reporting-result-badge/README.md)
 
 <a id="report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time"></a>
 <a id="report-duration-scenario-wall-141--timp-total-față-de-suma-pașilor"></a>
+[Scenario duration](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verification in release](../../release/reporting-scenario-duration/README.md)
 
-[Scenario timing contract](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verification in release](../../release/reporting-scenario-duration/README.md)
-
+<a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
+<a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
+<a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
+<a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 <a id="report-profile-labels---convention-of-visible-text"></a>
 <a id="report-profile-labels--convenția-textului-vizibil"></a>
 <a id="report-artifact-profile-62--aplicabilitate-explicită-a-inspectorului"></a>
 <a id="report-screenshot-return-137--png-reutilizat-schimbă-ownerul-și-pierde-expandările"></a>
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
-
-[Literal profile labels](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [explicit inspection](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) and [screenshot return behavior](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target) are documented at their owners.
-
-<a id="report-cohesion-admission--bound-reviewed-package-exceptions"></a>
-## REPORT-COHESION-ADMISSION — bound reviewed package exceptions
-
-**Status: Open. Owner:** Reporting package governance.
-
-- Reviewed exceptions are removed by package name; the general exception path does not bind the exact type inventory as the legacy-model bridge does.
-- Close after unrelated growth and same-size type substitution require explicit review, their real repairs pass, and supported binary/source callers remain compatible. Review public API and runtime ownership before any split.
-
-[Cohesion guard](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+[Recovery observations](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) · [Assertion values](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) · [Capture viewer](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target)

@@ -117,6 +117,19 @@ java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha25
 
 The historical publication verdict is displayed separately; only `VERIFIED` returns exit code zero. [Permanent regression](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
+<a id="reporting-evidence-ownership-probes"></a>
+### Evidence ownership probes
+
+Follow the published owner, scenario, phase and original evidence. Check each failure mode independently against the original DOM and the physical JAR.
+
+| Probe | What it establishes |
+|---|---|
+| [ObservedScreenshotProfileComponentTest](src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Action ordinal, validation owner, caption and PNG bytes. Swapping two valid captures is rejected. |
+| [UiFailureMutationComponentTest](src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Removals and independent changes of original capture, ownership, comparison values and verdict. |
+| [PublishedFailureNavigationEdgeComponentTest](src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Exact source comparison and focus when returning to Fails, including repeated labels. |
+
+[Observation ownership evidence](../release/reporting-observation-owner/README.md) · [Failure audit evidence](../release/reporting-failure-audit/README.md)
+
 <details>
 <summary><strong>Reading map</strong></summary>
 

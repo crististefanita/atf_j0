@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Reporting public API compatibility
 
+## At a glance
+
 | Check | Evidence |
 |---|---|
 | Source | The native tests bind the signature manifest to the library and check the capability matrix against Extent and fallback HTML. |

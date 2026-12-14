@@ -16,13 +16,14 @@
 
 ## Reproducible symptom
 
+**Open · P2 · Reporting.** The current renderer redactor treats a token after `basic` in free text like a credential.
+
 | Check | Observation |
 |---|---|
-| Assertion label | `Safe exit always scores five basic Romanian points` |
-| Published label | `Safe exit always scores five basic ***REDACTED*** points` |
-| Comparison against the receipt | `Comparison name/order changed` |
+| Original label | `Safe exit always scores five basic Romanian points` |
+| Redacted label | `Safe exit always scores five basic ***REDACTED*** points` |
 
-The [redaction rule](../../../atf-reporting/src/main/java/atf/reporting/security/SensitiveDataRedactor.java) matches the word after `basic` in free text. Qualification of the current JAR remains open.
+[Live masking rule](../../../atf-reporting/src/main/java/atf/reporting/security/SensitiveDataRedactor.java)
 
 <a id="criteria-for-the-library"></a>
 <a id="criterii-pentru-bibliotecă"></a>

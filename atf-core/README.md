@@ -519,7 +519,9 @@ A deadline may expire before the shipment is called. Native samples check the tw
 
 [ApiTerminalExecutionEvidenceTest](src/test/java/atf/core/http/execution/ApiTerminalExecutionEvidenceTest.java) forces both states; [ApiDiagnosticIsolationTest](src/test/java/atf/core/http/diagnostics/ApiDiagnosticIsolationTest.java) checks the integration of the diagnosis. External samples refuse mutations without canel, without checking before mismatch and without attaching the diagnosis.
 
-HttpClientTransport keeps up the operation; UrlConnectionTransport owns the body subscriber, virtual workshop and connection. A late body cannot send after the original cancellation or deadline. [Core contract](../docs/feedback/ATF_Core_Feedback.md#core-urlconnection-cancel-126--body-subscription-and-dispatch-ownership) keeps independent samples of the shipments; cancellation does not prove rollback on the server.
+- HttpClient owns upstream cancellation.
+- URLConnection owns the subscriber, virtual worker and connection. A late body cannot dispatch after cancellation or the original deadline.
+- [The cancellation probe](src/test/java/atf/core/http/transport/UrlConnectionCancellationTest.java) verifies those boundaries. Server-side rollback requires independent evidence.
 
 <a id="full-json-document-and-accurate-record"></a>
 <a id="document-json-complet-și-evidence-fidel"></a>

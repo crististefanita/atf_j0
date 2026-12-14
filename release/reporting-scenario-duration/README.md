@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Reporting scenario duration verification
 
+## At a glance
+
 | Route | Qualification |
 |---|---|
 | Reactor source | Extent and fallback retain a wait outside recorded steps. The browser checks the scenario, explicit phase timing, class aggregate and Overview after expansion. |

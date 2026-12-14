@@ -1,130 +1,48 @@
 <a id="atf-reporting-tests---independent-oracles-and-source-acceptance--jar"></a>
 <a id="atf-reporting-tests--oracole-independente-și-acceptanță-sursăjar"></a>
-# ATF Reporting Tests - independent oracles and source acceptance / JAR
+# Reporting Tests feedback
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-This register tracks open work on test fixtures, evidence and browser acceptance. The [Reporting Tests guide](../../../atf-reporting-tests/README.md) owns permanent checks and [library feedback](../ATF_Reporting_Feedback.md) owns open implementation work.
+This register owns gaps in the test fixtures and their oracles. The [module guide](../../../atf-reporting-tests/README.md) lists the permanent checks. The [library register](../ATF_Reporting_Feedback.md) owns implementation gaps.
 
-| Mandatory decision | Refusal of a premature closure |
-|---|---|
-| classify the defect before changing the expectations | do not change `component` to `execution` only for green; justify the cause's owner and its sample |
-| oracle reads the published proof of scenario | text found in script / CSS or otherwise does not prove verdict, catch or comparison |
-| check exact proof after navigation | Visible test table and common title `Failure evidence` do not confirm phase and ordinal |
-| keep two distribution limits | JAR runtime does not receive the manufacturer's source to meet a fixture |
-| negative controls remain enforceable | removal of a catch, change of verdict or concealment of original evidence must be detected separately |
+<a id="report-test-sql-steps-116--probe-dedicate-sql"></a>
+## REPORT-TEST-SQL-STEPS-116 — SQL regression matrix
 
-<a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
-<a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
-## REPORT-TEST-AUDIT-60 — evidence owned by the selected scenario
-
-`Owner → Scenario → Phase → Original evidence`
-
-| Permanent check | What it verifies |
-|---|---|
-| [External observation](../../../release/reporting-observation-owner/README.md) | Identifies the observation and field in the published scenario. Rejects removal and relocation. |
-| [Observed PNG](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Verifies the action ordinal, validation owner, caption and PNG bytes. Swapping valid images between equal-titled checkpoints is refused. |
-| [Published evidence mutations](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Reads the original ACTION, OBSERVE, screenshot and comparison under their assigned owners. Rejects independent changes to capture, ownership, values and verdict. |
-| [Return to Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Restores focus to the exact link after browser Back or keyboard return to the tab, including repeated labels. |
-
-J0 keeps the regressions on source and physical JAR. [Release evidence](../../../release/reporting-failure-audit/README.md)
-
-<a id="proof-required-for-handoff"></a>
-<a id="dovada-cerută-pentru-handoff"></a>
-## Proof required for handoff
-
-| Livrabil | Criterion |
-|---|---|
-| classification | implementation, test / oracle, fixture or document; cause and owner are explicit |
-| regression | nominally and negatively independent, without relaxed thresholds or hidden tests |
-| distribution | isolated source and JAR consumer have classpath checked; assets from the same candidate |
-| browser | exact phase and comparison, two diagnostics homonyms, keyboard, reload and narrow panel |
-| acceptance | relevant passes, criterion demonstrated be deleted, Git control checked passes into baseline |
-
-The contracts and selections are at [README module](../../../atf-reporting-tests/README.md). The building and audit comply with [isolated process](../../execution/ATF_Build_And_Execution_Safety.md); normative documents do not retain artifacts or dated results.
-
-<a id="report-test-fallback-result-width-101-cell-geometry-result"></a>
-<a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
-## REPORT-TEST-FALLBACK-RESULT-WIDTH-101 cell geometry RESULT
-
-[Permanent panel readability probe](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Browser evidence in release](../../../release/reporting-result-badge/README.md)
-
-## REPORT-TEST-SQL-STEPS-116 — probe dedicate SQL
-
-**Priority: 88/100** = 35 impact + 26 lacuna + 18 workable + 9 documentation. **Owner:** atf-reporting-tests for neutral components and rendering oracles; model / configuration natives belong to atf-reporting. These samples are required for [New SQL contract](../ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), not implemented in this documentary increment.
-
-Fixturees receive SQL captured facts without Eventuate, H2 or actual connection in harness. The execution of JDBC independent and individual / suite selections remain the acceptance of J2; a neutral fixture does not prove the transactions of the application.
-
-| Proposed component family | Mandatory independent oracle |
-|---|---|
-| Disclosure and identity | query plus accurate bindings in the correct phase, including two identical titles, neighbor PASS and SQL controlled error |
-| budgets and editorial work | 4.096 query, 2.048 binds, 16.384 results and SQL cumulative payload 1.048.576; each configurable separately without leakless hidden channels |
-| table results | Zero / one / many rows, row duplicates and column label, fixed order, NULL / empty, whole large and exact decimal places |
-| lifecycle and ownership | initial cause, secondary cleanup, canel and partial catch, refused / repeated publication and no JDBC callback or reassessed assessment |
-
-Separate families in cohesive packages within the existing eight-class limit; do not create a new module. AtfComponentTest and explicit selections remain visible; a closed contractual test does not disappear from the regression suite.
-
-<details>
-<summary><strong>Regression matrix and negative evidence</strong></summary>
-
-- For each budget check minus one, exact limit and limit
-  plus one, low valid value and invalid / overflow configurations. Changing the limit of results must not change the limit of the query or the preview of 240.
-- Count separately visible codes points and actual serialized payload.
-  Include diacritic, composite emoji, markup that amplifies escaping, sensitive parameters and many executions that deplete the cumulative budget.
-- Oracle scans DOM, JSON, script, attributes and search index for
-  Full payload / secret prohibited; the omission marker is included in the budget and the final document remains valid. Check and publish the competition.
-- Include expected SQL error in a PASS test and unintercepted error
-  in a FAIL, SQLState / vendor code and original cause; do not infer the verdict only from the existence of a field error or the colour of the table.
-- A mismatch after all the limits of the preview remains FAIL. SQL-only legitimately,
-  Assertion- only and combination UI / API / SQL are checked without fictional quests; include failed setup before body and failed cleanup after body.
-- Move only the query, the binds, the row times the verdict to a sibling homonym;
-  Remove a duplicate column, round a number, hide the full payload over the ceiling or leak a secret. Each mutant must be refused independently.
-- In Extent and fallback inspect all discoloration, the width available,
-  the last column / row, inside scroll, Enter / Space, narrow panel, reload and test / Fails / Overview links to the same execution and cause.
-
-</details>
-
-**Closure:** permanent components and negative controls, isolated source matrix and JAR physically without the manufacturer's source, plus browser audit for both renderers. The Receipt links the scenario, phase, ID-ul execution and actual limits; a marker found or a screen shot alone does not close the criterion.
-
-J2 then adopts the new candidate and extends its own 18 report matrix SQL with query / binds / scheme effectively captured. Previous acceptance J9 remains historical.
+**88/100 · Reporting Tests.** The [proposed SQL contract](../ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) needs neutral fixtures that consume already captured facts. J2 owns application execution and adoption.
 
 <a id="concrete-inputs-for-j0-components---2026-11-01"></a>
 <a id="intrări-concrete-pentru-componentele-j0--2026-11-01"></a>
-### Inputs for J0 component tests
+| Check | Required cases |
+|---|---|
+| Identity | Repeated titles, wrong phase or execution ID and evidence reassigned to a neighbor |
+| Data | Empty, partial and populated results, duplicate columns and rows, NULL, exact decimals and long values |
+| Limits and masking | Just below, at and above each limit, invalid settings, escaped text, cumulative load and a scan of all publication channels |
+| Verdict and lifecycle | Expected SQL error under PASS, original FAIL cause, partial capture, failed setup or cleanup and publication without replay |
+| Browser | Keyboard, narrow panel, last row and column, reload and exact return to the source execution |
 
-- J2 Matrix now provides query / binds / scheme / rows typed and controlled errors in 12 Extent / fallback. Add permanent neutral fixtures for each family above without copying H2 or JDBC suite in Reporting Tests.
-- Keep the query negatives absent, ID different from metadata, DECIMAL rounded and row / duplicate column lost. Add cross-owner with identical titles and SQL-ally without HTTP; the denial of J10 legacy is historic; J12 provides the explicit profile and J2 acceptors adopt it separately.
-- Check separately the partial capture JDBC, HTML configuration and PASS test that checks for an expected SQL error. A field error does not impose FAIL on past comparisons; unconfirmed error retains FAIL and the original cause.
+Close with independent negative controls, Extent and fallback on source and physical JAR, and a receipt that binds the case, phase, execution and active limits.
 
-## Current regression boundaries
+<a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
+<a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
+<a id="proof-required-for-handoff"></a>
+<a id="dovada-cerută-pentru-handoff"></a>
+## Evidence ownership checks
 
-- [Test Kit](../ATF_Common_Test_Support_Feedback.md) owns comparison capture and projection. J1 coordinates consumer integration.
-- [Android consumer acceptance](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) owns the device capture and application verdict.
+[Permanent source and JAR probes](../../../atf-reporting-tests/README.md#reporting-evidence-ownership-probes) · [Failure evidence in release](../../../release/reporting-failure-audit/README.md)
 
-The permanent samples for inspector, timing, PNG, navigation and cold start are documented in [test owner](../../../atf-reporting-tests/README.md), [audit contract](../../reporting/ATF_Inline_Audit_Contract.md#acceptanță-permanentă) and [navigation contract](../../reporting/ATF_Large_Report_Navigation.md#permanent-verification).
+<a id="report-test-fallback-result-width-101-cell-geometry-result"></a>
+<a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
+[Result indicator probe](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Release evidence](../../../release/reporting-result-badge/README.md)
+
 <a id="public-adapter-and-api-client-boundary"></a>
 <a id="limita-adaptorului-public-și-a-clientului-api"></a>
-
-[Supported API and adapter capabilities](../../../atf-reporting/README.md#supported-public-api) · [Public client and adapter verification](../../../release/reporting-public-api/README.md)
-
 <a id="report-unit-baseline-149--restore-the-complete-existing-unit-gate"></a>
-
-The contract of canonical suite, the host Fails and the negative controls is maintained in [Reporting Tests](../../../atf-reporting-tests/README.md). Eligible technical controls remain in [baseline](../../governance/ATF_Test_Changes_Baseline.md).
-
 <a id="report-test-controls-150--reconcile-existing-java-changes-at-the-real-review-base"></a>
-
-The eligibility of Git controls is governed by [baseline-ul tehnic](../../governance/ATF_Test_Changes_Baseline.md), with accurate paths and the actual basis of the review.
-
 <a id="report-test-setup-153--inițializare-browser-cu-termen-propriu"></a>
-
-- [Setup and final verdict](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal)
-  separate the static inspection from the browser sample.
-- Controls for non-cooperative factory, cleanup, initial cause and ownership
-  [Technical control](../../governance/ATF_Test_Changes_Baseline.md)
-- Inventory links PID-ul to start time and follows the parent chain up to
-  Termination faces again the generation captured prior to the signal, including when the system reuses PID-ul.
+[Public API and adapter checks](../../../release/reporting-public-api/README.md) · [Browser setup and verdict](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal) · [Verified controls](../../governance/ATF_Test_Changes_Baseline.md)
 
 <details>
 <summary><strong>Control tehnic — REPORT-BROWSER-LIFECYCLE-154-CONTROL</strong></summary>
@@ -284,16 +202,7 @@ testChanges:
 </details>
 
 <a id="reporting-scenario-duration-verification"></a>
-
-[Scenario time](../../reporting/ATF_Large_Report_Navigation.md#scenario-duration) links the browser contract to the [source, physical JAR and J7 evidence](../../../release/reporting-scenario-duration/README.md).
-
 <a id="report-qualified-release-dossier-2026-11-24"></a>
 <a id="report-qualified-release-dossier"></a>
-
-## Qualified release evidence dossier
-
-The catalog verifier follows the source, paired Maven bytes, both Java vendors and the published API replay. It checks dependency identities after the dossier is moved. [Reporting release catalog](../../../release/reporting/README.md)
-
 <a id="report-browser-sdk-handshake"></a>
-
-[Cold browser qualification in release](../../../release/reporting-browser-startup/README.md)
+[Reporting release catalog](../../../release/reporting/README.md) · [Scenario duration](../../../release/reporting-scenario-duration/README.md) · [Cold browser startup](../../../release/reporting-browser-startup/README.md)

@@ -20,25 +20,23 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 <a id="doc-testing-guide-native-admission"></a>
 ## DOC-TESTING-GUIDE — native admission and publication
 
-**Status: Open. Owner:** ATF Governance Kit.
+**Open · Governance Kit.** The current producer uses native acceptance and refusal for protected changes. The remaining proof is the Windows checkout boundary and guide selection in both editions.
 
-- Qualify guide discovery and the test matrix in both editions. Keep the original admission and refusal reports for the same scope. Withhold only the active control in the refusal run and require `TEST-CHANGE-REQUIRED` for the protected paths.
-- Exercise the real Windows checkout. Cover empty output from `git diff --cached`, NUL-delimited paths, the binary diff and the bounded `git add -A` in the private index. Keep the original scope and exit checks.
-- Verify both receipts against the exact source, close the controls as `VERIFIED` and check EN/RO parity before publishing the rule. [Testing guide](../execution/ATF_TestingGuide.md) · [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md)
+- Exercise empty staged diff, NUL-delimited paths, binary diff and bounded staging in a private Git index. Verify that exit status and protected paths survive each case.
+- Close with original acceptance and refusal results for the same scope and a valid pair of documentation editions.
+
+[Testing guide](../execution/ATF_TestingGuide.md) · [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md)
 
 ## DOC-MODULE-README — document every maintained module
 
-**Status: Open. Owner:** ATF Governance Kit documentation checks.
+**Open · Governance Kit.** Reachability of a source directory can pass even when its module has no README. Resolve maintained modules from the project’s build declarations and explicit shared-source owners.
 
-- Chess exposed the gap: the architecture and link checks accepted a reachable source directory while its owning `chess-core/README.md` was missing.
-- Resolve the module inventory from the project's build declarations and accept explicit owner paths for shared source areas. Require a module-local `README.md` with ownership, entry points and verification guidance. Report the exact missing or incomplete path and exclude generated output.
-- Cover a module added after the initial inventory, a missing or empty README, and a source link or redirect standing in for module documentation. Keep branch-specific headings configurable and verify the check in the default governance suite.
-- Use the Chess consumer check as the first adoption case and exercise the shared check on a fixture with a different module layout.
+Close with a module added after the initial inventory and independent refusals for a missing README, an empty README and a source redirect. Qualify Chess as an adopter and a second module layout as a portability check.
 
 <a id="doc-guide-prose--remaining-maintenance-terminology"></a>
 <a id="doc-guide-prose--terminologia-rămasă-a-mentenanței"></a>
 
-[Test Kit feedback](ATF_Common_Test_Support_Feedback.md#kit-acceptance-diagnostics-123--reuse-scope-preserve-causes) and the [workspace protocol](../execution/ATF_Workspace_Synchronization.md#delivered-changes) describe launcher ownership, package adoption and local acceptance.
+[Scoped Test Kit acceptance](../../atf-test-kit/README.md#scoped-launch-of-acceptance) and the [workspace protocol](../execution/ATF_Workspace_Synchronization.md#delivered-changes) describe launcher ownership, package adoption and local acceptance.
 
 <a id="source-language-english-2026-11-24"></a>
 <a id="source-language-en-2026-11-24--english-source-and-comments"></a>

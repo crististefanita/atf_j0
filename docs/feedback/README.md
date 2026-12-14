@@ -1,81 +1,54 @@
 <a id="atf-j0---register-of-active-loopholes"></a>
 <a id="atf-j0--registrul-lacunelor-active"></a>
 <a id="atf-j0--active-gap-registry"></a>
-# ATF J0 — active gap registry
+# ATF J0 — feedback registry
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-- [Library and maintenance feedback](libraries/README.md)
-- [Reporting and consumer evidence feedback](reporting/README.md)
+Find the owner, the open criterion and the proof needed to close it. J0 tracks shared libraries and their neutral regression tests.
 
-The J0 registry tracks Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit gaps, including generic Reporting regressions. The [atlas](../architecture/ATF_Context_Atlas.md) routes delivered contracts to their owners; the J1 registry owns shared requirements outside the libraries and AutoEx/Shop scenarios.
-
-[Workspaces](../execution/ATF_Workspace_Synchronization.md) separates J0 source, J1 web consumer and J2 WIP for Kafka / Setup messaging in Podman. A result or priority shall not be transferred automatically to each other.
-
-<a id="common-libraries"></a>
-<a id="biblioteci-comune"></a>
-## Common libraries
-
-J0 owns Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit implementation, public contracts, native tests, packaging and feedback, including findings from ATF consumers. The [maintenance guide](../../lib/README.md) defines one requirement per defect and independent consumer acceptance.
-
-| Library / evidence | Canonical backlog |
-|---|---|
-| Core | [Core](ATF_Core_Feedback.md) |
-| Reporting | [Reporting](ATF_Reporting_Feedback.md) |
-| Reporting generic regressions | [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
-| Console and Mock | [Console / Mock](libraries/ATF_Console_Mock_Feedback.md) |
-| Test Kit | [Test Kit](ATF_Common_Test_Support_Feedback.md) |
-| Governance Kit | [Governance Kit](ATF_Governance_Library_Feedback.md) |
-| Debug UI | [Debug UI contract and feedback ownership](../architecture/ATF_Platform_Libraries.md#debug-ui-ownership-and-acceptance) |
-
-<a id="maintenance-governance"></a>
-<a id="guvernanța-mentenanței"></a>
-## Maintenance governance
-
-| Area | Open criteria |
-|---|---|
-| Workspaces | [Reactor and consumer checks](libraries/ATF_Maintenance_Feedback.md) |
-| Documentation | [Source guides, native admission and language rollout](ATF_Documentation_Feedback.md) |
-| Governance Kit | [Legend parsing, early admission and consumer rollout](ATF_Governance_Library_Feedback.md) |
+- [Reporting and consumer evidence](reporting/README.md)
+- [Libraries and maintenance](libraries/README.md)
+- [Documentation](ATF_Documentation_Feedback.md) and [Governance Kit](ATF_Governance_Library_Feedback.md)
 
 <a id="active-maintenance-priorities"></a>
 <a id="priorități-de-mentenanță-activă"></a>
 ## Active maintenance priorities
 
-This table orders scored Reporting maintenance findings. Priority combines impact (40), remaining gap (30), feasibility (20) and documentation debt (10).
+The priority out of 100 combines impact (40), remaining gap (30), feasibility (20) and documentation work (10). Follow each register for the unscored criteria.
 
-| Finding | Priority / 100 | Remaining check |
+| Open criterion | Priority | Closing proof |
 |---|---:|---|
-| [Flow evidence projection](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verify phase order, ownership, causes and time in both renderers. |
+| [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88/100 | Typed SQL evidence in both renderers, then consumer acceptance |
+| [MOCK-FAULT-SCRIPT-111](libraries/ATF_Console_Mock_Feedback.md#mock-fault-script-111--compare-the-two-existing-failure-fixtures-before-extracting) | 78/100 | Shared behavior demonstrated by both original fixtures |
 
-Other open Reporting work stays in the [library register](ATF_Reporting_Feedback.md) and [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). The [SQL extension](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) follows its own design and acceptance criteria. The [Whist label finding](reporting/Whist_Assertion_Redaction_Feedback.md) tracks preservation of ordinary text and masking of Basic credentials.
-
+<a id="common-libraries"></a>
+<a id="biblioteci-comune"></a>
+<a id="maintenance-governance"></a>
+<a id="guvernanța-mentenanței"></a>
 <a id="checked-contracts-and-controls"></a>
 <a id="contracte-și-controale-verificate"></a>
 ## Contract owners
 
-The [atlas](../architecture/ATF_Context_Atlas.md) routes reusable contracts to their normative owners; [test-change controls](../governance/ATF_Test_Changes_Baseline.md) retain immutable Git bases. Consumer delivery receipts and completed criteria are not duplicated in this backlog.
+Use the [architecture atlas](../architecture/ATF_Context_Atlas.md) for shared contracts and the [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) for producer and consumer responsibilities.
 
 <a id="requirements-transferred-to-j1"></a>
 <a id="cerințe-transferate-în-j1"></a>
-## Requirements transferred to J1
+## Consumer acceptance
 
-- The [workspace map](../execution/ATF_Workspace_Synchronization.md#workspace-map) names J0 as the owner of Governance Kit, Test Kit and Debug UI. J1–J7 consume Test Kit as a JAR, and J1 is the first Debug UI consumer.
-- The J1 registry tracks AI design, consumer coordination and project adoption. Transferred requirements keep their identifiers and evidence until the owning project meets its acceptance criterion.
+J1 coordinates shared consumer requirements and AI design. Each consumer qualifies its own integration.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
-## Preservation, promotion and verification
+## Where each result belongs
 
-| Situation | Action and authority |
+| Information | Location |
 |---|---|
-| contract already implemented | keep the rule at README; index sends to it via [atlas](../architecture/ATF_Context_Atlas.md) |
-| actual gap | trigger, observation, owner, priority and closing criterion in domain feedback |
-| partial result | specify limit and delay; a green guard does not close any other scenario |
-| verified Git control | [baseline](../governance/ATF_Test_Changes_Baseline.md); no implicit rebasing or extension |
+| Open criterion and closing proof | Domain feedback |
+| Validated behavior and permanent checks | Owner’s guide |
+| Execution evidence | [Release evidence](../../release/README.md) |
+| Verified test-change control | [Technical baseline](../governance/ATF_Test_Changes_Baseline.md) |
 
-The [documentation protocol](../practices/README_Atf_DocumentationBestPractices.md#păstrarea-și-ștergerea-feedback-ului) and [TMP build process](../execution/ATF_Build_And_Execution_Safety.md) govern every increment. Remove a criterion only after its probe passes and its durable contract is promoted.
-
-[Source admission](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md), [cohesion exceptions](ATF_Reporting_Feedback.md#report-cohesion-admission--bound-reviewed-package-exceptions) and [documentation orientation](ATF_Documentation_Feedback.md#doc-entrypoint-focus--concise-orientation-and-exact-prose) retain open criteria at their owners.
+[Feedback maintenance standard](../practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise)
