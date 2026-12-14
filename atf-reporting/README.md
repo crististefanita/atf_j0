@@ -458,12 +458,20 @@ Reporting grupează dovezile deja colectate într-o fază sau în scenariu. Aleg
 
 ```mermaid
 flowchart LR
-    Inputs["Checkpointuri ordonate și verdicte pe faze"] --> Plan["Proiecția grupează dovezile UI și API"]
-    Policy["Politica de captură"] --> Plan
-    Plan --> Publish["Publicarea deschide și închide scope-urile"]
-    Publish --> Extent["Extent"]
-    Publish --> Fallback["Fallback"]
+    Inputs["Checkpointuri ordonate și verdicte pe faze"] -->|alimentează| Plan["Proiecția fluxului"]
+    Policy["Politica de captură"] -->|filtrează| Plan
+    Plan -->|ghidează| Publish["Publicarea prin scope-uri"]
+    Publish -->|scrie| Extent["Extent"]
+    Publish -->|scrie| Fallback["Fallback"]
 ```
+
+<details>
+<summary>Legendă pentru fluxul unificat</summary>
+
+- Un checkpoint reține pasul observat, comparațiile și captura deja colectată, dacă există.
+- Publicarea scrie planul prin rendererul ales și închide fiecare cerere sau validare deschisă.
+
+</details>
 
 | Regulă | Ce păstrează raportul |
 |---|---|
