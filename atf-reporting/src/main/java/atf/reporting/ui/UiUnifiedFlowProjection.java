@@ -1,5 +1,6 @@
 package atf.reporting.ui;
 
+import atf.reporting.ui.UiUnifiedFlowCheckpoint.ValidationKind;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;
@@ -95,7 +96,7 @@ record UiUnifiedFlowProjection(String title, String scenario, String phases, boo
     private static List<Validation> checkpointValidations(String phase, Evidence evidence) {
         var checkpoint = evidence.checkpoint();
         var validations = new ArrayList<Validation>(2);
-        if (evidence.hasUi() || checkpoint.validationKind() == UiValidationKind.SETUP) {
+        if (evidence.hasUi() || checkpoint.validationKind() == ValidationKind.SETUP) {
             validations.add(new UiValidation(phase + " · " + checkpoint.validationKind().reportTitle(),
                     checkpoint.status(), checkpoint.actions(), checkpoint.assertions(), evidence.capture().stream().toList()));
         }

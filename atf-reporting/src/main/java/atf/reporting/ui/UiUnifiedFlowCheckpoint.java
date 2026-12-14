@@ -13,7 +13,7 @@ import java.util.List;
 /** Immutable checkpoint buffered until its unified business flow is published. */
 record UiUnifiedFlowCheckpoint(String keyword, String title, String target,
                                String base64Png, List<AtfAssertion> assertions,
-                               AtfReportStatus status, UiValidationKind validationKind,
+                               AtfReportStatus status, ValidationKind validationKind,
                                List<AtfUiActionRecord> actions,
                                UiApiValidationEvidence apiValidation,
                                ReportScreenshotPolicy.CapturePoint capturePoint,
@@ -39,5 +39,28 @@ record UiUnifiedFlowCheckpoint(String keyword, String title, String target,
 
     String gherkinTitle() {
         return ((keyword.isBlank() ? "" : keyword + " ") + title).trim();
+    }
+
+    /** Internal ownership of a checkpoint's validation evidence. */
+    enum ValidationKind {
+        STANDARD("UI validation", false),
+        VISUAL("UI validation", true),
+        SETUP("Setup validation", false);
+
+        private final String reportTitle;
+        private final boolean visualEvidence;
+
+        ValidationKind(String reportTitle, boolean visualEvidence) {
+            this.reportTitle = reportTitle;
+            this.visualEvidence = visualEvidence;
+        }
+
+        String reportTitle() {
+            return reportTitle;
+        }
+
+        boolean hasVisualEvidence() {
+            return visualEvidence;
+        }
     }
 }
