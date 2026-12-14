@@ -262,7 +262,7 @@ testChanges:
     base: 3c5806075242394097c3ffe76b8e5000f8eaa783
     expires: 2027-01-05
     reason: Verify typed flow projection, report scope behavior and equivalent renderer evidence.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
       - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
@@ -274,7 +274,7 @@ testChanges:
     base: d2baef91e225c9b4452654c62db5bcd298d3fdfe
     expires: 2027-01-05
     reason: Verify typed flow projection, report scope behavior and equivalent renderer evidence.
-    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
       - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
