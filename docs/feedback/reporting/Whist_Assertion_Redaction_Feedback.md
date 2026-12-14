@@ -17,4 +17,4 @@
 
 [Contractul de mascare Reporting](../../../atf-reporting/src/main/java/atf/reporting/security/README.md#basic-credential-redaction) · [Dovezi pentru etichetă și credențiale](../../../release/reporting-basic-redaction/README.md)
 
-Whist califică JAR-ul adoptat în propriul flux de raportare.
+Criteriul bibliotecii este închis. Whist păstrează dovada de acceptanță în artefactele proprii de release.

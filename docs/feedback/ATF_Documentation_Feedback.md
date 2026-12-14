@@ -71,7 +71,7 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 
 ## DOC-DIAGRAM-BOLD-LEGEND — marcajul standard al legendei
 
-Regula pentru diagrame din Governance Kit citește titlul legendei ca text simplu. Whist folosește un adaptor de compatibilitate cu versiunea fixată a bibliotecii.
+Verificarea compusă pentru Markdown recunoaște deja titlurile de legendă îngroșate. Regula autonomă pentru diagrame și verificarea legendelor HTML cer încă text simplu. Whist folosește un adaptor de compatibilitate pentru Governance Kit.
 
 - Acceptă o singură pereche de taguri `<strong>` în jurul unui titlu valid `Legendă` sau `Legend`.
 - Respinge titlurile lipsă, tagurile fără pereche, legendele plasate incorect și conținutul fără elemente de listă.

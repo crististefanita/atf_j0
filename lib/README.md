@@ -36,7 +36,7 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și G
 | Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Index feedback](../docs/feedback/README.md#biblioteci-comune) |
 
-[Registrul J0](../docs/feedback/README.md#biblioteci-comune) este punctul de intrare pentru toate proiectele. Regresiile generice de compoziție și randare Reporting rămân în [atf-reporting-tests](../atf-reporting-tests/README.md); celelalte teste native stau lângă implementarea bibliotecii. J1 este primul consumer binar Debug UI; J2–J7 își păstrează cataloagele locale existente până la o livrare revizuită separat și acceptanță locală.
+[Registrul J0](../docs/feedback/README.md#biblioteci-comune) este punctul de intrare pentru toate proiectele. Regresiile generice de compoziție și randare Reporting rămân în [atf-reporting-tests](../atf-reporting-tests/README.md); celelalte teste native stau lângă implementarea bibliotecii.
 
 <a id="working-flow"></a>
 <a id="fluxul-de-lucru"></a>
@@ -79,9 +79,9 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Inventar consumer | J1 selectează șapte perechi JAR/POM, acest index și șapte ghiduri direct în `lib`; ceilalți consumeri își păstrează cataloagele selectate. Fără versiuni suplimentare, depozit imbricat sau note de release. |
+| Inventarul consumatorului | Catalogul local păstrează o singură pereche curentă pentru fiecare bibliotecă selectată și ghidul însoțitor. |
 | Dependențe | Console c3 și Mock m3 imuabile păstrează Core c5 în POM. Guvernanța locală admite numai substituția c5→c6 revizuită; schimbarea unei publicații cere o pereche JAR/POM nouă, fără editarea izolată a POM-ului. |
-| Identitate | Coordonate din POM; hash-uri și proveniență la rădăcină; POM-ul încorporat coincide cu perechea publicată. |
+| Identitate | Versiunile din build și proveniența locală activă coincid cu perechea fizică JAR/POM și POM-ul încorporat. |
 | Încărcare | CodeSource indică JAR-ul fizic; sursele paralele și harness-urile native nu revin în consumer. |
 | Teste | [Exemple JAR/POM](../docs/architecture/ATF_Platform_Libraries.md#ghiduri-executabile-pe-publicația-binară) în J0; acceptanță locală la consumer. |
 | Raportare | Preview implicit 240, assert-uri auditabile și colapsabile, cadre complete; proba mock/componentă nu certifică un device, broker sau ASR real. |
@@ -94,6 +94,11 @@ Punctele de intrare ale proiectelor sunt reunite în [harta workspace-urilor](..
 
 ## Documentația consumatorilor
 
-Fiecare consumator documentează versiunile instalate, utilizarea și acceptanța în propriul catalog de biblioteci.
+Fiecare consumator documentează perechea instalată, utilizarea și acceptanța în propriul catalog.
 
-Fiecare ghid descrie integrarea bibliotecilor în propriul proiect; versiunile, proveniența și acceptanța rămân locale.
+| Nevoie | Punct de intrare |
+|---|---|
+| Pachetele de inițializare J0 | [Proveniența locală](library-provenance.json) pentru Core și Governance Kit |
+| Perechea Reporting calificată | [Distribuția și recipisa producătorului](../release/reporting/README.md) |
+| Pachetul toolkit Governance | [Comenzile și contractul de stocare](../atf-governance-kit/toolkit/README.md) |
+| Bibliotecile selectate de un consumator | [Harta workspace-urilor](../docs/execution/ATF_Workspace_Synchronization.md#workspace-map) și catalogul consumatorului |

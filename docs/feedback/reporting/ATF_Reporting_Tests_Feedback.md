@@ -44,6 +44,8 @@ Acest registru urmărește lacunele din fixture-uri și oracole. [Ghidul modulul
 <a id="report-test-setup-153--inițializare-browser-cu-termen-propriu"></a>
 [Verificarea API-ului și a adaptoarelor](../../../release/reporting-public-api/README.md) · [Setup și verdict în browser](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal) · [Controale verificate](../../governance/ATF_Test_Changes_Baseline.md)
 
+Controlul tehnic păstrează revizia originală a ciclului de viață al browserului. O schimbare nouă se verifică împreună cu baza Git și dovezile ei.
+
 <details>
 <summary><strong>Control tehnic — REPORT-BROWSER-LIFECYCLE-154-CONTROL</strong></summary>
 
