@@ -41,5 +41,54 @@
     "cases": 495,
     "failures": 6,
     "logSha256": "8d9d706843ebdc1a0d9243d18abfb570e80835d2853c57b059cd496a2bfdda27"
+  },
+  "physicalContractLogSha256": "45d5b9fee0a3f243f60603d371f0c75899e82b0a1a33ed366c314f215705b183",
+  "after": {
+    "main": {
+      "revision": "bf942770a6a66723943fd691989b04b7aa47afd5",
+      "documentationCases": 61.0,
+      "nativeLogSha256": "5fc29855fe79079527f3c44954baa7d3c70f2954627f1f8b9178429eb0ab8be8",
+      "gitAdmissionSha256": "44074986eebc1a2df3c161dc092f2ed47d291227efc424bac630997d4ec9e773",
+      "reporting": {
+        "selector": "AtfReportingUnitSuite",
+        "cases": 495.0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "nativeVerdictSha256": "8dfd4560988e72f195c00f1040188de52eb6b0793bd0ae92689a8c593b8062f9",
+        "correctedContracts": [
+          {
+            "module": "atf-reporting-tests",
+            "suite": "atf.reporting.asset.ReportAssetContractTest",
+            "cases": 8,
+            "originalXmlSha256": "605ecd53b1c77555e16ea5e54a24e0306eb937ba9eb7ca5bf255d9728bacbb90"
+          },
+          {
+            "module": "atf-reporting-tests",
+            "suite": "atf.reporting.asset.ReportAssetSizeInventoryTest",
+            "cases": 4,
+            "originalXmlSha256": "0dec97993326b4b25a9268187b70562a2e170e35c2b80a916af480d14bf78019"
+          },
+          {
+            "module": "atf-reporting-tests",
+            "suite": "atf.reporting.runtime.core.ExtentReportRuntimeScriptTest",
+            "cases": 8,
+            "originalXmlSha256": "c11bd2653307e573a18ccf89b693014734ca2a9ade08da17e097a4fd8b270a17"
+          },
+          {
+            "module": "atf-reporting-tests",
+            "suite": "atf.reporting.runtime.evidence.ExtentReportRuntimeEvidenceComponentTest",
+            "cases": 3,
+            "originalXmlSha256": "8c9d596321f6c36106f0e8eb6979df604647521558be7a548474ea3d62bb8681"
+          }
+        ]
+      }
+    },
+    "main_RO": {
+      "revision": "3745fb749469fd7e796e683a137a316b02b094ce",
+      "documentationCases": 61.0,
+      "nativeLogSha256": "ff606b7df3862734ee2ee68af0bfb10d40466da42d541a85106228777adfa660",
+      "gitAdmissionSha256": "44074986eebc1a2df3c161dc092f2ed47d291227efc424bac630997d4ec9e773"
+    }
   }
 }
