@@ -117,6 +117,19 @@ java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha25
 
 Verdictul istoric al publicării este afișat separat; numai `VERIFIED` întoarce codul de ieșire zero. [Regresie permanentă](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
+<a id="reporting-evidence-ownership-probes"></a>
+### Probe pentru responsabilitatea dovezilor
+
+Urmărește responsabilul publicat, scenariul, faza și dovada originală. Verifică fiecare tip de abatere independent în DOM-ul original și pe JAR-ul fizic.
+
+| Probă | Ce stabilește |
+|---|---|
+| [ObservedScreenshotProfileComponentTest](src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Ordinalul acțiunii, responsabilul validării, eticheta și octeții PNG. Interschimbarea a două capturi valide este respinsă. |
+| [UiFailureMutationComponentTest](src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Eliminările și modificările independente ale capturii originale, responsabilului, valorilor comparate și verdictului. |
+| [PublishedFailureNavigationEdgeComponentTest](src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Comparația sursă și focusul la revenirea în Fails, inclusiv pentru etichete repetate. |
+
+[Dovezi pentru asocierea observațiilor](../release/reporting-observation-owner/README.md) · [Dovezi pentru auditul eșecului](../release/reporting-failure-audit/README.md)
+
 <details>
 <summary><strong>Harta de lectură</strong></summary>
 

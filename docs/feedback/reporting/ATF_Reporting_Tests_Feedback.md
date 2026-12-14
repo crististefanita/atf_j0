@@ -1,130 +1,48 @@
 <a id="atf-reporting-tests---independent-oracles-and-source-acceptance--jar"></a>
 <a id="atf-reporting-tests--oracole-independente-și-acceptanță-sursăjar"></a>
-# ATF Reporting Tests — oracole independente și acceptanță sursă/JAR
+# Feedback Reporting Tests
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Registrul urmărește lucrările deschise la fixture-uri, dovezi și acceptanța în browser. [Ghidul Reporting Tests](../../../atf-reporting-tests/README.md) deține probele permanente, iar [feedbackul bibliotecii](../ATF_Reporting_Feedback.md) urmărește implementarea.
+Acest registru urmărește lacunele din fixture-uri și oracole. [Ghidul modulului](../../../atf-reporting-tests/README.md) enumeră probele permanente. [Registrul bibliotecii](../ATF_Reporting_Feedback.md) urmărește lacunele de implementare.
 
-| Decizie obligatorie | Refuzul unei închideri premature |
-|---|---|
-| clasificați defectul înaintea modificării expected-ului | nu schimbați `component` în `execution` numai pentru verde; justificați ownerul cauzei și proba lui |
-| oracolul citește dovada publicată a scenariului | textul găsit în script/CSS sau în alt scenariu nu dovedește verdict, captură ori comparație |
-| verificați dovada exactă după navigare | tabul Tests vizibil și titlul comun `Failure evidence` nu confirmă faza și ordinalul |
-| păstrați două limite de distribuție | runtime-ul JAR nu primește sursa producătorului pentru a satisface un fixture |
-| controalele negative rămân executabile | eliminarea unei capturi, schimbarea unui verdict ori ascunderea dovezii originale trebuie detectate separat |
+<a id="report-test-sql-steps-116--probe-dedicate-sql"></a>
+## REPORT-TEST-SQL-STEPS-116 — Matricea de regresie SQL
 
-<a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
-<a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
-## REPORT-TEST-AUDIT-60 — dovada din scenariul selectat
-
-`Owner → Scenariu → Fază → Dovadă originală`
-
-| Probă permanentă | Ce verifică |
-|---|---|
-| [Observația externă](../../../release/reporting-observation-owner/README.md) | Identifică observația și câmpul în scenariul publicat. Refuză eliminarea și mutarea. |
-| [PNG observat](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Verifică ordinalul, ownerul validării, legenda și octeții PNG. Respinge schimbul de imagini valide între checkpointuri cu același titlu. |
-| [Mutații în dovada publicată](../../../atf-reporting-tests/src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Citește ACTION, OBSERVE, captura de ecran și comparația la ownerul lor. Refuză modificările independente de captură, ownership, valori și verdict. |
-| [Revenirea în Fails](../../../atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Readuce focusul pe linkul exact după Back în browser sau revenirea din tastatură la filă, inclusiv pentru etichete repetate. |
-
-J0 păstrează regresiile pe sursă și JAR fizic. [Dovezi de release](../../../release/reporting-failure-audit/README.md)
-
-<a id="proof-required-for-handoff"></a>
-<a id="dovada-cerută-pentru-handoff"></a>
-## Dovada cerută pentru handoff
-
-| Livrabil | Criteriu |
-|---|---|
-| clasificare | implementare, test/oracol, fixture sau document; cauza și ownerul sunt explicite |
-| regresie | nominal și negativ independent, fără praguri relaxate ori teste ascunse |
-| distribuție | sursa izolată și consumerul JAR au classpath verificat; assets din același candidat |
-| browser | fază și comparație exacte, două diagnostice omonime, tastatură, reload și panou îngust |
-| acceptare | gate-urile relevante trec, criteriul demonstrat se elimină, controlul Git verificat trece în baseline |
-
-Contractele și selecțiile sunt la [README-ul modulului](../../../atf-reporting-tests/README.md). Build-ul și auditul respectă [procesul izolat](../../execution/ATF_Build_And_Execution_Safety.md); documentele normative nu păstrează artifacte sau rezultate datate.
-
-<a id="report-test-fallback-result-width-101-cell-geometry-result"></a>
-<a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
-## REPORT-TEST-FALLBACK-RESULT-WIDTH-101 — geometria celulei RESULT
-
-[Proba permanentă de lizibilitate](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Dovezile browser în release](../../../release/reporting-result-badge/README.md)
-
-## REPORT-TEST-SQL-STEPS-116 — probe dedicate SQL
-
-**Prioritate: 88/100** = impact 35 + lacună 26 + lucrabil 18 + documentare 9. **Owner:** atf-reporting-tests pentru componentele neutre și oracolele de randare; nativele modelelor/configurației aparțin atf-reporting. Aceste probe sunt cerute pentru [contractul SQL nou](../ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile), nu implementate în acest increment documentar.
-
-Fixture-urile primesc fapte SQL capturate, fără Eventuate, H2 sau conexiune reală în harness. Execuția JDBC independentă și selecțiile individual/suită rămân acceptanța J2; un fixture neutru nu dovedește tranzacțiile aplicației.
-
-| Familie componentă propusă | Oracol independent obligatoriu |
-|---|---|
-| disclosure și identitate | query plus bind-uri exacte în faza corectă, inclusiv două titluri identice, vecin PASS și SQL error controlat |
-| bugete și redacție | query 4.096, bind-uri 2.048, rezultate 16.384 și payload SQL cumulat 1.048.576; fiecare configurabil separat, fără leak în canale ascunse |
-| tabel rezultate | zero/unul/multe rânduri, duplicate de rând și de etichetă coloană, ordine fixă, NULL/gol, întregi mari și zecimale exacte |
-| lifecycle și ownership | cauză inițială, cleanup secundar, cancel și captură parțială, publicare refuzată/repetată și niciun callback JDBC ori assertion reevaluat |
-
-Separați familiile în pachete coezive în limita existentă de opt clase; nu creați un modul nou. AtfComponentTest și selecțiile explicite rămân vizibile; un test contractual închis nu dispare din suita de regresie.
-
-<details>
-<summary><strong>Matricea de regresie și probele negative</strong></summary>
-
-- Pentru fiecare buget verificați limita minus unu, limita exactă și limita
-  plus unu, valoare mică validă și configurații invalide/overflow. Schimbarea limitei rezultatelor nu trebuie să modifice limita query-ului sau preview-ul 240.
-- Numărați separat code points vizibile și payload-ul efectiv serializat.
-  Includeți diacritice, emoji compuse, markup care amplifică escaping-ul, parametri sensibili și multe execuții care epuizează bugetul cumulat.
-- Oracolul scanează DOM, JSON, script, atribute și indexul de căutare pentru
-  full payload/secret interzis; markerul de omisiune este inclus în buget și documentul final rămâne valid. Verificați și publicarea concurentă.
-- Includeți eroare SQL așteptată într-un test PASS și eroare neinterceptată
-  într-un FAIL, SQLState/vendor code și cauza originală; nu deduceți verdictul numai din existența unui error field sau din culoarea tabelului.
-- Un mismatch după toate limitele de preview rămâne FAIL. SQL-only legitim,
-  assertion-only și combinația UI/API/SQL se verifică fără request-uri fictive; includeți setup eșuat înaintea body-ului și cleanup eșuat după body.
-- Mutați numai query-ul, bind-urile, rândul ori verdictul la un sibling omonim;
-  eliminați o coloană duplicată, rotunjiți un număr, ascundeți full payload-ul peste plafon ori scurgeți un secret. Fiecare mutant trebuie refuzat independent.
-- În Extent și fallback inspectați toate disclosure-urile, lățimea disponibilă,
-  ultima coloană/rând, scroll interior, Enter/Space, panou îngust, reload și linkurile Tests/Fails/Overview către aceeași execuție și cauză.
-
-</details>
-
-**Închidere:** componente permanente și controale negative, matrice pe sursă izolată și JAR fizic fără sursa producătorului, plus audit browser pentru ambele renderere. Receipt-ul leagă scenariul, faza, ID-ul execuției și limitele efective; un marker găsit ori un screenshot singur nu închide criteriul.
-
-J2 adoptă apoi noul candidat și extinde matricea proprie de 18 rapoarte SQL cu query/bind-uri/schema efectiv capturate. Acceptanța anterioară J9 rămâne istorică.
+**88/100 · Reporting Tests.** [Contractul SQL propus](../ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) cere fixture-uri neutre care primesc fapte deja capturate. J2 deține execuția aplicației și adopția.
 
 <a id="concrete-inputs-for-j0-components---2026-11-01"></a>
 <a id="intrări-concrete-pentru-componentele-j0--2026-11-01"></a>
-### Date de intrare pentru testele de componentă J0
+| Probă | Cazuri necesare |
+|---|---|
+| Identitate | Titluri repetate, fază ori ID greșit și dovadă mutată la un vecin |
+| Date | Rezultate goale, parțiale și populate, coloane și rânduri duplicate, NULL, zecimale exacte și valori lungi |
+| Limite și mascare | Sub, la și peste fiecare limită, setări invalide, text escapat, încărcare cumulată și scanarea tuturor canalelor de publicare |
+| Verdict și ciclu de viață | Eroare SQL așteptată sub PASS, cauză FAIL originală, captură parțială, setup ori cleanup eșuat și publicare fără reluarea execuției |
+| Browser | Tastatură, panou îngust, ultimul rând și ultima coloană, reîncărcare și revenire la execuția sursă exactă |
 
-- Matricea J2 furnizează acum query/binds/schema/rows typed și erori controlate, în 12 Extent/fallback. Adăugați fixture-uri neutre permanente pentru fiecare familie de mai sus, fără copierea H2 sau a suitei JDBC în Reporting Tests.
-- Păstrați negativele query absent, ID diferit de metadata, DECIMAL rotunjit și rând/coloană duplicată pierdută. Adăugați cross-owner cu titluri identice și SQL-only fără HTTP; refuzul legacy J10 este istoric; J12 oferă profilul explicit, iar acceptoarele J2 îl adoptă separat.
-- Verificați separat captura parțială JDBC, tăierea HTML configurată și testul PASS care verifică o eroare SQL așteptată. Un error field nu impune FAIL asupra comparațiilor care au trecut; eroarea neconsumată păstrează FAIL și cauza originală.
+Închiderea cere cazuri negative independente, Extent și fallback pe sursă și JAR fizic și o recipisă care leagă cazul, faza, execuția și limitele active.
 
-## Current regression boundaries
+<a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
+<a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
+<a id="proof-required-for-handoff"></a>
+<a id="dovada-cerută-pentru-handoff"></a>
+## Verificarea responsabilității dovezilor
 
-- [Test Kit](../ATF_Common_Test_Support_Feedback.md) deține capturarea și proiecția comparațiilor. Coordonarea J1 păstrează integrarea în consumeri.
-- [Acceptanța pentru aplicația Android](ATF_Android_UI_Reporting_Feedback.md#report-ui-assertion-full-evidence-133--valori-lungi-capturate-înainte-de-preview) acoperă captura pe dispozitiv și verdictul aplicației.
+[Probe permanente pe sursă și JAR](../../../atf-reporting-tests/README.md#reporting-evidence-ownership-probes) · [Dovezi de eșec în release](../../../release/reporting-failure-audit/README.md)
 
-Probele permanente pentru inspector, timing, PNG, navigare și pornirea la rece sunt documentate la [ownerul testelor](../../../atf-reporting-tests/README.md), în [contractul de audit](../../reporting/ATF_Inline_Audit_Contract.md#acceptanță-permanentă) și în [contractul de navigare](../../reporting/ATF_Large_Report_Navigation.md#permanent-verification).
+<a id="report-test-fallback-result-width-101-cell-geometry-result"></a>
+<a id="report-test-fallback-result-width-101--geometria-celulei-result"></a>
+[Proba indicatorului RESULT](../../../atf-reporting-tests/README.md#probe-de-lizibilitate-a-panoului) · [Dovezi în release](../../../release/reporting-result-badge/README.md)
+
 <a id="public-adapter-and-api-client-boundary"></a>
 <a id="limita-adaptorului-public-și-a-clientului-api"></a>
-
-[API public și capabilitățile adaptoarelor](../../../atf-reporting/README.md#supported-public-api) · [Verificarea clientului public și a adaptoarelor](../../../release/reporting-public-api/README.md)
-
 <a id="report-unit-baseline-149--restore-the-complete-existing-unit-gate"></a>
-
-Contractul suitei canonice, al hostului Fails și al controalelor negative este menținut în [Reporting Tests](../../../atf-reporting-tests/README.md). Controalele tehnice eligibile rămân în [baseline](../../governance/ATF_Test_Changes_Baseline.md).
-
 <a id="report-test-controls-150--reconcile-existing-java-changes-at-the-real-review-base"></a>
-
-Eligibilitatea controalelor Git este guvernată de [baseline-ul tehnic](../../governance/ATF_Test_Changes_Baseline.md), cu path-uri exacte și baza reală a revizuirii.
-
 <a id="report-test-setup-153--inițializare-browser-cu-termen-propriu"></a>
-
-- [Setup-ul și verdictul terminal](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal)
-  separă inspecția statică de proba browser.
-- Controalele pentru factory necooperant, cleanup, cauza inițială și ownership
-  rămân permanente. [Controlul tehnic](../../governance/ATF_Test_Changes_Baseline.md)
-- Inventarul leagă PID-ul de timpul de start și urmărește lanțul de părinți până
-  la worker. Terminarea confruntă din nou generația capturată înainte de semnal, inclusiv când sistemul reutilizează PID-ul.
+[Verificarea API-ului și a adaptoarelor](../../../release/reporting-public-api/README.md) · [Setup și verdict în browser](../../../atf-reporting-tests/README.md#setup-browser-și-verdict-terminal) · [Controale verificate](../../governance/ATF_Test_Changes_Baseline.md)
 
 <details>
 <summary><strong>Control tehnic — REPORT-BROWSER-LIFECYCLE-154-CONTROL</strong></summary>
@@ -284,16 +202,7 @@ testChanges:
 </details>
 
 <a id="reporting-scenario-duration-verification"></a>
-
-[Durata scenariului](../../reporting/ATF_Large_Report_Navigation.md#scenario-duration) leagă contractul din browser de [dovezile pe sursă, JAR fizic și J7](../../../release/reporting-scenario-duration/README.md).
-
 <a id="report-qualified-release-dossier-2026-11-24"></a>
 <a id="report-qualified-release-dossier"></a>
-
-## Dosarul de dovezi pentru release
-
-Verificatorul urmărește sursa, octeții perechii Maven, ambii furnizori Java și rularea clientului API public. Verifică identitatea dependențelor și după mutarea dosarului. [Catalogul Reporting](../../../release/reporting/README.md)
-
 <a id="report-browser-sdk-handshake"></a>
-
-[Calificarea pornirii la rece în release](../../../release/reporting-browser-startup/README.md)
+[Catalogul de release Reporting](../../../release/reporting/README.md) · [Durata scenariului](../../../release/reporting-scenario-duration/README.md) · [Pornirea la rece a browserului](../../../release/reporting-browser-startup/README.md)

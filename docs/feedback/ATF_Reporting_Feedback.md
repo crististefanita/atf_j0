@@ -1,253 +1,110 @@
 <a id="atf-reporting---contracts-responsibilities-and-training-jar"></a>
 <a id="atf-reporting--contracte-responsabilități-și-pregătire-jar"></a>
-# ATF Reporting — contracte, responsabilități și pregătire JAR
+# Feedback Reporting
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
-## Pe scurt
-
-Reporting deține publicarea neutră, sumarul sigur, query-ul typed și proiecția cauzei terminale. Sursa izolată și JAR-ul fizic au gate separat în [Reporting Tests](../../atf-reporting-tests/README.md#gate-ul-bibliotecii-distribuite).
-
-- Pregătirea pentru release păstrează criterii distincte: API susținut,
-  distribuție și compatibilitate declarată. Ghidul livrat în `lib` are probă executabilă pe JAR; expected-urile, endpoint-urile, selecția business și captura Playwright rămân la ownerii lor.
-- Reporting Tests rămâne modul intern de verificare. Fiecare increment închide
-  împreună codul, ownership-ul, proba și documentația.
-
-<a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
-
-[Contractul de autonomie](../reporting/ATF_Inline_Audit_Contract.md#profilul-fără-referințe-externe) descrie calificarea inspectorului; colectarea și livrarea Android rămân la consumer.
-
 <a id="remaining-criteria-for-consolidation"></a>
 <a id="criterii-rămase-pentru-consolidare"></a>
-## Criterii rămase pentru consolidare
+## Pe scurt
 
-| Ordine | Implementare și probă de închidere | Owner al oracolului |
-|---:|---|---|
-| 1 | porturile declară capabilitățile și compatibilitatea susținută; nicio dovadă cerută nu dispare într-un default fără efect | consumer JAR și contracte neutre |
-| 2 | flow-ul păstrează owner, cauze, timing și ordinal înainte/peste faze | comparație semantică, Extent/fallback și controale negative |
-
-Constructorul refuzat eliberează publicația, iar lifecycle-ul rendererelor este la [contractul sesiunii](../../atf-reporting/README.md#publicare-și-ieșire). Assets respectă inventarul executabil; aceste probe nu închid automat release-ul extern.
-
-Fiecare extracție păstrează fațada și compatibilitatea necesară callerilor reali. Justificați motivul de schimbare și proba independentă; o clasă nouă ori un package mutat nu constituie singure o îmbunătățire de arhitectură.
-
-<a id="report-observation-contract---the-domain-of-the-artifact-validator"></a>
-<a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
-## REPORT-OBSERVATION-CONTRACT — domeniul validatorului de artefact
-
-[Contractul capturii observate](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Verificarea în release](../../release/reporting-observed-png/README.md)
+Reporting răspunde de modelul raportului, ambele renderere și pachetul bibliotecii. [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) răspunde de probele neutre.
 
 <a id="order-of-preparation"></a>
 <a id="ordinea-pregătirii"></a>
-## Ordinea pregătirii
+## Criterii deschise
 
-Auditul structurii sursei aparține build-ului producătorului. Probele runtime și consumerul Maven extern verifică aceeași bibliotecă și ca JAR; contractele livrate sunt la ownerii lor, iar registrul păstrează numai criteriile încă deschise.
-
-- Restanțele de mai jos decid următorul increment. Contractele livrate sunt
-  legate la [ownerii lor](#contracte-existente); un gate focalizat nu închide automat compatibilitatea API sau pregătirea întregului release.
-- Scorul este prioritate: impact /40 + lacună /30 + lucrabil /20 + datorie
-  documentară /10. Nu este o notă a modulului ori un procent de acoperire.
-
-| ID | Scor /100 | Criteriul care blochează închiderea |
+| Criteriu | Prioritate | Lacună rămasă |
 |---|---:|---|
-| [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | pași SQL neutri, query/bind-uri și rezultate cu bugete independente; adoptare J2 după release |
-| [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | negativ permanent pentru căi consumerDistribution opționale vechi; octeții curenți sunt deja corecți |
-| [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | măsurare neutră pentru multe corpuri mici, cu inventarul complet al dovezilor |
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Gap["Un criteriu"] -->|corectează| Code["Cod și owner"]
-    Gap -->|demonstrează| Proof["Probă independentă"]
-    Gap -->|aliniază| Docs["Contract README"]
-    Code -->|livrează| Gate["Același increment"]
-    Proof -->|validează| Gate
-    Docs -->|explică| Gate
-```
-
-<details>
-<summary><strong>Legendă — închiderea comună a codului și documentației</strong></summary>
-
-- Regula observabilă și ownerul decid refactorizarea; numărul de clase sau linii
-  nu este un motiv suficient pentru un helper ori modul nou.
-- Proba refuză comportamentul anterior și consumă API-ul ori artefactul real.
-  README-ul descrie numai rezultatul demonstrat, cu limitele păstrate.
-- Un criteriu se închide după reconcilierea celor trei ramuri. Contractul stabil
-  se mută la owner, iar controlul testelor în baseline; feedback-ul păstrează numai restanțele.
-
-</details>
-
-<a id="report-public-api-43---sustained-area-and-ownership"></a>
-<a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
-
-[API public și capabilitățile adaptoarelor](../../atf-reporting/README.md#supported-public-api) · [Verificarea clientului public și a adaptoarelor](../../release/reporting-public-api/README.md)
-
-<a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
-<a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
-## REPORT-RELEASE-CONTRACT-45 — ce conține și ce promite pachetul
-
-Contractul de publicare este în ghidul bibliotecii. Catalogul de release păstrează perechile calificate și recipisele pentru instrumente și classpath.
-
-[Contractul de publicare](../../atf-reporting/README.md#publicarea-reporting) · [Catalogul de release](../../release/reporting/README.md)
-
-<a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
-<a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
-## REPORT-FLOW-PROJECTION-36 — plan de dovezi separat de publicare
-
-[Contractul fluxului unificat](../../atf-reporting/README.md#unified-flow-projection) · [Verificarea în release](../../release/reporting-flow-projection/README.md)
-
-<a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
-<a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
-
-[Observațiile recovery](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) păstrează INFO separat de aserțiuni și verdict. Acceptanța IntelliJ amânată rămâne la ownerul consumerului; [regresiile de browser Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md#report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu) verifică dovada din scenariul selectat.
-
-<a id="existing-contracts"></a>
-<a id="contracte-existente"></a>
-## Ownerii contractelor
-
-[Reporting](../../atf-reporting/README.md) deține contractele runtime, iar [Reporting Tests](../../atf-reporting-tests/README.md) deține procedurile regresiilor generice. Refactorizarea păstrează aceste contracte și respectă [regula probei ownerului de resurse](../execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse); acest backlog păstrează numai criteriile rămase.
-
-<a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
-<a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
-## REPORT-FALLBACK-RESULT-WIDTH-101 — regresie geometrică pentru badge
-
-[Contractul indicatorului RESULT](../../atf-reporting/README.md#result-indicator-width) · [Verificarea în release](../../release/reporting-result-badge/README.md)
+| [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88/100 | Pas SQL semantic și bugete independente |
+| [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2 | Refuz permanent pentru căi opționale de consum învechite |
+| [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | Măsurare controlată pentru multe corpuri scurte |
+| [REPORT-COHESION-ADMISSION](#report-cohesion-admission--bound-reviewed-package-exceptions) | Fără notă | Inventar exact pentru excepțiile aprobate |
 
 <a id="report-sql-steps-116---querys-and-auditorials"></a>
 <a id="report-sql-steps-116--query-uri-și-rezultate-auditabile"></a>
 <a id="report-sql-steps-116---queries-and-auditorials"></a>
 ## REPORT-SQL-STEPS-116 — interogări și rezultate auditabile
 
-**Prioritate: 88/100** = impact 35 + lacună 26 + lucrabil 18 + documentare 9. **Owner:** Reporting pentru contractul neutru și ambele renderere; Reporting Tests pentru [probele dedicate](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql). Acesta este un increment cerut, fără implementare sau versiune JAR livrată.
+**88/100 · Reporting.** Portul fazei publică observații generice. Modelul tipizat pentru query HTTP descrie parametrii URI. O execuție SQL are încă nevoie de propriul pas semantic și de secțiuni extensibile.
 
-J2 are acum opt module sursă, prin adăugarea explicit cerută a bibliotecii atf-sql JDK-only: template, binds typed, metadata ordonată și celule capturate din aceeași execuție. Proiecția veche SqlEffectsSnapshot rămâne separată; noul adaptor publică deocamdată observations JSON, fără tabel SQL semantic.
-
-- AtfReportPorts.Phase nu are un pas SQL semantic.
-- Query-ul typed deja existent în Reporting descrie parametrii URI HTTP, nu interogări SQL.
-
-| Responsabilitate | Contract cerut |
-|---|---|
-| consumer JDBC | capturează o singură execuție, query template, bind-uri ordonate și tipizate, schema și rândurile înainte de închiderea resurselor |
-| Reporting | primește fapte imuabile și publică pas SQL colapsabil, la același nivel semantic cu UI/API, fără a executa interogări |
-| assertions | comparația integrală și verdictul rămân la evaluator; aceeași zonă standard cu patru coloane și preview implicit 240 |
-| distribuție | API cu capabilitate explicită și compatibilitate documentată; JAR/POM și acceptanță J2 după release-ul J0 |
-
-Nu introduceți driver H2/JDBC ori dependențe Eventuate în Reporting. Nu păstrați Connection, Statement sau ResultSet și nu reluați query-ul, COUNT sau comparația pentru completarea raportului. Expected-urile și politica de business rămân la consumer.
-
-<details>
-<summary><strong>Contractul faptelor și al randării SQL</strong></summary>
-
-- Un ID de execuție leagă faza, query-ul, parametrii, rezultatele, timing-ul și
-  cauza; titlurile identice cu bind-uri diferite nu permit asocierea după text.
-- Query template și bind-urile sunt separate; nu construiți SQL executabil prin
-  interpolare. Bind-urile păstrează poziția/numele, tipul, NULL și politica de sensibilitate; conexiunea este un alias opac, fără URL cu credențiale.
-- Schema este o listă ordonată cu ordinal, etichetă și tip. Etichetele duplicate
-  nu devin chei Map care pierd coloane; rândurile păstrează ordinea și multiplicitatea.
-- NULL, textul null, șirul gol, binarul și numerele exacte sunt distincte.
-  BigDecimal și întregii mari nu trec prin Double; redacția și pretty-print-ul respectă [contractul numeric livrat](../../atf-reporting/src/main/java/atf/reporting/security/README.md).
-- Separați execuția eșuată/anulată, rezultatul complet gol, captura parțială și
-  trunchierea de afișare. Numărul total necunoscut rămâne necunoscut, fără COUNT suplimentar; un rezultat tăiat nu este prezentat ca zero rânduri complete.
-- Un SQL error așteptat poate aparține unui test PASS; observația nu inventează
-  verdictul. Eșecul neinterceptat rămâne FAIL; cleanup-ul și publicarea nu înlocuiesc cauza originală și nu provoacă replay.
-- Timing-ul explicit separă execuția/captura de publicare, păstrând necunoscut
-  versus zero. Nu închideți contractul execuției capturate printr-o durată calculată din HTML.
-- Query, bind-uri, Results și Assertions au disclosure-uri accesibile și owner
-  precis. Extent și fallback păstrează coloane dinamice pe lățimea disponibilă, scroll până la ultima coloană/rând, Enter/Space și Fails către pasul original.
-- Un profil SQL-only legitim nu primește HTTP fictiv pentru inspector;
-  profilul explicit J12 se declară la caller; apelul legacy rămâne strict.
-
-</details>
+- Primește fapte imuabile deja capturate. Leagă faza și identitatea execuției de șablon, parametrii tipizați, schema și rândurile ordonate, durată și cauza originală. Păstrează etichetele duplicate, numerele exacte și diferența dintre NULL, date goale și captură parțială.
+- Publică interogarea, parametrii, rezultatele și aserțiunile sub execuția sursă. Ambele renderere trebuie să păstreze verdictul, responsabilul, extinderea cu tastatura și revenirea din Fails la comparația exactă.
 
 <a id="configurable-budgets-for-sql-payload"></a>
 <a id="bugete-configurabile-pentru-payload-ul-sql"></a>
-### Bugete configurabile pentru payload-ul SQL
+### Bugete SQL propuse
 
-Valorile următoare sunt defaults propuse pentru noul contract, nu proprietăți deja disponibile în J9. Query-ul și rezultatele au configurări independente; limita 240 a preview-ului assertion-urilor rămâne neschimbată.
-
-| Buget | Default propus | Unitatea și aplicarea |
+| Zonă | Valoare implicită propusă | Unități |
 |---|---:|---|
-| query | 4.096 | caractere vizibile pentru template-ul unei execuții |
-| bind-uri | 2.048 | caractere vizibile cumulate pentru parametrii unei execuții |
-| rezultate | 16.384 | caractere vizibile cumulate pentru schema și toate celulele unei execuții; nu per celulă |
-| payload SQL variabil per raport | 1.048.576 | unități UTF-16 serializate pentru query/bind-uri/schema/celule/omisiuni, inclusiv copii DOM/JSON și escaping; assets și metadatele standard de identitate/verdict sunt excluse |
+| Interogare | 4.096 | Puncte de cod vizibile per execuție |
+| Parametri | 2.048 | Puncte de cod vizibile per execuție |
+| Rezultate | 16.384 | Puncte de cod vizibile pentru schemă și rânduri |
+| Payload SQL variabil | 1.048.576 | Unități UTF-16 serializate per raport |
 
-- Numărați preview-ul în code points Unicode după redacție și formatare;
-  tăierea păstrează grapheme/surrogate valide și nu depășește limita aleasă. Bugetul serializat distinct previne amplificarea prin escaping ori copii DOM.
-- Validați configurația înainte de publicare: întregi pozitivi, fără overflow,
-  lipsă de valoare sau dezactivare implicită a plafonului; capturați politica imuabil la crearea sesiunii. Numele finale și intervalele acceptate sunt ale API-ului J0.
-- Numerele maxime includ markerul și indicatoarele de omisiune din zona
-  plafonată. Rezervați structură HTML validă, ID și diagnostic minimal bounded; nu tăiați HTML/JSON serializat în mijlocul tagului sau al valorii.
-- O epuizare indică explicit afișat/original când originalul este cunoscut,
-  câte rânduri/coloane sunt omise și motivul. Trunchierea capturii și cea de prezentare rămân distincte; verdictul integral nu se reevaluează pe preview.
-- Plafonul cumulat are contabilizare deterministă per sesiune și rezervare
-  înaintea serializării, inclusiv la publicare concurentă. După epuizare nu repetați un marker voluminos pentru fiecare pas; rezervați un sumar bounded pentru omisiuni și păstrați identitatea/verdictul în metadatele standard.
-- Interziceți payload-ul integral ascuns în script, atribute, DOM, base64 ori
-  indexul de căutare. Un link la un artifact extern complet cere politică explicită, hash și redacție proprie; nu se include automat versiunea integrală în HTML.
-- Redactați înainte de măsurare, în toate canalele. Template-ul și bind-urile
-  primesc sensibilitate explicită de la sursă; un regex nu certifică ștergerea tuturor literalelor secrete din orice dialect SQL.
-
-**Închidere:** model și capabilitate publică, limite validate, randări Extent și fallback și componentele neutre de mai sus trec pe sursă și JAR fizic. Publicați compatibilitatea și proveniența candidatului; apoi J2 capturează query/bind-uri și adoptă separat contractul cu witness-ul real H2. Până atunci, observations generice rămân comportamentul livrat; această cerere nu certifică SQL LIVE.
+- Maschează datele sensibile înainte de măsurare. Include marcajele de omisiune și toate copiile serializate, inclusiv caracterele escapate.
+- Respinge setările invalide ori care depășesc intervalul. Rezervă spațiu pentru marcaj valid și un rezumat limitat al omisiunilor când se epuizează bugetul raportului.
 
 <a id="handoff-producer-j2--2026-11-01"></a>
 <a id="predare-de-la-producătorul-j2--2026-11-01"></a>
-### Limita producătorului SQL
+### Responsabilități și închidere SQL
 
-Contractul SQL J2 deține captura tipizată și identitatea execuției; Reporting primește o proiecție neutră fără dependențe JDBC, H2 sau de modulul consumerului. Păstrează bugetele SQL distincte de mai sus și preview-ul 240; fixture-urile neutre ale rendererului nu certifică saga sau dialectele SQL, iar adopția J2 cere acceptanță independentă.
-
-<a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
-<a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
-## Previzualizarea aserțiunilor și verdictul
-
-[safe assertion contract](../../atf-reporting/README.md#proiecția-sigură-a-aserțiunilor) păstrează verdictul original și preview-ul 240. O valoare limitată a callerului nu reconstruiește sufixul lipsă; [criteriul 133](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) deține limita de captură/disclosure rămasă.
+Consumatorul deține captura JDBC și verdictele aplicației. Reporting publică datele primite. Închide cu o capabilitate API declarată, [probe neutre pe sursă și JAR](reporting/ATF_Reporting_Tests_Feedback.md#report-test-sql-steps-116--probe-dedicate-sql) și acceptanță separată în J2.
 
 <a id="report-distribution-metadata-140--bind-optional-adoption-paths"></a>
 <a id="report-distribution-metadata-140--leagă-rutele-opționale-de-adopție"></a>
-## REPORT-DISTRIBUTION-METADATA-140 — leagă rutele opționale de adopție
+## REPORT-DISTRIBUTION-METADATA-140 — validează căile opționale ale consumatorilor
 
-**Priority: P2. Owner:** Reporting release/provenance in J0; deployment guards remain with their consumers.
-
-Auditul de închidere J17 a corectat căile jar/pom J16 vechi din obiectele consumerDistribution curente ale J1–J3. Coordonatele native, hash-urile, încărcarea Maven și comportamentul binar erau deja corecte.
-
-- [ ] Adăugați un fixture negativ permanent, cu o coordonată și un hash valide și cu un binar fizic
-      JAR, dar cu o cale opțională consumerDistribution.jar sau .pom veche.
-- [ ] Cereți ca aceste câmpuri, atunci când sunt prezente, să corespundă perechii plate declarate;
-      preserve the distinct J4 libraries/files schema and historical records.
-
-Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără schimbare de renderer, modul nou sau versiune nouă de bibliotecă.
+**P2 · Distribuția Reporting.** Adaugă un caz negativ permanent cu o coordonată, o amprentă și o pereche fizică valide, dar cu `consumerDistribution.jar` sau `consumerDistribution.pom` învechit. Când apar, ambele câmpuri trebuie să indice perechea plată declarată. Califică exemplul reparat și păstrează schema distinctă J4 și înregistrările istorice.
 
 <a id="report-component-fragments---cost-of-many-small-bodies"></a>
 <a id="report-component-fragments--costul-multor-corpuri-mici"></a>
-## REPORT-COMPONENT-FRAGMENTS — costul multor corpuri mici
+## REPORT-COMPONENT-FRAGMENTS — costul multor corpuri scurte
 
-**P2 · owner Reporting.** Consumatorul deține partiționarea inputului.
+**P2 · Reporting.** O agregare anterioară la consumator a epuizat memoria la randare.
 
-- **Simptom.** Agregarea completă J4 a produs `OutOfMemoryError` în `StringWriter`/FreeMarker cu heap de 768 MiB. Publicările mici treceau.
-- **Intrare.** Textul complet a fost împărțit în multe corpuri scurte. Cauza algoritmică și complexitatea rămân de demonstrat.
-- **Proveniență.** Receipt istoric indisponibil local la
-  `whist_back/maintenance/20261106-component-suite-aggregation/qualified-components/run.json`.
+- Publică același text și aceleași comparații cu părți scurte și lungi. Măsoară numărul de corpuri și noduri, memoria, durata și octeții HTML.
+- Închide cu un buget măsurat sau un refuz controlat care păstrează comparațiile obligatorii, valorile integrale și verdictul.
 
-- [ ] Comparați același text și aceleași invocări cu părți mici și mari, pe input înghețat: caractere, număr de corpuri/noduri, heap, durată și octeții HTML. Controlați separat inventarul tehnic al surselor de datele obligatorii ale comparației.
-- [ ] Calificați un buget sau un refuz explicit înaintea epuizării memoriei, fără eliminarea comparațiilor, schimbarea verdictului ori trunchierea valorilor obligatorii. Nu creșteți preview-ul implicit de 240 pentru a masca problema.
-- [ ] Partajarea manifestului de hash-uri și părțile mai mari sunt optimizări de input ale consumatorului; nu dovedesc că rendererul este calificat pentru orice cardinalitate de corpuri. Nativele generice și împachetarea rămân aici.
+<a id="report-cohesion-admission--bound-reviewed-package-exceptions"></a>
+## REPORT-COHESION-ADMISSION — limitează excepțiile aprobate pentru pachete
+
+**Fără notă · Guvernanța Reporting.** [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java) recunoaște excepțiile aprobate după nume. Califică inventare exacte de tipuri care resping adăugirile fără legătură și înlocuirile la același număr de clase, păstrând compatibilitatea pe sursă și binar.
+
+<a id="existing-contracts"></a>
+<a id="contracte-existente"></a>
+## Responsabilii contractelor
+
+<a id="report-artifact-autonomy-150--calificare-fără-dependențe-externe"></a>
+<a id="report-observation-contract---the-domain-of-the-artifact-validator"></a>
+<a id="report-observation-contract--domeniul-validatorului-de-artefact"></a>
+[Contractul de audit și captură](../reporting/ATF_Inline_Audit_Contract.md#observed-png-ownership) · [Dovezi pentru captura PNG](../../release/reporting-observed-png/README.md)
+
+<a id="report-public-api-43---sustained-area-and-ownership"></a>
+<a id="report-public-api-43--suprafață-susținută-și-ownership"></a>
+<a id="report-release-contract-45---what-contains-and-what-promises-the-package"></a>
+<a id="report-release-contract-45--ce-conține-și-ce-promite-pachetul"></a>
+[API susținut](../../atf-reporting/README.md#supported-public-api) · [Catalogul de release Reporting](../../release/reporting/README.md)
+
+<a id="report-flow-projection-36---separate-evidence-plan-for-publication"></a>
+<a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
+[Contractul fluxului unificat](../../atf-reporting/README.md#unified-flow-projection) · [Verificarea în release](../../release/reporting-flow-projection/README.md)
+
+<a id="report-fallback-result-width-101---geometric-regression-for-badge"></a>
+<a id="report-fallback-result-width-101--regresie-geometrică-pentru-badge"></a>
+[Contractul indicatorului RESULT](../../atf-reporting/README.md#result-indicator-width) · [Verificarea în release](../../release/reporting-result-badge/README.md)
 
 <a id="report-duration-scenario-wall-141--elapsed-vs-aggregated-step-time"></a>
 <a id="report-duration-scenario-wall-141--timp-total-față-de-suma-pașilor"></a>
+[Durata scenariului](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verificarea în release](../../release/reporting-scenario-duration/README.md)
 
-[Contractul de timp](../reporting/ATF_Large_Report_Navigation.md#scenario-duration) · [Verificarea în release](../../release/reporting-scenario-duration/README.md)
-
+<a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
+<a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>
+<a id="diagnostic-bound-al-assertions---criterion-separate-from-verdict"></a>
+<a id="diagnostic-bounded-al-assertions--criteriu-separat-de-verdict"></a>
 <a id="report-profile-labels---convention-of-visible-text"></a>
 <a id="report-profile-labels--convenția-textului-vizibil"></a>
 <a id="report-artifact-profile-62--aplicabilitate-explicită-a-inspectorului"></a>
 <a id="report-screenshot-return-137--png-reutilizat-schimbă-ownerul-și-pierde-expandările"></a>
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
-
-[Etichetele literale ale profilului](../../atf-reporting/README.md#titluri-și-etichete-ale-profilului), [inspecția explicită](../../atf-reporting/README.md#inspecția-artifactului-cu-intenție-explicită) și [revenirea din viewerul capturii](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target) sunt documentate la owneri.
-
-<a id="report-cohesion-admission--bound-reviewed-package-exceptions"></a>
-## REPORT-COHESION-ADMISSION — limitează excepțiile aprobate pentru pachete
-
-**Stare:** deschis. **Responsabil:** guvernanța pachetelor Reporting.
-
-- Excepțiile revizuite sunt eliminate după numele pachetului. Mecanismul general nu fixează inventarul exact de tipuri, așa cum face puntea modelului vechi.
-- Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
-
-[Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+[Observații de recuperare](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) · [Valorile aserțiunilor](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) · [Vizualizatorul capturilor](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target)

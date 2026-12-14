@@ -20,25 +20,23 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 <a id="doc-testing-guide-native-admission"></a>
 ## DOC-TESTING-GUIDE — admitere nativă și publicare
 
-**Stare:** deschis. **Responsabil:** ATF Governance Kit.
+**Deschis · Governance Kit.** Producătorul folosește admiterea și refuzul nativ pentru schimbările protejate. Rămân de calificat limita checkout-ului Windows și selecția din ghid în ambele ediții.
 
-- Califică descoperirea ghidului și matricea de teste în ambele ediții. Păstrează rapoartele originale de admitere și refuz pentru aceeași selecție. Retrage doar controlul activ în proba de refuz și verifică diagnosticul `TEST-CHANGE-REQUIRED` pentru căile protejate.
-- Rulează pe checkout-ul Windows real. Acoperă ieșirea goală din `git diff --cached`, căile delimitate cu NUL, diff-ul binar și limita de timp pentru `git add -A` în indexul privat. Păstrează verificările de perimetru și cod de ieșire.
-- Verifică ambele recepții pe sursa exactă, închide controalele ca `VERIFIED` și confirmă paritatea EN/RO înainte de publicarea regulii. [Ghidul de testare](../execution/ATF_TestingGuide.md) · [Registrul schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md)
+- Exercită diff-ul staged gol, căile delimitate cu NUL, diff-ul binar și staging-ul cu termen limită în indexul Git privat. Verifică statusul procesului și căile protejate în fiecare caz.
+- Închide cu rezultatele originale de admitere și refuz pentru același perimetru și cu o pereche validată de ediții.
+
+[Ghidul de testare](../execution/ATF_TestingGuide.md) · [Baseline pentru schimbări de teste](../governance/ATF_Test_Changes_Baseline.md)
 
 ## DOC-MODULE-README — documentează fiecare modul întreținut
 
-**Stare:** deschis. **Responsabil:** verificările de documentație ale ATF Governance Kit.
+**Deschis · Governance Kit.** Un director sursă accesibil poate trece verificarea chiar dacă modulului îi lipsește README-ul. Identifică modulele întreținute din declarațiile de build și responsabilii expliciți pentru sursele comune.
 
-- Chess a expus lacuna. Verificările de arhitectură și linkuri au admis un director de surse accesibil în lipsa fișierului `chess-core/README.md`.
-- Deduce inventarul modulelor din declarațiile de build și admite căi explicite pentru zonele de surse comune. Cere un `README.md` în modul, cu responsabilitate, puncte de intrare și instrucțiuni de verificare. Semnalează calea exactă și exclude rezultatele generate.
-- Acoperă un modul adăugat ulterior, un README lipsă sau gol și un link ori o redirecționare folosită în locul documentației modulului. Păstrează titlurile configurabile pe ediții și verifică regula în suita implicită de guvernanță.
-- Folosește verificarea din Chess ca prim caz de adopție și exercită regula comună pe o structură diferită de module.
+Închide cu un modul adăugat după inventarul inițial și refuzuri independente pentru un README lipsă, un README gol și o redirecționare către sursă. Califică adopția în Chess și verifică portabilitatea pe o a doua structură de module.
 
 <a id="doc-guide-prose--remaining-maintenance-terminology"></a>
 <a id="doc-guide-prose--terminologia-rămasă-a-mentenanței"></a>
 
-[Feedbackul Test Kit](ATF_Common_Test_Support_Feedback.md#kit-acceptance-diagnostics-123--reuse-scope-preserve-causes) și [protocolul copiilor de lucru](../execution/ATF_Workspace_Synchronization.md#delivered-changes) descriu cine lansează testele, cum se adoptă pachetul și ce verifică local consumatorul.
+[Acceptanța Test Kit în scope](../../atf-test-kit/README.md#scoped-launch-of-acceptance) și [protocolul copiilor de lucru](../execution/ATF_Workspace_Synchronization.md#delivered-changes) descriu cine lansează testele, cum se adoptă pachetul și ce verifică local consumatorul.
 
 <a id="source-language-english-2026-11-24"></a>
 <a id="source-language-en-2026-11-24--english-source-and-comments"></a>

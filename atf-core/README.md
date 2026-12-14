@@ -522,7 +522,9 @@ Un deadline poate expira înainte ca transportul să fie apelat. Probele native 
 
 [ApiTerminalExecutionEvidenceTest](src/test/java/atf/core/http/execution/ApiTerminalExecutionEvidenceTest.java) forțează ambele stări; [ApiDiagnosticIsolationTest](src/test/java/atf/core/http/diagnostics/ApiDiagnosticIsolationTest.java) verifică integrarea diagnosticului. Probele externe refuză mutații fără cancel, fără verificare înainte de dispatch și fără atașarea diagnosticului.
 
-HttpClientTransport păstrează operația upstream; UrlConnectionTransport deține subscription-ul body, workerul virtual și conexiunea. Un body întârziat nu poate expedia după anulare sau deadline-ul original. [Contractul Core](../docs/feedback/ATF_Core_Feedback.md#core-urlconnection-cancel-126--body-subscription-and-dispatch-ownership) păstrează probele independente ale transporturilor; anularea nu dovedește rollback pe server.
+- HttpClient deține anularea operației din amonte.
+- URLConnection deține abonatul, firul virtual și conexiunea. Un corp întârziat nu poate iniția expedierea după anulare sau termenul original.
+- [Proba de anulare](src/test/java/atf/core/http/transport/UrlConnectionCancellationTest.java) verifică aceste limite. Rollback-ul pe server cere o dovadă independentă.
 
 <a id="full-json-document-and-accurate-record"></a>
 <a id="document-json-complet-și-evidence-fidel"></a>

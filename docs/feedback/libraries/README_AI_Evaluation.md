@@ -1,15 +1,10 @@
 <a id="ai-evaluation---owner-j1"></a>
 <a id="evaluare-ai--owner-j1"></a>
-# Evaluare AI — owner J1
+# Feedback evaluare AI · J1
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
-
-Cerințele sunt întreținute în registrul J1.
-
-Transferul din 2026-11-02 păstrează ID-urile, probele și limitele originale. Contractele deja livrate rămân în documentația modulelor; mutarea registrului nu certifică implementarea.
-
 
 <a id="gap-uri-rămase-pentru-evaluator"></a>
 <a id="gap-uri-de-design-pentru-workflow-ul-agentic"></a>
@@ -17,5 +12,5 @@ Transferul din 2026-11-02 păstrează ID-urile, probele și limitele originale. 
 <a id="criteriu-de-închidere-și-recalibrare"></a>
 <a id="verificarea-comparatorului-livrat"></a>
 <a id="plan-de-adoptare-în-ordine-corectă"></a>
-
 <a id="scorecard-executiv"></a>
+J1 deține criteriile deschise ale evaluatorului și ale fluxului AI în registrul său de feedback. Pornește de la [harta spațiilor de lucru](../../execution/ATF_Workspace_Synchronization.md#workspace-map). J0 documentează [contractul ATF Validation](../../../atf-validation/README.md).

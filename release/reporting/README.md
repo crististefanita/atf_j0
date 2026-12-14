@@ -16,7 +16,8 @@ pwsh -NoProfile -File atf-tests/tools/reporting-release.ps1
 <a id="reproducere"></a>
 ## Reproducerea calificării
 
-Folosește directoare noi în afara checkout-ului live. Setează `JAVA_HOME` și `PATH` pentru JDK-ul fiecărei rute. Comenzile Maven rulează offline cu dependențele și pluginurile pregătite în cache. Folosește `-MavenCache` dacă ai cache-ul în altă locație.
+- Folosește directoare noi în afara checkout-ului live. Setează `JAVA_HOME` și `PATH` pentru fiecare JDK.
+- Pregătește cache-ul de dependențe și pluginuri pentru Maven offline. Furnizează `-MavenCache` când cache-ul este în altă locație.
 
 | Pas | Operator | Dovadă |
 |---|---|---|

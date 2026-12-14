@@ -1,28 +1,21 @@
 <a id="console-and-mock--library-ownership"></a>
 <a id="console-și-mock--ownership-ul-bibliotecilor"></a>
-# Console și Mock — ownership-ul bibliotecilor
+# Feedback Console și Mock
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
-## Pe scurt
-
-J0 deține implementarea comună Console/Mock și testele native. J1–J7 reutilizează JAR-urile și trimit aici constatările generice; adaptoarele, cataloagele și oracolele domeniului rămân locale.
-
 <a id="delivered-ownership-contract"></a>
 <a id="contractul-de-ownership-livrat"></a>
-## Contractul de ownership livrat
+## Pe scurt
 
-[Consumul bibliotecilor platformei](../../architecture/ATF_Platform_Libraries.md) definește publicarea standalone, integritatea JAR fizic, păstrarea testelor native și acceptanța independentă. Extracțiile închise ies din backlog; pachetul curent păstrează dovezile detaliate în TMP propriu. Constatările Core/Reporting și J1 UI rămân separate.
+J0 deține sursa comună și testele native. Pentru contractele actuale, consultă [ghidul Console](../../../atf-console/README.md) sau [ghidul Mock](../../../atf-mock/README.md).
 
 <a id="mock-fault-script-111--compare-the-two-existing-failure-fixtures-before-extracting"></a>
 <a id="mock-fault-script-111--comparați-cele-două-fixture-uri-de-eșec-existente-înaintea-extracției"></a>
-## MOCK-FAULT-SCRIPT-111 — comparați cele două fixture-uri de eșec existente înaintea extracției
+## MOCK-FAULT-SCRIPT-111 — comportamentul comun al fixture-urilor de eșec
 
-Prioritate: 78/100. TerminalFailureFixtures și ConvergenceFailureFixtures din J2 repetă secvențierea finită a transportului, numărarea expedierilor și finalizarea excepțională. J0 deține biblioteca Mock; J2 păstrează oracolele de domeniu și acceptanța independentă.
+**78/100 · Mock.** Fixture-urile TerminalFailureFixtures și ConvergenceFailureFixtures din J2 repetă secvențierea finită a transportului, numărarea expedierilor și finalizarea excepțională. Compară cerințele lor înainte de a extrage o primitivă comună.
 
-- [ ] Comparați cerințele concrete ale fixture-urilor înaintea unui API nou; extrageți numai o primitivă comună demonstrată, fără modul Maven nou.
-- [ ] Dacă se justifică, păstrați planul imuabil și starea locală invocării; creați o excepție nouă la fiecare execuție și distingeți încercările expediate, rutele potrivite și răspunsurile finalizate.
-- [ ] Păstrați metoda, MIME, autentificarea, query-ul, matching-ul JSON/numeric, ordinea strictă și eșecul la epuizare. Politica martorilor OrderContract, saga și SQL rămâne în J2.
-- [ ] Adăugați negative native pentru contractul public în J0 și rulați ambele matrice J2 originale pe JAR fizic, inclusiv cauze originale/suppressed și sink-uri eșuate.
-
-Închiderea cere duplicare redusă și aceleași oracole de domeniu independente, fără importarea consumerului în Mock. Extragerea publicației nu implementează această primitivă opțională și nu certifică mesageria live.
+- Pentru comportamentul comun, păstrează planul imuabil, starea locală invocării și o excepție nouă la fiecare execuție. Distinge încercările expediate, rutele potrivite și răspunsurile finalizate.
+- Păstrează metoda, MIME, autentificarea, query-ul, potrivirea JSON și numerică, ordinea strictă și eșecul la epuizare. Verifică cauza originală, erorile suprimate și sink-urile care eșuează.
+- Închide cu probe native de contract și cu ambele matrice J2 pe JAR-ul fizic. J2 deține oracolele SQL, saga și OrderContract.

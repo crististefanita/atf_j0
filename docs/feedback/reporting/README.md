@@ -1,11 +1,12 @@
-# Feedback pentru raportare și dovezile consumatorilor
+# Feedback Reporting
 
 ## Pe scurt
 
-Lacunele deschise privesc Reporting Tests și dovezile furnizate de consumatori.
+| Responsabilitate | Registru |
+|---|---|
+| Bibliotecă și distribuție | [Reporting](../ATF_Reporting_Feedback.md) |
+| Oracole neutre | [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
+| Dovezi și adopție Android | [Android](ATF_Android_UI_Reporting_Feedback.md) |
+| Mascarea etichetelor aserțiunilor | [Whist](Whist_Assertion_Redaction_Feedback.md) |
 
-- [Dovezi în rapoartele Android](ATF_Android_UI_Reporting_Feedback.md)
-- [Reporting Tests](ATF_Reporting_Tests_Feedback.md)
-- [Mascarea aserțiunilor Whist](Whist_Assertion_Redaction_Feedback.md)
-
-[Indexul părinte](../README.md)
+[Registrul de feedback](../README.md)

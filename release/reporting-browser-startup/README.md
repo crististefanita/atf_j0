@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Calificarea pornirii la rece a browserului
 
+## Pe scurt
+
 | Rută | Verificare |
 |---|---|
 | Clasele reactorului | O probă SDK și opt profiluri de raport. |

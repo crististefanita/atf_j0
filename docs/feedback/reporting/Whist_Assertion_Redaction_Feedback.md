@@ -16,13 +16,14 @@
 
 ## Simptom reproductibil
 
+**Deschis · P2 · Reporting.** Redactorul actual tratează cuvântul de după `basic` din text liber ca pe o credențială.
+
 | Verificare | Observație |
 |---|---|
-| Eticheta aserțiunii | `Safe exit always scores five basic Romanian points` |
-| Eticheta publicată | `Safe exit always scores five basic ***REDACTED*** points` |
-| Comparația cu recipisa | `Comparison name/order changed` |
+| Etichetă originală | `Safe exit always scores five basic Romanian points` |
+| Etichetă după mascare | `Safe exit always scores five basic ***REDACTED*** points` |
 
-[Regula de mascare](../../../atf-reporting/src/main/java/atf/reporting/security/SensitiveDataRedactor.java) identifică în text liber cuvântul de după `basic`. Calificarea JAR-ului curent rămâne deschisă.
+[Regula de mascare din cod](../../../atf-reporting/src/main/java/atf/reporting/security/SensitiveDataRedactor.java)
 
 <a id="criteria-for-the-library"></a>
 <a id="criterii-pentru-bibliotecă"></a>

@@ -1,81 +1,54 @@
 <a id="atf-j0---register-of-active-loopholes"></a>
 <a id="atf-j0--registrul-lacunelor-active"></a>
 <a id="atf-j0--active-gap-registry"></a>
-# ATF J0 — registrul lacunelor active
+# ATF J0 — registrul de feedback
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-- [Feedback pentru biblioteci și mentenanță](libraries/README.md)
-- [Feedback pentru raportare și dovezile consumatorilor](reporting/README.md)
+Găsești responsabilul, criteriul deschis și proba necesară pentru închidere. J0 urmărește bibliotecile comune și testele lor neutre.
 
-Registrul J0 urmărește lacunele Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv regresiile generice Reporting. [Atlasul](../architecture/ATF_Context_Atlas.md) indică ownerii contractelor livrate, iar registrul J1 urmărește cerințele comune din afara bibliotecilor și scenariile AutoEx/Shop.
-
-[Workspace-urile](../execution/ATF_Workspace_Synchronization.md) separă J0 sursă, J1 consumer web și J2 WIP pentru Kafka/mesagerie cu Setup în Podman. Un rezultat sau o prioritate nu se transferă automat între ele.
-
-<a id="common-libraries"></a>
-<a id="biblioteci-comune"></a>
-## Biblioteci comune
-
-J0 deține codul, contractele publice, testele native, împachetarea și feedback-ul Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit, inclusiv constatările venite din consumerii ATF. [Ghidul de mentenanță](../../lib/README.md) definește o singură cerință per problemă și acceptanțe distincte la consumeri.
-
-| Bibliotecă / probă | Backlog canonic |
-|---|---|
-| Core | [Core](ATF_Core_Feedback.md) |
-| Reporting | [Reporting](ATF_Reporting_Feedback.md) |
-| Regresii generice Reporting | [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md) |
-| Console și Mock | [Console / Mock](libraries/ATF_Console_Mock_Feedback.md) |
-| Test Kit | [Test Kit](ATF_Common_Test_Support_Feedback.md) |
-| Governance Kit | [Governance Kit](ATF_Governance_Library_Feedback.md) |
-| Debug UI | [Contractul Debug UI și ownership-ul feedback-ului](../architecture/ATF_Platform_Libraries.md#debug-ui-ownership-and-acceptance) |
-
-<a id="maintenance-governance"></a>
-<a id="guvernanța-mentenanței"></a>
-## Guvernanța mentenanței
-
-| Domeniu | Criterii deschise |
-|---|---|
-| Spații de lucru | [Verificările reactorului și ale consumatorilor](libraries/ATF_Maintenance_Feedback.md) |
-| Documentație | [Ghidurile sursă, admiterea nativă și adoptarea regulii de limbă](ATF_Documentation_Feedback.md) |
-| Governance Kit | [Interpretarea legendelor, admiterea timpurie și adoptarea la consumatori](ATF_Governance_Library_Feedback.md) |
+- [Raportare și dovezile consumatorilor](reporting/README.md)
+- [Biblioteci și mentenanță](libraries/README.md)
+- [Documentație](ATF_Documentation_Feedback.md) și [Governance Kit](ATF_Governance_Library_Feedback.md)
 
 <a id="active-maintenance-priorities"></a>
 <a id="priorități-de-mentenanță-activă"></a>
 ## Priorități de mentenanță activă
 
-Tabelul ordonează constatările de mentenanță Reporting care au deja o notă. Prioritatea însumează impactul (40), lacuna rămasă (30), fezabilitatea (20) și documentația de completat (10).
+Prioritatea din 100 însumează impactul (40), lacuna rămasă (30), fezabilitatea (20) și documentația de completat (10). Criteriile fără notă sunt în registrele domeniilor.
 
-| Constatare | Prioritate / 100 | Verificare rămasă |
+| Criteriu deschis | Prioritate | Probă de închidere |
 |---|---:|---|
-| [Proiecția dovezilor pe faze](ATF_Reporting_Feedback.md#report-flow-projection-36--plan-de-dovezi-separat-de-publicare) | 62 | Verifică ordinea fazelor, responsabilul, cauzele și timpii în ambele renderere. |
+| [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88/100 | Dovezi SQL tipizate în ambele renderere, apoi acceptanță la consumator |
+| [MOCK-FAULT-SCRIPT-111](libraries/ATF_Console_Mock_Feedback.md#mock-fault-script-111--compare-the-two-existing-failure-fixtures-before-extracting) | 78/100 | Comportament comun demonstrat pe ambele fixture-uri originale |
 
-Celelalte puncte Reporting rămân în [registrul bibliotecii](ATF_Reporting_Feedback.md) și în [Reporting Tests](reporting/ATF_Reporting_Tests_Feedback.md). [Extensia SQL](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) are propriile criterii de proiectare și acceptare. [Constatarea din Whist](reporting/Whist_Assertion_Redaction_Feedback.md) urmărește păstrarea textului obișnuit și mascarea credențialelor Basic.
-
+<a id="common-libraries"></a>
+<a id="biblioteci-comune"></a>
+<a id="maintenance-governance"></a>
+<a id="guvernanța-mentenanței"></a>
 <a id="checked-contracts-and-controls"></a>
 <a id="contracte-și-controale-verificate"></a>
-## Ownerii contractelor
+## Responsabilii contractelor
 
-[Atlasul](../architecture/ATF_Context_Atlas.md) trimite contractele reutilizabile la ownerii normativi; [controalele schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md) păstrează bazele Git imuabile. Dovezile livrării către consumeri și criteriile încheiate nu sunt duplicate în acest backlog.
+Consultă [atlasul arhitecturii](../architecture/ATF_Context_Atlas.md) pentru contractele comune și [harta spațiilor de lucru](../execution/ATF_Workspace_Synchronization.md#workspace-map) pentru responsabilitățile producătorului și consumatorilor.
 
 <a id="requirements-transferred-to-j1"></a>
 <a id="cerințe-transferate-în-j1"></a>
-## Cerințe transferate în J1
+## Acceptanța consumatorilor
 
-- [Harta workspace-urilor](../execution/ATF_Workspace_Synchronization.md#workspace-map) indică J0 drept responsabil pentru Governance Kit, Test Kit și Debug UI. J1–J7 consumă Test Kit ca JAR, iar J1 este primul consumator Debug UI.
-- Registrul J1 urmărește designul AI, coordonarea consumatorilor și acceptanța în proiect. La transfer se păstrează identificatorul și dovezile până la îndeplinirea criteriului.
+J1 coordonează cerințele comune ale consumatorilor și proiectarea AI. Fiecare consumator își califică propria integrare.
 
 <a id="preservation-promotion-and-verification"></a>
 <a id="păstrare-promovare-și-verificare"></a>
-## Păstrare, promovare și verificare
+## Unde se păstrează rezultatele
 
-| Situație | Acțiune și autoritate |
+| Informație | Loc |
 |---|---|
-| contract deja implementat | păstrează regula la README-ul ownerului; indexul trimite la ea prin [atlas](../architecture/ATF_Context_Atlas.md) |
-| lacună reală | trigger, observație, owner, prioritate și criteriu de închidere în feedback-ul domeniului |
-| rezultat parțial | precizează limita și restanța; un guard verde nu închide alt scenariu |
-| control Git verificat | [baseline](../governance/ATF_Test_Changes_Baseline.md); nu se rebazează ori prelungește implicit |
+| Criteriu deschis și probă de închidere | Feedback-ul domeniului |
+| Comportament validat și probe permanente | Ghidul responsabilului |
+| Dovezi de execuție | [Dovezi de release](../../release/README.md) |
+| Control verificat pentru schimbări de teste | [Baseline tehnic](../governance/ATF_Test_Changes_Baseline.md) |
 
-[Protocolul documentar](../practices/README_Atf_DocumentationBestPractices.md#păstrarea-și-ștergerea-feedback-ului) și [build-ul în TMP](../execution/ATF_Build_And_Execution_Safety.md) guvernează fiecare increment. Criteriul se elimină numai după probă și promovarea contractului stabil.
-
-[Admiterea surselor](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md), [excepțiile de coeziune](ATF_Reporting_Feedback.md#report-cohesion-admission--bound-reviewed-package-exceptions) și [orientarea în documentație](ATF_Documentation_Feedback.md#doc-entrypoint-focus--concise-orientation-and-exact-prose) păstrează criteriile deschise la responsabilii lor.
+[Standardul de mentenanță a feedback-ului](../practices/README_Atf_DocumentationBestPractices.md#feedback-fără-zgomot)

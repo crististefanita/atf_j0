@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Verificarea duratei scenariului Reporting
 
+## Pe scurt
+
 | Rută | Calificare |
 |---|---|
 | Sursa reactorului | Extent și fallback păstrează o așteptare din afara pașilor măsurați. Browserul verifică scenariul, timpul explicit al fazei, totalul clasei și Overview după extindere. |

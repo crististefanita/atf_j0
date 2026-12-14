@@ -2,17 +2,13 @@
 
 ## Pe scurt
 
-Producătorul deține algoritmii comuni și distribuirea lor. Consemnează fiecare abatere, remedierea minimă și testul nativ necesar pentru închidere.
+[Ghidul Governance Kit](../governance/ATF_Governance_Library.md) deține regulile livrate. [Baseline-ul tehnic](../governance/ATF_Test_Changes_Baseline.md) deține controalele verificate pentru schimbările de teste.
 
-[Contractul bibliotecii](../governance/ATF_Governance_Library.md) documentează regulile livrate. [Registrul verificat](../governance/ATF_Test_Changes_Baseline.md) păstrează rezultatele calificării.
-
-- **GOV-008 · Puncte de legendă pe mai multe rânduri.** [Parserul strict pentru legende](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) respinge continuarea indentată care începe cu un fragment de cod inline.
-  - **Acceptare.** Acceptă fragmentul de cod și linkul care urmează în același punct. Respinge textul desprins de listă și indică linia delimitatorului pentru un bloc de cod real.
-
-- **GOV-011 · Selecție nativă și admitere timpurie.** Califică admiterea timpurie la producător și păstrează dovezile native originale ale reviziei.
-
-- **GOV-EVIDENCE-ADOPTION · Integrarea în ceilalți consumatori.** Probele pilot anterioare de rulare și publicare au păstrat verdictele native și au respins dovezile cu legături simbolice.
-  - **Acceptanță.** Promovează fiecare pilot rămas în proiectul responsabil. Compară recipisa publicată cu verdictul nativ, căile relative, dimensiunile în octeți și amprentele.
+| Criteriu deschis | Probă de închidere |
+|---|---|
+| **GOV-008** | Acceptă o continuare indentată care începe cu cod inline, urmat de un link. Respinge proza desprinsă de listă și indică delimitatorul blocului de cod. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
+| **GOV-011** | Califică admiterea timpurie la producător și dovezile native originale. [Cazurile Windows și ghidul](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
+| **GOV-EVIDENCE-ADOPTION** | Fiecare consumator rămas reconciliază recipisa cu verdictul nativ, căile relative, dimensiunile și amprentele. Califică profilurile distincte de căi în J1 și J8. |
 
 <details>
 <summary><strong>Verificările documentației locale</strong></summary>
@@ -92,10 +88,7 @@ testChanges:
 </details>
 
 
-- **GOV-010.** Governance Kit 1.0.0-g12 combină admiterea schimbărilor Git și dovada nativă a controalelor cu dovezile de selecție publicate. [Registrul producătorului](../governance/ATF_Test_Changes_Baseline.md#controlul-comun-pentru-schimbarea-testelor) identifică refuzul și aprobarea native în fiecare ediție. Adaptoarele Java și .NET folosesc aceeași versiune și își stabilesc căile protejate și selecțiile native.
-  - **Calibrare.** J0 și J1 admit modificările Git și citesc registrul în propriile module de teste. Publică mecanismul comun în Governance Kit, calibrat după registrul J1 și dovada de execuție legată de surse.
-  - **Domeniul producătorului.** Rezolvă baza Git imuabilă și căile modificate. Validează unicitatea controalelor, domeniul, expirarea și tratarea explicită a ștergerii sau redenumirii. Leagă controlul verificat de sursa exactă și rezultatele native originale pentru selecția rulată. Refolosește mecanismele Git și de raportare publicate.
-  - **Acceptanță.** Demonstrează respingerea și remedierea pentru o bază greșită sau lipsă, un control duplicat sau expirat, o ștergere neautorizată și o dovadă lipsă sau depășită. Califică perechea JAR/POM. Demonstrează adoptarea cu profiluri de căi distincte în J1 și J8. Fiecare consumator răspunde de căile testelor, cazurile de acceptanță și istoricul registrului.
+[Controlul comun pentru schimbarea testelor](../governance/ATF_Test_Changes_Baseline.md#controlul-comun-pentru-schimbarea-testelor) consemnează contractul verificat la producător pentru GOV-010. Acceptanța rămasă la consumatori este urmărită în GOV-EVIDENCE-ADOPTION.
 
 <details>
 <summary><strong>Selecție nativă și admitere timpurie</strong></summary>

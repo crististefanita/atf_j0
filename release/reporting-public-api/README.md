@@ -2,6 +2,8 @@
 <a id="pe-scurt"></a>
 # Compatibilitatea API public Reporting
 
+## Pe scurt
+
 | Verificare | Dovadă |
 |---|---|
 | Sursă | Testele native leagă manifestul de semnături de bibliotecă și verifică matricea de capabilități în HTML-ul Extent și fallback. |
