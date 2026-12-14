@@ -251,3 +251,36 @@ Metadatele curente sunt corectate; rămâne acoperirea prin controale, fără sc
 - Închide după ce extinderea fără legătură și înlocuirea unor tipuri fără schimbarea numărului lor cer revizie explicită, remedierea trece, iar apelanții pe sursă și binar rămân compatibili. Revizuiește API-ul public și responsabilitatea la execuție înainte de separare.
 
 [Controlul coeziunii](../../atf-tests/src/test/java/atf/api/tests/governance/AtfPackageCohesionGovernanceTest.java)
+
+<details>
+<summary><strong>Admiterea probelor pentru proiecția fluxului unificat</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FLOW-PROJECTION-EN
+    status: ACTIVE
+    base: 3c5806075242394097c3ffe76b8e5000f8eaa783
+    expires: 2027-01-05
+    reason: Verifică proiecția tipizată, protocolul scope-urilor și paritatea dovezilor.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/flow/BodyOnlyUnifiedFlowProbe.java
+  - id: REPORT-FLOW-PROJECTION-RO
+    status: ACTIVE
+    base: d2baef91e225c9b4452654c62db5bcd298d3fdfe
+    expires: 2027-01-05
+    reason: Verifică proiecția tipizată, protocolul scope-urilor și paritatea dovezilor.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/flow/BodyOnlyUnifiedFlowProbe.java
+```
+
+</details>
