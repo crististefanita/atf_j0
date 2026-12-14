@@ -1,4 +1,5 @@
 package atf.reporting.ui;
+import atf.reporting.ui.UiUnifiedFlowCheckpoint.ValidationKind;
 import atf.reporting.contract.ReportStatusAggregator;
 import atf.reporting.contract.evidence.ReportEvidenceOwner;
 import atf.reporting.contract.AtfAssertion;
@@ -129,7 +130,7 @@ public final class UiEvidencePublisher {
 
     void publishAction(String keyword, String title, String target, String base64Png,
                        Collection<AtfAssertion> assertions, AtfReportStatus status,
-                       UiValidationKind validationKind, Collection<AtfUiActionRecord> actions) {
+                       ValidationKind validationKind, Collection<AtfUiActionRecord> actions) {
         publishAction(keyword, title, target, base64Png, assertions, status,
                 validationKind, actions, UiApiValidationEvidence.empty(), ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
     }
@@ -137,7 +138,7 @@ public final class UiEvidencePublisher {
     /** Publishes separately owned UI and API verdicts for a single journey checkpoint. */
     void publishAction(String keyword, String title, String target, String base64Png,
                        Collection<AtfAssertion> uiAssertions, AtfReportStatus uiStatus,
-                       UiValidationKind validationKind, Collection<AtfUiActionRecord> actions,
+                       ValidationKind validationKind, Collection<AtfUiActionRecord> actions,
                        UiApiValidationEvidence apiValidation,
                        ReportScreenshotPolicy.CapturePoint capturePoint) {
         String stepTitle = stepTitle(keyword, title);

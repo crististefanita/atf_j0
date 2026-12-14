@@ -1,4 +1,5 @@
 package atf.reporting.ui;
+import atf.reporting.ui.UiUnifiedFlowCheckpoint.ValidationKind;
 import atf.reporting.model.ReportObservation;
 import atf.reporting.ui.timing.UiPhaseExecution;
 import atf.reporting.model.timing.ReportPhaseTiming;
@@ -88,7 +89,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
               UiApiValidationEvidence apiValidation,
               ReportScreenshotPolicy.CapturePoint capturePoint, AtfReportStatus status) {
         action(keyword.text(), title, target, base64Png, uiAssertions, status,
-                UiValidationKind.STANDARD, actions, apiValidation, capturePoint);
+                ValidationKind.STANDARD, actions, apiValidation, capturePoint);
     }
 
     void step(AtfGherkinKeyword keyword, String title, String target, String base64Png,
@@ -99,7 +100,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
     void step(String keyword, String title, String target, String base64Png,
               Collection<AtfAssertion> assertions, AtfReportStatus status) {
         action(keyword, title, target, base64Png, assertions, status,
-                UiValidationKind.STANDARD, List.of());
+                ValidationKind.STANDARD, List.of());
     }
 
     void step(AtfGherkinKeyword keyword, String title, String target, String base64Png,
@@ -111,14 +112,14 @@ public final class UiPhaseLifecycle implements AutoCloseable {
               Collection<AtfAssertion> assertions, Collection<AtfUiActionRecord> actions,
               AtfReportStatus status) {
         action(keyword.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.STANDARD, actions, ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
+                ValidationKind.STANDARD, actions, ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
     }
 
     void step(AtfGherkinKeyword keyword, String title, String target, String base64Png,
               Collection<AtfAssertion> assertions, Collection<AtfUiActionRecord> actions,
               ReportScreenshotPolicy.CapturePoint capturePoint, AtfReportStatus status) {
         action(keyword.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.STANDARD, actions, capturePoint);
+                ValidationKind.STANDARD, actions, capturePoint);
     }
 
     void setup(String keyword, String title, String target,
@@ -145,7 +146,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
         if (scenario.crossPhaseUnifiedFlow()) {
             unifiedCheckpoints.add(new UiUnifiedFlowCheckpoint(keyword, title, target,
                     screenshot == null ? "" : screenshot.base64Png(), immutableCopy(assertions),
-                    status, UiValidationKind.SETUP, immutableCopy(actions), apiValidation,
+                    status, ValidationKind.SETUP, immutableCopy(actions), apiValidation,
                     ReportScreenshotPolicy.CapturePoint.CHECKPOINT, false));
             scenario.retainUiFailures(assertions);
             return;
@@ -244,7 +245,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
     void uiValidation(String title, String target, String base64Png,
                           Collection<AtfAssertion> assertions, AtfReportStatus status) {
         action(AtfGherkinKeyword.THEN.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.VISUAL, List.of(), ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
+                ValidationKind.VISUAL, List.of(), ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
     }
 
     void uiValidation(String title, String target, String base64Png,
@@ -252,7 +253,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
                           Collection<AtfUiActionRecord> actions,
                           AtfReportStatus status) {
         action(AtfGherkinKeyword.THEN.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.VISUAL, actions, ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
+                ValidationKind.VISUAL, actions, ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
     }
 
     void uiValidation(String title, String target, String base64Png,
@@ -261,7 +262,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
                           ReportScreenshotPolicy.CapturePoint capturePoint,
                           AtfReportStatus status) {
         action(AtfGherkinKeyword.THEN.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.VISUAL, actions, capturePoint);
+                ValidationKind.VISUAL, actions, capturePoint);
     }
 
     void uiValidation(String title, String target, String base64Png,
@@ -269,7 +270,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
                           UiApiValidationEvidence apiValidation,
                           ReportScreenshotPolicy.CapturePoint capturePoint, AtfReportStatus status) {
         action(AtfGherkinKeyword.THEN.text(), title, target, base64Png, assertions, status,
-                UiValidationKind.VISUAL, actions, apiValidation, capturePoint);
+                ValidationKind.VISUAL, actions, apiValidation, capturePoint);
     }
 
     void uiValidationAsMedia(String title, String target, String base64Png,
@@ -283,7 +284,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
                     checkpointScreenshot(base64Png,
                             ReportScreenshotPolicy.CapturePoint.CHECKPOINT),
                     assertions == null ? List.of() : List.copyOf(assertions), status,
-                    UiValidationKind.VISUAL, immutableCopy(actions), UiApiValidationEvidence.empty(),
+                    ValidationKind.VISUAL, immutableCopy(actions), UiApiValidationEvidence.empty(),
                     ReportScreenshotPolicy.CapturePoint.CHECKPOINT, true));
             scenario.retainUiFailures(assertions);
             return;
@@ -341,7 +342,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
 
     private void action(String keyword, String title, String target,
                         String base64Png, Collection<AtfAssertion> assertions,
-                        AtfReportStatus status, UiValidationKind validationKind,
+                        AtfReportStatus status, ValidationKind validationKind,
                         Collection<AtfUiActionRecord> actions) {
         action(keyword, title, target, base64Png, assertions, status,
                 validationKind, actions, UiApiValidationEvidence.empty(), ReportScreenshotPolicy.CapturePoint.CHECKPOINT);
@@ -349,7 +350,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
 
     private void action(String keyword, String title, String target,
                         String base64Png, Collection<AtfAssertion> assertions,
-                        AtfReportStatus status, UiValidationKind validationKind,
+                        AtfReportStatus status, ValidationKind validationKind,
                         Collection<AtfUiActionRecord> actions,
                         UiApiValidationEvidence apiValidation,
                         ReportScreenshotPolicy.CapturePoint capturePoint) {
@@ -370,7 +371,7 @@ public final class UiPhaseLifecycle implements AutoCloseable {
 
     private void action(String keyword, String title, String target,
                         String base64Png, Collection<AtfAssertion> assertions,
-                        AtfReportStatus status, UiValidationKind validationKind,
+                        AtfReportStatus status, ValidationKind validationKind,
                         Collection<AtfUiActionRecord> actions,
                         ReportScreenshotPolicy.CapturePoint capturePoint) {
         action(keyword, title, target, base64Png, assertions, status,

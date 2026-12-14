@@ -1,5 +1,6 @@
 package atf.reporting.ui;
 
+import atf.reporting.ui.UiUnifiedFlowCheckpoint.ValidationKind;
 import atf.reporting.api.ReportRequest;
 import atf.reporting.api.ReportTransportProvenance;
 import atf.reporting.contract.AtfAssertion;
@@ -138,12 +139,12 @@ class UiUnifiedFlowProjectionTest {
                                                    AtfAssertion check, boolean media) {
         var action = new AtfUiActionRecord(1, title, "#screen", "ready", "ready", 1, PASS, AtfUiEvidenceSource.ACTION);
         return new UiUnifiedFlowCheckpoint(keyword, title, "#screen", base64, List.of(check), PASS,
-                UiValidationKind.VISUAL, List.of(action), UiApiValidationEvidence.empty(),
+                ValidationKind.VISUAL, List.of(action), UiApiValidationEvidence.empty(),
                 "GIVEN".equals(keyword) ? CHECKPOINT : FINAL, media);
     }
 
     private static UiUnifiedFlowCheckpoint empty(String keyword, String title) {
-        return new UiUnifiedFlowCheckpoint(keyword, title, "", "", List.of(), PASS, UiValidationKind.STANDARD,
+        return new UiUnifiedFlowCheckpoint(keyword, title, "", "", List.of(), PASS, ValidationKind.STANDARD,
                 List.of(), UiApiValidationEvidence.empty(), CHECKPOINT, false);
     }
 
@@ -154,6 +155,6 @@ class UiUnifiedFlowProjectionTest {
         var api = new UiApiValidationEvidence(List.of(),
                 List.of(new UiApiValidationEvidence.Exchange(execution, List.of(), status)));
         return new UiUnifiedFlowCheckpoint("WHEN", "endpoint is observed", "", "", List.of(), PASS,
-                UiValidationKind.STANDARD, List.of(), api, CHECKPOINT, false);
+                ValidationKind.STANDARD, List.of(), api, CHECKPOINT, false);
     }
 }
