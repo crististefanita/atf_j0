@@ -1,0 +1,25 @@
+{
+  "schema": "atf.reporting.basic-redaction.v1",
+  "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+  "source": "19dfb53d01322fa23344f0fa97c561fe3f717125",
+  "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+  "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0",
+  "physical": {
+    "runId": "8e97b992-645b-4acd-b185-caaae5c6ae0f",
+    "case": "AssertionAuditPublicationComponentTest#ordinaryBasicTextSurvivesPublicationWhileBothSecretRoutesAreMasked",
+    "nativeXmlSha256": "e73020292348f6a03d9c2c99f6746709b68815240f857d51d6e6f713d00f83da"
+  },
+  "samples": [
+    {
+      "name": "extent.html",
+      "sha256": "8c6e3d42fe7ce8a1f59d48ba882b36038d803a8c40fb7959e056d91ba0e5a1d8",
+      "bytes": 2413840
+    },
+    {
+      "name": "fallback.html",
+      "sha256": "3ed440fce55e9e95fe5adac99c4f2c9cf64635a7f76a8f3a2c063e13fa9588e8",
+      "bytes": 43219
+    }
+  ],
+  "samplesZipSha256": "ddb15036cc7bcf18ff954b6b21eb4fa0f06831c3630b81a5c9b414132ba1370e"
+}

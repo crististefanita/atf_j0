@@ -108,3 +108,30 @@ Consumatorul deține captura JDBC și verdictele aplicației. Reporting publică
 <a id="report-screenshot-return-137--png-reutilizat-schimbă-ownerul-și-pierde-expandările"></a>
 <a id="report-screenshot-viewport-138--imagine-integrală-în-spațiul-disponibil"></a>
 [Observații de recuperare](../../atf-reporting/README.md#decizii-be-fără-verdict-de-succes-implicit) · [Valorile aserțiunilor](../reporting/ATF_Reporting_Contract.md#assertion-value-budget) · [Vizualizatorul capturilor](../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target)
+
+<details>
+<summary><strong>Admiterea probelor de mascare Basic</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-BASIC-REDACTION-EN
+    status: ACTIVE
+    base: a7d799d914d5cdcecdad55b741463eb6dbc8964f
+    expires: 2027-01-05
+    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
+  - id: REPORT-BASIC-REDACTION-RO
+    status: ACTIVE
+    base: 5ae0496f1f6e5149a8f280a1dcb1bd513441974d
+    expires: 2027-01-05
+    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
+```
+
+</details>
