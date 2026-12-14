@@ -50,7 +50,6 @@ The audit of the source structure belongs to the manufacturer's building. Runtim
 | ID | Score / 100 | Closure blocking criterion |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88 = 35 + 26 + 18 + 9 | neutral SQL steps, query / binds and results with independent budgets; adoption of J2 after release |
-| `REPORT-FLOW-PROJECTION-36` | 62 = 24 + 17 + 16 + 5 | the calculation of the projection and publication protocol remain mixed |
 | [REPORT-DISTRIBUTION-METADATA-140](#report-distribution-metadata-140--bind-optional-adoption-paths) | P2; unscored | permanent negative for stale optional consumerDistribution paths; current bytes are already correct |
 | [REPORT-COMPONENT-FRAGMENTS](#report-component-fragments--costul-multor-corpuri-mici) | P2 | neutral measurement for many small bodies with complete evidence inventory |
 
@@ -94,30 +93,7 @@ The publication contract lives with the library. Verified pairs and their toolch
 <a id="report-flow-projection-36--plan-de-dovezi-separat-de-publicare"></a>
 ## REPORT-FLOW-PROJECTION-36 - separate evidence plan for publication
 
-**Priority: 62/100** = impact 24 + gap 17 + feasibility 16 + documentation 5. **Owner:** Reporting; neutral oracles and browser checks remain in Reporting Tests.
-
-`ApiEvidencePublisher` extraction and case preservation are delivered. `UiEvidencePublisher.publishUnifiedFlow(...)` and `publishCrossPhaseUnifiedFlow(...)` still bring together the selection of sentence, compaction, aggregation of UI / API verdicts, selection of catch and opening / closing of publication ports.
-
-| Reason for change | Boundary to keep |
-|---|---|
-| Change in checkpoints | pure transformation over typed inputs with orders and identity retained |
-| Screenshot / compact UI-only policy | explicit Reporting decision; no new catch on renderer |
-| Failure la body/complete/close | publication over existing ports, with the same cause and without repetition |
-
-- [ ] Features independently the projection result for a phase and over
-      Phase UI / API / UI + API, compact and non-compact. Keep source phase, title, ownership.verdict, order of comparison and original capture.
-- [ ] Withdraw only the calculation that can be tested without ports, HTML times
-      browser, if this effectively separates the reasons for change. The facade remains stable; do not enter a public API, a module or a class only to reduce the number of lines.
-- [ ] Publication consumes typed result and reuses the API Publisher and
-      the protocol of the scopes; do not remake the decision from the compact text and do not change the preservation of the causes to simplify the loop.
-- `UiCrossPhaseCompactFlowComponentTest` regressions,
-  `ExtentUnifiedFlowMultipleScreenshotTest` and `UiPublicationFailureComponentTest` already exist and remain protected; they do not close the projection extraction separately.
-- [ ] Provoke FAIL / SKIP in an intermediate phase and checkpoints with API without
-      UI, not just the final PASS, in both renderere and JAR candidates.
-- [ ] Compare Extent / fallback and navigation between the tables on the same snapshot;
-      The budget configured, the timing, a single artifact and all accessible expansions remain criteria, including [backlink-ul exact](../../atf-reporting/README.md#revenirea-la-comparația-eșuată).
-
-**Closure:** the grouping policy can be changed and tested separately from port protocol, with identical observable output and without repeated assessments.
+[Unified flow contract](../../atf-reporting/README.md#unified-flow-projection) · [Verification in release](../../release/reporting-flow-projection/README.md)
 
 <a id="ui-recovery-audit-01---inspectable-tests-in-extent"></a>
 <a id="ui-recovery-audit-01--încercări-inspectabile-în-extent"></a>

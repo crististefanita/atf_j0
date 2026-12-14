@@ -49,12 +49,14 @@ class ExtentUnifiedFlowMultipleScreenshotTest {
         scenario.complete(AtfReportStatus.PASS);
         report.close();
 
-        String html = Files.readString(reportPath);
-        assertTrue(html.contains("product is selected"));
-        assertTrue(html.contains("cart preserves quantity"));
-        assertTrue(html.contains("atf-ui-action-sequence"));
-        assertEquals(2, occurrences(html, "data-atf-screenshot=\"base64\""));
-        assertEquals(1, occurrences(html, "class=\"atf-ui-action-table\""),
+        String markup = Files.readString(reportPath).replaceAll("(?is)<script\\b[^>]*>.*?</script>", "");
+        assertTrue(markup.contains("product is selected"));
+        assertTrue(markup.contains("cart preserves quantity"));
+        assertTrue(markup.contains("atf-ui-action-sequence"));
+        assertEquals(2, occurrences(markup, "data-atf-screenshot=\"base64\""));
+        assertTrue(markup.contains("data:image/png;base64," + ReportTestScreenshots.ONE_PIXEL_PNG));
+        assertTrue(markup.contains("data:image/png;base64," + ReportTestScreenshots.SECOND_PIXEL_PNG));
+        assertEquals(1, occurrences(markup, "class=\"atf-ui-action-table\""),
                 "all checkpoint actions share one ordered action table");
     }
 

@@ -4,7 +4,6 @@ import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportPorts;
 import atf.reporting.contract.AtfReportStatus;
-import atf.reporting.console.AtfConsoleSink;
 import atf.reporting.evidence.ReportScreenshotPolicy;
 import atf.reporting.evidence.profile.ReportEvidenceFlowMode;
 import atf.reporting.evidence.profile.ReportEvidenceProfile;
@@ -26,7 +25,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -212,116 +210,48 @@ class UiCrossPhaseCompactFlowComponentTest {
 
     private static String render(boolean extent, ReportScreenshotPolicy policy, boolean failSetup)
             throws Exception {
-        Path directory = Path.of(System.getProperty("atf.test.reportDirectory",
-                "artifacts/reports/ui"));
+        Path directory = Path.of(System.getProperty("atf.test.reportDirectory", "artifacts/reports/ui"));
         Files.createDirectories(directory);
         Path report = directory.resolve("unified-cross-phase-" + (extent ? "extent" : "fallback")
                 + "-" + policy.configValue() + "-" + failSetup + "-" + System.nanoTime() + ".html");
-        ReportEvidenceProfile profile = ReportEvidenceProfile.builder()
+        var profile = ReportEvidenceProfile.builder()
                 .flowMode(ReportEvidenceFlowMode.UNIFIED_FLOW).screenshotPolicy(policy).build();
-        if (extent) {
-            try (UiExtentReportSession session = UiExtentReportSession.openConfigured(
-                    directory, report.getFileName().toString(), AtfConsoleSink.noOp(),
-                    profile)) {
-                report = session.reportPath();
-                var scenario = session.startScenario("CompactFlowTest", "atf.tests", "single UI flow", List.of());
-                scenario.unifyAcrossPhases();
-                var setup = scenario.startPhase("SETUP");
-                setup.setup(AtfGherkinKeyword.GIVEN, "account is ready", "/login",
-                        List.of(new AtfAssertion("setup assertion", "ready",
-                                failSetup ? "rejected" : "ready", !failSetup)),
-                        policy == ReportScreenshotPolicy.NONE ? List.of()
-                                : List.of(action(1, "setup action", AtfUiEvidenceSource.ACTION)),
-                        UiApiValidationEvidence.empty(),
-                        failSetup ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
-                if (failSetup) {
-                    setup.completeFinal(AtfReportStatus.FAIL);
-                    scenario.complete(AtfReportStatus.FAIL);
-                } else {
-                    setup.complete(AtfReportStatus.PASS);
-                    var body = scenario.startPhase("TEST BODY");
-                    body.step(AtfGherkinKeyword.WHEN, "purchase is submitted", "#confirm", null,
-                            List.of(new AtfAssertion("body assertion", "submitted", "submitted", true)),
-                            List.of(action(2, "body action", AtfUiEvidenceSource.ACTION),
-                                    action(3, "body action", AtfUiEvidenceSource.ACTION),
-                                    action(4, "body observation", AtfUiEvidenceSource.OBSERVE)),
-                            AtfReportStatus.PASS);
-                    body.uiValidation("purchase is confirmed", "#receipt", TERMINAL_IMAGE,
-                            List.of(new AtfAssertion("terminal assertion", "confirmed", "confirmed", true)),
-                            List.of(action(5, "confirmation action", AtfUiEvidenceSource.ACTION)),
-                            ReportScreenshotPolicy.CapturePoint.FINAL, AtfReportStatus.PASS);
-                    body.complete(AtfReportStatus.PASS);
-                    var cleanup = scenario.startPhase("CLEANUP");
-                    cleanup.step(AtfGherkinKeyword.AND, "session is closed", "#logout", null,
-                            List.of(new AtfAssertion("cleanup assertion", "closed", "closed", true)),
-                            List.of(action(6, "cleanup action", AtfUiEvidenceSource.ACTION)),
-                            AtfReportStatus.PASS);
-                    cleanup.completeFinal(AtfReportStatus.PASS);
-                    scenario.complete(AtfReportStatus.PASS);
-                }
+        try (AtfReportPorts.Session session = extent ? new ExtentReportSession(report) : new HtmlReportSession(report)) {
+            var scenario = UiExtentReportSession.adaptScenario(session.startScenario(
+                    "CompactFlowTest", "atf.tests", "single UI flow", List.of()), profile, "single UI flow");
+            scenario.unifyAcrossPhases();
+            var setup = scenario.startPhase("SETUP");
+            setup.setup(AtfGherkinKeyword.GIVEN, "account is ready", "/login",
+                    List.of(new AtfAssertion("setup assertion", "ready", failSetup ? "rejected" : "ready", !failSetup)),
+                    policy == ReportScreenshotPolicy.NONE ? List.of()
+                            : List.of(action(1, "setup action", AtfUiEvidenceSource.ACTION)),
+                    UiApiValidationEvidence.empty(), failSetup ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
+            if (failSetup) {
+                setup.completeFinal(AtfReportStatus.FAIL);
+                scenario.complete(AtfReportStatus.FAIL);
+            } else {
+                setup.complete(AtfReportStatus.PASS);
+                var body = scenario.startPhase("TEST BODY");
+                body.step(AtfGherkinKeyword.WHEN, "purchase is submitted", "#confirm", null,
+                        List.of(new AtfAssertion("body assertion", "submitted", "submitted", true)),
+                        List.of(action(2, "body action", AtfUiEvidenceSource.ACTION),
+                                action(3, "body action", AtfUiEvidenceSource.ACTION),
+                                action(4, "body observation", AtfUiEvidenceSource.OBSERVE)), AtfReportStatus.PASS);
+                body.uiValidation("purchase is confirmed", "#receipt", TERMINAL_IMAGE,
+                        List.of(new AtfAssertion("terminal assertion", "confirmed", "confirmed", true)),
+                        List.of(action(5, "confirmation action", AtfUiEvidenceSource.ACTION)),
+                        ReportScreenshotPolicy.CapturePoint.FINAL, AtfReportStatus.PASS);
+                body.complete(AtfReportStatus.PASS);
+                var cleanup = scenario.startPhase("CLEANUP");
+                cleanup.step(AtfGherkinKeyword.AND, "session is closed", "#logout", null,
+                        List.of(new AtfAssertion("cleanup assertion", "closed", "closed", true)),
+                        List.of(action(6, "cleanup action", AtfUiEvidenceSource.ACTION)), AtfReportStatus.PASS);
+                cleanup.completeFinal(AtfReportStatus.PASS);
+                scenario.complete(AtfReportStatus.PASS);
             }
-        } else {
-            renderFallback(report, profile, policy, failSetup);
         }
         System.out.println("[ATF] Compact UI flow report: " + report.toAbsolutePath());
-        return Files.readString(report);
-    }
-
-    private static void renderFallback(Path report, ReportEvidenceProfile profile,
-                                       ReportScreenshotPolicy policy, boolean failSetup) {
-        try (HtmlReportSession session = new HtmlReportSession(report)) {
-            var scenario = session.startScenario("CompactFlowTest", "atf.tests", "single UI flow", List.of());
-            var setup = scenario.startPhase("SETUP");
-            if (failSetup) {
-                var flow = setup.startRequest("GIVEN account is ready", "", "");
-                flow.detail(AtfReportEvidenceKeys.EVIDENCE_TYPE, AtfReportEvidenceKeys.UNIFIED_UI_FLOW);
-                var validation = flow.startValidation("SETUP · Setup validation");
-                validation.uiActions(List.of(action(1, "setup action", AtfUiEvidenceSource.ACTION)));
-                validation.assertions(List.of(new AtfAssertion("setup assertion", "ready", "rejected", false)));
-                validation.complete(AtfReportStatus.FAIL);
-                flow.complete(AtfReportStatus.FAIL);
-                setup.complete(AtfReportStatus.FAIL);
-                scenario.complete(AtfReportStatus.FAIL);
-                return;
-            }
-            setup.complete(AtfReportStatus.PASS);
-            var body = scenario.startPhase("TEST BODY");
-            var flow = body.startRequest("THEN purchase is confirmed", "", "");
-            flow.detail(AtfReportEvidenceKeys.EVIDENCE_TYPE, AtfReportEvidenceKeys.UNIFIED_UI_FLOW);
-            flow.detail(AtfReportEvidenceKeys.FLOW_MODE, profile.flowMode().configValue());
-            flow.detail(AtfReportEvidenceKeys.FLOW_PRESENTATION, AtfReportEvidenceKeys.COMPACT_UI_ONLY);
-            flow.detail(AtfReportEvidenceKeys.FLOW_SCENARIO, "single UI flow");
-            flow.detail(AtfReportEvidenceKeys.FLOW_PHASE, "SETUP → TEST BODY → CLEANUP");
-            for (int index = 1; index <= 4; index++) {
-                flow.detail(AtfReportEvidenceKeys.flowCheckpoint(index) + ".phase",
-                        index == 1 ? "SETUP" : index == 4 ? "CLEANUP" : "TEST BODY");
-                flow.detail(AtfReportEvidenceKeys.flowCheckpoint(index) + ".phaseStatus", "pass");
-            }
-            var validation = flow.startValidation("UI validation");
-            var actions = new ArrayList<AtfUiActionRecord>();
-            if (policy != ReportScreenshotPolicy.NONE) {
-                actions.add(action(1, "setup action", AtfUiEvidenceSource.ACTION));
-            }
-            actions.add(action(2, "body action", AtfUiEvidenceSource.ACTION));
-            actions.add(action(3, "body action", AtfUiEvidenceSource.ACTION));
-            actions.add(action(4, "body observation", AtfUiEvidenceSource.OBSERVE));
-            actions.add(action(5, "confirmation action", AtfUiEvidenceSource.ACTION));
-            actions.add(action(6, "cleanup action", AtfUiEvidenceSource.ACTION));
-            validation.uiActions(actions);
-            if (policy.captures(ReportScreenshotPolicy.CapturePoint.FINAL)) {
-                validation.screenshot("UI screenshot — purchase is confirmed", TERMINAL_IMAGE);
-            }
-            validation.assertions(List.of(
-                    new AtfAssertion("setup assertion", "ready", "ready", true),
-                    new AtfAssertion("body assertion", "submitted", "submitted", true),
-                    new AtfAssertion("terminal assertion", "confirmed", "confirmed", true),
-                    new AtfAssertion("cleanup assertion", "closed", "closed", true)));
-            validation.complete(AtfReportStatus.PASS);
-            flow.complete(AtfReportStatus.PASS);
-            body.complete(AtfReportStatus.PASS);
-            scenario.startPhase("CLEANUP").complete(AtfReportStatus.PASS);
-            scenario.complete(AtfReportStatus.PASS);
-        }
+        return Files.readString(report).replaceAll("(?is)<script\\b[^>]*>.*?</script>", "");
     }
 
     private static int count(String text, String needle) {

@@ -20,8 +20,9 @@ import atf.reporting.markup.AtfReportEvidenceKeys;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import static atf.reporting.publication.ReportPublicationScope.publishScope;
+import static atf.reporting.ui.UiUnifiedFlowProjection.API_VALIDATION;
+import static atf.reporting.ui.UiUnifiedFlowProjection.UI_VALIDATION;
 
 /**
  * Publishes the concrete UI evidence attached to one report phase.
@@ -32,9 +33,6 @@ import static atf.reporting.publication.ReportPublicationScope.publishScope;
  * normal, media and failure paths.</p>
  */
 public final class UiEvidencePublisher {
-    private static final String UI_VALIDATION = "UI validation";
-    private static final String API_VALIDATION = "API validation";
-
     private final AtfReportPorts.Phase phase;
     private final ReportScreenshotPolicy screenshotPolicy;
     private final ReportUiActionDetailsMode detailsMode;
@@ -180,213 +178,64 @@ public final class UiEvidencePublisher {
     void publishUnifiedFlow(String scenarioTitle, String phaseName,
                             List<UiUnifiedFlowCheckpoint> checkpoints,
                             AtfReportStatus phaseStatus) {
-        if (checkpoints == null || checkpoints.isEmpty()) return;
-        String flowTitle = unifiedProposition(checkpoints);
-        AtfReportStatus flowStatus = AtfReportStatus.orInfo(phaseStatus);
-        AtfReportStatus uiStatus = AtfReportStatus.INFO;
-        AtfReportStatus apiStatus = AtfReportStatus.INFO;
-        List<AtfAssertion> assertions = checkpoints.stream()
-                .flatMap(checkpoint -> checkpoint.assertions().stream()).toList();
-        List<AtfUiActionRecord> actions = checkpoints.stream()
-                .flatMap(checkpoint -> checkpoint.actions().stream()).toList();
-        List<UiApiValidationEvidence.Exchange> apiExchanges = checkpoints.stream()
-                .flatMap(checkpoint -> checkpoint.apiValidation().exchanges().stream()).toList();
-        List<AtfAssertion> apiAssertions = checkpoints.stream()
-                .flatMap(checkpoint -> checkpoint.apiValidation().assertions().stream()).toList();
-        boolean hasUiEvidence = false;
-        for (UiUnifiedFlowCheckpoint checkpoint : checkpoints) {
-            AtfReportStatus checkpointStatus = effectiveStatus(checkpoint);
-            flowStatus = AtfReportStatus.worst(flowStatus, checkpointStatus);
-            if (isUiEvidence(checkpoint)) {
-                hasUiEvidence = true;
-                uiStatus = AtfReportStatus.worst(uiStatus, checkpoint.status());
-            }
-            if (!checkpoint.apiValidation().isEmpty()) {
-                apiStatus = AtfReportStatus.worst(apiStatus, checkpoint.apiValidation().status());
-            }
-        }
-
-        var finalFlowStatus = flowStatus;
-        var finalUiStatus = uiStatus;
-        var finalApiStatus = apiStatus;
-        boolean publishUi = hasUiEvidence;
-        var flow = phase.startRequest(flowTitle, "", "");
-        publishScope(() -> {
-            flow.detail(AtfReportEvidenceKeys.EVIDENCE_TYPE,
-                    AtfReportEvidenceKeys.UNIFIED_UI_FLOW);
-            flow.detail(AtfReportEvidenceKeys.FLOW_MODE,
-                    ReportEvidenceFlowMode.UNIFIED_FLOW.configValue());
-            if (hasText(scenarioTitle)) {
-                flow.detail(AtfReportEvidenceKeys.FLOW_SCENARIO, scenarioTitle.trim());
-            }
-            if (hasText(phaseName)) {
-                flow.detail(AtfReportEvidenceKeys.FLOW_PHASE, phaseName);
-            }
-
-            if (publishUi) {
-                var validation = flow.startValidation(UI_VALIDATION);
-                publishScope(() -> {
-                    publishActions(validation, actions);
-                    for (UiUnifiedFlowCheckpoint checkpoint : checkpoints) {
-                        publishUnifiedScreenshot(validation, checkpoint,
-                                effectiveStatus(checkpoint));
-                    }
-                    validation.assertions(assertions);
-                    validation.complete(finalUiStatus);
-                }, validation::close);
-            }
-            if (!apiExchanges.isEmpty() || !apiAssertions.isEmpty()) {
-                var apiValidation = flow.startValidation(API_VALIDATION);
-                publishScope(() -> {
-                    apiEvidence.publish(apiValidation,
-                            new UiApiValidationEvidence(apiAssertions, apiExchanges));
-                    apiValidation.complete(finalApiStatus);
-                }, apiValidation::close);
-            }
-            flow.complete(finalFlowStatus);
-        }, flow::close);
-    }
-
-    private static boolean isUiEvidence(UiUnifiedFlowCheckpoint checkpoint) {
-        return checkpoint.validationKind().hasVisualEvidence()
-                || !checkpoint.assertions().isEmpty() || !checkpoint.actions().isEmpty()
-                || hasText(checkpoint.base64Png());
-    }
-
-    private static AtfReportStatus effectiveStatus(UiUnifiedFlowCheckpoint checkpoint) {
-        return AtfReportStatus.worst(checkpoint.status(), checkpoint.apiValidation().status());
-    }
-
-    private void publishUnifiedScreenshot(AtfReportPorts.Validation validation,
-                                          UiUnifiedFlowCheckpoint checkpoint,
-                                          AtfReportStatus status) {
-        if (!shouldPublish(checkpoint.base64Png(), checkpoint.capturePoint())) return;
-        requireTargetForScreenshot(checkpoint.target());
-        String title = "UI screenshot — " + checkpoint.title() + " — "
-                + defaultStatus(status, AtfReportStatus.PASS);
-        if (checkpoint.mediaScreenshot()) {
-            validation.mediaScreenshot(title, checkpoint.base64Png());
-        } else {
-            validation.screenshot("UI assertion — " + checkpoint.title() + " — "
-                    + defaultStatus(status, AtfReportStatus.PASS), checkpoint.base64Png());
-        }
-    }
-
-    private static String unifiedProposition(List<UiUnifiedFlowCheckpoint> checkpoints) {
-        UiUnifiedFlowCheckpoint proposition = checkpoints.get(checkpoints.size() - 1);
-        for (UiUnifiedFlowCheckpoint checkpoint : checkpoints) {
-            if (AtfGherkinKeyword.THEN.text().equalsIgnoreCase(checkpoint.keyword())) {
-                proposition = checkpoint;
-            }
-        }
-        String title = proposition.gherkinTitle();
-        return hasText(title) ? title : AtfGherkinKeyword.THEN.text() + " UI flow completed";
+        UiUnifiedFlowProjection.forPhase(scenarioTitle, phaseName, checkpoints, phaseStatus, screenshotPolicy)
+                .ifPresent(this::publishUnifiedFlow);
     }
 
     /** Keeps every phase's verdict and causal API evidence inside one scenario proposition. */
     void publishCrossPhaseUnifiedFlow(String scenarioTitle,
                                       List<UiScenarioLifecycle.PhaseCheckpoint> entries,
                                       AtfReportStatus finalStatus) {
-        if (entries.isEmpty()) return;
-        Optional<CompactUiFlow> compact = compactUiOnlyFlow(entries, finalStatus);
-        List<UiUnifiedFlowCheckpoint> checkpoints = entries.stream()
-                .map(UiScenarioLifecycle.PhaseCheckpoint::checkpoint).toList();
-        var flow = phase.startRequest(unifiedProposition(checkpoints), "", "");
+        UiUnifiedFlowProjection.acrossPhases(scenarioTitle, entries, finalStatus, screenshotPolicy)
+                .ifPresent(this::publishUnifiedFlow);
+    }
+
+    private void publishUnifiedFlow(UiUnifiedFlowProjection projection) {
+        var flow = phase.startRequest(projection.title(), "", "");
         publishScope(() -> {
-            flow.detail(AtfReportEvidenceKeys.EVIDENCE_TYPE,
-                    AtfReportEvidenceKeys.UNIFIED_UI_FLOW);
-            flow.detail(AtfReportEvidenceKeys.FLOW_MODE,
-                    ReportEvidenceFlowMode.UNIFIED_FLOW.configValue());
-            if (compact.isPresent()) {
-                flow.detail(AtfReportEvidenceKeys.FLOW_PRESENTATION,
-                        AtfReportEvidenceKeys.COMPACT_UI_ONLY);
+            flow.detail(AtfReportEvidenceKeys.EVIDENCE_TYPE, AtfReportEvidenceKeys.UNIFIED_UI_FLOW);
+            flow.detail(AtfReportEvidenceKeys.FLOW_MODE, ReportEvidenceFlowMode.UNIFIED_FLOW.configValue());
+            if (projection.compact()) {
+                flow.detail(AtfReportEvidenceKeys.FLOW_PRESENTATION, AtfReportEvidenceKeys.COMPACT_UI_ONLY);
             }
-            if (hasText(scenarioTitle)) flow.detail(AtfReportEvidenceKeys.FLOW_SCENARIO, scenarioTitle);
-            flow.detail(AtfReportEvidenceKeys.FLOW_PHASE,
-                    entries.stream().map(UiScenarioLifecycle.PhaseCheckpoint::phase)
-                            .distinct().collect(java.util.stream.Collectors.joining(" → ")));
-            AtfReportStatus aggregate = AtfReportStatus.orInfo(finalStatus);
+            if (hasText(projection.scenario())) {
+                flow.detail(AtfReportEvidenceKeys.FLOW_SCENARIO, projection.scenario());
+            }
+            if (!projection.sources().isEmpty() || hasText(projection.phases())) {
+                flow.detail(AtfReportEvidenceKeys.FLOW_PHASE, projection.phases());
+            }
             int index = 0;
-            for (var entry : entries) {
-                UiUnifiedFlowCheckpoint checkpoint = entry.checkpoint();
-                AtfReportStatus checkpointStatus = effectiveStatus(checkpoint);
-                aggregate = AtfReportStatus.worst(aggregate,
-                        AtfReportStatus.worst(AtfReportStatus.orInfo(entry.phaseStatus()), checkpointStatus));
-                String prefix = "flow.checkpoint." + (++index);
-                flow.detail(prefix + ".phase", entry.phase());
-                flow.detail(prefix + ".phaseStatus", AtfReportStatus.orInfo(entry.phaseStatus()).displayValue());
-                flow.detail(prefix + ".step", checkpoint.gherkinTitle());
-                flow.detail(prefix + ".status", checkpointStatus.displayValue());
-                if (compact.isEmpty() && (isUiEvidence(checkpoint)
-                        || checkpoint.validationKind() == UiValidationKind.SETUP)) {
-                    var validation = flow.startValidation(entry.phase() + " · "
-                            + checkpoint.validationKind().reportTitle());
-                    publishScope(() -> {
-                        publishActions(validation, checkpoint.actions());
-                        publishUnifiedScreenshot(validation, checkpoint, checkpointStatus);
-                        validation.assertions(checkpoint.assertions());
-                        validation.complete(checkpoint.status());
-                    }, validation::close);
-                }
-                if (!checkpoint.apiValidation().isEmpty()) {
-                    var validation = flow.startValidation(entry.phase() + " · API validation");
-                    publishScope(() -> {
-                        apiEvidence.publish(validation, checkpoint.apiValidation());
-                        validation.complete(checkpoint.apiValidation().status());
-                    }, validation::close);
-                }
+            for (var source : projection.sources()) {
+                String prefix = AtfReportEvidenceKeys.flowCheckpoint(++index);
+                flow.detail(prefix + ".phase", source.phase());
+                flow.detail(prefix + ".phaseStatus", source.phaseStatus().displayValue());
+                flow.detail(prefix + ".step", source.step());
+                flow.detail(prefix + ".status", source.status().displayValue());
+                source.validations().forEach(validation -> publishFlowValidation(flow, validation));
             }
-            if (compact.isPresent()) {
-                CompactUiFlow evidence = compact.orElseThrow();
-                var validation = flow.startValidation("UI validation");
-                publishScope(() -> {
-                    publishActions(validation, evidence.actions());
-                    if (evidence.terminalScreenshot() != null) {
-                        publishUnifiedScreenshot(validation, evidence.terminalScreenshot(), evidence.status());
-                    }
-                    validation.assertions(evidence.assertions());
-                    validation.complete(evidence.status());
-                }, validation::close);
-            }
-            flow.complete(aggregate);
+            projection.validations().forEach(validation -> publishFlowValidation(flow, validation));
+            flow.complete(projection.status());
         }, flow::close);
     }
 
-    /** Preserve source objects and encounter order; only their visual projection is joined. */
-    private Optional<CompactUiFlow> compactUiOnlyFlow(
-            List<UiScenarioLifecycle.PhaseCheckpoint> entries, AtfReportStatus finalStatus) {
-        if (finalStatus != AtfReportStatus.PASS
-                || entries.stream().noneMatch(entry -> "TEST BODY".equals(entry.phase()))
-                || entries.stream().noneMatch(entry -> isUiEvidence(entry.checkpoint()))) {
-            return Optional.empty();
-        }
-        var actions = new java.util.ArrayList<AtfUiActionRecord>();
-        var assertions = new java.util.ArrayList<AtfAssertion>();
-        UiUnifiedFlowCheckpoint terminalScreenshot = null;
-        for (var entry : entries) {
-            UiUnifiedFlowCheckpoint checkpoint = entry.checkpoint();
-            if (entry.phaseStatus() != AtfReportStatus.PASS || checkpoint.status() != AtfReportStatus.PASS
-                    || !checkpoint.apiValidation().isEmpty()
-                    || checkpoint.actions().stream().anyMatch(action ->
-                            action.status().severity() > AtfReportStatus.PASS.severity())
-                    || checkpoint.assertions().stream().anyMatch(assertion ->
-                            assertion.resultStatus() != AtfReportStatus.PASS)) return Optional.empty();
-            actions.addAll(checkpoint.actions());
-            assertions.addAll(checkpoint.assertions());
-            if (shouldPublish(checkpoint.base64Png(), checkpoint.capturePoint())) {
-                if (terminalScreenshot != null
-                        || checkpoint.capturePoint() != ReportScreenshotPolicy.CapturePoint.FINAL
-                        || !"TEST BODY".equals(entry.phase())
-                        || checkpoint.mediaScreenshot()) return Optional.empty();
-                terminalScreenshot = checkpoint;
+    private void publishFlowValidation(AtfReportPorts.Request flow, UiUnifiedFlowProjection.Validation evidence) {
+        var validation = flow.startValidation(evidence.title());
+        publishScope(() -> {
+            switch (evidence) {
+                case UiUnifiedFlowProjection.UiValidation ui -> {
+                    publishActions(validation, ui.actions());
+                    for (var capture : ui.captures()) {
+                        requireTargetForScreenshot(capture.target());
+                        if (capture.media()) validation.mediaScreenshot(capture.title(), capture.base64Png());
+                        else validation.screenshot(capture.title(), capture.base64Png());
+                    }
+                    validation.assertions(ui.assertions());
+                }
+                case UiUnifiedFlowProjection.ApiValidation api -> apiEvidence.publish(validation, api.evidence());
             }
-        }
-        return Optional.of(new CompactUiFlow(List.copyOf(actions), List.copyOf(assertions),
-                terminalScreenshot, AtfReportStatus.PASS));
+            validation.complete(evidence.status());
+        }, validation::close);
     }
-
-    private record CompactUiFlow(List<AtfUiActionRecord> actions, List<AtfAssertion> assertions,
-                                 UiUnifiedFlowCheckpoint terminalScreenshot, AtfReportStatus status) { }
 
     /** Publishes an explicit standalone API trace with nested exchange evidence. */
     void publishApiTrace(String keyword, String title, String target,

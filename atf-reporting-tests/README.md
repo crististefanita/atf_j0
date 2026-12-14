@@ -179,6 +179,7 @@ The projection of the context UI is checked by the component:
 | `TerminalExecutionProjectionTest` + `TerminalApiExecutionReportTest` | strict partial snapshot, 503 followed by unavailable status, typed termination in Execution evidence without fabricated Response details; Extent/fallback retain preview 240, configured budgets, redaction, last-row access and Enter/Space; zero dispatches claim no network execution |
 | `UiTerminalExchangeReportComponentTest` | checkpoint/setup/final/trace and unified flow within/across phases retain a response-free exchange between two PASS neighbors; diagnostics, attempts, totals and keyboard in Extent/fallback with default/custom budgets; verdict-free probes belong to standalone-library `ReportingStandaloneVerdictComponentTest` |
 | `ReportPhaseTimingComponentTest` | Timing typed identical in Extent / fallback snapshots; browser keeps 12/345/0 ms per phase, scenario / class / Overview totals without duplication and the source of execution after expansion; publication remains separate |
+| `UiUnifiedFlowProjectionTest` and `UiCrossPhaseProjectionComponentTest` | Test the typed plan in the library, then verify the same public facade in Extent and fallback. See [unified flow verification](#unified-flow-verification). |
 | `BodyOnlyUnifiedFlowComponentTest` | one eligible TEST BODY UI-only body: one flow with retained actions/observations/assertions, preview 18/240 and mouse/Space/reload in Extent/fallback; typed contracts include API mock PASS/FAIL and multiple captures |
 | `ComponentExecutionDiagnosticReportTest` | exception after PASS comparisons or before the first comparison; Fails invents neither HTTP request/duration nor a failed PASS comparison; empty measured phases and 42 rows in Extent/fallback, preview 240 and keyboard access |
 | Relays | `ExtentReportRuntimeScriptTest` maintains the sources of duration; `ExtentReportSessionContractTest` separates fields API / UI in Fails; `AtfReportEvidenceCssTest` protects the common container and font, supplemented by actual measurements from `NarrowEvidenceReadabilityComponentTest` |
@@ -194,6 +195,17 @@ The projection of the context UI is checked by the component:
 | `UiPhaseExecutionTest` + `UiPhaseTimingLifecycleComponentTest` | separate execution/capture/publication, controlled clock, primary cause, zero/unknown, success/FAIL/SKIP, incomplete setup, failed teardown and cross-phase unified flow |
 | `ReportPhaseDiagnosticTest` | explicit conversion, source phase status, delimited legacy keys, unaltered context and immutable result; the diagnostic port does not create HTTP |
 | `ReportPhaseAuditBrowserComponentTest` | Extent / fallback with zero / one / more exchanges and with / without metadata; JUnit failure, missing association, editorial and closure of diagnosis; Fails excludes PASS phase notes; negative samples for hidden tape, renamed or empty |
+
+<a id="unified-flow-verification"></a>
+### Unified flow verification
+
+| Layer | Coverage |
+|---|---|
+| JVM projection | Proposition, ordered facts, distinct UI/API verdicts, compaction and original capture. |
+| Published report | Intermediate FAIL/SKIP, API-only checkpoint, exact owner, elapsed time and original image in Extent and fallback. |
+| Publication and browser | Scope failure identity, configured previews, disclosure, keyboard return to the exact comparison and renderer parity on the packaged JAR. |
+
+[Reporting contract](../atf-reporting/README.md#unified-flow-projection)
 
 The browser fixture is local and deterministic; does not require a new purchase in Practice Shop. The timed ratio is evidence of component, and the FAIL / WARNING states are deliberate fixture data.
 

@@ -443,6 +443,29 @@ flowchart LR
 
 The common rule of verification is in [test guide](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
 
+<a id="unified-flow-projection"></a>
+### Unified flow projection
+
+Reporting groups the evidence already collected by a phase or by the scenario. It selects a proposition, keeps UI and API verdicts separate, and applies the capture policy before publication.
+
+```mermaid
+flowchart LR
+    Inputs["Ordered checkpoints and phase verdicts"] --> Plan["Projection groups UI and API evidence"]
+    Policy["Capture policy"] --> Plan
+    Plan --> Publish["Publisher opens and closes report scopes"]
+    Publish --> Extent["Extent"]
+    Publish --> Fallback["Fallback"]
+```
+
+| Rule | What the report preserves |
+|---|---|
+| One phase | One proposition with independently owned UI and API validations. |
+| Across phases | Source phase, step, verdict and comparison order. A successful UI-only journey can share one validation if the capture policy leaves at most one final TEST BODY image. |
+| Publication | The original capture and comparison values reach the renderer. The existing scope protocol handles publication failures. |
+
+[Code ownership](src/main/java/atf/reporting/ui/README.md#at-a-glance) · [Verification strategy](../atf-reporting-tests/README.md#unified-flow-verification)
+
+
 <a id="contract-of-the-report"></a>
 <a id="contractul-raportului"></a>
 ## Report contract
