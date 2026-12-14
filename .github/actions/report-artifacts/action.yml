@@ -1,0 +1,29 @@
+name: Govern ATF report artifacts
+description: Check report placement or retain declared native outputs with their integrity manifest.
+inputs:
+  mode:
+    description: Run the layout check or retain original native reports.
+    default: check
+  run-id:
+    description: Unique run name when retaining reports.
+    default: ''
+  run-root:
+    description: Optional isolated native runner directory.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        ATF_REPORT_MODE: ${{ inputs.mode }}
+        ATF_REPORT_RUN_ID: ${{ inputs.run-id }}
+        ATF_REPORT_RUN_ROOT: ${{ inputs.run-root }}
+      run: |
+        args=("$ATF_REPORT_MODE" "$GITHUB_WORKSPACE")
+        if [[ "$ATF_REPORT_MODE" == retain ]]; then
+          args+=("$ATF_REPORT_RUN_ID")
+          if [[ -n "$ATF_REPORT_RUN_ROOT" ]]; then
+            args+=("$ATF_REPORT_RUN_ROOT")
+          fi
+        fi
+        node "$GITHUB_ACTION_PATH/../../../atf-governance-kit/toolkit/bundle/tools/governance/report-artifacts.mjs" "${args[@]}"

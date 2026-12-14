@@ -76,6 +76,22 @@ Run these commands from the producer module. Choose an unused tools revision and
 
 </details>
 
+<a id="test-report-storage"></a>
+
+## Test report storage
+
+Keep the report catalog at [`artifacts/README.md`](../../artifacts/README.md). Each project points to its actual runner settings and selects native report directories in `config/atf-report-artifacts.json`.
+
+- **Check.** The shared control fails when a configured report directory escapes `artifacts`, points through a link or would add generated output to Git.
+- **Retain.** The collector copies originals from the declared native report directories into a fresh `artifacts/runs/<run-id>` and writes a manifest. The native runner supplies the verdict.
+
+```powershell
+node atf-governance-kit/toolkit/bundle/tools/governance/report-artifacts.mjs check .
+node atf-governance-kit/toolkit/bundle/tools/governance/report-artifacts.mjs retain . <run-id> [native-run-root]
+```
+
+[Positive and negative controls](report-artifacts.test.mjs) · [Shared GitHub action](../../.github/actions/report-artifacts/action.yml)
+
 ## Evidence file inventory
 
 Load [the evidence inventory](bundle/tools/evidence/evidence-inventory.mjs) through a pinned toolkit revision that provides it. Call `inventoryEvidence(directory, {excludeFiles})` on a frozen evidence directory outside the source checkout.
