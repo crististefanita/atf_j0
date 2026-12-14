@@ -16,6 +16,17 @@ The package redacts values for publication. The full observation and verdict bel
 | `JsonEvidenceRedactor` | streaming including nesting, Unicode and duplicate fields | do not rewrite the caller input or the data used in combination |
 | `MultipartEvidenceRedactor` | protect multipart fields and their variants of credentials | the structure and policy of the format remain explicit |
 
+<a id="basic-credential-redaction"></a>
+## Basic credentials and report text
+
+| Input | What publication preserves |
+|---|---|
+| Ordinary assertion text | The complete label and comparison identity remain visible. |
+| Authorization header or sensitive field | Reporting masks the supplied credential or field value. |
+| Basic token in free text | Reporting masks a Base64 token whose decoded bytes contain the user and password separator. |
+
+The [standalone contract test](../../../../../test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java) covers token recognition. [Reporting Tests](../../../../../../../atf-reporting-tests/README.md#basic-credential-publication) checks both rendered artifacts.
+
 <a id="projection-order"></a>
 <a id="ordinea-proiecției"></a>
 ## Projection order

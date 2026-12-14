@@ -209,6 +209,11 @@ The projection of the context UI is checked by the component:
 | `ReportPhaseDiagnosticTest` | explicit conversion, source phase status, delimited legacy keys, unaltered context and immutable result; the diagnostic port does not create HTTP |
 | `ReportPhaseAuditBrowserComponentTest` | Extent / fallback with zero / one / more exchanges and with / without metadata; JUnit failure, missing association, editorial and closure of diagnosis; Fails excludes PASS phase notes; negative samples for hidden tape, renamed or empty |
 
+<a id="basic-credential-publication"></a>
+### Basic credential publication
+
+Check the original assertion label and full values in Extent and fallback. The probe also verifies that the output masks synthetic credentials and sensitive fields. [Redaction contract](../atf-reporting/src/main/java/atf/reporting/security/README.md#basic-credential-redaction)
+
 <a id="unified-flow-verification"></a>
 ### Unified flow verification
 
