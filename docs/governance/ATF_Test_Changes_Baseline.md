@@ -3491,3 +3491,43 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-flow-projection-admission"></a>
+## Reporting unified flow admission
+
+[Verification in release](../../release/reporting-flow-projection/README.md)
+
+<details>
+<summary><strong>Reporting unified flow admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FLOW-PROJECTION-EN
+    status: VERIFIED
+    evidenceSha256: 062daf8dc7426ff1f6db7fbf342547022c7fcb73757d3acf36c6ee72c694e625
+    base: 3c5806075242394097c3ffe76b8e5000f8eaa783
+    expires: 2027-01-05
+    reason: Verify typed flow projection, report scope behavior and equivalent renderer evidence.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/flow/BodyOnlyUnifiedFlowProbe.java
+  - id: REPORT-FLOW-PROJECTION-RO
+    status: VERIFIED
+    evidenceSha256: a27e9c98cc2b83a49ee7f0b1f3a893559856d9a868899430557baa511f55c265
+    base: d2baef91e225c9b4452654c62db5bcd298d3fdfe
+    expires: 2027-01-05
+    reason: Verify typed flow projection, report scope behavior and equivalent renderer evidence.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=UiUnifiedFlowProjectionTest,UiCrossPhaseProjectionComponentTest,UiCrossPhaseCompactFlowComponentTest,ExtentUnifiedFlowMultipleScreenshotTest,BodyOnlyUnifiedFlowComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseProjectionComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/profile/UiCrossPhaseCompactFlowComponentTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/ui/ExtentUnifiedFlowMultipleScreenshotTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/support/inspection/flow/BodyOnlyUnifiedFlowProbe.java
+```
+
+</details>
