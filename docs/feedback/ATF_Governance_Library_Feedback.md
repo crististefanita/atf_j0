@@ -201,7 +201,7 @@ testChanges:
     base: d8ee59f448b4d8f95e277d66f233235e9836b63d
     expires: 2027-01-04
     reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-governance-kit,atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
       - atf-console/pom.xml
@@ -214,7 +214,7 @@ testChanges:
     base: f94d5e762cec941d913a69c0b9e6cc5ac71cf39e
     expires: 2027-01-04
     reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
-    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    proof: 'mvn -B -ntp -pl atf-governance-kit,atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - pom.xml
       - atf-console/pom.xml
