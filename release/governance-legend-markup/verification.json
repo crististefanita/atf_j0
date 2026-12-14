@@ -55,5 +55,105 @@
     "previousJarSha256": "1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380",
     "previousPhysicalLogSha256": "c4464faf4226dc5e260f7c780cecfa67b063466f3659b59133b997c9e917876f",
     "releasedPhysicalLogSha256": "9d569ab514402547e09b3cff7b4507ab71d434c7bccdbe78841b7938b470dba9"
+  },
+  "editions": {
+    "main": {
+      "revision": "a56c846f75ec61f038c22c323ecec780b4af89f7",
+      "selector": "DiagramProfilesTest,GovernanceLibraryAdoptionTest,DocumentationAnchorGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationLinkGovernanceTest,DocumentationProseGovernanceTest,DocumentationReadmeStructureGovernanceTest",
+      "suites": [
+        {
+          "suite": "atf.governance.documentation.diagram.DiagramProfilesTest",
+          "cases": 8,
+          "originalXmlSha256": "f14d93ae73b1130fd9e05f301dc2cb76af75ef46408b70476b38c59685bd31e5"
+        },
+        {
+          "suite": "atf.api.tests.governance.library.GovernanceLibraryAdoptionTest",
+          "cases": 4,
+          "originalXmlSha256": "1383f3e8a20e994364c65aba1805b99c23236c11e2429f2fb797b9fccbfd0305"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationAnchorGovernanceTest",
+          "cases": 7,
+          "originalXmlSha256": "efbb93fb873703637cdccbb885db0d7d9e60c1831bbaada01fb9f1cfc800b1ae"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationDiagramGovernanceTest",
+          "cases": 3,
+          "originalXmlSha256": "31fa69e4ae0c39b990aed310fa1639714d1935c0a832dded80c97de803abcd4b"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+          "cases": 4,
+          "originalXmlSha256": "4ecc9b6cb6cd806195873b3046057e42b50e413bc69a9dc0031963732490780f"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationProseGovernanceTest",
+          "cases": 1,
+          "originalXmlSha256": "c5a702533e8f861aa29bf9b2724846c45fddab50c121dacdd700b586eff9be17"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest",
+          "cases": 21,
+          "originalXmlSha256": "87845091e3f7e80d1ff95e563a437c13642dca37c592bd329229b51243395232"
+        }
+      ],
+      "cases": 48,
+      "gitAdmission": {
+        "revision": "db22e6f106d74a50d6d5a1d6894bf3c3296ab8e7",
+        "nativeRevision": "a56c846f75ec61f038c22c323ecec780b4af89f7",
+        "base": "d8ee59f448b4d8f95e277d66f233235e9836b63d",
+        "accepted": true,
+        "logSha256": "44074986eebc1a2df3c161dc092f2ed47d291227efc424bac630997d4ec9e773"
+      }
+    },
+    "main_RO": {
+      "revision": "cc095541450a708873f686d164f5bd9bdda8af18",
+      "selector": "DiagramProfilesTest,GovernanceLibraryAdoptionTest,DocumentationAnchorGovernanceTest,DocumentationDiagramGovernanceTest,DocumentationLinkGovernanceTest,DocumentationProseGovernanceTest,DocumentationReadmeStructureGovernanceTest",
+      "suites": [
+        {
+          "suite": "atf.governance.documentation.diagram.DiagramProfilesTest",
+          "cases": 8,
+          "originalXmlSha256": "0103f9b9447652636b59ec2faedb6cc2fb519db632222a06177b78cbd1ef52f5"
+        },
+        {
+          "suite": "atf.api.tests.governance.library.GovernanceLibraryAdoptionTest",
+          "cases": 4,
+          "originalXmlSha256": "0f106c8f2b4c32ae42b2912d67d68615ddabd50a38be8d66a4b643caa0de24b0"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationAnchorGovernanceTest",
+          "cases": 7,
+          "originalXmlSha256": "57f5eaa0136d984a7e4fdf9726a7fa4f28fb2493664351a209fa82b24a89a40b"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationDiagramGovernanceTest",
+          "cases": 3,
+          "originalXmlSha256": "149908cf5d704ebd71b2ece6b3a58b27a8a299386b9901d3faed2fb791093873"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest",
+          "cases": 4,
+          "originalXmlSha256": "edfc0cd4ad71386c8c7cc70d4f7f1307f36ec39d82f52f64b23ac77985ec316a"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationProseGovernanceTest",
+          "cases": 1,
+          "originalXmlSha256": "96a4f4f771c6ab75e2a7a82c035fe878fca1d8c96d1e83962a967fac52ba76ef"
+        },
+        {
+          "suite": "atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest",
+          "cases": 21,
+          "originalXmlSha256": "66162190de33d5063dbac8cd0258ac8d8737bef2b72e950f650ef9ba0aedb775"
+        }
+      ],
+      "cases": 48,
+      "gitAdmission": {
+        "revision": "38685064b7ba2e963a45299f0041778b0051b05a",
+        "nativeRevision": "cc095541450a708873f686d164f5bd9bdda8af18",
+        "base": "f94d5e762cec941d913a69c0b9e6cc5ac71cf39e",
+        "accepted": true,
+        "logSha256": "44074986eebc1a2df3c161dc092f2ed47d291227efc424bac630997d4ec9e773"
+      }
+    }
   }
 }
