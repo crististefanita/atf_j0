@@ -3531,3 +3531,37 @@ testChanges:
 ```
 
 </details>
+
+<a id="reporting-basic-redaction-admission"></a>
+## Admiterea probelor de mascare Basic
+
+[Verificarea în release](../../release/reporting-basic-redaction/README.md)
+
+<details>
+<summary><strong>Admiterea probelor de mascare Basic</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-BASIC-REDACTION-EN
+    status: VERIFIED
+    evidenceSha256: 81f31838cb30d9df1d790fef9814b605dfa9f07b0b324e3b38105b52291bc674
+    base: ffa420a92ad5d044d44020dee563414e7e66bc1c
+    expires: 2027-01-05
+    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
+  - id: REPORT-BASIC-REDACTION-RO
+    status: VERIFIED
+    evidenceSha256: f784c0f34a8e297b94447c55a351f39dc8c3767f1934370dd72a1298dac865d4
+    base: 28a47ff257ef569cf2ad44c6971a0d3b5f2fa20b
+    expires: 2027-01-05
+    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
+    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
+```
+
+</details>
