@@ -5,7 +5,7 @@
 
 Un singur producător deține mecanismele portabile de guvernanță. Fiecare proiect declară domeniul obligatoriu, politica și punctele native de intrare. Un wrapper adaptează rezultatul; nu recreează un parser și nu slăbește autoritatea originală de acceptanță.
 
-Coordonata este `atf.api:atf-governance-kit:1.0.0-g19`, cu dependența fixată `atf.api:atf-core:1.0.0-c6`. Recipisele publicării și ale consumatorilor califică separat intrările exacte de sursă și binar.
+[Ghidul binar](../lib/README.Governance.md) indică perechea JAR/POM selectată. POM-ul sursă declară dependența Core folosită la construirea bibliotecii.
 
 ## Responsabilități și execuție
 
@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — implementare și răspundere</summary>
+<summary><strong>Legendă — implementare și răspundere</strong></summary>
 
 - Biblioteca deține parsarea, traversarea și algoritmii portabili.
 - Profilul furnizează subiecte, praguri, excluderi și relații așteptate.

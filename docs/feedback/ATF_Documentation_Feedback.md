@@ -69,13 +69,11 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 
 [Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Ghidul Reporting](../../atf-reporting/README.md)
 
-## DOC-DIAGRAM-BOLD-LEGEND — marcajul standard al legendei
+<a id="doc-diagram-bold-legend"></a>
+<a id="doc-diagram-bold-legend--canonical-summary-markup"></a>
+<a id="doc-diagram-bold-legend--marcajul-standard-al-legendei"></a>
 
-Verificarea compusă pentru Markdown recunoaște deja titlurile de legendă îngroșate. Regula autonomă pentru diagrame și verificarea legendelor HTML cer încă text simplu. Whist folosește un adaptor de compatibilitate pentru Governance Kit.
-
-- Acceptă o singură pereche de taguri `<strong>` în jurul unui titlu valid `Legendă` sau `Legend`.
-- Respinge titlurile lipsă, tagurile fără pereche, legendele plasate incorect și conținutul fără elemente de listă.
-- Adaugă cazuri pozitive și negative în testele bibliotecii. Elimină adaptorul Whist după adoptarea bibliotecii verificate.
+[Contractul pentru marcajul legendelor](../practices/README_Atf_DocumentationBestPractices.md#legend-summary-markup)
 
 <details>
 <summary><strong>Rutele de lectură ale arhitecturii</strong></summary>

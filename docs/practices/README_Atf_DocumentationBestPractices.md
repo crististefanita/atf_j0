@@ -284,6 +284,12 @@ Pattern-ul obligatoriu este:
 
 <a id="formal-criteria-for-a-tb-exception"></a>
 <a id="criteriul-formal-pentru-o-excepție-tb"></a>
+<a id="legend-summary-markup"></a>
+
+### Marcajul titlului legendei
+
+Folosește `<summary>Legendă — domeniu</summary>` sau încadrează titlul întreg într-un singur element `<strong>`. Regula Mermaid și verificarea HTML statică acceptă ambele forme. Păstrează o singură legendă colapsată imediat sub diagramă sau figură și explică relațiile prin puncte de listă.
+
 ### Criteriul formal pentru o excepție `TB`
 
 O diagramă `TB` este acceptată numai dacă toate condițiile următoare sunt adevărate:

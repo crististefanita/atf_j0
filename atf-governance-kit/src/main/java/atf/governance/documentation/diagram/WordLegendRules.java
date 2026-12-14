@@ -18,7 +18,8 @@ public final class WordLegendRules {
     private static final Pattern DETAILS = Pattern.compile("(?i)^<details(?:\\s[^>]*)?>\\s*$");
     private static final Pattern SUMMARY = Pattern.compile("(?is)<summary\\b[^>]*>(.*?)</summary\\s*>");
     private static final Pattern FIGURE = Pattern.compile("(?is)<figure\\b[^>]*>.*?</figure\\s*>");
-    private static final Pattern HTML_LEGEND = Pattern.compile("(?is)^\\s*<details([^>]*)>\\s*<summary\\b[^>]*>([^<]+)</summary>\\s*<ul>\\s*(.*?)</ul>\\s*</details>");
+    private static final Pattern HTML_LEGEND = Pattern.compile("(?is)^\\s*<details([^>]*)>\\s*<summary\\b[^>]*>("
+            + DocumentationLegendRules.PLAIN_OR_STRONG_LABEL + ")</summary>\\s*<ul>\\s*(.*?)</ul>\\s*</details>");
     private static final Pattern ITEM = Pattern.compile("(?is)<li>(.*?)</li>");
     private WordLegendRules() { }
 

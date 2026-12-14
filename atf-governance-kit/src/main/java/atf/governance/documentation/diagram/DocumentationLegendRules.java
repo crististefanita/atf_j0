@@ -8,7 +8,9 @@ import java.util.regex.Pattern;
 
 /** Keeps diagram explanations collapsed, structurally complete and easy to scan. */
 public final class DocumentationLegendRules {
-    private static final Pattern SUMMARY = Pattern.compile("(?i)<summary>\\s*Legend(?:ă)?\\b[^<]*</summary>");
+    static final String PLAIN_OR_STRONG_LABEL = "(?:[^<]+|\\s*<strong>[^<]+</strong>\\s*)";
+    private static final Pattern SUMMARY = Pattern.compile("(?i)<summary>(" + PLAIN_OR_STRONG_LABEL + ")</summary>");
+    private static final Pattern TITLE = Pattern.compile("(?iuU)Legend(?:ă)?\\b.*");
     private static final Pattern BULLET = Pattern.compile("^-\\s+\\S.*");
 
     public static void validate(Path path, Path root, List<String> lines, int diagramEnd, List<Violation> violations) {
@@ -19,7 +21,7 @@ public final class DocumentationLegendRules {
             return;
         }
         int summary = nextContent(lines, opening + 1);
-        if (summary == lines.size() || !SUMMARY.matcher(lines.get(summary).trim()).matches()) {
+        if (summary == lines.size() || !isLegendSummary(lines.get(summary))) {
             add(violations, "DOC-DIAG-LEGEND", path, root, opening,
                     "legend must start with an explicit Legend or Legendă summary");
             return;
@@ -52,6 +54,11 @@ public final class DocumentationLegendRules {
             }
         }
         add(violations, "DOC-DIAG-LEGEND", path, root, opening, "legend has no closing </details>");
+    }
+
+    private static boolean isLegendSummary(String line) {
+        var summary = SUMMARY.matcher(line.strip());
+        return summary.matches() && TITLE.matcher(summary.group(1).replaceAll("(?i)</?strong>", "").strip()).matches();
     }
 
     private static int nextContent(List<String> lines, int start) {
