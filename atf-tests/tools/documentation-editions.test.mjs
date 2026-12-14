@@ -9,6 +9,7 @@ import {
   compareDocumentationEditions,
   inspectDocumentationEditions,
   markdownContract,
+  verifyCurrentDocumentation,
   verifyReviewedDocumentation
 } from './documentation-editions.mjs';
 
@@ -96,6 +97,43 @@ test('accepts parallel editions with translated labels and matching Markdown str
   const result = compareDocumentationEditions(roots.english, roots.romanian);
   assert.deepEqual(result.problems, []);
   assert.equal(result.documents, 2);
+});
+
+test('the published pair requires a shared review, committed source and language-only policy differences', t => {
+  const {root, git, write, commit} = documentationRepository(t);
+  const policyPath = 'config/atf-governance-policy.json';
+  const reviewPath = 'config/documentation-editions.json';
+  write(policyPath, '{"schemaVersion":1,"documentationLanguage":"ro","checkLinks":true}\n');
+  write('README.md', '# ATF\n\nContract românesc.\n');
+  write('src/Contract.java', 'class Contract {}\n');
+  const romanian = commit('Write Romanian edition');
+  git('switch', '-c', 'main');
+  write(policyPath, '{"schemaVersion":1,"documentationLanguage":"en","checkLinks":true}\n');
+  write('README.md', '# ATF\n\nEnglish contract.\n');
+  const english = commit('Write English edition');
+  const {review} = inspectDocumentationEditions(root, english, romanian);
+  write(reviewPath, JSON.stringify(review));
+  const pinnedEnglish = commit('Pin English review');
+  git('switch', 'main_RO');
+  write(reviewPath, JSON.stringify(review));
+  const pinnedRomanian = commit('Pin Romanian review');
+
+  const accepted = verifyCurrentDocumentation(root, 'main', 'main_RO');
+  assert.deepEqual(accepted.problems, []);
+  assert.equal(accepted.englishCommit, pinnedEnglish);
+  assert.equal(accepted.romanianCommit, pinnedRomanian);
+
+  write(reviewPath, JSON.stringify({...review, documents: 10}));
+  write(policyPath, '{"schemaVersion":1,"documentationLanguage":"ro","checkLinks":false}\n');
+  write('src/Contract.java', 'class Contract { int drift; }\n');
+  write('Extra.MD', '# Ediție suplimentară\n');
+  const changedRomanian = commit('Change the Romanian review, policy and shared code');
+  const {problems} = verifyCurrentDocumentation(root, 'main', 'main_RO');
+  assert.ok(problems.includes('Both published editions must contain the same review record.'));
+  assert.ok(problems.includes('Governance policy differs beyond documentationLanguage.'));
+  assert.ok(problems.includes('Shared committed file differs: src/Contract.java'));
+  assert.ok(problems.includes('Missing Markdown counterpart: Extra.MD'));
+  assert.equal(git('rev-parse', 'main_RO'), changedRomanian);
 });
 
 test('ignores trailing blank lines while preserving internal Markdown structure', t => {
@@ -385,4 +423,13 @@ test('pins a reviewed Romanian commit and detects later English documentation dr
   assert.ok(verifyReviewedDocumentation(root, pinnedEnglishCommit).problems
     .includes('Documentation changed since the recorded bilingual review.'),
     'the published Romanian branch must still match the pinned documentation review');
+
+  const changedRomanianCommit = git('rev-parse', 'main_RO');
+  const current = inspectDocumentationEditions(root, pinnedEnglishCommit, changedRomanianCommit);
+  const misstated = {...current.review, romanianCommit};
+  write('config/documentation-editions.json', JSON.stringify(misstated, null, 2) + '\n');
+  const incorrectPin = commit('Record updated prose against the old Romanian commit');
+  assert.ok(verifyReviewedDocumentation(root, incorrectPin).problems
+    .includes('Documentation changed since the recorded bilingual review.'),
+    'the reviewed digest must identify the Romanian commit that the record names');
 });

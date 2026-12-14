@@ -6,11 +6,11 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-Reporting failures observed in the consumer receive [permanent regression](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) in the manufacturer: mock / contract and browser after the affected boundary, then accepting JAR in TMP. binary consumption should not keep the harness in the reactor.
+J0 adds a [permanent regression](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) for Reporting defects found by consumers. Start with the smallest check that can reproduce the defect. Use a real browser when the failure depends on rendering or interaction.
 
-The guide explains where a test belongs, how to choose the lowest level that can prove the behavior, and how to move from a local check to composition or rendering proof. The matrix reflects executable annotations in the live code; filling every cell is not a goal, and the matrix contains no test counts.
+J0 maintains the shared harness. Consumers qualify the published JAR in an isolated checkout and keep their own acceptance tests. The module matrix reflects the test levels declared in source.
 
-**Quick trails:** [minimum level](#alegerea-nivelului) · [consumer component audit](#auditul-componentelor-consumerilor) · [individual and suite business acceptance](#acceptanța-business-individual-și-prin-suită) · [Disclosure in browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [safe running](#rulare-și-dovada-randată).
+**Quick links** · [Test level](#alegerea-nivelului) · [Consumer component audit](#auditul-componentelor-consumerilor) · [Business acceptance](#acceptanța-business-individual-și-prin-suită) · [Expandable sections in the browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Execution and rendered evidence](#rulare-și-dovada-randată)
 
 <a id="canonical-verification-path"></a>
 <a id="traseul-canonic-al-unei-verificări"></a>

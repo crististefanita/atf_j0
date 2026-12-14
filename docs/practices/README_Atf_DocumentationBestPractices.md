@@ -493,17 +493,23 @@ Official documentation describes the current API, ownership, configuration, limi
 
 Branch `main` contains English documentation; `main_RO` contains its Romanian counterpart. Code and configuration remain identical apart from the declared documentation language. Preserve commands, API identifiers, paths and anchors when translating prose and diagram labels.
 
-Use the three commands at different points in the review. The compared Markdown inventory is recorded in `config/documentation-editions.json`. Package identity lives in `lib/library-provenance.json`.
+The paired Markdown review lives in `config/documentation-editions.json`. Package identity lives in `lib/library-provenance.json`.
 
-- `compare` checks both working copies, including shared code and configuration. `inspect` compares the Markdown in two named commits before publication. `verify` compares the reviewed English commit with the current Romanian branch on `origin`.
-- Links to the maintained editions of `atf_j1`, `whist` and `chess` select `main` in English and `main_RO` in Romanian.
-- Host, repository and document-path differences remain errors.
+| Stage | Check |
+|---|---|
+| Working copies | `compare` checks Markdown and shared code and configuration. |
+| Prepared commits | `inspect` compares both Markdown inventories and produces the review record. |
+| Release source | `verify` checks the pinned English commit against the published Romanian edition. |
+| Published branches | `verify-current` checks the review record on both branches, its pinned Markdown and the shared files, including JAR/POM pairs. |
 
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <main-worktree> <main_RO-worktree>
 node atf-tests/tools/documentation-editions.mjs inspect <repository> <English-ref> <Romanian-ref>
 node atf-tests/tools/documentation-editions.mjs verify <repository> <English-commit>
+node atf-tests/tools/documentation-editions.mjs verify-current <repository> origin/main origin/main_RO
 ~~~
+
+The [CI edition check](../../.github/workflows/documentation-editions.yml) retains its verdict with both commit identities. Links to the maintained editions of `atf_j1`, `whist` and `chess` select `main` in English and `main_RO` in Romanian. Keep the host, repository and document path aligned.
 
 Translation does not allow the change of an oracle, the library's co-ordinate or the registered Git base. Language governance includes positive and negative fixtures, and factual controls keep numerical and ownership checks.
 

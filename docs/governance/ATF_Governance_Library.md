@@ -5,7 +5,7 @@
 The shared library separates mechanism from policy: maintain an algorithm fix once while each project verifies its own requirements. The [binary guide](../../lib/README.Governance.md) describes the coordinate and integration.
 
 - The producer qualifies the selected Maven pair. Each consumer verifies the loaded JAR and runs its native checks.
-- Use `GOV-DOC-TABLE-FIT` for selected cells with long visible text. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
+- Compact table checks report `DOC-TABLE-FIT` when a run of visible text exceeds the column budget. [Compact-table contract](../../atf-governance-kit/README.md#mechanisms-and-local-policy)
 - The project chooses the command, deadline and capture for pre-build admission and owned-process cleanup.
 
 | Layer | Shared | Local |

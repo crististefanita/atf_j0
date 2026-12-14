@@ -14,7 +14,7 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 | Boundary | Owner and authority |
 |---|---|
 | source-library prose and examples | module README, code and native tests in J0 |
-| house style and edition parity | [documentation standard](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), documentation governance and the commit-pinned edition comparator |
+| house style and edition parity | [Documentation standard](../practices/README_Atf_DocumentationBestPractices.md#maintained-language-editions), with a CI verdict for the published pair |
 | consumer scenarios and shared nonlibrary criteria | J1; independent acceptance remains with each consumer |
 
 <a id="doc-testing-guide-native-admission"></a>
