@@ -248,6 +248,12 @@ question → brief orientation → diagram → collapsed legend → contract →
 
 <a id="formal-criteria-for-a-tb-exception"></a>
 <a id="criteriul-formal-pentru-o-excepție-tb"></a>
+<a id="legend-summary-markup"></a>
+
+### Legend summary markup
+
+Use `<summary>Legend — scope</summary>` or wrap the entire title in one `<strong>` element. The Mermaid rule and the static HTML check accept both forms. Keep one collapsed legend directly below the diagram or figure and explain its relationships in bullets.
+
 ### Formal criteria for a `TB` exception
 
 A `TB` diagram is accepted only if all of the following are true:

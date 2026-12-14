@@ -69,13 +69,11 @@ Close per consumer only after its source inventory, diagnostics, suite enrollmen
 
 [Standard](../practices/README_Atf_DocumentationBestPractices.md) · [Reporting guide](../../atf-reporting/README.md)
 
-## DOC-DIAGRAM-BOLD-LEGEND — canonical summary markup
+<a id="doc-diagram-bold-legend"></a>
+<a id="doc-diagram-bold-legend--canonical-summary-markup"></a>
+<a id="doc-diagram-bold-legend--marcajul-standard-al-legendei"></a>
 
-The composite Markdown check already reads bold legend titles. The standalone diagram rule and the HTML legend check still expect plain text. Whist uses a compatibility adapter for its pinned Governance Kit.
-
-- Accept one `<strong>` wrapper around a valid `Legend` or `Legendă` title.
-- Keep rejecting missing titles, unmatched tags, misplaced legends and bodies without list items.
-- Add positive and negative fixtures at the library boundary. Remove the Whist adapter after it consumes the verified library.
+[Legend markup contract](../practices/README_Atf_DocumentationBestPractices.md#legend-summary-markup)
 
 <details>
 <summary><strong>Architecture reader routes</strong></summary>

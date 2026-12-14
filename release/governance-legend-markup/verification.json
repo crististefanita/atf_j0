@@ -1,0 +1,59 @@
+{
+  "schema": "atf.governance.legend-markup.v1",
+  "package": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g20",
+    "jar": "lib/atf-governance-kit-1.0.0-g20.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g20.pom",
+    "jarSha256": "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46",
+    "pomSha256": "d9f203e0ae82534d79065e8c1f5c0b310e8524a51ff3bc2829a671e1d9c651fd"
+  },
+  "source": {
+    "revision": "b1e8034945542e075c12e285820ec756ede86453",
+    "inputsSha256": "003580fce4842c0b550c7d815200a99ad4b347b0e435e8220923df8ecb0ed037"
+  },
+  "native": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reportFiles": [
+      "TEST-atf.governance.BinaryConsumerTest.xml",
+      "TEST-atf.governance.GovernanceKitTest.xml",
+      "TEST-atf.governance.documentation.diagram.DiagramProfilesTest.xml"
+    ],
+    "caseIdentities": [
+      "atf.governance.BinaryConsumerTest#independentConsumerLoadsAnArchiveAndExecutesNegativeAndRepairedRules(Path)",
+      "atf.governance.GovernanceKitTest#anchorLexerIgnoresQuotedAttributesCommentsAndLiteralExamples",
+      "atf.governance.GovernanceKitTest#disclosureFactsPreserveBodyFormattingAndExactBooleanAttributes",
+      "atf.governance.GovernanceKitTest#edgeLabelPolicyRetainsBothApprovedNativeContracts(Path)",
+      "atf.governance.GovernanceKitTest#graphFactsDoNotCountArrowsInsideLabelsOrComments",
+      "atf.governance.GovernanceKitTest#lexicalFactsRetainPositionsAndRespectFenceLengthsEscapesAndInlineCode",
+      "atf.governance.GovernanceKitTest#parserAndCoreLexerSeparateActualReferencesFromUnicodeCommentsAndLiterals",
+      "atf.governance.GovernanceKitTest#publicationAdmissionBindsPairInputsAndNativeQualification(Path)",
+      "atf.governance.GovernanceKitTest#ruleAdmissionRefusesEmptyMissingAndInvalidExecutions(Path)",
+      "atf.governance.GovernanceKitTest#scopeRejectsMissingEmptyDuplicateAndEscapingInputs(Path)",
+      "atf.governance.GovernanceKitTest#secureXmlFactsRejectDoctypeAndKeepConsumerSpecificCoordinates",
+      "atf.governance.GovernanceKitTest#structureChecksExplainNegativeAndRepairedMarkdown",
+      "atf.governance.GovernanceKitTest#styleNegativeAndRepairUseTheSamePublicFacade(Path)",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#bothLegendChecksRejectInvalidTitlesAndKeepStructuralDiagnostics",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#executableStatementFactsPreservePhysicalLinesAndIgnoreCommentsAndInitialization",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#flowAndNestedDirectionsUseCanonicalFactsWhileSequenceAndLiteralExamplesKeepMeaning",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#legendBodyFindingsRetainPhysicalLinesAndExplicitMarkerPolicy",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#moduleProfilesGovernVisibleOrientationMapLabelsAndOwnedPackageNotes",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#simpleMermaidAndStaticHtmlAcceptTheSameLocalizedLegendTitles",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#staticHtmlLegendsBindActualFiguresAndDoNotInferRenderedMeaning",
+      "atf.governance.documentation.diagram.DiagramProfilesTest#wordLegendsRetainAdjacentDisclosureAndOriginalNegativeRepairBoundaries"
+    ],
+    "sealedAt": "2026-12-14T12:30:54.226Z"
+  },
+  "legendRegression": {
+    "suite": "atf.governance.documentation.diagram.DiagramProfilesTest",
+    "originalXmlSha256": "ae747e06a1056e0e9f682a06350c7e2297cb965e5899ae7a1bcba0b0f0f72417",
+    "expectedBefore": "DOC-DIAG-LEGEND",
+    "beforeLogSha256": "274868375abbaeedc795f8c3fffb72e31c3949dbf0dd5006a258eb91bb75486b",
+    "previousJar": "1.0.0-g19",
+    "previousJarSha256": "1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380",
+    "previousPhysicalLogSha256": "c4464faf4226dc5e260f7c780cecfa67b063466f3659b59133b997c9e917876f",
+    "releasedPhysicalLogSha256": "9d569ab514402547e09b3cff7b4507ab71d434c7bccdbe78841b7938b470dba9"
+  }
+}

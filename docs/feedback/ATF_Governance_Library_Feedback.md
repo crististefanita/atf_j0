@@ -190,3 +190,38 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Technical control for Governance Kit legend markup</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-BOLD-LEGEND-EN
+    status: ACTIVE
+    base: d8ee59f448b4d8f95e277d66f233235e9836b63d
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/diagram/DocumentationLegendRules.java
+      - atf-governance-kit/src/main/java/atf/governance/documentation/diagram/WordLegendRules.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java
+  - id: GOV-BOLD-LEGEND-RO
+    status: ACTIVE
+    base: f94d5e762cec941d913a69c0b9e6cc5ac71cf39e
+    expires: 2027-01-04
+    reason: Verify native legend acceptance, negative controls and admission of the selected Maven pair.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DiagramProfilesTest,TestChangeGovernanceTest,GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - pom.xml
+      - atf-console/pom.xml
+      - atf-governance-kit/pom.xml
+      - atf-governance-kit/src/main/java/atf/governance/documentation/diagram/DocumentationLegendRules.java
+      - atf-governance-kit/src/main/java/atf/governance/documentation/diagram/WordLegendRules.java
+      - atf-governance-kit/src/test/java/atf/governance/documentation/diagram/DiagramProfilesTest.java
+```
+
+</details>
