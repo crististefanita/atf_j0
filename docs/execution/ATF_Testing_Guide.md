@@ -6,11 +6,11 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Defectele Reporting observate în consumeri primesc [regresie permanentă](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) la producător: mock/contract și browser după boundary-ul afectat, apoi acceptarea JAR-ului în TMP. Consumerul binar nu trebuie să păstreze harness-ul în reactor.
+J0 adaugă o [regresie permanentă](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) pentru defectele Reporting găsite de consumatori. Începe cu cea mai mică probă care reproduce defectul. Folosește un browser real când problema depinde de randare sau interacțiune.
 
-Ghidul explică unde aparține un test, cum alegem cel mai mic nivel care poate dovedi comportamentul și cum trecem de la o verificare locală la proof de compoziție sau randare. Matricea reflectă adnotările executabile din codul live; nu este un obiectiv de a umple fiecare celulă și nu conține count-uri de teste.
+J0 întreține pachetul de teste comune. Consumatorii califică JAR-ul publicat într-un checkout izolat și păstrează propriile teste de acceptanță. Matricea modulelor reflectă nivelurile de test declarate în sursă.
 
-**Trasee rapide:** [nivelul minim](#alegerea-nivelului) · [assert auditabil](#auditul-componentelor-consumerilor) · [failure și vecin sănătos](#acceptanța-business-individual-și-prin-suită) · [disclosure în browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [rulare sigură](#rulare-și-dovada-randată).
+**Legături rapide** · [Nivelul de test](#alegerea-nivelului) · [Auditul componentelor consumatorilor](#auditul-componentelor-consumerilor) · [Acceptanța regulilor de business](#acceptanța-business-individual-și-prin-suită) · [Secțiuni expandabile în browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Rulare și dovezi din randare](#rulare-și-dovada-randată)
 
 <a id="canonical-verification-path"></a>
 <a id="traseul-canonic-al-unei-verificări"></a>

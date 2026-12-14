@@ -1,0 +1,49 @@
+name: Documentation editions
+
+on:
+  push:
+    branches: [main, main_RO]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: j0-documentation-editions
+  cancel-in-progress: true
+
+jobs:
+  verify-editions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test the comparator
+        run: node --test atf-tests/tools/documentation-editions.test.mjs
+      - name: Verify the published English and Romanian pair
+        id: verify
+        shell: bash
+        run: |
+          evidence="$RUNNER_TEMP/documentation-editions"
+          mkdir -p "$evidence"
+          status=0
+          node atf-tests/tools/documentation-editions.mjs verify-current . origin/main origin/main_RO \
+            > "$evidence/verdict.json" 2> "$evidence/diagnostics.txt" || status=$?
+          printf '%s\n' "$status" > "$evidence/exit-code.txt"
+          cat "$evidence/verdict.json"
+          cat "$evidence/diagnostics.txt" >&2
+          exit "$status"
+      - name: Retain the edition verdict
+        if: ${{ !cancelled() && steps.verify.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-editions-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/documentation-editions/
+          if-no-files-found: error

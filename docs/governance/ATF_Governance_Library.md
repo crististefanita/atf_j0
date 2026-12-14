@@ -5,7 +5,7 @@
 Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../../lib/README.Governance.md) descrie coordonata și integrarea.
 
 - Producătorul califică perechea Maven selectată. Fiecare consumator verifică JAR-ul încărcat și rulează probele native.
-- Folosește `GOV-DOC-TABLE-FIT` pentru celulele selectate cu text vizibil lung. [Contractul tabelelor compacte](../../atf-governance-kit/README.md#mecanisme-și-politică-locală)
+- Verificarea tabelelor compacte emite `DOC-TABLE-FIT` când o secvență de text vizibil depășește bugetul coloanei. [Contractul tabelelor compacte](../../atf-governance-kit/README.md#mecanisme-și-politică-locală)
 - Proiectul alege comanda, termenul și capturarea pentru admiterea înainte de compilare și oprirea proceselor deținute.
 
 | Nivel | Comun | Local |

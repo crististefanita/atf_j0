@@ -539,17 +539,23 @@ Documentația oficială descrie API curent, ownership-ul, configurația, limitel
 
 Ramura `main` conține documentația în engleză; `main_RO` conține ediția română corespondentă. Codul și configurația rămân identice, cu excepția limbii declarate a documentației. Păstrează comenzile, identificatorii API, căile și ancorele când traduci proza și etichetele diagramelor.
 
-Folosește cele trei comenzi în etape diferite ale reviziei. Inventarul Markdown verificat este consemnat în `config/documentation-editions.json`. Identitatea pachetelor rămâne în `lib/library-provenance.json`.
+Revizia Markdown pentru pereche se păstrează în `config/documentation-editions.json`. Identitatea pachetelor este în `lib/library-provenance.json`.
 
-- `compare` verifică ambele copii de lucru, inclusiv codul și configurația comună. `inspect` compară documentele Markdown din două commit-uri înainte de publicare. `verify` compară commit-ul EN revizuit cu ramura RO curentă din `origin`.
-- Linkurile către edițiile întreținute ale `atf_j1`, `whist` și `chess` selectează `main` în engleză și `main_RO` în română.
-- Diferențele de host, repository și cale a documentului rămân erori.
+| Etapă | Verificare |
+|---|---|
+| Copii de lucru | `compare` verifică documentația Markdown, codul și configurația comună. |
+| Commit-uri pregătite | `inspect` compară inventarele Markdown și produce recipisa de revizie. |
+| Sursă de release | `verify` verifică commit-ul EN fixat față de ediția RO publicată. |
+| Ramuri publicate | `verify-current` verifică recipisa ambelor ramuri, documentația fixată și fișierele comune, inclusiv perechile JAR/POM. |
 
 ~~~powershell
 node atf-tests/tools/documentation-editions.mjs compare <main-worktree> <main_RO-worktree>
 node atf-tests/tools/documentation-editions.mjs inspect <repository> <English-ref> <Romanian-ref>
 node atf-tests/tools/documentation-editions.mjs verify <repository> <English-commit>
+node atf-tests/tools/documentation-editions.mjs verify-current <repository> origin/main origin/main_RO
 ~~~
+
+[Verificarea edițiilor în CI](../../.github/workflows/documentation-editions.yml) păstrează verdictul cu identitatea ambelor commit-uri. Linkurile către edițiile întreținute ale `atf_j1`, `whist` și `chess` selectează `main` în engleză și `main_RO` în română. Păstrează același host, repository și aceeași cale a documentului.
 
 Traducerea nu autorizează schimbarea unui oracol, a coordonatei bibliotecii sau a bazei Git înregistrate. Guvernanța limbii include fixture-uri pozitive și negative, iar controalele factuale păstrează verificările numerice și de ownership.
 

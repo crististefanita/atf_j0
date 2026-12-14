@@ -14,7 +14,7 @@ J0 deține documentația bibliotecilor sursă și a regresiilor Reporting. Crite
 | Limită | Owner și autoritate |
 |---|---|
 | proză și exemple ale bibliotecilor sursă | README-ul modulului, codul și testele native din J0 |
-| stil comun și paritatea edițiilor | [standardul documentar](../practices/README_Atf_DocumentationBestPractices.md#technical-prose-review), guvernanța documentației și comparatorul edițiilor fixate pe commit |
+| stil comun și paritatea edițiilor | [Standardul documentar](../practices/README_Atf_DocumentationBestPractices.md#maintained-language-editions), cu verdict în CI pentru perechea publicată |
 | scenarii ale consumerilor și criterii comune din afara bibliotecilor | J1; acceptanța independentă rămâne la fiecare consumer |
 
 <a id="doc-testing-guide-native-admission"></a>

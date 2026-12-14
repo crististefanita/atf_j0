@@ -12,6 +12,7 @@ export const documentationEditionsPolicy = Object.freeze({
 });
 
 const COMMIT = /^[a-f0-9]{40}$/;
+const LANGUAGE_POLICY = 'config/atf-governance-policy.json';
 const utf8 = new TextDecoder('utf-8', {fatal: true});
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -36,11 +37,17 @@ function listedFiles(root) {
 }
 
 function readPolicy(root) {
-  const value = JSON.parse(readFileSync(join(root, 'config/atf-governance-policy.json'), 'utf8'));
+  const value = JSON.parse(readFileSync(join(root, LANGUAGE_POLICY), 'utf8'));
   if (value?.schemaVersion !== 1 || !['en', 'ro'].includes(value.documentationLanguage)) {
     throw new Error(`${root}: expected schemaVersion 1 and documentationLanguage en|ro`);
   }
   return value;
+}
+
+function sharedPolicy(policy) {
+  const shared = {...policy};
+  delete shared.documentationLanguage;
+  return shared;
 }
 
 function stripFragment(destination) {
@@ -209,12 +216,10 @@ function sameNonMarkdownTree(englishRoot, romanianRoot, problems) {
       problems.push(`Non-Markdown file has no counterpart: ${path}`);
       continue;
     }
-    if (path.replaceAll('\\', '/') === 'config/atf-governance-policy.json') {
-      const en = readPolicy(englishRoot), ro = readPolicy(romanianRoot);
-      const enCopy = {...en}, roCopy = {...ro};
-      delete enCopy.documentationLanguage;
-      delete roCopy.documentationLanguage;
-      if (!isDeepStrictEqual(enCopy, roCopy)) problems.push('Governance policy differs beyond documentationLanguage.');
+    if (path === LANGUAGE_POLICY) {
+      if (!isDeepStrictEqual(sharedPolicy(readPolicy(englishRoot)), sharedPolicy(readPolicy(romanianRoot)))) {
+        problems.push('Governance policy differs beyond documentationLanguage.');
+      }
       continue;
     }
     const enBytes = readFileSync(join(englishRoot, path));
@@ -277,7 +282,7 @@ function git(project, args, input) {
     input, windowsHide: true, maxBuffer: 128 * 1024 * 1024, timeout: 30_000,
     env: {...process.env, GIT_TERMINAL_PROMPT: '0'}
   });
-  if (run.status !== 0) throw new Error('Cannot read documentation Git input: ' + args[0]);
+  if (run.status !== 0) throw new Error('Cannot read documentation Git input: ' + args[0], {cause: run.error});
   return run.stdout;
 }
 
@@ -308,7 +313,7 @@ function filesAt(project, commit, paths) {
 
 function readMarkdownEdition(project, commit) {
   const paths = git(project, ['ls-tree', '-r', '--name-only', '-z', commit]).toString().split('\0')
-    .filter(path => path.endsWith('.md'));
+    .filter(path => path.toLowerCase().endsWith('.md'));
   if (!paths.length) throw new Error('Empty documentation inventory at ' + commit);
   return filesAt(project, commit, paths);
 }
@@ -335,9 +340,8 @@ export function inspectDocumentationEditions(project, englishRef, romanianRef) {
   const englishFiles = readMarkdownEdition(project, englishCommit);
   const romanianFiles = readMarkdownEdition(project, romanianCommit);
   const problems = [];
-  const enPolicyPath = 'config/atf-governance-policy.json';
-  const enPolicy = JSON.parse(utf8.decode(filesAt(project, englishCommit, [enPolicyPath]).get(enPolicyPath)));
-  const roPolicy = JSON.parse(utf8.decode(filesAt(project, romanianCommit, [enPolicyPath]).get(enPolicyPath)));
+  const enPolicy = readCommittedPolicy(project, englishCommit);
+  const roPolicy = readCommittedPolicy(project, romanianCommit);
   if (enPolicy.documentationLanguage !== 'en') problems.push('English edition must declare documentationLanguage=en.');
   if (roPolicy.documentationLanguage !== 'ro') problems.push('Romanian edition must declare documentationLanguage=ro.');
 
@@ -357,30 +361,65 @@ export function inspectDocumentationEditions(project, englishRef, romanianRef) {
   return {englishCommit, romanianCommit, problems, documents: englishFiles.size, review};
 }
 
+function readCommittedPolicy(project, commit) {
+  return JSON.parse(utf8.decode(filesAt(project, commit, [LANGUAGE_POLICY]).get(LANGUAGE_POLICY)));
+}
+
+function verifyPairAt(project, englishCommit, currentRomanianCommit) {
+  const reviewPath = documentationEditionsPolicy.reviewPath;
+  const bytes = filesAt(project, englishCommit, [reviewPath]).get(reviewPath);
+  const recorded = JSON.parse(utf8.decode(bytes));
+  const pinnedRomanianCommit = recorded?.romanianCommit;
+  if (recorded?.schemaVersion !== 2 || !COMMIT.test(pinnedRomanianCommit ?? '')) {
+    throw new Error('A pinned Romanian documentation commit is required.');
+  }
+  git(project, ['merge-base', '--is-ancestor', pinnedRomanianCommit, currentRomanianCommit]);
+  const current = inspectDocumentationEditions(project, englishCommit, currentRomanianCommit);
+  const pinned = currentRomanianCommit === pinnedRomanianCommit
+    ? current : inspectDocumentationEditions(project, englishCommit, pinnedRomanianCommit);
+  const problems = new Set([...pinned.problems, ...current.problems]);
+  if (!isDeepStrictEqual(recorded, pinned.review)
+      || current.review.romanianSha256 !== pinned.review.romanianSha256) {
+    problems.add('Documentation changed since the recorded bilingual review.');
+  }
+  const review = {...current.review, romanianCommit: pinnedRomanianCommit};
+  return {recorded, result: {...current, review, problems: [...problems], reviewSha256: sha256(bytes)}};
+}
+
+export function verifyCurrentDocumentation(project, englishRef, romanianRef) {
+  const englishCommit = resolveCommit(project, englishRef);
+  const romanianCommit = resolveCommit(project, romanianRef);
+  const {recorded, result} = verifyPairAt(project, englishCommit, romanianCommit);
+  const reviewPath = documentationEditionsPolicy.reviewPath;
+  const romanianReview = JSON.parse(utf8.decode(filesAt(project, romanianCommit, [reviewPath]).get(reviewPath)));
+  if (!isDeepStrictEqual(recorded, romanianReview)) {
+    result.problems.push('Both published editions must contain the same review record.');
+  }
+  if (!isDeepStrictEqual(sharedPolicy(readCommittedPolicy(project, englishCommit)),
+      sharedPolicy(readCommittedPolicy(project, romanianCommit)))) {
+    result.problems.push('Governance policy differs beyond documentationLanguage.');
+  }
+  const changedPaths = git(project, ['diff', '--name-only', '--no-renames', '-z', englishCommit, romanianCommit, '--'])
+    .toString().split('\0').filter(Boolean);
+  for (const path of changedPaths) {
+    if (path === LANGUAGE_POLICY || path === reviewPath || path.toLowerCase().endsWith('.md')
+        || path.split('/').slice(0, -1).some(part => IGNORED.has(part))) continue;
+    result.problems.push(`Shared committed file differs: ${path}`);
+  }
+  return result;
+}
+
 export function verifyReviewedDocumentation(project, englishCommit) {
   if (!COMMIT.test(englishCommit ?? '')) throw new Error('A pinned English source commit is required.');
   const remote = git(project, ['ls-remote', '--exit-code', 'origin', 'refs/heads/main_RO']).toString().trim();
   const remoteCommit = remote.split(/\s+/)[0];
   if (!COMMIT.test(remoteCommit)) throw new Error('No published Romanian edition.');
-  const reviewPath = documentationEditionsPolicy.reviewPath;
-  const bytes = filesAt(project, englishCommit, [reviewPath]).get(reviewPath);
-  const recorded = JSON.parse(utf8.decode(bytes));
-  const romanianCommit = recorded.romanianCommit;
-  if (recorded.schemaVersion !== 2 || !COMMIT.test(romanianCommit ?? '')) {
-    throw new Error('A pinned Romanian documentation commit is required.');
-  }
   try {
     git(project, ['cat-file', '-e', remoteCommit + '^{commit}']);
   } catch {
     git(project, ['fetch', '--no-tags', '--no-write-fetch-head', '--refmap=', 'origin', 'refs/heads/main_RO']);
   }
-  git(project, ['merge-base', '--is-ancestor', romanianCommit, remoteCommit]);
-  const checked = inspectDocumentationEditions(project, englishCommit, remoteCommit);
-  checked.review.romanianCommit = romanianCommit;
-  if (!isDeepStrictEqual(recorded, checked.review)) {
-    checked.problems.push('Documentation changed since the recorded bilingual review.');
-  }
-  return {...checked, reviewSha256: sha256(bytes)};
+  return verifyPairAt(project, englishCommit, remoteCommit).result;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -388,12 +427,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   let result;
   if (command === 'compare' && project && first) {
     result = compareDocumentationEditions(project, first);
-  } else if (project && first && ['inspect', 'verify'].includes(command)
-      && (command !== 'inspect' || second)) {
-    result = command === 'inspect' ? inspectDocumentationEditions(project, first, second)
-      : verifyReviewedDocumentation(project, resolveCommit(project, first));
+  } else if (command === 'inspect' && project && first && second) {
+    result = inspectDocumentationEditions(project, first, second);
+  } else if (command === 'verify' && project && first) {
+    result = verifyReviewedDocumentation(project, resolveCommit(project, first));
+  } else if (command === 'verify-current' && project && first && second) {
+    result = verifyCurrentDocumentation(project, first, second);
   } else {
-    throw new Error('Use compare <main-worktree> <main_RO-worktree>, inspect <repo> <English ref> <Romanian ref>, or verify <repo> <English commit>.');
+    throw new Error('Use compare <main-worktree> <main_RO-worktree>, inspect <repo> <English ref> <Romanian ref>, '
+      + 'verify <repo> <English commit>, or verify-current <repo> <English ref> <Romanian ref>.');
   }
   process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   if (result.problems.length) process.exitCode = 2;
