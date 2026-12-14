@@ -1,0 +1,45 @@
+{
+  "packages": [
+    {
+      "coordinate": "atf.api:atf-reporting:1.0.0-j33",
+      "revision": "830513c9bf08bac750efe38514d4fd777d1912aa",
+      "jarSha256": "3c4d66ddf593d804aa8e053658ebd283caf2a01f97c738f3c104128a0fe66502",
+      "pomSha256": "7bd453669fb2ed2cd2a46b70a84b8c078c4d45a4003373282c155ef2325b0fc1"
+    },
+    {
+      "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+      "revision": "19dfb53d01322fa23344f0fa97c561fe3f717125",
+      "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+      "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+    }
+  ],
+  "assetMeasurements": [
+    "atf-reporting-1.0.0-j33.jar total: native=280588 publication=235686",
+    "CSS native=138332 publication=117083",
+    "JAVASCRIPT native=142256 publication=118603",
+    "fallback-navigation native=3715 publication=3353",
+    "extent-evidence-table-layout native=12872 publication=10814",
+    "duration-aggregation native=5689 publication=4935",
+    "duration-projection-views native=6318 publication=5204",
+    "atf-reporting-1.0.0-j34.jar total: native=280957 publication=235949",
+    "CSS native=138332 publication=117083",
+    "JAVASCRIPT native=142625 publication=118866",
+    "fallback-navigation native=3715 publication=3353",
+    "extent-evidence-table-layout native=13241 publication=11077",
+    "duration-aggregation native=5689 publication=4935",
+    "duration-projection-views native=6318 publication=5204",
+    "classes total: native=280957 publication=235949",
+    "CSS native=138332 publication=117083",
+    "JAVASCRIPT native=142625 publication=118866",
+    "fallback-navigation native=3715 publication=3353",
+    "extent-evidence-table-layout native=13241 publication=11077",
+    "duration-aggregation native=5689 publication=4935",
+    "duration-projection-views native=6318 publication=5204"
+  ],
+  "before": {
+    "selector": "AtfReportingUnitSuite",
+    "cases": 495,
+    "failures": 6,
+    "logSha256": "8d9d706843ebdc1a0d9243d18abfb570e80835d2853c57b059cd496a2bfdda27"
+  }
+}

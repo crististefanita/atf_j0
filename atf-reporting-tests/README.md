@@ -654,20 +654,15 @@ Cleanup-ul directorului vendor `spark` tratează `FileSystemException`, inclusiv
 <a id="bugetul-asset-urilor-publicate"></a>
 ### Bugetul asset-urilor publicate
 
-`ReportAssetSizeInventoryTest` măsoară separat sursele native și copiile compactate/publicate și le verifică față de bugetele explicite ale consumerului. Pragurile sunt contract de regresie; numărul de bytes observat într-un run este doar o măsurătoare, nu un nou prag. Orice rebugetare cere motiv și verificarea impactului asupra artifactului, nu o relaxare incidentală pentru ca testul să treacă.
+[Testul de inventar](src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java) deține plafoanele. Măsoară separat resursele native și copia compactată pentru publicare.
 
-Bugetele de regresie sunt explicite în `ReportAssetSizeInventoryTest`; inventarul este măsurat din asset-urile native și publicate la fiecare execuție. Acestea sunt plafoane, nu ținte pentru dimensiunea livrată:
+| Buget | Ce limitează |
+|---|---|
+| Total | Toate resursele declarate în manifestul de producție |
+| Format | Totaluri independente pentru CSS și JavaScript |
+| Responsabil | Resurse selectate, chiar dacă formatul mai are marjă |
 
-| Asset budget | Native | Published |
-|---|---:|---:|
-| JavaScript | `130.000 B` | `107.000 B` |
-| CSS | `140.000 B` | `120.000 B` |
-| Total | `265.000 B` | `223.000 B` |
-
-- `ReportAssetSizeBudgetTest` verifică limitele depășite și configurațiile
-  invalide; mărirea unui plafon cere motiv și verificarea impactului asupra artifactului.
-- Nodurile tipizate de aserțiuni de componentă reutilizează implementarea comună de disclosure din JavaScript; bugetele asset-urilor native și publicate rămân separate.
-- Revizuiește schimbările de buget după sursa și output-ul compactat măsurate; trecerea bugetului de dimensiune nu demonstrează contractul interacțiunii randate.
+Confruntă orice schimbare a limitelor cu [măsurătorile din pachetul publicat](../release/reporting-asset-regression/README.md). Probele în browser verifică separat interacțiunea randată.
 
 <a id="answering-of-the-liability"></a>
 <a id="verificarea-randării-responsive"></a>

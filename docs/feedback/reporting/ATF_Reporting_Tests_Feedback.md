@@ -208,3 +208,34 @@ testChanges:
 <a id="report-qualified-release-dossier"></a>
 <a id="report-browser-sdk-handshake"></a>
 [Catalogul de release Reporting](../../../release/reporting/README.md) · [Durata scenariului](../../../release/reporting-scenario-duration/README.md) · [Pornirea la rece a browserului](../../../release/reporting-browser-startup/README.md)
+
+<details>
+<summary><strong>Control tehnic pentru resursele runtime Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-ASSET-REGRESSION-EN
+    status: ACTIVE
+    base: a8cab867aa63e801f19cbdd2ab289b57eedcf421
+    expires: 2027-01-04
+    reason: Reconcile the Report asset guards with the qualified package and verify the owner-specific limit.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=ReportAssetSizeInventoryTest,ReportAssetContractTest,ExtentReportRuntimeScriptTest,ExtentReportRuntimeEvidenceComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+  - id: REPORT-ASSET-REGRESSION-RO
+    status: ACTIVE
+    base: b93a082e0fd1a91a394ac2ed23660b29fbf161c7
+    expires: 2027-01-04
+    reason: Reconcile the Report asset guards with the qualified package and verify the owner-specific limit.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=ReportAssetSizeInventoryTest,ReportAssetContractTest,ExtentReportRuntimeScriptTest,ExtentReportRuntimeEvidenceComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetContractTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
+      - atf-reporting-tests/src/test/java/atf/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+```
+
+</details>

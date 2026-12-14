@@ -227,8 +227,10 @@ class ExtentReportRuntimeScriptTest {
                         "a vendor duration already inclusive of its child must not be added twice"),
                 () -> assertTrue(script.contains("function classDurationSummary(root)"),
                         "class aggregation must separate source-card collection from projection"),
-                () -> assertTrue(script.contains("function publishClassDuration(root,total)"),
-                        "class aggregation must keep DOM publication in one focused helper"),
+                () -> assertTrue(script.contains("function publishClassDuration(")
+                                && script.contains("publishClassDuration(root,summary)")
+                                && script.contains("'Scenario elapsed sum'") && script.contains("'data-atf-step-total-ms'"),
+                        "class publication must consume the summary and retain elapsed and step totals separately"),
                 () -> assertTrue(script.contains("filter(durationChildVisible)"),
                         "filtered-out scenarios must not contribute to the visible class total"),
                 () -> assertTrue(script.contains("data-duration-source',source")),
