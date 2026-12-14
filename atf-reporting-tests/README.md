@@ -637,19 +637,15 @@ Vendor `spark` directory cleanup handles `FileSystemException`, including `Acces
 <a id="bugetul-asset-urilor-publicate"></a>
 ### Published asset budgets
 
-`ReportAssetSizeInventoryTest` measures native sources and compacted/published copies separately against explicit consumer budgets. Thresholds are regression contracts, not run measurements; changing them requires a reason and artifact-impact verification.
+The [asset inventory test](src/test/java/atf/reporting/asset/ReportAssetSizeInventoryTest.java) owns the ceilings. It measures the native resource and the compacted publication separately.
 
-Regression budgets are explicit in `ReportAssetSizeInventoryTest`; the inventory is measured from native assets and published at each execution. These are ceilings, not targets for delivered size:
+| Budget | What it bounds |
+|---|---|
+| Total | All resources declared in the production manifest |
+| Format | Independent CSS and JavaScript totals |
+| Owner | Selected resources, even when the format still has headroom |
 
-| Asset budget | Native | Published |
-|---|---:|---:|
-| JavaScript | `130.000 B` | `107.000 B` |
-| CSS | `140.000 B` | `120.000 B` |
-| Total | `265.000 B` | `223.000 B` |
-
-- `ReportAssetSizeBudgetTest` checks exceeded limits and invalid configurations; raising a ceiling requires a reason and artifact-impact verification.
-- Typed component assertion nodes reuse the common JavaScript disclosure implementation; native and published asset budgets remain separate.
-- Review budget changes against measured source and compacted output; a passing size budget does not prove the rendered interaction contract.
+Review any change in limits against the [published package measurements](../release/reporting-asset-regression/README.md). Browser fixtures verify the rendered interaction separately.
 
 <a id="answering-of-the-liability"></a>
 <a id="verificarea-randării-responsive"></a>

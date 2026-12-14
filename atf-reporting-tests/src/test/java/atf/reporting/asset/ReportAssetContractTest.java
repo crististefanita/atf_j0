@@ -244,7 +244,10 @@ class ReportAssetContractTest {
                 () -> assertTrue(failureProjection.contains("status status-fail")),
                 () -> assertTrue(failureProjection.contains("atf-empty-state")),
                 () -> assertTabBindings(script),
-                () -> assertTrue(script.contains("history.replaceState(null,'','#'+id)")),
+                () -> assertTrue(script.contains("atfFailureReturnHref:returnHref")
+                                && script.contains("history.pushState(null,'',fallbackFailureReturnHref)")
+                                && script.contains("link.getAttribute('href')===returnHref") && script.contains("?.focus()"),
+                        "fallback navigation must publish history and restore focus to the selected Fails link"),
                 () -> assertTrue(script.contains("activate('overview')")),
                 () -> assertTrue(script.contains("activate('tests')")),
                 () -> assertFalse(runtimeBoot.contains("${")),

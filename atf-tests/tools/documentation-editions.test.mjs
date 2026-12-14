@@ -425,7 +425,8 @@ test('pins a reviewed Romanian commit and detects later English documentation dr
     'the published Romanian branch must still match the pinned documentation review');
 
   const changedRomanianCommit = git('rev-parse', 'main_RO');
-  const current = inspectDocumentationEditions(root, pinnedEnglishCommit, changedRomanianCommit);
+  const current = inspectDocumentationEditions(root, changedEnglishCommit, changedRomanianCommit);
+  assert.deepEqual(current.problems, [], "the two current Markdown inventories still match in structure");
   const misstated = {...current.review, romanianCommit};
   write('config/documentation-editions.json', JSON.stringify(misstated, null, 2) + '\n');
   const incorrectPin = commit('Record updated prose against the old Romanian commit');
