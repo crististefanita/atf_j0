@@ -229,7 +229,7 @@ function classify(relative) {
 }
 
 /** Copy completed evidence. Classification never fabricates an execution verdict. */
-export function collectArtifacts({sourceRoot, outputRoot, runId, evidence = [], includes = [], revision = null}) {
+export function collectArtifacts({sourceRoot, outputRoot, runId, evidence = [], includes = [], revision = null, projectReports = false}) {
   if (!sourceRoot || !outputRoot) throw new Error('Source and output roots are required');
   if (!/^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,98}[A-Za-z0-9_-])?$/.test(runId || '')
       || /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(runId)) throw new Error('Use a portable nonempty run ID');
@@ -241,7 +241,11 @@ export function collectArtifacts({sourceRoot, outputRoot, runId, evidence = [], 
     if (!artifactKinds.includes(item.kind)) throw new Error('Unknown artifact kind: ' + item.kind);
     return {...item, root: fs.realpathSync(path.resolve(item.root))};
   });
-  for (const input of [source, ...extra.map(item => item.root)]) {
+  if (projectReports && (output !== path.join(source, 'artifacts', 'runs') || extra.length === 0
+      || extra.some(item => inside(output, item.root)))) {
+    throw new Error('Project report collection requires explicit inputs and the artifacts/runs destination');
+  }
+  for (const input of [...(projectReports ? [] : [source]), ...extra.map(item => item.root)]) {
     if (inside(input, output)) throw new Error('Output must be outside every collected source root');
   }
   const evidenceFiles = evidence.map(file => fs.realpathSync(path.resolve(file)));
@@ -276,13 +280,15 @@ export function collectArtifacts({sourceRoot, outputRoot, runId, evidence = [], 
     }
   };
   try {
-    const modules = [{root: source, name: 'root', relative: ''}];
-    for (const item of fs.readdirSync(source, {withFileTypes: true}).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
-      if (item.isDirectory() && fs.existsSync(path.join(source, item.name, 'pom.xml'))) modules.push({root:path.join(source,item.name), name:item.name, relative:item.name + '/'});
-    }
-    for (const module of modules) for (const producer of ['target', 'allure-results', '.codex-artifacts']) {
-      const directory = path.join(module.root, producer);
-      if (fs.existsSync(directory)) walk(directory, 'files/' + module.relative + producer, module.name, null, producer === 'target');
+    if (!projectReports) {
+      const modules = [{root: source, name: 'root', relative: ''}];
+      for (const item of fs.readdirSync(source, {withFileTypes: true}).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
+        if (item.isDirectory() && fs.existsSync(path.join(source, item.name, 'pom.xml'))) modules.push({root:path.join(source,item.name), name:item.name, relative:item.name + '/'});
+      }
+      for (const module of modules) for (const producer of ['target', 'allure-results', '.codex-artifacts']) {
+        const directory = path.join(module.root, producer);
+        if (fs.existsSync(directory)) walk(directory, 'files/' + module.relative + producer, module.name, null, producer === 'target');
+      }
     }
     extra.forEach((item,index) => walk(item.root, 'files/_included/' + index + '/' + path.basename(item.root), 'explicit-input', item.kind));
     evidenceFiles.forEach((file,index) => copy(file, 'evidence/' + index + '/' + path.basename(file), 'execution-evidence', 'execution'));

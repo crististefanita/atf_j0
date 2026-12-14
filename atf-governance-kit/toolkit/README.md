@@ -76,6 +76,22 @@ Rulează comenzile din modulul producătorului. Alege o revizie nefolosită și 
 
 </details>
 
+<a id="test-report-storage"></a>
+
+## Unde păstrăm rapoartele de testare
+
+Catalogul se află în [`artifacts/README.md`](../../artifacts/README.md). Fiecare proiect indică setările reale ale runnerului și directoarele cu rezultatele native în `config/atf-report-artifacts.json`.
+
+- **Verificare.** Controlul comun respinge o destinație din afara `artifacts`, o legătură către alt director sau o regulă Git care ar include ieșirile generate.
+- **Păstrare.** Colectorul copiază fișierele originale într-un director nou din `artifacts/runs/<run-id>` și scrie inventarul. Verdictul aparține runnerului nativ.
+
+```powershell
+node atf-governance-kit/toolkit/bundle/tools/governance/report-artifacts.mjs check .
+node atf-governance-kit/toolkit/bundle/tools/governance/report-artifacts.mjs retain . <run-id> [native-run-root]
+```
+
+[Probe de acceptare și respingere](report-artifacts.test.mjs) · [Acțiunea comună GitHub](../../.github/actions/report-artifacts/action.yml)
+
 ## Inventarul fișierelor de dovezi
 
 Într-o revizie care îl oferă, încarcă [inventarul dovezilor](bundle/tools/evidence/evidence-inventory.mjs) prin toolkitul fixat. Apelează `inventoryEvidence(directory, {excludeFiles})` pentru un director de dovezi înghețat, în afara copiei surselor.
