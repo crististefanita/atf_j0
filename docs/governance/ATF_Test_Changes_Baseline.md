@@ -3531,37 +3531,3 @@ testChanges:
 ```
 
 </details>
-
-<a id="reporting-basic-redaction-admission"></a>
-## Admiterea probelor de mascare Basic
-
-[Verificarea în release](../../release/reporting-basic-redaction/README.md)
-
-<details>
-<summary><strong>Admiterea probelor de mascare Basic</strong></summary>
-
-```yaml
-testChanges:
-  - id: REPORT-BASIC-REDACTION-EN
-    status: VERIFIED
-    evidenceSha256: 12ffb0f52aa324cf1acf30dd2cbd0dd393ef076d6bc5a6f23877908bc5601217
-    base: a7d799d914d5cdcecdad55b741463eb6dbc8964f
-    expires: 2027-01-05
-    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
-    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
-  - id: REPORT-BASIC-REDACTION-RO
-    status: VERIFIED
-    evidenceSha256: fa97159021285e1911216f471bbca727d5749c35b54986f5ec81cfe14bb48c95
-    base: 5ae0496f1f6e5149a8f280a1dcb1bd513441974d
-    expires: 2027-01-05
-    reason: Verifică etichetele Basic și mascarea credențialelor în ambele renderere pe JAR fizic.
-    proof: 'mvn -B -ntp -pl atf-reporting,atf-reporting-tests,atf-tests -am -Dtest=ReportingStandaloneContractTest,AssertionAuditPublicationComponentTest,DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,DocumentationLifecycleGovernanceTest,AtfPackageCohesionGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-reporting/src/test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java
-      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/assertions/AssertionAuditPublicationComponentTest.java
-```
-
-</details>
