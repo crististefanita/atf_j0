@@ -9,17 +9,60 @@ import atf.reporting.html.HtmlReportSession;
 import atf.reporting.model.ReportField;
 import atf.reporting.model.ReportObservation;
 import atf.reporting.security.SensitiveDataRedactor;
+import atf.reporting.semantic.AtfReportSemanticSnapshot.AssertionStepSnapshot;
 import atf.testkit.AtfComponentTest;
 import atf.testkit.assertions.AssertionValueDisplay;
 import atf.testkit.assertions.RecordedAssertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.jsoup.Jsoup;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @AtfComponentTest
 class AssertionAuditPublicationComponentTest {
+    @Test
+    void ordinaryBasicTextSurvivesPublicationWhileBothSecretRoutesAreMasked(@TempDir Path directory) throws Exception {
+        String title = "Safe exit always scores five basic Romanian points";
+        String fullValue = "Score: five basic Romanian points";
+        String header = "Authorization: Basic dTpwYQ==";
+        String field = "client_secret=REPORT_CONFIGURED_CANARY";
+        for (boolean extent : List.of(true, false)) {
+            var file = directory.resolve(extent ? "extent.html" : "fallback.html");
+            AtfReportPorts.Session session = extent ? new ExtentReportSession(file) : new HtmlReportSession(file);
+            try (var report = new AssertionAuditReport(session, new AssertionAuditReport.Identity(
+                    "BasicLabelFixture", "fixture", "ordinary game text", "checks", List.of("component")),
+                    new SensitiveDataRedactor())) {
+                report.phase("TEST BODY", List.of(
+                        new AtfAssertion(title, fullValue, fullValue, true),
+                        new AtfAssertion("Authorization header", header, header, true),
+                        new AtfAssertion("Configured sensitive field", field, field, true)),
+                        AtfReportStatus.PASS, "");
+                report.complete(AtfReportStatus.PASS);
+                var snapshot = extent ? ((ExtentReportSession) session).semanticSnapshot()
+                        : ((HtmlReportSession) session).semanticSnapshot();
+                var phase = snapshot.classes().getFirst().scenarios().getFirst().phases().getFirst();
+                var step = assertInstanceOf(AssertionStepSnapshot.class, phase.nodes().getFirst());
+                assertEquals(List.of(title, "Authorization header", "Configured sensitive field"), step.assertionNames());
+                assertEquals(AtfReportStatus.PASS, step.status());
+            }
+            String html = Files.readString(file);
+            var document = Jsoup.parse(html);
+            var row = document.select("tr").stream()
+                    .filter(item -> item.childrenSize() == 4 && item.child(0).text().equals(title))
+                    .findFirst().orElseThrow(() -> new AssertionError("Missing original comparison in " + file.getFileName()));
+            assertEquals(fullValue, row.child(1).text());
+            assertEquals(fullValue, row.child(2).text());
+            assertTrue(document.text().contains("Authorization: Basic ***REDACTED***"));
+            assertTrue(document.text().contains("client_secret=***REDACTED***"));
+            assertFalse(html.contains("dTpwYQ=="));
+            assertFalse(html.contains("REPORT_CONFIGURED_CANARY"));
+            System.out.println("[ATF] Basic redaction report: " + file.toAbsolutePath());
+        }
+    }
+
     @Test void skippedPhasePublishesItsAbortReasonWithoutInventingAssertions() throws Exception {
         var directory = Files.createTempDirectory("atf-aborted-assertion-audit-");
         for (boolean extent : List.of(true, false)) {

@@ -16,6 +16,17 @@ Pachetul redactează valori pentru publicare. Observația integrală și verdict
 | `JsonEvidenceRedactor` | streaming, inclusiv nesting, Unicode și câmpuri duplicate | nu rescrie inputul callerului sau datele folosite la asociere |
 | `MultipartEvidenceRedactor` | protejează câmpurile multipart și variantele lor de credentiale | structura și politica formatului rămân explicite |
 
+<a id="basic-credential-redaction"></a>
+## Credențiale Basic și textul raportului
+
+| Intrare | Ce păstrează publicarea |
+|---|---|
+| Textul obișnuit din aserțiuni | Eticheta completă și identitatea comparației rămân vizibile. |
+| Antet de autorizare sau câmp sensibil | Reporting maschează credențiala sau valoarea câmpului. |
+| Token Basic în text liber | Reporting maschează un token Base64 ai cărui octeți decodați conțin separatorul dintre utilizator și parolă. |
+
+[Testul de contract standalone](../../../../../test/java/atf/reporting/standalone/ReportingStandaloneContractTest.java) verifică recunoașterea tokenului. [Reporting Tests](../../../../../../../atf-reporting-tests/README.md#basic-credential-publication) verifică ambele artefacte randate.
+
 <a id="projection-order"></a>
 <a id="ordinea-proiecției"></a>
 ## Ordinea proiecției

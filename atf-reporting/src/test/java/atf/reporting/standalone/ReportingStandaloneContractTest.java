@@ -53,6 +53,23 @@ class ReportingStandaloneContractTest {
         assertFalse(safe.contains("session-secret"));
         assertEquals("***REDACTED***", redactor.redactField("X-Api-Key", "api-key-secret"));
     }
+
+    @Test
+    void basicSchemeKeepsProseAndMasksCredentialsInEverySupportedContext() {
+        var redactor = new SensitiveDataRedactor();
+        String label = "Safe exit always scores five basic Romanian points";
+        assertEquals(label, redactor.redactText(label));
+        assertEquals("Basic Uk9N", redactor.redactText("Basic Uk9N"));
+        assertEquals("Authorization: Basic ***REDACTED***",
+                redactor.redactText("Authorization: Basic synthetic-opaque"));
+        assertEquals("Proxy-Authorization: basic ***REDACTED***",
+                redactor.redactText("Proxy-Authorization: basic synthetic-opaque"));
+        assertEquals("(bAsIc ***REDACTED***).", redactor.redactText("(bAsIc dTpwYQ==)."));
+        assertEquals("Basic ***REDACTED***", redactor.redactText("Basic dTpwYQ"));
+        assertEquals("{\"authorization\":\"***REDACTED***\",\"label\":\"" + label + "\"}",
+                redactor.redactJson("{\"authorization\":\"Basic synthetic-opaque\",\"label\":\"" + label + "\"}"));
+    }
+
     @Test void capturedUiValuesPreserveSignificantWhitespaceForBothSources() {
         String captured = " \t\r\nState ♠ \n ";
         for (var source : AtfUiEvidenceSource.values()) {

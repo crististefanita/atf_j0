@@ -1,5 +1,6 @@
 package atf.reporting.security;
 
+import java.util.Base64;
 import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -13,7 +14,9 @@ public final class SensitiveDataRedactor {
     private static final Pattern AUTH = Pattern.compile(
             "(?i)(authorization\\s*[:=]\\s*)(['\"]?)(bearer\\s+|basic\\s+)?([^,;\\s'\"\\]}]+)");
     private static final Pattern BEARER_CREDENTIAL = Pattern.compile(
-            "(?i)(\\b(?:bearer|basic)\\s+)[^\\s,;&'\"\\]}]+");
+            "(?i)(\\bbearer\\s+)[^\\s,;&'\"\\]}]+");
+    private static final Pattern BASIC_CREDENTIAL = Pattern.compile(
+            "(?i)(\\bbasic\\s+)([a-z0-9+/]+={0,2})(?![a-z0-9+/=])");
     private static final Pattern JSON_SECRET = Pattern.compile(
             "(?i)(\\\"(?:authorization|cookie|set-cookie|" + SECRET_NAME
                     + ")\\\"\\s*:\\s*\\\")((?:\\\\.|[^\"\\\\])*)(\\\")");
@@ -56,9 +59,22 @@ public final class SensitiveDataRedactor {
         String safe = JSON_SECRET.matcher(multipartSafe).replaceAll("$1" + mask + "$3");
         safe = AUTH.matcher(safe).replaceAll("$1$2$3" + mask);
         safe = BEARER_CREDENTIAL.matcher(safe).replaceAll("$1" + mask);
+        safe = BASIC_CREDENTIAL.matcher(safe).replaceAll(match -> Matcher.quoteReplacement(
+                isBasicCredential(match.group(2)) ? match.group(1) + replacement : match.group()));
         safe = KEY_VALUE_SECRET.matcher(safe).replaceAll("$1" + mask);
         safe = QUERY_SECRET.matcher(safe).replaceAll("$1" + mask);
         return PATH_SECRET.matcher(safe).replaceAll("$1" + mask);
+    }
+
+    private static boolean isBasicCredential(String token) {
+        try {
+            for (byte value : Base64.getDecoder().decode(token)) {
+                if (value == ':') return true;
+            }
+        } catch (IllegalArgumentException notBase64) {
+            return false;
+        }
+        return false;
     }
 
     public String redactField(String field, String value) {

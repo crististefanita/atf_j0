@@ -213,6 +213,11 @@ Proiecția contextului UI este verificată la componentă:
 | `ReportPhaseDiagnosticTest` | conversie explicită, statusul fazei sursă, chei legacy delimitate, context nemodificat și rezultat imutabil; portul diagnostic nu creează HTTP |
 | `ReportPhaseAuditBrowserComponentTest` | Extent/fallback cu zero/unul/mai multe exchange-uri și cu/fără metadata; eșec JUnit, asociere lipsă, redacție și închiderea diagnosticului; Fails exclude notele fazei PASS; probe negative pentru bandă ascunsă, redenumită sau goală |
 
+<a id="basic-credential-publication"></a>
+### Publicarea textului cu Basic
+
+Verifică eticheta originală și valorile integrale ale aserțiunii în Extent și fallback. Proba verifică și mascarea credențialelor sintetice și a câmpurilor sensibile. [Contractul de mascare](../atf-reporting/src/main/java/atf/reporting/security/README.md#basic-credential-redaction)
+
 <a id="unified-flow-verification"></a>
 ### Verificarea fluxului unificat
 
