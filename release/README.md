@@ -15,3 +15,4 @@
 - [Observed PNG ownership](reporting-observed-png/README.md)
 - [Result badge geometry](reporting-result-badge/README.md)
 - [Unified flow projection](reporting-flow-projection/README.md)
+- [Basic label and credential redaction](reporting-basic-redaction/README.md)
