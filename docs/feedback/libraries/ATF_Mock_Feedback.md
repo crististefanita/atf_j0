@@ -6,4 +6,6 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-[Console and Mock feedback](ATF_Console_Mock_Feedback.md) owns open shared cases. The [Mock guide](../../../atf-mock/README.md) describes the delivered behavior.
+[Mock](../../../atf-mock/README.md) owns catalog parsing, route matching and the offline response. Use [the binary guide](../../../lib/README.Mock.md) to check the selected pair. Route workflow-specific faults and evidence handling to the consuming project.
+
+The [fixture comparison](../../../release/mock-fault-scope/README.md) records which parts of fault handling remain owned by J2.

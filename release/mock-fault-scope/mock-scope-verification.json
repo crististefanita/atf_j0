@@ -1,0 +1,41 @@
+{
+  "schema": "atf.mock.fault-scope.v1",
+  "criterion": "MOCK-FAULT-SCRIPT-111",
+  "decision": "Retain the shared finite script and scenario faults in J2. J0 Mock owns matching and deterministic responses.",
+  "j2": {
+    "originalRevision": "4f24bd58f8211f86732218b9a80b1c87d19cf01c",
+    "reviewed": {
+      "main": "04ab1d12d92519a991f165970603bec180fab5d1",
+      "main_RO": "bae1d4755cb591a5153c02058c09f3751e6ad889"
+    },
+    "oracle": "atf-test-eventuate/src/test/java/atf/eventuate/tests/support/acceptance/TerminalArtifactAudit.java",
+    "compiledOracleSha256": "5b88f24f76e4fbacaf691c50472eb21b4facbb0d5524e1949c1b58011e0db755"
+  },
+  "package": {
+    "coordinate": "atf.api:atf-mock:1.0.0-m3",
+    "jarSha256": "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3",
+    "pomSha256": "b05e549e4368c37425b42737da5ed01fa4271a99eaed6650c5c0a91449a285b6",
+    "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "reportingJarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4"
+  },
+  "unitComponent": {
+    "selector": "EventuateTerminalEvidenceTest,EventuateConvergenceEvidenceTest,EventuateApiContractComponentTest,EventuateConvergenceComponentTest",
+    "cases": 28,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "logSha256": "c4ec48d9a2d3c54bb987468687e630eb4c40ef953442c7e1ba5bb6d34c55cada"
+  },
+  "terminal": {
+    "selector": "atf.eventuate.tests.support.acceptance.TerminalEvidenceReportAcceptance",
+    "cases": 36,
+    "nativeReceiptSha256": "47230ceed9de77534633eabe019a60ace36a14df8571d9ac8af28ed2c0f16f72",
+    "logSha256": "45156903bfcd9a15ee7881cf1a3adebc20eed8d7fb5215f6ea8b9d961729cbe2"
+  },
+  "convergence": {
+    "selector": "atf.eventuate.tests.support.acceptance.ConvergenceEvidenceReportAcceptance",
+    "cases": 24,
+    "nativeReceiptSha256": "a2118ce49ad39223658d41fea0b898c14d53163d918cc9d992d4816f5659e402",
+    "logSha256": "7511a3978064980e1ca30aacc70e0e10dc396a9648765cfcfd36f284644e8a11"
+  }
+}

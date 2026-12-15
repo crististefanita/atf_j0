@@ -22,7 +22,6 @@ The priority out of 100 combines impact (40), remaining gap (30), feasibility (2
 | Open criterion | Priority | Closing proof |
 |---|---:|---|
 | [REPORT-SQL-STEPS-116](ATF_Reporting_Feedback.md#report-sql-steps-116--query-uri-și-rezultate-auditabile) | 88/100 | Typed SQL evidence in both renderers, then consumer acceptance |
-| [MOCK-FAULT-SCRIPT-111](libraries/ATF_Console_Mock_Feedback.md#mock-fault-script-111--compare-the-two-existing-failure-fixtures-before-extracting) | 78/100 | Shared behavior demonstrated by both original fixtures |
 
 <a id="common-libraries"></a>
 <a id="biblioteci-comune"></a>

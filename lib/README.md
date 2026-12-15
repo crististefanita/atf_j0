@@ -31,7 +31,7 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance K
 | Core | [atf-core](../atf-core/README.md) | [Feedback](../docs/feedback/ATF_Core_Feedback.md) |
 | Reporting | [atf-reporting](../atf-reporting/README.md) | [Feedback](../docs/feedback/ATF_Reporting_Feedback.md) |
 | Console | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/libraries/ATF_Console_Mock_Feedback.md) |
-| Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/libraries/ATF_Console_Mock_Feedback.md) |
+| Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/libraries/ATF_Mock_Feedback.md) |
 | Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/ATF_Common_Test_Support_Feedback.md) |
 | Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Feedback index](../docs/feedback/README.md#biblioteci-comune) |
