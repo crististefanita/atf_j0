@@ -45,4 +45,4 @@ var response = mock.send(ApiRequest.of("GET", "/health"),
 | Diagnose a fallback | [Route matching and priority](../atf-mock/README.md#matching-and-priority-of-routes) |
 | Verify the exact installed JAR/POM | [Executable guide checks](../docs/architecture/ATF_Platform_Libraries.md#executable-guides-on-binary-publication) |
 
-The consuming build selects the version. Record the installed pair in its provenance and run acceptance in that project.
+The standalone guide resolves Core from the published Mock POM. When the consuming reactor applies an approved substitution, verify the installed pair and classpath in that reactor.

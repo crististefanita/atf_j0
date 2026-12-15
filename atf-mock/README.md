@@ -122,14 +122,18 @@ For POST and PUT, the default `json` mode requires a complete JSON document and 
 <a id="json-strict-și-potrivire-numerică-exactă"></a>
 ## Strict JSON and exact numbers
 
-A configured expected body uses structural comparison of complete JSON documents. JSON null can be an explicit expected value. Decimal inputs retain their precision. [Numeric component checks](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) protect the precision and fallback behavior.
+A configured expected body uses structural comparison of complete JSON documents. JSON null can be an explicit expected value.
+
+Decimal inputs retain their precision. [Numeric component checks](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) protect the precision and fallback behavior.
 
 <a id="vocaular-and-responsibilities"></a>
 <a id="vocabulary-and-responsibilities"></a>
 <a id="vocabular-și-responsabilități"></a>
 ## Vocabulary and ownership
 
-`MockRoute.key()` is a diagnostic label. The consumer adapter carries the selected route from the exchange. [Route identity checks](src/test/java/atf/mock/MockRouteIdentityTest.java) cover distinct routes with similar labels. `MockRoutePaths` holds the built-in fixture paths.
+`MockRoute.key()` is a diagnostic label. The consumer adapter carries the selected route from the exchange.
+
+[Route identity checks](src/test/java/atf/mock/MockRouteIdentityTest.java) cover distinct routes with similar labels. `MockRoutePaths` holds the built-in fixture paths.
 
 <a id="use-at-the-application-composition-point"></a>
 <a id="utilizare-în-punctul-de-compunere-al-aplicației"></a>
