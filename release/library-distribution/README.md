@@ -6,3 +6,4 @@ Inventarul compară edițiile publicate acolo unde ambele sunt disponibile. Veri
 
 - [Verdictul inventarului](verification.json)
 - [Responsabilitățile bibliotecii și consumatorului](../../lib/README.md#consumer-guides)
+- [Toolkituri și arhive de surse](supplementary.json)

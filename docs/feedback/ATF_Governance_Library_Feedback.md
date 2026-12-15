@@ -9,6 +9,7 @@
 | **GOV-008** | Acceptă o continuare indentată care începe cu cod inline, urmat de un link. Respinge proza desprinsă de listă și indică delimitatorul blocului de cod. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
 | **GOV-011** | Califică admiterea timpurie la producător și dovezile native originale. [Cazurile Windows și ghidul](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Fiecare consumator rămas reconciliază recipisa cu verdictul nativ, căile relative, dimensiunile și amprentele. Califică profilurile distincte de căi în J1 și J8. |
+| **GOV-TOOLS-IDENTITY** | Califică o arhivă de producător pentru variantele rămase. Aceeași versiune trebuie să identifice aceleași puncte de intrare și aceiași octeți. [Dovezi de distribuție](../../release/library-distribution/README.md) |
 
 <details>
 <summary><strong>Verificările documentației locale</strong></summary>

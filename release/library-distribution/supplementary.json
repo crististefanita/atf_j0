@@ -1,0 +1,232 @@
+{
+  "schema": "atf.library.supplementary-distribution.v1",
+  "initialInventory": "verification.json",
+  "observed": {
+    "atf-governance-kit-1.0.0-g2-t4-tools.zip": {
+      "variants": {
+        "1d5bd6d084ecccc89728392f58061c895123a89d5ea63be3b8b9cc1d5839bb25": [
+          {
+            "project": "atf_j0",
+            "branch": "main",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t4-tools.zip"
+          },
+          {
+            "project": "atf_j0",
+            "branch": "main_RO",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t4-tools.zip"
+          }
+        ]
+      },
+      "received": [
+        {
+          "project": "atf_j0",
+          "branch": "main",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t4-tools.zip"
+        },
+        {
+          "project": "atf_j0",
+          "branch": "main_RO",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t4-tools.zip"
+        }
+      ]
+    },
+    "atf-governance-kit-1.0.0-g2-t5-tools.zip": {
+      "variants": {
+        "1bf1269934c0de90e6218bf783612487e5767cedd71237a012870c867c699ef7": [
+          {
+            "project": "atf_j0",
+            "branch": "main",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          },
+          {
+            "project": "atf_j0",
+            "branch": "main_RO",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          },
+          {
+            "project": "atf_ts",
+            "branch": "main",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          },
+          {
+            "project": "atf_ts",
+            "branch": "main_RO",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          }
+        ],
+        "ee67c8aba6551267d67f7514a022481ea122014b2460024d1e96c56160103c00": [
+          {
+            "project": "atf_j2",
+            "branch": "main",
+            "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          },
+          {
+            "project": "atf_j2",
+            "branch": "main_RO",
+            "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+          }
+        ]
+      },
+      "received": [
+        {
+          "project": "atf_j0",
+          "branch": "main",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        },
+        {
+          "project": "atf_j0",
+          "branch": "main_RO",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        },
+        {
+          "project": "atf_j2",
+          "branch": "main",
+          "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        },
+        {
+          "project": "atf_j2",
+          "branch": "main_RO",
+          "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        },
+        {
+          "project": "atf_ts",
+          "branch": "main",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        },
+        {
+          "project": "atf_ts",
+          "branch": "main_RO",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t5-tools.zip"
+        }
+      ]
+    },
+    "atf-governance-kit-1.0.0-g2-t6-tools.zip": {
+      "variants": {
+        "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906": [
+          {
+            "project": "atf_j3",
+            "branch": "main",
+            "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+          },
+          {
+            "project": "atf_j3",
+            "branch": "main_RO",
+            "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+          }
+        ],
+        "1e845b0a622adaf21931c40296bff9d9be4fa65a2fe1d986c70205534376d951": [
+          {
+            "project": "ATF_AI",
+            "branch": "main",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+          },
+          {
+            "project": "ATF_AI",
+            "branch": "main_RO",
+            "path": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+          }
+        ]
+      },
+      "received": [
+        {
+          "project": "atf_j3",
+          "branch": "main",
+          "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+        },
+        {
+          "project": "atf_j3",
+          "branch": "main_RO",
+          "path": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+        },
+        {
+          "project": "ATF_AI",
+          "branch": "main",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+        },
+        {
+          "project": "ATF_AI",
+          "branch": "main_RO",
+          "path": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip"
+        }
+      ]
+    },
+    "atf-reporting-1.0.0-j34-sources.jar": {
+      "variants": {
+        "281ee1c8410a78dd87b2539edce1dd71aaa2472a8301e0a555ec036649804242": [
+          {
+            "project": "atf_j8",
+            "branch": "main",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          },
+          {
+            "project": "atf_j8",
+            "branch": "main_RO",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          },
+          {
+            "project": "atf_py",
+            "branch": "main",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          },
+          {
+            "project": "atf_py",
+            "branch": "main_RO",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          },
+          {
+            "project": "atf_ts",
+            "branch": "main",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          },
+          {
+            "project": "atf_ts",
+            "branch": "main_RO",
+            "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+          }
+        ]
+      },
+      "received": [
+        {
+          "project": "atf_j8",
+          "branch": "main",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        },
+        {
+          "project": "atf_j8",
+          "branch": "main_RO",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        },
+        {
+          "project": "atf_py",
+          "branch": "main",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        },
+        {
+          "project": "atf_py",
+          "branch": "main_RO",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        },
+        {
+          "project": "atf_ts",
+          "branch": "main",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        },
+        {
+          "project": "atf_ts",
+          "branch": "main_RO",
+          "path": "lib/atf-reporting-1.0.0-j34-sources.jar"
+        }
+      ]
+    }
+  },
+  "reconciled": {
+    "atf_j2": {
+      "revisions": {
+        "main": "4f24bd58f8211f86732218b9a80b1c87d19cf01c",
+        "main_RO": "f77443e2c47978268e7c29989b311df85f64e27d"
+      },
+      "canonicalArchiveSha256": "1bf1269934c0de90e6218bf783612487e5767cedd71237a012870c867c699ef7",
+      "boundLibraries": 6
+    }
+  }
+}

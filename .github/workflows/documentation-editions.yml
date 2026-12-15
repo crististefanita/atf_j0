@@ -54,5 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Bootstrap the pinned Core pair
+        run: mvn -B -ntp -N validate
       - name: Verify the selected Governance Kit publication
         run: mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair -Dsurefire.failIfNoSpecifiedTests=false test
