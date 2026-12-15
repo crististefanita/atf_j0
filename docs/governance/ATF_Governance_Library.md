@@ -91,6 +91,17 @@ Păstrează `receipt.properties`, `scope.properties` și fișierele XML numerota
 
 Consumatorii își aleg căile protejate, executorul și arhiva. [Ciclul recipisei](ATF_Test_Changes_Baseline.md#lifecycle) · [Rulări de calificare](../../release/source-admission/README.md#cross-run-receipt-admission)
 
+<a id="historical-baseline-replay"></a>
+### Reverificarea controalelor istorice
+
+| Situație | Acțiune |
+|---|---|
+| Revizia selectează o bază istorică | Identifică unicul control neexpirat pentru schimbarea protejată la baza exactă. |
+| Controlul selectat are recipisa originală | Restaurează arhiva după amprentă și valideaz-o pe sursa revizuită. |
+| Controlul selectat nu mai are recipisa originală | Recalifică perimetrul cerut cu un control `ACTIVE` și păstrează rapoartele native originale de acceptare și refuz. |
+
+O proiecție diferită a sursei cere o revizie separată. [Dovada auditului](../../release/source-admission/README.md#historical-baseline-replay)
+
 ## Granițe și personalizare
 
 Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste native și fixture-uri negative în `src/test`. POM-ul său nu moștenește reactorul; dependența Core c6 fixează analiza lexicală livrată, independent de Core-ul sursă al reactorului.

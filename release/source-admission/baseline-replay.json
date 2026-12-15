@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "utcDay": "2026-12-15",
+  "parser": "atf-governance-kit-1.0.0-g20",
+  "editions": {
+    "main": {
+      "revision": "2a61e217ef3347bb08d537dc3d4957f68b861838",
+      "allRows": 190,
+      "verified": 187,
+      "verifiedWithDigest": 35,
+      "verifiedWithoutDigest": 152,
+      "unexpired": 51,
+      "numberOfBases": 96
+    },
+    "main_RO": {
+      "revision": "e8ca817b7ba8f898e860904d7d54dac08956b3d7",
+      "allRows": 190,
+      "verified": 187,
+      "verifiedWithDigest": 35,
+      "verifiedWithoutDigest": 152,
+      "unexpired": 51,
+      "numberOfBases": 97
+    }
+  },
+  "repository": "crististefanita/atf_j0",
+  "reviewWorkflow": {
+    "path": ".github/workflows/test-change-review.yml",
+    "retainedDispatchCount": 0,
+    "retainedPushQualifications": [
+      {
+        "runId": 49631911998,
+        "cases": [
+          "distinct-review-base",
+          "self-base-refusal",
+          "unregistered-change-refusal",
+          "historical-receipt-withheld"
+        ]
+      },
+      {
+        "runId": 49635679503,
+        "case": "isolated-cross-run-receipt-admission",
+        "producerRunId": 49635280928,
+        "producerArtifactId": 16923368927
+      }
+    ]
+  },
+  "latestPublishedDiffs": {
+    "main": {
+      "previousPublishedRevision": "a2d9708261bdf23b86a8a1fe9e87a7f90977ffb9",
+      "changedFiles": 5,
+      "changedProtectedPaths": []
+    },
+    "main_RO": {
+      "previousPublishedRevision": "9b940c0ac5f76dc28c679cf05d2d5c36dd4f71fd",
+      "changedFiles": 5,
+      "changedProtectedPaths": []
+    }
+  },
+  "historicalBaseScreen": {
+    "comparison": "Unexpired baseline rows at an ancestor base with a matching protected path in the current committed diff",
+    "main": {
+      "rowsWithMatchingPaths": 32,
+      "rowsWithoutDigest": 15,
+      "completeProtectedCoverageControl": "GOV-RULE-PROOFS-EN"
+    },
+    "main_RO": {
+      "rowsWithMatchingPaths": 32,
+      "rowsWithoutDigest": 14,
+      "completeProtectedCoverageControl": "GOV-RULE-PROOFS-RO"
+    }
+  },
+  "observedHistoricalControl": {
+    "controlId": "GOV-RULE-PROOFS-EN",
+    "reviewBase": "b95615ddf733660987c62ee0b1a3f51570d469db",
+    "qualificationRunId": 49631911998,
+    "refusalJobId": 152855029860,
+    "refusalArtifactId": 16923836765,
+    "observedCase": "original-deliberately-withheld",
+    "originalPreparedRevision": "f1075ee35ced7337fc56abcbfddc8de4a0182f4c",
+    "receiptSha256": "6c0e04919f365d5cee59486081cbfab92c94d4df86f154ded5cfd8a40abb3ce9"
+  },
+  "localOriginalsWithAllManifestMembersVerified": [
+    {
+      "controlId": "GOV-PACKAGE-FOLDER-EN",
+      "receiptSha256": "5c92883191b408a46b3e6f122a534ab8c4359dfc9a3b2d16c8d7667dd36c509d"
+    },
+    {
+      "controlId": "GOV-PACKAGE-FOLDER-RO",
+      "receiptSha256": "c3034bac7aa105a59a18b4b5fce9d0f1387af976ac1debe182ac489d3f10356d"
+    },
+    {
+      "controlId": "GOV-RULE-PROOFS-EN",
+      "receiptSha256": "6c0e04919f365d5cee59486081cbfab92c94d4df86f154ded5cfd8a40abb3ce9"
+    },
+    {
+      "controlId": "GOV-RULE-PROOFS-RO",
+      "receiptSha256": "122854404d71aa2a2245ecc3803a9ed2773c89f9b323f3347467347ff3b9af52"
+    }
+  ],
+  "selectedMissingOriginalReceipts": [],
+  "archivedRegister": {
+    "path": "docs/ATF_Test_Changes_Baseline.md",
+    "revisions": {
+      "main": "caf798e7f1ee453efca75e72129beea0ef925ba2",
+      "main_RO": "472d53ede58d480be5a3d7ddb474140d950f6113"
+    }
+  },
+  "originalReplay": {
+    "controlId": "GOV-RULE-PROOFS-EN",
+    "reviewBase": "b95615ddf733660987c62ee0b1a3f51570d469db",
+    "reviewedRevision": "f252c9899c10c8f143bbdf5d6fc40d9cfb7a5cb6",
+    "receiptSha256": "6c0e04919f365d5cee59486081cbfab92c94d4df86f154ded5cfd8a40abb3ce9",
+    "verdict": "accepted-original",
+    "gate": "TestChangeMain preflight",
+    "parser": "atf-governance-kit-1.0.0-g20"
+  },
+  "requalifications": []
+}

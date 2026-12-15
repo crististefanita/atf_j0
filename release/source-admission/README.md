@@ -24,3 +24,10 @@
 Rularea producătorului înregistrează o recipisă Surefire din rapoartele originale de acceptare și refuz. O rulare independentă descarcă artefactul după ID-ul rulării producătorului și admite modificarea revizuită.
 
 [Înregistrarea verificării](verification.json) · [Rularea producătorului](https://github.com/crististefanita/atf_j0/actions/runs/49635280928) · [Rularea de revizie](https://github.com/crististefanita/atf_j0/actions/runs/49635679503)
+
+<a id="historical-baseline-replay"></a>
+## Reverificarea controalelor istorice
+
+Auditul leagă rulările de revizie păstrate de bazele și controalele lor exacte. Dovada consemnează recipisa originală restaurată pentru controlul istoric observat și perimetrul de recalificare rezultat.
+
+[Dovada auditului](baseline-replay.json) · [Fluxul de revizie](https://github.com/crististefanita/atf_j0/actions/workflows/test-change-review.yml)

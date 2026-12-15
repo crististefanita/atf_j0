@@ -9,7 +9,7 @@
 Registrul acoperă modificările verificate ale bibliotecilor producătorului, regresiile generice Reporting și guvernanța lor.
 
 - **Responsabilitatea consumatorului.** J1 deține scenariile Shop și AutoEx, acceptanța UI a aplicațiilor și modulele comune UI și Validation.
-- **Controale istorice.** Consultă scopul original în `docs/ATF_Test_Changes_Baseline.md` la `caf798e7f1ee453efca75e72129beea0ef925ba2` (EN) sau `472d53ede58d480be5a3d7ddb474140d950f6113` (RO).
+- **Controale istorice.** Reviziile registrului original sunt în [dovada auditului](../../release/source-admission/README.md#historical-baseline-replay).
 
 | Întrebarea cititorului | Unde găsește răspunsul |
 |---|---|
