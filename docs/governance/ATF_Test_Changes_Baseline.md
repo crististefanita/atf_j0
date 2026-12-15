@@ -3565,3 +3565,37 @@ testChanges:
 ```
 
 </details>
+
+<a id="governance-kit-distribution-layout-admission"></a>
+## Governance Kit distribution layout admission
+
+[Published library guide](../../lib/README.Governance.md#governance-kit)
+
+<details>
+<summary><strong>Governance Kit distribution layout admission</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-PACKAGE-FOLDER-EN
+    status: VERIFIED
+    evidenceSha256: 5c92883191b408a46b3e6f122a534ab8c4359dfc9a3b2d16c8d7667dd36c509d
+    base: c107d9de782c0320bcbe61913ad13f3db3ffcba0
+    expires: 2027-01-05
+    reason: Verify the declared adjacent Governance Kit pair, loaded class origin and documentation links after grouping the producer delivery.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationTargetGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+  - id: GOV-PACKAGE-FOLDER-RO
+    status: VERIFIED
+    evidenceSha256: c3034bac7aa105a59a18b4b5fce9d0f1387af976ac1debe182ac489d3f10356d
+    base: 0d6d6712caf2909631ca9e98b1834e58f7c9734d
+    expires: 2027-01-05
+    reason: Verify the declared adjacent Governance Kit pair, loaded class origin and documentation links after grouping the producer delivery.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationTargetGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
+```
+
+</details>
