@@ -30,8 +30,8 @@ The workspace protocol defines approval order and independent consumer acceptanc
 <a id="ai-evaluation"></a>
 ## AI evaluation
 
-J1 owns open evaluator and workflow criteria. J0 documents the delivered comparison contract.
+J1 owns open evaluator and workflow criteria in its `docs/feedback/README_AI_Evaluation.md`. J0 documents the delivered comparison contract.
 
-[J1 evaluator feedback](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) · [ATF Validation](../../../atf-validation/README.md)
+[ATF Validation](../../../atf-validation/README.md)
 
 [Feedback registry](../README.md) · [Feedback standard](../../practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise)

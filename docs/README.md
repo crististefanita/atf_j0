@@ -47,7 +47,7 @@ flowchart LR
 | Execution and staging | [Execution index](execution/README.md) · [Workspace map](execution/ATF_Workspace_Synchronization.md#workspace-map) |
 | Reporting source and contracts | [Reporting index](reporting/README.md) · [Portable library context](../atf-reporting/docs/README.md) · [Reporting code atlas](../atf-reporting/src/main/java/atf/reporting/README.md) |
 | Practices and test changes | [Engineering practices](practices/README.md) · [Governance index](governance/README.md) |
-| AI evaluation | [Design proposal](architecture/ATF_AI_Evaluation_Design.md) · [Implemented comparator](../atf-validation/README.md#ai-comparator--implemented-contract) · [Open evaluator criteria](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) |
+| AI evaluation | [Design proposal](architecture/ATF_AI_Evaluation_Design.md) · [Implemented comparator](../atf-validation/README.md#ai-comparator--implemented-contract) · [Open evaluator criteria](feedback/libraries/README.md#ai-evaluation) |
 
 <a id="change-workflow-for-every-change"></a>
 <a id="regula-de-lucru-pentru-orice-schimbare"></a>

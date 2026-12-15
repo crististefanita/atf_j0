@@ -318,7 +318,7 @@ governance protects the package inventory and eight-class limit.
 Implementation limits remain explicit:
 
 - `AMBIGUOUS` exists in the enum, but the evaluator does not produce it.
-- Run ledger, lifecycle, review/state, reporting, and regression delta remain in [AI feedback](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+- Run ledger, lifecycle, review/state, reporting, and regression delta remain in [AI feedback](../docs/feedback/libraries/README.md#ai-evaluation).
 - Target models and boundary decisions are in the [AI design](../docs/architecture/ATF_AI_Evaluation_Design.md); proposed schemas are not additional signatures of the implemented API.
 - `REGEX_RESTRICTED` requires a matcher with bounded execution; the existing technical score is not yet a per-case configurable business rubric.
 
