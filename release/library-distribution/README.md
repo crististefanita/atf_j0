@@ -9,4 +9,4 @@ The inventory compares both published editions where available. It verifies the 
 - [Toolkits and source archives](supplementary.json)
 - [Governance Kit provenance history](governance-provenance-history.json)
 
-Historical entries keep the paths used at publication. The snapshot links point to the former packages. [Library snapshot before retirement](https://github.com/crististefanita/atf_j0/tree/f0286e27311a93678d895aabfaa1eef92ee91176/lib)
+Historical entries retain their publication paths. The `snapshot` field identifies the Git revision and directory with the original packages.
