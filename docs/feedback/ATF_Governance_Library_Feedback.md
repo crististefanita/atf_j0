@@ -10,7 +10,7 @@
 | **GOV-011** | Califică admiterea timpurie la producător și dovezile native originale. [Cazurile Windows și ghidul](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Fiecare consumator rămas reconciliază recipisa cu verdictul nativ, căile relative, dimensiunile și amprentele. Califică profilurile distincte de căi în J1 și J8. |
 | **GOV-NEGATIVE-CONTROLS** | Extinde probele de acceptare, refuz și reparare la profilurile obligatorii rămase. Folosește selecția din CI și verifică diagnosticul regulii. |
-| **GOV-NATIVE-ENROLLMENT** | Admite diferența protejată față de o bază Git imuabilă distinctă de candidat, în CI-ul consumatorului. Înregistrează testul selectat, raportul original și recipisa; începe cu verificările documentate care lipsesc din selecția live. |
+| **GOV-NATIVE-ENROLLMENT** | Racordează testele documentate la CI-ul consumatorilor. Leagă baza exactă, testul nativ și recipisa pentru fiecare profil local. [Fluxul J0](../governance/ATF_Governance_Library.md#git-review-in-ci) |
 | **GOV-BASELINE-REPLAY** | Identifică controalele istorice și recuperează recipisele originale pentru cele încă folosite la baza declarată. Recalifică un control dacă dovada sa originală lipsește. |
 | **GOV-TOOLS-IDENTITY** | Califică o arhivă de producător pentru variantele rămase. Aceeași versiune trebuie să identifice aceleași puncte de intrare și aceiași octeți. [Dovezi de distribuție](../../release/library-distribution/README.md) |
 

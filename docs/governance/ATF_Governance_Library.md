@@ -76,6 +76,19 @@ flowchart LR
 | Selecția de arhitectură | Omite un test obligatoriu din suita completă | [Verificarea selecției](../../atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java) indică exact clasa lipsă. |
 | Dovada reviziei | Refolosește o recipisă pentru același arbore pe alt istoric sau în alt proiect | [Verificarea Git](../../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) semnalează diferența de sursă. |
 
+<a id="git-review-in-ci"></a>
+### Revizia Git în CI
+
+[Fluxul J0 de revizie](../../.github/workflows/test-change-review.yml) rulează testul nativ pentru revizia selectată. Introdu SHA-ul complet al strămoșului ales la revizie.
+
+| Intrare sau rezultat | Ce folosești |
+|---|---|
+| Bază de revizie | Un commit ales la revizie, strict anterior candidatului în istoricul Git. |
+| Recipisă existentă | ID-ul opțional al rulării din același proiect cu artefactul `test-change-receipts`. |
+| Dovada reviziei | Domeniul, codurile de ieșire, diagnosticul și raportul Surefire original păstrate de rulare. |
+
+Consumatorii își aleg căile protejate, executorul și arhiva. [Ciclul recipisei](ATF_Test_Changes_Baseline.md#lifecycle)
+
 ## Granițe și personalizare
 
 Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste native și fixture-uri negative în `src/test`. POM-ul său nu moștenește reactorul; dependența Core c6 fixează analiza lexicală livrată, independent de Core-ul sursă al reactorului.

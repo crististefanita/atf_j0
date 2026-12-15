@@ -27,6 +27,8 @@ jobs:
           node-version: '24'
       - name: Test the comparator
         run: node --test atf-tests/tools/documentation-editions.test.mjs
+      - name: Test the protected review boundary
+        run: bash atf-tests/tools/test-change-review-base.test.sh
       - name: Verify the published English and Romanian pair
         id: verify
         shell: bash
