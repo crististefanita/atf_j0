@@ -1,0 +1,92 @@
+name: Protected test change review
+
+on:
+  workflow_dispatch:
+    inputs:
+      review_base:
+        description: Full SHA of the reviewed ancestor
+        type: string
+        required: true
+      receipt_run_id:
+        description: Actions run holding the test-change-receipts artifact
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the review base
+        id: base
+        shell: bash
+        env:
+          REVIEW_BASE: ${{ inputs.review_base }}
+          RECEIPT_RUN_ID: ${{ inputs.receipt_run_id }}
+        run: |
+          evidence="$RUNNER_TEMP/test-change-review"
+          mkdir -p "$evidence"
+          printf 'candidate=%s\nreview_base=%q\nreceipt_run_id=%q\n' \
+            "$GITHUB_SHA" "$REVIEW_BASE" "$RECEIPT_RUN_ID" > "$evidence/scope.txt"
+          status=0
+          bash atf-tests/tools/test-change-review-base.sh "$GITHUB_SHA" "$REVIEW_BASE" \
+            > "$evidence/base.log" 2>&1 || status=$?
+          if [[ "$status" == 0 && -n "$RECEIPT_RUN_ID" && ! "$RECEIPT_RUN_ID" =~ ^[0-9]+$ ]]; then
+            printf 'TEST-CHANGE-PROOF: supply a numeric Actions run ID\n' >> "$evidence/base.log"
+            status=2
+          fi
+          printf 'preflight=%s\n' "$status" > "$evidence/exit-codes.txt"
+          cat "$evidence/base.log"
+          exit "$status"
+      - name: Restore original receipts
+        if: ${{ inputs.receipt_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: test-change-receipts
+          path: ${{ runner.temp }}/test-change-receipts
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.receipt_run_id }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run J0 protected test change governance
+        shell: bash
+        env:
+          REVIEW_BASE: ${{ inputs.review_base }}
+        run: |
+          evidence="$RUNNER_TEMP/test-change-review"
+          report=atf-tests/target/surefire-reports/TEST-atf.api.tests.governance.changes.TestChangeGovernanceTest.xml
+          status=0
+          {
+            mvn -B -ntp -N validate &&
+            mvn -B -ntp -pl atf-tests -am \
+              '-Dtest=TestChangeGovernanceTest#moduleTestChangesRequireAnExplicitControlRecord' \
+              -Dsurefire.failIfNoSpecifiedTests=false \
+              "-Datf.governance.testChanges.baseRef=$REVIEW_BASE" \
+              "-Datf.governance.testChanges.evidenceDirectory=$RUNNER_TEMP/test-change-receipts" test
+          } 2>&1 | tee "$evidence/maven.log" || status=$?
+          if [[ -s "$report" ]]; then
+            cp -- "$report" "$evidence/"
+          elif [[ "$status" == 0 ]]; then
+            printf 'TEST-CHANGE-REPORT: missing the original Surefire report\n' | tee -a "$evidence/maven.log"
+            status=1
+          fi
+          printf 'native=%s\n' "$status" >> "$evidence/exit-codes.txt"
+          exit "$status"
+      - name: Retain the review verdict and native report
+        if: ${{ !cancelled() && steps.base.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-change-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/test-change-review/
+          if-no-files-found: error

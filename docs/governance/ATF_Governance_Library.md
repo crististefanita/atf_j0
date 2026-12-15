@@ -76,6 +76,19 @@ flowchart LR
 | Architecture selection | Omit a required wrapper from the full suite | [The selection check](../../atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java) reports its exact class. |
 | Review evidence | Reuse a receipt for the same tree on another history or repository | [The Git gate](../../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) reports a source mismatch. |
 
+<a id="git-review-in-ci"></a>
+### Git review in CI
+
+The [J0 review workflow](../../.github/workflows/test-change-review.yml) runs the native test-change gate for the selected revision. Provide the full SHA of its reviewed ancestor in the workflow input.
+
+| Input or result | What to use |
+|---|---|
+| Review base | A commit selected during review, strictly before the candidate in Git history. |
+| Existing receipt | The optional run ID with a same-repository artifact named `test-change-receipts`. |
+| Review evidence | The scope, exit codes, diagnostics and original Surefire report retained by the run. |
+
+Consumer profiles select their own protected paths, runner and evidence store. [Receipt lifecycle](ATF_Test_Changes_Baseline.md#lifecycle)
+
 ## Boundaries and customization
 
 The `atf-governance-kit` module is the producer: shared code in `src/main`, native tests and negative fixtures in `src/test`. Its POM does not inherit the reactor; the Core c6 dependency pins the delivered lexical engine separately from reactor Core sources.

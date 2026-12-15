@@ -10,7 +10,7 @@ The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the del
 | **GOV-011** | Qualify the producer-level early admission route and its original native evidence. [Windows and guide cases](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Each remaining consumer reconciles its receipt with the native verdict, relative paths, size and digest. Qualify distinct path profiles in J1 and J8. |
 | **GOV-NEGATIVE-CONTROLS** | Extend the accepted, refused and repaired fixture pattern to remaining mandatory consumer profiles. Use the actual CI selector and assert the rule diagnostic. |
-| **GOV-NATIVE-ENROLLMENT** | Admit the protected diff at an immutable review base distinct from the candidate in consumer CI. Record the selected test, original report and receipt; start with documented wrappers outside the live selection. |
+| **GOV-NATIVE-ENROLLMENT** | Enroll the documented consumer wrappers in CI. Bind the exact review base, the native test and the receipt for each local profile. [J0 review workflow](../governance/ATF_Governance_Library.md#git-review-in-ci) |
 | **GOV-BASELINE-REPLAY** | Identify historical controls and recover original receipts for controls still used at their declared base. Requalify a control if its original evidence is unavailable. |
 | **GOV-TOOLS-IDENTITY** | Qualify a producer archive for the remaining toolkit variants. The same version must identify the same entrypoints and bytes. [Distribution evidence](../../release/library-distribution/README.md) |
 
