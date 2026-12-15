@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -204,4 +204,22 @@ test('the configured governance bridge admits and validates only its own Maven f
     assert.ok(libraryPathAllowed(bridge));
   }
   assert.equal(libraryPathAllowed(directory + 'atf-core-1.0.0-c6.jar'), false);
+});
+
+test('a checkout with automatic CRLF preserves selected POM and loader bytes', t => {
+  const { git, root, write } = fixture(t);
+  const bytes = new Map([
+    ['lib/atf-core-1.0.0-c6.pom', Buffer.from('<project>\r\n</project>\r\n')],
+    ['lib/atf-governance-kit/atf-governance-kit-1.0.0-g20.pom', Buffer.from('<project>\n</project>\n')],
+    ['lib/atf-governance-kit/atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs', Buffer.from('export const loaded = true;\n')]
+  ]);
+  write('.gitattributes', readFileSync(new URL('../../.gitattributes', import.meta.url)));
+  for (const [file, contents] of bytes) write(file, contents);
+  git('-c', 'core.autocrlf=false', 'add', '--', '.gitattributes', 'lib');
+  const checkout = path.join(root, 'checkout');
+  mkdirSync(checkout);
+  git('-c', 'core.autocrlf=true', 'checkout-index', '--prefix=' + checkout.replaceAll('\\', '/') + '/', '--', ...bytes.keys());
+  for (const [file, expected] of bytes) {
+    assert.deepEqual(readFileSync(path.join(checkout, file)), expected, file);
+  }
 });

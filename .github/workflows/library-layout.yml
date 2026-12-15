@@ -5,6 +5,7 @@ on:
     branches: [main, main_RO]
     paths:
       - 'lib/**'
+      - '.gitattributes'
       - 'config/atf-governance-tools/**'
       - '.github/actions/library-layout/**'
       - '.github/workflows/library-layout.yml'
@@ -16,6 +17,7 @@ on:
     branches: [main, main_RO]
     paths:
       - 'lib/**'
+      - '.gitattributes'
       - 'config/atf-governance-tools/**'
       - '.github/actions/library-layout/**'
       - '.github/workflows/library-layout.yml'
