@@ -254,21 +254,3 @@ testChanges:
 ```
 
 </details>
-
-<details>
-<summary><strong>Technical control for essential governance proofs</strong></summary>
-
-```yaml
-testChanges:
-  - id: GOV-RULE-PROOFS-EN
-    status: ACTIVE
-    base: b95615ddf733660987c62ee0b1a3f51570d469db
-    expires: 2027-01-05
-    reason: Prove immutable receipt ancestry and required native wrapper selection.
-    proof: 'mvn -B -ntp -pl atf-governance-kit,atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDiagramGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
-    paths:
-      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
-      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
-```
-
-</details>
