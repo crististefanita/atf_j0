@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Pachetul compune controllerele JavaScript care rulează în raportul publicat. `runtime/tests` deține fila Tests din HTML; este cod de producție și nu conține scenarii JUnit sau teste business ale consumerilor.
+Adaptoarele Java compun componentele JavaScript incluse în raportul final. Pachetul de producție `runtime/tests` implementează fila Tests.
 
 [Atlas](../README.md) · [Assets și vocabular](../../../../../../README.md#contracte-și-feedback)
 

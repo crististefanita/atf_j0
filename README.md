@@ -2,7 +2,7 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF — platformă modulară pentru testare și rezultate verificabile
 
-ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapoarte Extent/fallback auditabile. J0 deține șapte biblioteci reutilizabile, testele lor și integrările de referință Shop/AutoEx.
+ATF Java este un framework Java 21/Maven pentru testare API și browser, cu rapoarte Extent/fallback auditabile. J0 întreține șapte biblioteci publicate, testele lor și integrările de referință Shop/AutoEx.
 
 `Execuție → validare → colectare dovezi → publicare → inspecție`
 
@@ -186,36 +186,7 @@ Același raport poate avea verificări unitare de resurse, contracte de componen
 <a id="model-de-evoluție-și-verificare"></a>
 ## Model de evoluție și verificare
 
-Întărește ownerul existent și păstrează o cale reproductibilă de la cerință la dovadă.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Need[Cerință]
-    Inspect[Cod live]
-    Layer[Nivel minim]
-    Change[Modificare]
-    Verify[Dovadă]
-    Harden[Contract]
-    Need -->|ghidează| Inspect
-    Inspect -->|selectează| Layer
-    Layer -->|delimitează| Change
-    Change -->|produce| Verify
-    Verify -->|arată gap| Change
-    Verify -->|confirmă| Harden
-```
-
-<details>
-<summary><strong>Legendă — de la inspecția live la contract stabil</strong></summary>
-
-- **Cod live:** inspectează implementarea, POM-urile, testele și documentația înainte să consideri un ToDo activ.
-- **Nivel și modificare minime:** modifică ownerul responsabil; reutilizează vocabularul, configurarea, fixture-urile și logica rendererului.
-- **Dovadă:** rulează testul minim suficient și inspectează HTML/UI când este produs. Un gap real revine la owner.
-- **Contract:** promovează comportamentul stabil și reproductibil după dovezi suficiente.
-
-O regresie poate întări o graniță sau proiecția raportului fără funcționalitate nouă de business; fixture-ul rămâne la owner.
-
-</details>
+Alege cel mai mic test care demonstrează schimbarea. După calificare, consemnează regula în ghidul modulului responsabil. [Strategia de testare](docs/execution/ATF_TestingStrategy.md) · [Fluxul schimbării și al dovezilor](#consistency-and-governance-changes)
 
 <a id="api-executive-sequence--report--audit"></a>
 <a id="secvența-executivă-api--raport--audit"></a>

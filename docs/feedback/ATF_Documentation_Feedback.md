@@ -124,3 +124,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Test Kit guide consolidation</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-TEST-KIT-GUIDE-EN
+    status: ACTIVE
+    base: cbc079aea99625c4b06581686c04a2f92aa38ef6
+    expires: 2027-01-15
+    reason: Fold the test-tree README into the module Quick check while retaining both Jupiter selections and their limits.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    allowDelete: true
+    paths:
+      - atf-test-kit/src/test/README.md
+  - id: DOC-TEST-KIT-GUIDE-RO
+    status: ACTIVE
+    base: 98c5b8dc39a414b454cdd8db24ccf9878f5bfab5
+    expires: 2027-01-15
+    reason: Fold the test-tree README into the module Quick check while retaining both Jupiter selections and their limits.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    allowDelete: true
+    paths:
+      - atf-test-kit/src/test/README.md
+```
+
+</details>

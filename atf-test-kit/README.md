@@ -1,6 +1,6 @@
 # ATF Test Kit
 
-`atf-test-kit` oferă clasificare JUnit, lifecycle și comparații neutre. J0 deține codul și testele native; J1–J7 consumă perechea JAR/POM din `lib`.
+`atf-test-kit` oferă clasificare JUnit, lifecycle și comparații neutre. J0 deține codul și testele native. Fiecare proiect consumator declară și verifică perechea JAR/POM selectată.
 
 Consumatorii dețin execuția, oracolele de business și publicarea. Kit se folosește în scope `test`; suportul de test din main necesită `compile` justificat, iar Console păstrează `optional compile`. [Contractul bibliotecii](../docs/architecture/ATF_Test_Kit_Library.md) definește distribuirea și acceptanța independentă.
 
@@ -447,6 +447,16 @@ mvn -B -pl atf-test-kit -am "-Dtest=ComponentAuditExtensionComponentTest" "-Dsur
 Comanda selectează proba numită și construiește dependențele; nu declară trecerea întregului modul. Rendererul, browserul și regula business aparțin ownerilor consumatori.
 
 </details>
+
+### Suite native
+
+Suitele Jupiter declară explicit contextul de suită și rulează separat etichetele unit și component. Testele unitare verifică configurarea, aserțiunile, căile și regulile de măsurare a timpului. Testele de componentă verifică ciclul Jupiter real, închiderea resurselor și propagarea eșecurilor.
+
+```powershell
+mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+Fixture-urile cu eșec intenționat se rulează prin testele care le dețin. Califică perechea JAR/POM instalată în fiecare proiect consumator. [Suita unitară](src/test/java/atf/testkit/suites/KitUnitSuite.java) · [Suita de componentă](src/test/java/atf/testkit/suites/KitComponentSuite.java)
 
 <a id="audited-numerical-tolerance"></a>
 <a id="toleranță-numerică-auditată"></a>

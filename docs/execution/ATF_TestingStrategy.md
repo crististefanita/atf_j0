@@ -4,7 +4,7 @@
 
 ATF J0 califică bibliotecile de test reutilizabile. Fiecare consumator își verifică propriile contracte de aplicație și consemnează separat acceptarea.
 
-Documentul stabilește strategia J0 de selecție și de admitere a dovezilor. Începe cu [testele de rulat](runnable-tests/README.md) sau consultă [ghidul de testare](ATF_TestingGuide.md) pentru selecția completă.
+Documentul stabilește cum selectăm testele și ce dovezi acceptăm în J0. Găsești selecțiile de rulat în [ghidul de testare](ATF_TestingGuide.md#test-matrix).
 
 ## Alege proba după contractul afectat
 
