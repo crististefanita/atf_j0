@@ -147,4 +147,11 @@ C["Original validation"] -->|owns| E["Original PNG"]
 | Multiple owners | matching captions with distinct phases/results and stable Tests/Fails/Overview identity | change only ordering or ownership |
 | Physical JAR | declared pair and assets, with no producer source on the consumer runtime classpath | remove an asset or introduce shadow source |
 
-A marker found in script/CSS or a neighboring owner cannot satisfy the oracle. [Delivered source/JAR families](../feedback/reporting/ATF_Reporting_Tests_Feedback.md) and [remaining capture boundaries](../feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) retain distinct acceptance scopes.
+A marker found in script/CSS or a neighboring owner cannot satisfy the oracle. [Reporting Tests](../../atf-reporting-tests/README.md#reporting-evidence-ownership-probes) owns the source and JAR probes. [Open Android publication cases](../feedback/reporting/ATF_Reporting_Tests_Feedback.md#android-observation-routes)
+
+<a id="setup-media-only"></a>
+### PNG-only setup evidence
+
+A consumer can publish one explicit PNG as the sole evidence of a `SETUP` checkpoint. With a profile that includes the capture, both renderers associate the original bytes with the checkpoint and retain the caller verdict.
+
+A capture opens in the keyboard-accessible viewer and returns focus to its original link. Device capture and device acceptance belong to the consumer.

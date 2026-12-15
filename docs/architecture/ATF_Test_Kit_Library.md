@@ -81,4 +81,4 @@ Each `lib/README.TestKit.md` is the local contract, sufficient without access to
 - `GuideBundle.publish` explicitly checks the five libraries. KitLibraryGuideIT proposes the example and the compiling / bootstrap controls on the selected pair.
 - Pure units retain their policy; migration does not require component reporting / E2E.
 
-The shooter sends maintenance and findings to [Kit feedback from J0](../feedback/ATF_Common_Test_Support_Feedback.md). Safe pre-vision retention remains open; the preview- compliant with the limit without breaking the Unicode pairs and has permanent regression.
+Publishers can opt in to keeping the full sanitized operands before producing a bounded preview. The projection tests cover Unicode boundaries and retain the original JUnit failure. [Full operand contract](../../atf-test-kit/README.md#optional-full-projection) · [Test Kit ownership](../feedback/libraries/README.md#test-kit)

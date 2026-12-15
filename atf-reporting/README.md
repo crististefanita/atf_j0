@@ -1857,7 +1857,7 @@ INCLUDED_COLLAPSED retains complete expected/observed values in the same cell, a
 | phase observations | UiPhase.observation(ReportObservation) delegates to the neutral port; supportsObservations() exposes the capability |
 | lifecycle | rejected after completion; publication excluded from measured timing; no fabricated requests/assertions |
 
-Assertions values have separate contracts: the already reduced text of the caller cannot be rebuilt. [The remaining criterion](../docs/feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) delimits that family.
+The caller retains the full sanitized operands before applying a preview. [Assertion display contract](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget)
 
 <a id="fitness-of-the-ui-line-and-drafting-policy"></a>
 <a id="fidelitatea-rândului-ui-și-politica-de-redactare"></a>

@@ -1199,3 +1199,10 @@ Logs, phase markers, thread dumps and HTML remain in owned TMP. Successful worke
 `ConfigurationLayoutIntegrationTest` starts from a nested module directory and checks Core/API/module/Console, Test Kit and Reporting discovery. It verifies values and project-relative output, then publishes configuration assertions through Extent and fallback. Native tests protect legacy precedence, explicit overrides, YAML-relative defaults and path containment.
 
 UI contracts retain their dedicated resource and project-root output through `ReportingTestResources`.
+
+<a id="setup-media-only-probe"></a>
+### PNG-only setup evidence
+
+The producer verifies a PNG supplied as the only evidence for a `SETUP` checkpoint. Both renderers keep the capture with its source checkpoint and restore its focus after the viewer closes.
+
+[Permanent probe](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) · [Setup capture contract](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only)

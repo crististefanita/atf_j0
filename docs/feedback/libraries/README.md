@@ -6,7 +6,22 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-Find who owns a shared issue. [Core feedback](../ATF_Core_Feedback.md) · [Test Kit feedback](../ATF_Common_Test_Support_Feedback.md)
+Find who owns a shared issue. Use the [feedback standard](../../practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise) to record the trigger, observed result and smallest reproducing check with that owner.
+
+<a id="core"></a>
+<a id="core-urlconnection-cancel-126--body-subscription-and-dispatch-ownership"></a>
+<a id="core-console-redaction-124--sanitize-every-emitted-console-channel"></a>
+<a id="core-transport-cancel-125--retain-ownership-of-the-upstream-http-future"></a>
+## Core
+
+J0 owns transport execution and cancellation, shared redaction and file publication. [Core contract](../../../atf-core/README.md#proiecția-console-și-anularea-transportului) · [Consumer guide](../../architecture/ATF_Core_Consumer.md)
+
+<a id="test-kit"></a>
+<a id="kit-acceptance-diagnostics-123--reuse-scope-preserve-causes"></a>
+<a id="kit-acceptance-diagnostics-123--reutilizează-scope-ul-și-păstrează-cauzele"></a>
+## Test Kit
+
+J0 owns the neutral assertion, scope and lifecycle primitives. Each consumer qualifies the published pair and owns its runner adapter. [Test Kit contract](../../../atf-test-kit/README.md) · [Scoped acceptance](../../../atf-test-kit/README.md#scoped-launch-of-acceptance)
 
 <a id="console"></a>
 ## Console
