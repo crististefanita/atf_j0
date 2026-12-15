@@ -98,7 +98,7 @@ flowchart LR
 | Reusable annotations and tags | [The contract implemented](practices/ATF_Test_Infrastructure_Annotations.md) · [TestKit](../atf-test-kit/README.md) |
 | Reporting and evidence | [Contract reporting](reporting/ATF_Reporting_Contract.md) · [Contract display/layout](reporting/ATF_Reporting_Display_Contract.md) · [Contract evidence](reporting/ATF_Evidence_Capture_Contract.md) · [README reporting](../atf-reporting/README.md) |
 | Consumers and governance | [Practice Shop](../atf-test-practice-shop/README.md) · [AutoEx](../atf-test-auto-ex/README.md) · [ATF Tests](../atf-tests/README.md) · [feedback registry](feedback/README.md) |
-| AI Design and implementation | [Reference design](architecture/ATF_AI_Evaluation_Design.md) · [implemented comparator](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [active gaps](feedback/libraries/README_AI_Evaluation.md) |
+| AI Design and implementation | [Reference design](architecture/ATF_AI_Evaluation_Design.md) · [implemented comparator](../atf-validation/README.md#comparatorul-ai--contract-implementat) · [active gaps](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) |
 | Contribution and operation | [Build safety](execution/ATF_Build_And_Execution_Safety.md) · [Good practices ATF](practices/README_Atf_BestPractices.md) · [Good documentation practices](practices/README_Atf_DocumentationBestPractices.md) |
 
 The complete reading order is kept collapsed below:

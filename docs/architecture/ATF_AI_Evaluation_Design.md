@@ -13,7 +13,7 @@ The reactor keeps exactly the 12 existing modules, including for AI design. The 
 | Information type | Authoritative source |
 |---|---|
 | Implemented API and proofs | [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract) |
-| Gap, readiness score, and next proof | [AI feedback](../feedback/libraries/README_AI_Evaluation.md) |
+| Gap, readiness score, and next proof | [AI feedback](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) |
 | Target models, separations, and adoption conditions | this design |
 | General rules already executable | [ATF Tests](../../atf-tests/README.md), [testing guide](../execution/ATF_Testing_Guide.md) |
 
@@ -32,7 +32,7 @@ The document separates the AI evaluation contract from agentic workflow governan
 | Sources and ATF model | [31–40](#31-agentic-workflow-status) | references, readiness, compared patterns, candidate design, and accepted/deferred/rejected decisions |
 | Current boundary | [41–42](#41-recalibration-rule) | recalibration against live code and the distinction between design and implementation |
 
-For behavior already shipped, start with [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract); for prioritization and gaps, read the [AI feedback](../feedback/libraries/README_AI_Evaluation.md) separately.
+For behavior already shipped, start with [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract); for prioritization and gaps, read the [AI feedback](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) separately.
 
 <a id="1-purpose-and-boundary"></a>
 <a id="1-scop-și-limită"></a>
@@ -750,13 +750,13 @@ Accept the implementation only when:
 
 Comparator → snapshot and references → lifecycle → projections → regressions → UI proof.
 
-Each increment preserves the previous boundary and requires nominal and negative cases. Status and delivery criteria are not duplicated here; they are in [active feedback](../feedback/libraries/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Each increment preserves the previous boundary and requires nominal and negative cases. Status and delivery criteria are not duplicated here; they are in [active feedback](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 <a id="20-evaluator-status"></a>
 <a id="20-starea-evaluatorului"></a>
 ## 20. Evaluator status
 
-Undelivered requirements and their criteria are kept only in [evaluator gaps](../feedback/libraries/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Undelivered requirements and their criteria are kept only in [evaluator gaps](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 <details>
 <summary>Agentic workflow — proposed proposal, handoff, guards, and validation plan</summary>
@@ -1299,7 +1299,7 @@ Extend guards to the rest of the reactor only if the pilot produces actionable f
 <a id="31-starea-workflow-ului-agentic"></a>
 ## 31. Agentic workflow status
 
-Proposal, handoff, facts, and score separation are tracked in the [workflow gaps](../feedback/libraries/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic). This design does not authorize implementation of the proposed classes or modules.
+Proposal, handoff, facts, and score separation are tracked in the [workflow gaps](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic). This design does not authorize implementation of the proposed classes or modules.
 
 <a id="32-sources-reviewed-for-this-extension"></a>
 <a id="32-surse-analizate-pentru-această-extindere"></a>
@@ -1349,7 +1349,7 @@ Live implementation of the analyzed vertical slice:
 <a id="34-readiness-și-dovezi"></a>
 ## 34. Readiness and evidence
 
-Scores, actual capabilities, and limits are calibrated only in the [feedback scorecard](../feedback/libraries/README_AI_Evaluation.md#scorecard-executiv). This document does not maintain a second set of scores or run results.
+Scores, actual capabilities, and limits are calibrated only in the [feedback scorecard](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#scorecard-executiv). This document does not maintain a second set of scores or run results.
 
 <details>
 <summary>Reference patterns — .NET, ATF1, and the proposed agentic boundary</summary>
@@ -1732,7 +1732,7 @@ Closed and promoted in [ATF UI](../../atf-ui/README.md). The inspector proves tr
 <a id="402-felie-verticală-implementată--comparator-ai-și-dovezi-despre-apel"></a>
 ### 40.2 Implemented vertical slice — AI comparator and invocation evidence
 
-The executable contract and tests are promoted in [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract). Remaining work is indexed only in [active evaluator gaps](../feedback/libraries/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator), including `AMBIGUOUS` classification, the evidence registry, and publication.
+The executable contract and tests are promoted in [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract). Remaining work is indexed only in [active evaluator gaps](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator), including `AMBIGUOUS` classification, the evidence registry, and publication.
 
 <a id="explicitly-reject"></a>
 <a id="respingem-explicit"></a>
@@ -1752,7 +1752,7 @@ The executable contract and tests are promoted in [ATF Validation](../../atf-val
 <a id="41-regula-de-recalibrare"></a>
 ## 41. Recalibration rule
 
-Code and tests determine delivery. Change the design only when a contract or architectural decision changes; status, scores, and gaps remain in [feedback-ul activ](../feedback/libraries/README_AI_Evaluation.md).
+Code and tests determine delivery. Change the design only when a contract or architectural decision changes; status, scores, and gaps remain in [feedback-ul activ](https://github.com/crististefanita/atf_j1/blob/main/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 
 <a id="42-implementation-boundary"></a>
 <a id="42-limita-de-implementare"></a>

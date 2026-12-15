@@ -44,7 +44,7 @@ import static atf.api.tests.governance.AtfGovernanceTestSupport.locateProjectRoo
 @DocumentationTarget(WorkspaceDocumentationLinks.WORKSPACE_GUIDE)
 @DocumentationTarget("docs/feedback/ATF_Reporting_Feedback.md")
 @DocumentationTarget("docs/feedback/README.md")
-@DocumentationTarget("docs/feedback/libraries/README_AI_Evaluation.md")
+@DocumentationTarget("docs/feedback/libraries/README.md")
 @DocumentationTarget("atf-tests/README.md")
 @DocumentationTarget("atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md")
 @DocumentationTarget("lib/README.md")

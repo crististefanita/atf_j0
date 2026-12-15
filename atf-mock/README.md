@@ -179,4 +179,4 @@ J0 maintains the source and qualifies the JAR/POM. Each consumer declares its se
 
 - [Core HTTP port](../atf-core/README.md)
 - [Consumer integration guide](../lib/README.Mock.md)
-- [Mock feedback](../docs/feedback/libraries/ATF_Mock_Feedback.md)
+- [Mock feedback](../docs/feedback/libraries/README.md#mock)
