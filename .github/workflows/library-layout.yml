@@ -34,3 +34,5 @@ jobs:
           node-version: '24'
       - run: node --test atf-governance-kit/toolkit/library-layout.test.mjs
       - uses: ./.github/actions/library-layout
+        with:
+          producer-selection: 'true'

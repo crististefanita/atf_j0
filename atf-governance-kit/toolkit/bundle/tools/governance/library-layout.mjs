@@ -94,7 +94,41 @@ function inspectPair(root, jar, pom, findings, archiveCache) {
   return { coordinate, jar, pom, jarSha256, pomSha256: sha256(adjacentPom) };
 }
 
-export function inspectLibraryLayout(projectRoot, archiveCache = new Map()) {
+const manifest = 'lib/library-provenance.json';
+
+export function producerSelectionFindings(provenance, inventory) {
+  const descriptor = provenance?.governanceLibrary;
+  const invalid = [{ code: 'PRODUCER_SELECTION', path: manifest, detail: 'Declare the active Maven pairs and toolkit' }];
+  if (!descriptor || !Array.isArray(descriptor.dependencies)) return invalid;
+  const selected = [descriptor, ...descriptor.dependencies].flatMap(pair => [pair?.jar, pair?.pom]);
+  selected.push(descriptor.tools?.archive, descriptor.tools?.loader);
+  if (selected.some(file => typeof file !== 'string' || !file.startsWith('lib/'))
+      || new Set(selected).size !== selected.length) return invalid;
+  const expected = new Set(selected);
+  const deployed = new Set([
+    ...inventory.pairs.flatMap(pair => [pair.jar, pair.pom]),
+    ...inventory.toolkits.flatMap(toolkit => [toolkit.archive, toolkit.loader]),
+    ...inventory.classifiers.map(classifier => classifier.path)
+  ]);
+  return [
+    ...selected.filter(file => !deployed.has(file))
+      .map(file => ({ code: 'SELECTED_ASSET_MISSING', path: file, detail: 'Restore the package selected by the active manifest' })),
+    ...[...deployed].filter(file => !expected.has(file))
+      .map(file => ({ code: 'UNSELECTED_ASSET', path: file, detail: 'Keep only the packages selected by the active manifest' }))
+  ];
+}
+
+function producerProvenance(root, files) {
+  if (!files.includes(manifest) || !ordinaryFile(root, manifest)) return null;
+  try {
+    return JSON.parse(readFileSync(path.join(root, manifest), 'utf8'));
+  } catch (error) {
+    if (error instanceof SyntaxError) return null;
+    throw error;
+  }
+}
+
+export function inspectLibraryLayout(projectRoot, archiveCache = new Map(), { producerSelection = false } = {}) {
   const root = realpathSync(projectRoot);
   const files = trackedFiles(root);
   const findings = [];
@@ -155,7 +189,9 @@ export function inspectLibraryLayout(projectRoot, archiveCache = new Map()) {
   if (!pairs.length && !findings.length) {
     findings.push({ code: 'LIBRARY_PAIRS', path: 'lib', detail: 'Expected a published ATF runtime pair' });
   }
-  return { pairs, classifiers, toolkits, findings };
+  const inventory = { pairs, classifiers, toolkits, findings };
+  if (producerSelection) findings.push(...producerSelectionFindings(producerProvenance(root, files), inventory));
+  return inventory;
 }
 
 function markdown(result) {
@@ -174,7 +210,9 @@ function markdown(result) {
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const [project, receipt] = process.argv.slice(2);
   if (!project) throw new Error('Usage: library-layout.mjs <project-root> [receipt-file]');
-  const result = inspectLibraryLayout(project);
+  const result = inspectLibraryLayout(project, undefined, {
+    producerSelection: process.env.ATF_LIBRARY_PRODUCER_SELECTION === 'true'
+  });
   const json = JSON.stringify(result, null, 2) + '\n';
   if (receipt) writeFileSync(receipt, json);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown(result));

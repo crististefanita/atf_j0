@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, 
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { inspectLibraryLayout } from './bundle/tools/governance/library-layout.mjs';
+import { inspectLibraryLayout, producerSelectionFindings } from './bundle/tools/governance/library-layout.mjs';
 
 const stem = 'lib/atf-example-1.0.0-x1';
 const coordinate = 'atf.api:atf-example:1.0.0-x1';
@@ -125,4 +125,33 @@ test('rejects linked or missing checkout entries', t => {
   mkdirSync(path.join(root, 'other'));
   symlinkSync(path.join(root, 'other'), path.join(root, stem + '.jar'), 'junction');
   assert.deepEqual(inspect().findings.map(finding => finding.code), ['LIBRARY_FILE', 'MISSING_JAR']);
+});
+
+test('producer layout admits the active pairs and toolkit and rejects copies kept only in history', () => {
+  const current = { jar: stem + '.jar', pom: stem + '.pom' };
+  const toolkit = { archive: 'lib/current-tools.zip', loader: 'lib/current-tools-loader.mjs' };
+  const old = { jar: 'lib/atf-example-1.0.0-x0.jar', pom: 'lib/atf-example-1.0.0-x0.pom' };
+  const oldToolkit = { archive: 'lib/old-tools.zip', loader: 'lib/old-tools-loader.mjs' };
+  const active = { governanceLibrary: { ...current, dependencies: [], tools: toolkit },
+    governanceLibraryHistory: [{ ...old, tools: oldToolkit }] };
+  const inventory = { pairs: [current], toolkits: [toolkit], classifiers: [] };
+  assert.deepEqual(producerSelectionFindings(active, inventory), []);
+  assert.deepEqual(producerSelectionFindings(active, {
+    ...inventory, pairs: [current, old], toolkits: [toolkit, oldToolkit]
+  }).map(({ code, path }) => [code, path]), [
+    ['UNSELECTED_ASSET', old.jar], ['UNSELECTED_ASSET', old.pom],
+    ['UNSELECTED_ASSET', oldToolkit.archive], ['UNSELECTED_ASSET', oldToolkit.loader]
+  ]);
+});
+
+test('producer layout requires the selected dependency and a valid active descriptor', () => {
+  const current = { jar: stem + '.jar', pom: stem + '.pom' };
+  const dependency = { jar: 'lib/atf-core-1.0.0-c6.jar', pom: 'lib/atf-core-1.0.0-c6.pom' };
+  const toolkit = { archive: 'lib/current-tools.zip', loader: 'lib/current-tools-loader.mjs' };
+  const inventory = { pairs: [current], toolkits: [toolkit], classifiers: [] };
+  const active = { governanceLibrary: { ...current, dependencies: [dependency], tools: toolkit } };
+  assert.deepEqual(producerSelectionFindings(active, inventory).map(({ code, path }) => [code, path]), [
+    ['SELECTED_ASSET_MISSING', dependency.jar], ['SELECTED_ASSET_MISSING', dependency.pom]
+  ]);
+  assert.deepEqual(producerSelectionFindings(null, inventory).map(finding => finding.code), ['PRODUCER_SELECTION']);
 });
