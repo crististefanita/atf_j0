@@ -184,7 +184,7 @@ public final class ExtentTransportEvidenceRenderer {
 
     void renderScreenshots(ExtentTest node, List<ReportScreenshot> screenshots) {
         for (ReportScreenshot screenshot : ExtentReportAssets.distinctScreenshotModels(screenshots)) {
-            String title = screenshot.title();
+            String title = redactor.redactText(screenshot.title());
             node.info(() -> AtfReportHtmlVocabulary.openTag(AtfReportHtmlVocabulary.Tag.DIV,
                     AtfReportHtmlVocabulary.classAttribute(
                             AtfReportHtmlVocabulary.CssClass.ATF_UI_ACTION_SCREENSHOT))
