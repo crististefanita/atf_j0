@@ -317,7 +317,7 @@ protejează inventarul pachetului și limita de opt clase.
 Limitele implementării rămân explicite:
 
 - `AMBIGUOUS` există în enum, dar evaluatorul nu îl produce.
-- Run ledger, lifecycle, review/state, reporting și regression delta rămân în [feedback-ul AI](../docs/feedback/libraries/README_AI_Evaluation.md).
+- Run ledger, lifecycle, review/state, reporting și regression delta rămân în [feedback-ul AI](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
 - Modelele țintă și deciziile de boundary sunt în [designul AI](../docs/architecture/ATF_AI_Evaluation_Design.md); schemele propuse nu sunt semnături suplimentare ale API-ului implementat.
 - `REGEX_RESTRICTED` cere un matcher cu execuție limitată; scorul tehnic existent nu este încă o rubrică business configurabilă pe caz.
 

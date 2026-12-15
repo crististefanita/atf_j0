@@ -99,3 +99,28 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Library feedback navigation</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-LIBRARY-FEEDBACK-EN
+    status: ACTIVE
+    base: e5b95a86a92b4a15ea3cbe143d27e127eb0a794f
+    expires: 2027-01-15
+    reason: Exercise the canonical library feedback page after folding its four routing pages into it.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+  - id: DOC-LIBRARY-FEEDBACK-RO
+    status: ACTIVE
+    base: 6a1b8591b6c9f6789120fd7887899465da7e7157
+    expires: 2027-01-15
+    reason: Exercise the canonical library feedback page after folding its four routing pages into it.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,DocumentationLinkGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+```
+
+</details>

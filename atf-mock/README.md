@@ -179,4 +179,4 @@ J0 întreține sursa și califică perechea JAR/POM. Fiecare consumator declară
 
 - [Portul HTTP din Core](../atf-core/README.md)
 - [Ghidul de integrare](../lib/README.Mock.md)
-- [Feedback Mock](../docs/feedback/libraries/ATF_Mock_Feedback.md)
+- [Feedback Mock](../docs/feedback/libraries/README.md#mock)
