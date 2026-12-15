@@ -9,7 +9,7 @@
 The register covers verified changes to producer libraries, generic Reporting regressions and their governance.
 
 - **Consumer ownership.** J1 owns Shop and AutoEx journeys, application UI acceptance, and the shared UI and Validation modules.
-- **Historical controls.** Audit the original scope in `docs/ATF_Test_Changes_Baseline.md` at `caf798e7f1ee453efca75e72129beea0ef925ba2` (EN) or `472d53ede58d480be5a3d7ddb474140d950f6113` (RO).
+- **Historical controls.** Find the original register revisions in the [replay audit record](../../release/source-admission/README.md#historical-baseline-replay).
 
 | Reader question | Where to find the answer |
 |---|---|

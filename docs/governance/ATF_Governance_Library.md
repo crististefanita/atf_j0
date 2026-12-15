@@ -91,6 +91,17 @@ Keep `receipt.properties`, `scope.properties` and the numbered passing and rejec
 
 Consumer profiles select their own protected paths, runner and evidence store. [Receipt lifecycle](ATF_Test_Changes_Baseline.md#lifecycle) · [Qualification runs](../../release/source-admission/README.md#cross-run-receipt-admission)
 
+<a id="historical-baseline-replay"></a>
+### Historical baseline replay
+
+| Finding | Review action |
+|---|---|
+| A review selects a historical base | Find the unique unexpired control for the protected change at that exact base. |
+| The selected control has its original receipt | Restore the archive by digest and validate it against the reviewed source. |
+| The selected control lacks its original receipt | Requalify the requested scope under an `ACTIVE` owner and preserve the original native acceptance and refusal. |
+
+A changed source projection starts a separate review. [Replay audit record](../../release/source-admission/README.md#historical-baseline-replay)
+
 ## Boundaries and customization
 
 The `atf-governance-kit` module is the producer: shared code in `src/main`, native tests and negative fixtures in `src/test`. Its POM does not inherit the reactor; the Core c6 dependency pins the delivered lexical engine separately from reactor Core sources.

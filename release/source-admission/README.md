@@ -24,3 +24,10 @@ The [owner guide](../../atf-tests/src/test/java/atf/api/tests/governance/library
 The producer run records a Surefire receipt from the original reports for acceptance and refusal. An independent review run restores the artifact by producer run ID and admits the exact reviewed change.
 
 [Verification record](verification.json) · [Producer run](https://github.com/crististefanita/atf_j0/actions/runs/49635280928) · [Review run](https://github.com/crististefanita/atf_j0/actions/runs/49635679503)
+
+<a id="historical-baseline-replay"></a>
+## Historical baseline replay
+
+The audit links the retained review runs to their exact bases and controls. It records the original receipt restored for the observed historical control and the resulting requalification scope.
+
+[Replay audit record](baseline-replay.json) · [Review workflow](https://github.com/crististefanita/atf_j0/actions/workflows/test-change-review.yml)
