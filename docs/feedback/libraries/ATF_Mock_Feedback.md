@@ -6,4 +6,6 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-[Feedback Console și Mock](ATF_Console_Mock_Feedback.md) deține cazurile comune deschise. [Ghidul Mock](../../../atf-mock/README.md) descrie comportamentul livrat.
+[Mock](../../../atf-mock/README.md) deține încărcarea catalogului, potrivirea și răspunsul offline. Folosește [ghidul binar](../../../lib/README.Mock.md) pentru perechea selectată. Direcționează defectele de scenariu și capturarea dovezilor către proiectul consumator.
+
+[Comparația fixture-urilor](../../../release/mock-fault-scope/README.md) arată ce părți din simularea eșecurilor sunt deținute de J2.
