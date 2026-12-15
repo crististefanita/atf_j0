@@ -6,3 +6,4 @@ Producătorul verifică titlurile simple și îngroșate în legende Mermaid din
 
 - [Recipisa verificării](verification.json)
 - [Perechea JAR/POM selectată și integrarea](../../lib/README.Governance.md)
+- [Calificarea integrală a producătorului](native-qualification.json)

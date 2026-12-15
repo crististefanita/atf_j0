@@ -1,0 +1,345 @@
+{
+  "schema": "atf.library.distribution.v1",
+  "editions": 25,
+  "pairsObserved": 121,
+  "coordinates": {
+    "atf-core:1.0.0-c6": {
+      "jarSha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6",
+      "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba"
+    },
+    "atf-governance-kit:1.0.0-g16": {
+      "jarSha256": "ef189989e1d1d6702a76ef03ac3ecf6b56871d571a7c1adcdd5aca15244ff007",
+      "pomSha256": "84594237bec23bd77673572adccba878623bbb341c3b6b87b45db0b342b7e1e4"
+    },
+    "atf-governance-kit:1.0.0-g17": {
+      "jarSha256": "3421be64211d4a7e01576a266423016bdc87b994827a79fd537524640ed5d1e3",
+      "pomSha256": "8d6c9af3d9cb5229e22379f1b136ecf81099fe52f22faec6209733628433c22a"
+    },
+    "atf-governance-kit:1.0.0-g18": {
+      "jarSha256": "50dcd518ead64c3c924b38bcfe1a6d358caaf33990ed14ae0003da13bf6be873",
+      "pomSha256": "5aacf48ef6b71be3831032716b5014907e23e314c0f8b399a77bf4bc2de33c1f"
+    },
+    "atf-governance-kit:1.0.0-g19": {
+      "jarSha256": "1cfe8f7ed00d95f2b7c7774777999b4352700ebd5081dc2089a7c3dfa7ffd380",
+      "pomSha256": "132016d169c57809219e34af18238e2319101f752e68c92140a274dd1de0f25f"
+    },
+    "atf-governance-kit:1.0.0-g20": {
+      "jarSha256": "0c978ff5669a9fa5fb03ba73f8bfb6ade720557e98f40029133a4a5c2a429f46",
+      "pomSha256": "d9f203e0ae82534d79065e8c1f5c0b310e8524a51ff3bc2829a671e1d9c651fd"
+    },
+    "atf-console:1.0.0-c3": {
+      "jarSha256": "2f3cf922990c2f7cf518f7bcb8f40696f9dd05d2109805006228792b92e8b649",
+      "pomSha256": "7ec87d3a3f9cb2adb720cd83f14558200460ae38cf329a9df9d47966deb8f53a"
+    },
+    "atf-debug-ui:1.0.0-d2": {
+      "jarSha256": "26a9adf5ea4bbec2bf2ecf22068871c48f40a631a10a73a3cb6a1a7bb94ea517",
+      "pomSha256": "92cb922a8295960be8fdd1de041497797934782d3385ca4d452f04e5e6b8b6eb"
+    },
+    "atf-mock:1.0.0-m3": {
+      "jarSha256": "23e5593a62f0305be6d47d22bd8aed75e8e39b4b8f074ca62be04f4e3b84a9b3",
+      "pomSha256": "b05e549e4368c37425b42737da5ed01fa4271a99eaed6650c5c0a91449a285b6"
+    },
+    "atf-reporting:1.0.0-j34": {
+      "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+      "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+    },
+    "atf-test-kit:1.0.0-k6": {
+      "jarSha256": "ef8b0e38bc927fd30adaa97b1846549c5c9691c52b3eba5bd75c6d0e2cb51248",
+      "pomSha256": "b1cdb5aff8c59b597c32f4d326c2680015d26f9a50a5cf4468d547f4ce3dccfa"
+    },
+    "atf-core:1.0.0-c5": {
+      "jarSha256": "ad38294fee837a81c29a6cdde203c01025f07720519dbc1da7b3b44f92f51bbf",
+      "pomSha256": "6033c8e0bdd5b02bd36e6b4fbba6dd032923c849b2b8fcb0ebfbe41f92ea1956"
+    },
+    "atf-console:1.0.0-c2": {
+      "jarSha256": "5a1cc9f3125a2e43134a2048476793e0b733b61e37a7f00b171a42990cc2a6aa",
+      "pomSha256": "0543abbd00fb384c25236c6feafec728fae36d036a8917b2177ddc186914388d"
+    },
+    "atf-core:1.0.0-c4": {
+      "jarSha256": "7c72a3f08c27f1a5cc1b2d61e2378801e130dd4d54d7eec99481348e1b1752b4",
+      "pomSha256": "2cd642e7deba1b7787e1ccef6cab60245d56f3450f8fea75e83134132a82536f"
+    },
+    "atf-mock:1.0.0-m2": {
+      "jarSha256": "0ae87d84905e3d3177e60a3c3ac2db6d0775852eb88162476f554ba247456704",
+      "pomSha256": "e75e514f5b4dbcd689644e1b7bc38ca46b6b06e26139327ffd0b62ac295d7567"
+    },
+    "atf-test-kit:1.0.0-k2": {
+      "jarSha256": "77767919b304afb093d80f4badcd9342c2192a4edb70884c2b61cbaf9a59ccc6",
+      "pomSha256": "c9454ddebf72bcf22bd0e1cb1528cb50161b5b1619a4fcdd770db148f4905a2a"
+    }
+  },
+  "consumers": {
+    "atf_j0": {
+      "main": {
+        "revision": "2528fb1c411a46283784302be80900ec82c29244",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g16.jar": "atf-governance-kit:1.0.0-g16",
+          "lib/atf-governance-kit-1.0.0-g17.jar": "atf-governance-kit:1.0.0-g17",
+          "lib/atf-governance-kit-1.0.0-g18.jar": "atf-governance-kit:1.0.0-g18",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-governance-kit-1.0.0-g20.jar": "atf-governance-kit:1.0.0-g20"
+        }
+      },
+      "main_RO": {
+        "revision": "64ab1411bf412653ae3c635202a7629e109b3a02",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g16.jar": "atf-governance-kit:1.0.0-g16",
+          "lib/atf-governance-kit-1.0.0-g17.jar": "atf-governance-kit:1.0.0-g17",
+          "lib/atf-governance-kit-1.0.0-g18.jar": "atf-governance-kit:1.0.0-g18",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-governance-kit-1.0.0-g20.jar": "atf-governance-kit:1.0.0-g20"
+        }
+      }
+    },
+    "atf_j1": {
+      "main": {
+        "revision": "cf11617f3e5a7dd6b10d41bed56bd077251899b7",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-debug-ui-1.0.0-d2.jar": "atf-debug-ui:1.0.0-d2",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      },
+      "main_RO": {
+        "revision": "9c2d4b2c2e4cff92adf494529a9e02555bb25552",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-debug-ui-1.0.0-d2.jar": "atf-debug-ui:1.0.0-d2",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      }
+    },
+    "atf_j2": {
+      "main": {
+        "revision": "7e87b1bac90fca08110f92b0e43c76a90d88ada4",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      },
+      "main_RO": {
+        "revision": "d3f08b17f7ee134d69552c775a3a1b57b85dc2f5",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      }
+    },
+    "atf_j3": {
+      "main": {
+        "revision": "297c4548d65609c8366cf63558797bb56fe2ab75",
+        "pairs": {
+          "config/atf-governance-tools/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c5.jar": "atf-core:1.0.0-c5",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      },
+      "main_RO": {
+        "revision": "fb4723aba5948892846fdf978f197ced67d686c1",
+        "pairs": {
+          "config/atf-governance-tools/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c5.jar": "atf-core:1.0.0-c5",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      }
+    },
+    "atf_j4": {
+      "main": {
+        "revision": "ff788a24e9c330170e17748db29edcf77770c4b3",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g20.jar": "atf-governance-kit:1.0.0-g20",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      },
+      "main_RO": {
+        "revision": "3ea5b0daa663ebd010eff52b2d905947d7d77c73",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g20.jar": "atf-governance-kit:1.0.0-g20",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      }
+    },
+    "atf_j5": {
+      "main": {
+        "revision": "e82b00b4e8ad2830f899a80772a8dca406498a62",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      },
+      "main_RO": {
+        "revision": "20485f914f4c842ab534bbae360dc114802a796b",
+        "pairs": {
+          "lib/atf-console-1.0.0-c3.jar": "atf-console:1.0.0-c3",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m3.jar": "atf-mock:1.0.0-m3",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k6.jar": "atf-test-kit:1.0.0-k6"
+        }
+      }
+    },
+    "atf_j6": {
+      "main": {
+        "revision": "ff0e310b2018559675c9587a7ed524749e8af324",
+        "pairs": {
+          "lib/atf-console-1.0.0-c2.jar": "atf-console:1.0.0-c2",
+          "lib/atf-core-1.0.0-c4.jar": "atf-core:1.0.0-c4",
+          "lib/atf-mock-1.0.0-m2.jar": "atf-mock:1.0.0-m2",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k2.jar": "atf-test-kit:1.0.0-k2"
+        }
+      }
+    },
+    "atf_j7": {
+      "main": {
+        "revision": "8272704b4e1c594b28d9c1d98b149fb197056c7e",
+        "pairs": {
+          "lib/atf-console-1.0.0-c2.jar": "atf-console:1.0.0-c2",
+          "lib/atf-core-1.0.0-c4.jar": "atf-core:1.0.0-c4",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m2.jar": "atf-mock:1.0.0-m2",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k2.jar": "atf-test-kit:1.0.0-k2"
+        }
+      },
+      "main_RO": {
+        "revision": "a225debd83f07e98de5c2a686a9204f357438206",
+        "pairs": {
+          "lib/atf-console-1.0.0-c2.jar": "atf-console:1.0.0-c2",
+          "lib/atf-core-1.0.0-c4.jar": "atf-core:1.0.0-c4",
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-mock-1.0.0-m2.jar": "atf-mock:1.0.0-m2",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34",
+          "lib/atf-test-kit-1.0.0-k2.jar": "atf-test-kit:1.0.0-k2"
+        }
+      }
+    },
+    "atf_j8": {
+      "main": {
+        "revision": "390e227c412f9826e92f5cfbc8c6265e92696394",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      },
+      "main_RO": {
+        "revision": "f99710214b592c4bc78d6594b020786bcfdf68ae",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      }
+    },
+    "ATF_AI": {
+      "main": {
+        "revision": "99ca68586414e3d9fb42d10bf6e6fe9b3c5e0f91",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19"
+        }
+      },
+      "main_RO": {
+        "revision": "156fd84b7925d090e20594ac6365210ade0f39c1",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19"
+        }
+      }
+    },
+    "atf_CS": {
+      "main": {
+        "revision": "5a0655dee87bd5b1dccb6b9a6eadbfd9d66a48fd",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      },
+      "main_RO": {
+        "revision": "e8376d675cd742a2825d722e7f00bae80c7f7f38",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      }
+    },
+    "atf_py": {
+      "main": {
+        "revision": "a89b87370f49fa4325e25943581d4bc1bc5398eb",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      },
+      "main_RO": {
+        "revision": "108588803c3f8ac73b72a8c047b330c96d67f221",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      }
+    },
+    "atf_ts": {
+      "main": {
+        "revision": "55e568f88c2f0e50e97cc8bc214b9efb2e771a94",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      },
+      "main_RO": {
+        "revision": "aa9e4d46d13e23294a27d4880f174d433178285b",
+        "pairs": {
+          "lib/atf-core-1.0.0-c6.jar": "atf-core:1.0.0-c6",
+          "lib/atf-governance-kit-1.0.0-g19.jar": "atf-governance-kit:1.0.0-g19",
+          "lib/atf-reporting-1.0.0-j34.jar": "atf-reporting:1.0.0-j34"
+        }
+      }
+    }
+  }
+}

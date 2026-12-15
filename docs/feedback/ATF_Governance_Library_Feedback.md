@@ -225,3 +225,28 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic pentru perechea selectată la producător</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-PRODUCER-PAIR-EN
+    status: ACTIVE
+    base: 2528fb1c411a46283784302be80900ec82c29244
+    expires: 2027-01-04
+    reason: Prevent producer source mode from skipping verification of its selected binary distribution.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+  - id: GOV-PRODUCER-PAIR-RO
+    status: ACTIVE
+    base: 64ab1411bf412653ae3c635202a7629e109b3a02
+    expires: 2027-01-04
+    reason: Prevent producer source mode from skipping verification of its selected binary distribution.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>

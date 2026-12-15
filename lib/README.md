@@ -79,7 +79,7 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Inventarul consumatorului | Catalogul local păstrează o singură pereche curentă pentru fiecare bibliotecă selectată și ghidul însoțitor. |
+| Inventarul consumatorului | Build-ul, perechea fizică și ghidul trebuie să coincidă pentru fiecare rol. Declară separat rolurile când o punte și reactorul de teste cer versiuni diferite. |
 | Dependențe | Console c3 și Mock m3 imuabile păstrează Core c5 în POM. Guvernanța locală admite numai substituția c5→c6 revizuită; schimbarea unei publicații cere o pereche JAR/POM nouă, fără editarea izolată a POM-ului. |
 | Identitate | Versiunile din build și proveniența locală activă coincid cu perechea fizică JAR/POM și POM-ul încorporat. |
 | Încărcare | CodeSource indică JAR-ul fizic; sursele paralele și harness-urile native nu revin în consumer. |
@@ -94,7 +94,7 @@ Punctele de intrare ale proiectelor sunt reunite în [harta workspace-urilor](..
 
 ## Documentația consumatorilor
 
-Fiecare consumator documentează perechea instalată, utilizarea și acceptanța în propriul catalog.
+Consultă ghidul consumatorului pentru versiunile selectate și utilizare. J0 califică perechea. Fiecare consumator verifică octeții instalați și rulează probele native.
 
 | Nevoie | Punct de intrare |
 |---|---|

@@ -18,3 +18,4 @@
 - [Etichete Basic și mascarea credențialelor](reporting-basic-redaction/README.md)
 - [Verificarea legendelor Governance Kit](governance-legend-markup/README.md)
 - [Contractele de regresie pentru resursele Reporting](reporting-asset-regression/README.md)
+- [Distribuția bibliotecilor comune](library-distribution/README.md)

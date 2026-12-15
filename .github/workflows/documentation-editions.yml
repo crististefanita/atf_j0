@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify-editions:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,3 +47,12 @@ jobs:
           name: documentation-editions-${{ github.run_attempt }}
           path: ${{ runner.temp }}/documentation-editions/
           if-no-files-found: error
+      - name: Validate the Reporting release catalog
+        shell: pwsh
+        run: ./atf-tests/tools/reporting-release.ps1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify the selected Governance Kit publication
+        run: mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair -Dsurefire.failIfNoSpecifiedTests=false test
