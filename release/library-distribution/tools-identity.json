@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "qualification": {
+    "runId": 49657161753,
+    "jobId": 152945581155,
+    "workflowCommit": "e4482ad3e936c28b22504999def784726e3dcedc",
+    "artifactId": 16934324034,
+    "artifactName": "j0-tools-identity",
+    "artifactSha256": "sha256:1fdcba653867839a125e6c07eee07d627796ff939556d95255db22a60a15b787",
+    "nativeVerdictSha256": "ff1fecf296352e0ac883aed0cede71c38a1f72aae470c2325a08629ce16683a7",
+    "qualifiedRuntime": "v24.22.3",
+    "nativeReportFormat": "TAP",
+    "nativeTests": [
+      {
+        "version": "1.0.0-g2-t5",
+        "passed": 34
+      },
+      {
+        "version": "1.0.0-g2-t6",
+        "passed": 34
+      }
+    ]
+  },
+  "sharedEntrypoints": [
+    "atf-atlas/governance/diagrams/diagram-density.mjs",
+    "atf-atlas/governance/diagrams/diagram-layout.mjs",
+    "atf-atlas/governance/diagrams/diagram-routing.mjs",
+    "atf-atlas/governance/diagrams/diagram-style.mjs",
+    "atf-atlas/governance/evidence/extent.mjs",
+    "atf-atlas/governance/evidence/questions.mjs",
+    "atf-atlas/governance/evidence/reading.mjs",
+    "atf-atlas/governance/evidence/trace.mjs",
+    "atf-governance/tools/readme-rendering.mjs",
+    "tools/atlas/analysis/atlas-behavior.mjs",
+    "tools/atlas/analysis/atlas-knowledge.mjs",
+    "tools/atlas/analysis/atlas-semantics.mjs",
+    "tools/atlas/analysis/atlas-understanding.mjs",
+    "tools/atlas/calibration/atlas-calibration.mjs",
+    "tools/atlas/calibration/atlas-reference.mjs",
+    "tools/atlas/publication/atlas-bundle.mjs",
+    "tools/atlas/publication/atlas-diagnostics.mjs",
+    "tools/atlas/publication/atlas-execution.mjs",
+    "tools/atlas/publication/atlas-report.mjs",
+    "tools/atlas/reader/atlas-presentation.mjs",
+    "tools/atlas/reader/atlas-reader-graphs.mjs",
+    "tools/atlas/reader/atlas-reader.mjs",
+    "tools/collect-artifacts.mjs",
+    "tools/evidence/evidence-inventory.mjs",
+    "tools/evidence/native-test-reports.mjs",
+    "tools/governance/project-references.mjs",
+    "tools/governance/test-level-matrix.mjs",
+    "tools/publication/extent-publication.mjs",
+    "tools/quality/rulesets.mjs",
+    "tools/verify-atlas.mjs",
+    "tools/verify-ui-e2e-audit.mjs"
+  ],
+  "producerIdentities": [
+    {
+      "version": "1.0.0-g2-t5",
+      "producerRevision": "dcfe4c3a6f6957923ec4a62eb3c6a1941ca6c29b",
+      "producerSourceInputsSha256": "1c16e04f2427d6479b4c08ddfc0cff0f3fed46ee08419e69162c60541fb235da",
+      "producerSourceFiles": 46,
+      "archiveSha256": "1bf1269934c0de90e6218bf783612487e5767cedd71237a012870c867c699ef7",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "75fa280adea22558c5148b3a0a4a450a86876e51878797befbd0e03ce716bee8",
+      "memberCount": 39,
+      "payloadInventorySha256": "683d5a8d675cc94a5d2134ff0c502d7515e8c0ef28ec2c70453ad514b3a878bf",
+      "installLayouts": [
+        {
+          "directory": "lib",
+          "loadedEntrypoints": 31
+        },
+        {
+          "directory": "lib/atf-governance-kit",
+          "loadedEntrypoints": 31
+        },
+        {
+          "directory": "config/atf-governance-tools",
+          "loadedEntrypoints": 31
+        }
+      ],
+      "alternate": {
+        "archiveSha256": "ee67c8aba6551267d67f7514a022481ea122014b2460024d1e96c56160103c00",
+        "loaderSha256": "f117eb5cec5e16f1390ece9edfb6786930af27ec28f70b3a7951ebb2576870dd",
+        "manifestSha256": "73361d383b074d5d85c6cf3be39f60ecc7b0ce794a1debe4929c10348c57bc81",
+        "entrypoints": 30,
+        "omitted": [
+          "tools/evidence/evidence-inventory.mjs",
+          "tools/governance/NativeMatrixWitness.java"
+        ],
+        "changed": [
+          "tools/governance/test-level-matrix.mjs"
+        ],
+        "verdict": "refused-against-producer-pin",
+        "exactRepair": "accepted"
+      },
+      "entrypointCount": 31
+    },
+    {
+      "version": "1.0.0-g2-t6",
+      "producerRevision": "cb654a4c8837fcb7accf99660e792e3b09c2e9ef",
+      "producerSourceInputsSha256": "bf202b3b1a6d48667f59860fec13d72f9a9a8e5693756df48363a0ddc87cecc2",
+      "producerSourceFiles": 46,
+      "archiveSha256": "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "9907105ac9b799961aca7b15698339b6c19ad2eff53b8d793bf4a45ecc949578",
+      "memberCount": 39,
+      "payloadInventorySha256": "683d5a8d675cc94a5d2134ff0c502d7515e8c0ef28ec2c70453ad514b3a878bf",
+      "installLayouts": [
+        {
+          "directory": "lib",
+          "loadedEntrypoints": 31
+        },
+        {
+          "directory": "lib/atf-governance-kit",
+          "loadedEntrypoints": 31
+        },
+        {
+          "directory": "config/atf-governance-tools",
+          "loadedEntrypoints": 31
+        }
+      ],
+      "alternate": {
+        "archiveSha256": "1e845b0a622adaf21931c40296bff9d9be4fa65a2fe1d986c70205534376d951",
+        "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+        "manifestSha256": "f6b0910d2633bb3904c863ca58fb0550e6f78f76721fa3c62fbb1fcbf27fead0",
+        "entrypoints": 30,
+        "omitted": [
+          "tools/evidence/evidence-inventory.mjs"
+        ],
+        "changed": [],
+        "verdict": "refused-against-producer-pin",
+        "exactRepair": "accepted"
+      },
+      "entrypointCount": 31
+    }
+  ],
+  "publishedSelections": [
+    {
+      "repo": "atf_j2",
+      "ref": "d5df61c6228ab815ff43d7c38b9ab5cd340bca6c",
+      "branch": "main",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t5",
+      "archive": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip",
+      "archiveSha256": "1bf1269934c0de90e6218bf783612487e5767cedd71237a012870c867c699ef7",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "75fa280adea22558c5148b3a0a4a450a86876e51878797befbd0e03ce716bee8",
+      "identity": "producer-qualified"
+    },
+    {
+      "repo": "atf_j2",
+      "ref": "149dbfdacaf3afc5c1745e7791c2aca1e87a1c44",
+      "branch": "main_RO",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t5",
+      "archive": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t5-tools.zip",
+      "archiveSha256": "1bf1269934c0de90e6218bf783612487e5767cedd71237a012870c867c699ef7",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "75fa280adea22558c5148b3a0a4a450a86876e51878797befbd0e03ce716bee8",
+      "identity": "producer-qualified"
+    },
+    {
+      "repo": "atf_j3",
+      "ref": "954b870cd7224ad1e3a5d0f1102eff8b6e55a6d8",
+      "branch": "main",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t6",
+      "archive": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip",
+      "archiveSha256": "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "9907105ac9b799961aca7b15698339b6c19ad2eff53b8d793bf4a45ecc949578",
+      "identity": "producer-qualified"
+    },
+    {
+      "repo": "atf_j3",
+      "ref": "f3bf7148b9073455e382db64b90a1a39915855aa",
+      "branch": "main_RO",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t6",
+      "archive": "config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools.zip",
+      "archiveSha256": "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "9907105ac9b799961aca7b15698339b6c19ad2eff53b8d793bf4a45ecc949578",
+      "identity": "producer-qualified"
+    },
+    {
+      "repo": "ATF_AI",
+      "ref": "5d5ec6a32b243221ef4d1690dc675265b019cf70",
+      "branch": "main",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t6",
+      "archive": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip",
+      "archiveSha256": "1e845b0a622adaf21931c40296bff9d9be4fa65a2fe1d986c70205534376d951",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "f6b0910d2633bb3904c863ca58fb0550e6f78f76721fa3c62fbb1fcbf27fead0",
+      "identity": "divergent-t6"
+    },
+    {
+      "repo": "ATF_AI",
+      "ref": "689cc141b6f160ca329fc25d7b1929d2d69bcb81",
+      "branch": "main_RO",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "version": "1.0.0-g2-t6",
+      "archive": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip",
+      "archiveSha256": "1e845b0a622adaf21931c40296bff9d9be4fa65a2fe1d986c70205534376d951",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "f6b0910d2633bb3904c863ca58fb0550e6f78f76721fa3c62fbb1fcbf27fead0",
+      "identity": "divergent-t6"
+    }
+  ]
+}

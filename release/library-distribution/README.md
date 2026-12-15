@@ -10,3 +10,10 @@ Inventarul compară edițiile publicate acolo unde ambele sunt disponibile. Veri
 - [Istoricul provenienței Governance Kit](governance-provenance-history.json)
 
 Intrările istorice păstrează căile folosite la publicare. Câmpul `snapshot` indică revizia Git și directorul cu pachetele originale.
+
+<a id="tools-identity"></a>
+## Identitatea Governance Tools
+
+Reconstruirea din sursa sigilată verifică arhiva, loaderul, manifestul și lista completă a punctelor de intrare. Dovezile identifică variantele cu aceeași versiune și alți octeți și consemnează refuzul lor față de selecția producătorului.
+
+[Dovada calificării](tools-identity.json) · [Rularea nativă și artefactele originale](https://github.com/crististefanita/atf_j0/actions/runs/49657161753)

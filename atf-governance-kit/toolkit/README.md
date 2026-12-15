@@ -41,9 +41,9 @@ flowchart LR
 | manifest.json | Hash-uri sortate, puncte de intrare și resurse | Fără fișiere suplimentare, linkuri sau căi care ies din domeniu |
 | Wrapper local | Rute, profiluri și descoperire nativă | Fără motor copiat sau revenire la sursele producătorului |
 
-- **Execuție.** Manifestul indică versiunea Node folosită la calificare, 24.22.3, și intervalul acceptat.
+- **Execuție.** Manifestul indică intervalul Node acceptat și runtime-ul folosit la calificarea arhivei.
 - **Cache.** Încărcătorul extrage arhiva în `target/govtools` folosind versiunea și digestul. Un fișier modificat sau un director străin este respins.
-- **Proveniență.** Fiecare revizie a instrumentelor are propriul inventar de surse și propriile teste native Node. Publicația Java are un binar și o înregistrare de proveniență separate.
+- **Proveniență.** Reconstruiește din sursa sigilată cu runtime-ul de calificare. Compară ZIP-ul, loaderul, manifestul și punctele de intrare cu dovezile producătorului. O identitate nouă a pachetului cere o revizie distinctă. [Calificarea arhivei producătorului](../../release/library-distribution/README.md#tools-identity)
 
 <a id="profiles-and-native-checks"></a>
 ## Profiluri și verificări native
