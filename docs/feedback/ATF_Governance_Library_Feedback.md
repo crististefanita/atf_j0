@@ -9,6 +9,9 @@
 | **GOV-008** | Acceptă o continuare indentată care începe cu cod inline, urmat de un link. Respinge proza desprinsă de listă și indică delimitatorul blocului de cod. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
 | **GOV-011** | Califică admiterea timpurie la producător și dovezile native originale. [Cazurile Windows și ghidul](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Fiecare consumator rămas reconciliază recipisa cu verdictul nativ, căile relative, dimensiunile și amprentele. Califică profilurile distincte de căi în J1 și J8. |
+| **GOV-NEGATIVE-CONTROLS** | Extinde probele de acceptare, refuz și reparare la profilurile obligatorii rămase. Folosește selecția din CI și verifică diagnosticul regulii. |
+| **GOV-NATIVE-ENROLLMENT** | Admite diferența protejată față de o bază Git imuabilă în CI-ul consumatorului. Înregistrează testul selectat, raportul original și recipisa; începe cu verificările documentate care lipsesc din selecția live. |
+| **GOV-BASELINE-REPLAY** | Identifică controalele istorice și recuperează recipisele originale pentru cele încă folosite la baza declarată. Recalifică un control dacă dovada sa originală lipsește. |
 | **GOV-TOOLS-IDENTITY** | Califică o arhivă de producător pentru variantele rămase. Aceeași versiune trebuie să identifice aceleași puncte de intrare și aceiași octeți. [Dovezi de distribuție](../../release/library-distribution/README.md) |
 
 <details>
@@ -247,6 +250,24 @@ testChanges:
     reason: Prevent producer source mode from skipping verification of its selected binary distribution.
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Control tehnic pentru probele esențiale de guvernanță</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-RULE-PROOFS-RO
+    status: ACTIVE
+    base: 7cc94272ca74401bf4fae43cc0fbb769a7212d55
+    expires: 2027-01-05
+    reason: Prove immutable receipt ancestry and required native wrapper selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDiagramGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
 ```
 

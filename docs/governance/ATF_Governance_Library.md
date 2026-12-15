@@ -47,6 +47,35 @@ flowchart LR
 
 </details>
 
+<a id="essential-rule-proofs"></a>
+## Ce demonstrează testele esențiale
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+flowchart LR
+    Valid["Probă validă"] -->|trece| Rule["Regulă comună"]
+    Change["Încălcare controlată"] -->|exersează| Rule
+    Rule -->|raportează| Refusal["Diagnostic așteptat"]
+    Profile["Profil local"] -->|selectează| Wrapper["Test nativ"]
+    Rule -->|rulează în| Wrapper
+    Wrapper -->|înregistrează| Report["Rezultat original"]
+```
+
+<details>
+<summary><strong>Legendă — proba regulii și acceptarea locală</strong></summary>
+
+- Producătorul pornește de la o probă validă, introduce o încălcare, verifică diagnosticul și restabilește acceptarea.
+- Consumatorul selectează regulile aplicabile și verifică raportul nativ după propriul profil.
+- [Ciclul de revizie](ATF_Test_Changes_Baseline.md#lifecycle) atribuie `ACTIVE` schimbării propuse și `VERIFIED` recipisei native admise. CI declară propria selecție de teste.
+
+</details>
+
+| Regulă | Încălcare controlată | Dovadă așteptată |
+|---|---|---|
+| Ediții ale documentației | Schimbă un fișier sursă comun într-o ediție | [Comanda de publicare](../../atf-tests/tools/documentation-editions.test.mjs) refuză rularea și indică fișierul. |
+| Selecția de arhitectură | Omite un test obligatoriu din suita completă | [Verificarea selecției](../../atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java) indică exact clasa lipsă. |
+| Dovada reviziei | Refolosește o recipisă pentru același arbore pe alt istoric sau în alt proiect | [Verificarea Git](../../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) semnalează diferența de sursă. |
+
 ## Granițe și personalizare
 
 Modulul `atf-governance-kit` este producătorul: cod comun în `src/main`, teste native și fixture-uri negative în `src/test`. POM-ul său nu moștenește reactorul; dependența Core c6 fixează analiza lexicală livrată, independent de Core-ul sursă al reactorului.
