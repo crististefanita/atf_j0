@@ -146,7 +146,7 @@ final class ExtentRequestScope implements AtfReportPorts.Request {
         semantic.complete(effective);
         if (isSetupEvidence()) {
             tree.renderSetupEvidence(request, details);
-            tree.renderUiActions(request, uiActions, screenshots, detailsMode);
+            renderUiEvidence();
         } else if (EvidenceTableFormatter.isCompactUiFlow(details)) {
             tree.renderUiFlowProvenance(request, details);
             tree.renderUiActions(request, uiActions, screenshots, detailsMode);
@@ -155,10 +155,7 @@ final class ExtentRequestScope implements AtfReportPorts.Request {
             tree.renderRequestDetails(request, details, json);
             tree.renderResponseDetails(request, details, json);
             executions.forEach(execution -> tree.renderExecution(request, execution));
-            tree.renderUiActions(request, uiActions, screenshots, detailsMode);
-            if (uiActions.stream().noneMatch(action -> action.source() == AtfUiEvidenceSource.ACTION)) {
-                tree.renderScreenshots(request, screenshots);
-            }
+            renderUiEvidence();
         }
         if (networkAggregateNode != null) {
             tree.renderNetworkAggregateSubstep(networkAggregateNode, networkAggregate);
@@ -191,6 +188,13 @@ final class ExtentRequestScope implements AtfReportPorts.Request {
     private void ensureRequestOpen() {
         tree.ensureOpen();
         semantic.ensureOpen();
+    }
+
+    private void renderUiEvidence() {
+        tree.renderUiActions(request, uiActions, screenshots, detailsMode);
+        if (uiActions.stream().noneMatch(action -> action.source() == AtfUiEvidenceSource.ACTION)) {
+            tree.renderScreenshots(request, screenshots);
+        }
     }
 
     private boolean isSetupEvidence() {
