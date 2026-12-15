@@ -9,4 +9,4 @@ Inventarul compară edițiile publicate acolo unde ambele sunt disponibile. Veri
 - [Toolkituri și arhive de surse](supplementary.json)
 - [Istoricul provenienței Governance Kit](governance-provenance-history.json)
 
-Intrările istorice păstrează căile folosite la publicare. Instantaneul duce la pachetele retrase. [Instantaneul bibliotecilor înainte de retragere](https://github.com/crististefanita/atf_j0/tree/f0286e27311a93678d895aabfaa1eef92ee91176/lib)
+Intrările istorice păstrează căile folosite la publicare. Câmpul `snapshot` indică revizia Git și directorul cu pachetele originale.

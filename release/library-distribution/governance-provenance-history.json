@@ -1,4 +1,8 @@
 {
+  "snapshot": {
+    "revision": "f0286e27311a93678d895aabfaa1eef92ee91176",
+    "directory": "lib"
+  },
   "governanceLibraryHistory": [
     {
       "coordinate": "atf.api:atf-governance-kit:1.0.0-g11",
