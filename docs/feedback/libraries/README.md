@@ -6,7 +6,22 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-Găsești aici responsabilul unei probleme comune. [Feedback Core](../ATF_Core_Feedback.md) · [Feedback Test Kit](../ATF_Common_Test_Support_Feedback.md)
+Găsești aici responsabilul unei probleme comune. Folosește [standardul de feedback](../../practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise) ca să notezi la responsabil declanșatorul, rezultatul observat și cea mai mică probă de reproducere.
+
+<a id="core"></a>
+<a id="core-urlconnection-cancel-126--body-subscription-and-dispatch-ownership"></a>
+<a id="core-console-redaction-124--sanitize-every-emitted-console-channel"></a>
+<a id="core-transport-cancel-125--retain-ownership-of-the-upstream-http-future"></a>
+## Core
+
+J0 răspunde de execuția și anularea transportului, mascarea comună și publicarea fișierelor. [Contractul Core](../../../atf-core/README.md#proiecția-console-și-anularea-transportului) · [Ghidul consumatorului](../../architecture/ATF_Core_Consumer.md)
+
+<a id="test-kit"></a>
+<a id="kit-acceptance-diagnostics-123--reuse-scope-preserve-causes"></a>
+<a id="kit-acceptance-diagnostics-123--reutilizează-scope-ul-și-păstrează-cauzele"></a>
+## Test Kit
+
+J0 întreține mecanismele neutre de aserțiune, delimitare și ciclu de viață. Fiecare consumator califică perechea publicată și răspunde de adaptorul său de execuție. [Contractul Test Kit](../../../atf-test-kit/README.md) · [Acceptanța delimitată](../../../atf-test-kit/README.md#scoped-launch-of-acceptance)
 
 <a id="console"></a>
 ## Consolă

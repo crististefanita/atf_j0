@@ -25,6 +25,15 @@ Acest registru urmărește lacunele din fixture-uri și oracole. [Ghidul modulul
 
 Închiderea cere cazuri negative independente, Extent și fallback pe sursă și JAR fizic și o recipisă care leagă cazul, faza, execuția și limitele active.
 
+<a id="android-observation-routes"></a>
+<a id="observation-routes-and-large-publication-follow-up"></a>
+<a id="rute-de-observație-și-urmărirea-publicațiilor-mari"></a>
+## Dovezi Android — rute de observație
+
+**Deschis · Reporting Tests.** Compară o captură media explicită, THEN fără comparații și intrarea doar cu OBSERVE, în fluxuri individuale și unificate. Proba neutră trebuie să distingă rutele care publică imaginea și verdictul de cele care refuză intrarea nesuportată.
+
+J0 califică publicarea pe sursă și JAR. J4 răspunde de captura pe dispozitiv și de acceptanța aplicației. [Contractul capturii și al vizualizatorului](../../reporting/ATF_Inline_Audit_Contract.md#full-image-viewer-target)
+
 <a id="report-test-audit-60---identifiable-evidence-for-each-scenario"></a>
 <a id="report-test-audit-60--o-dovadă-identificabilă-pentru-fiecare-scenariu"></a>
 <a id="proof-required-for-handoff"></a>
@@ -236,6 +245,31 @@ testChanges:
       - atf-reporting-tests/src/test/java/atf/reporting/asset/ReportAssetContractTest.java
       - atf-reporting-tests/src/test/java/atf/reporting/runtime/core/ExtentReportRuntimeScriptTest.java
       - atf-reporting-tests/src/test/java/atf/reporting/runtime/evidence/ExtentReportRuntimeEvidenceComponentTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Setup media publication checks</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-SETUP-MEDIA-EN
+    status: ACTIVE
+    base: 58450fe624e06a469bf7ba342535682337eddf1e
+    expires: 2027-01-15
+    reason: Exercise standalone setup PNG ownership, masking and viewer return in both reporting renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=UiSetupMediaOnlyComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java
+  - id: REPORT-SETUP-MEDIA-RO
+    status: ACTIVE
+    base: 686e63f13ce9c9daad5f51818dc64b646c5c40bc
+    expires: 2027-01-15
+    reason: Exercise standalone setup PNG ownership, masking and viewer return in both reporting renderers.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=UiSetupMediaOnlyComponentTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java
 ```
 
 </details>

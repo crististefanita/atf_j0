@@ -147,4 +147,11 @@ C["Validare originală"] -->|deține| E["PNG original"]
 | Owneri multipli | caption-uri identice cu faze/rezultate distincte și identitate stabilă în Tests/Fails/Overview | modifică numai ordinea sau ownership-ul |
 | JAR fizic | perechea și asset-urile declarate, fără sursa producătorului în classpath-ul runtime al consumerului | remove an asset or introduce shadow source |
 
-Un marker din script/CSS sau de la un owner vecin nu satisface oracolul. [Familii sursă/JAR livrate](../feedback/reporting/ATF_Reporting_Tests_Feedback.md) și [remaining capture boundaries](../feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) păstrează domenii de acceptanță distincte.
+Un marker din script/CSS sau de la un responsabil vecin nu satisface oracolul. [Reporting Tests](../../atf-reporting-tests/README.md#reporting-evidence-ownership-probes) deține probele pe sursă și JAR. [Cazuri de publicare Android încă deschise](../feedback/reporting/ATF_Reporting_Tests_Feedback.md#android-observation-routes)
+
+<a id="setup-media-only"></a>
+### Captură PNG ca singură dovadă de setup
+
+Un consumator poate publica un PNG explicit ca singură dovadă a unui punct de control `SETUP`. Cu un profil care permite captura, ambele renderere asociază octeții originali punctului de control și păstrează verdictul apelantului.
+
+Captura se deschide din tastatură în vizualizator, iar focusul revine la linkul de origine. Captura și acceptanța pe dispozitiv aparțin consumatorului.

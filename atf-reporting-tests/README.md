@@ -1254,3 +1254,10 @@ Logurile, markerii de fază, stack-urile și HTML-urile rămân în TMP. Preview
 `ConfigurationLayoutIntegrationTest` pornește dintr-un director de modul imbricat și verifică descoperirea Core/API/module/Console, Test Kit și Reporting. Verifică valorile și output-ul relativ la proiect, apoi publică aserțiuni despre configurație prin Extent și fallback. Testele native protejează precedența existentă, override-urile explicite, căile relative la YAML și containment-ul.
 
 Contractele UI păstrează resursa dedicată și output-ul la rădăcina proiectului prin `ReportingTestResources`.
+
+<a id="setup-media-only-probe"></a>
+### Captură PNG ca singură dovadă de setup
+
+Producătorul verifică cazul în care PNG-ul este singura dovadă a unui punct de control `SETUP`. Ambele renderere păstrează captura la punctul de control de origine și îi redau focusul după închiderea vizualizatorului.
+
+[Proba permanentă](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) · [Contractul capturii de setup](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only)

@@ -2011,7 +2011,7 @@ INCLUDED_COLLAPSED păstrează expected/observed integral, redactat și cu escap
 | observații pe fază | UiPhase.observation(ReportObservation) deleagă portului neutru; supportsObservations() expune capabilitatea |
 | lifecycle | refuz după completare și publicare exclusă din timing-ul măsurat; zero request-uri sau assertions inventate |
 
-Valorile assertions au contract separat: textul deja redus de caller nu poate fi reconstruit. [Criteriul rămas](../docs/feedback/reporting/ATF_Android_UI_Reporting_Feedback.md) delimitează acea familie.
+Apelantul păstrează valorile integrale mascate înainte de preview. [Contractul de afișare a aserțiunilor](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget)
 
 <a id="fitness-of-the-ui-line-and-drafting-policy"></a>
 <a id="fidelitatea-rândului-ui-și-politica-de-redactare"></a>

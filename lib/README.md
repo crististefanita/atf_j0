@@ -28,11 +28,11 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și G
 
 | Bibliotecă | Codul întreținut în J0 | Backlog canonic în J0 |
 |---|---|---|
-| Core | [atf-core](../atf-core/README.md) | [Feedback](../docs/feedback/ATF_Core_Feedback.md) |
+| Core | [atf-core](../atf-core/README.md) | [Feedback](../docs/feedback/libraries/README.md#core) |
 | Reporting | [atf-reporting](../atf-reporting/README.md) | [Feedback](../docs/feedback/ATF_Reporting_Feedback.md) |
 | Consolă | [atf-console](../atf-console/README.md) | [Feedback](../docs/feedback/libraries/README.md#console) |
 | Mock | [atf-mock](../atf-mock/README.md) | [Feedback](../docs/feedback/libraries/README.md#mock) |
-| Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/ATF_Common_Test_Support_Feedback.md) |
+| Test Kit | [atf-test-kit](../atf-test-kit/README.md) | [Feedback](../docs/feedback/libraries/README.md#test-kit) |
 | Governance Kit | [atf-governance-kit](../atf-governance-kit/README.md) | [Feedback](../docs/feedback/ATF_Governance_Library_Feedback.md) |
 | Debug UI | [atf-debug-ui](../atf-debug-ui/README.md) | [Index feedback](../docs/feedback/README.md#biblioteci-comune) |
 
