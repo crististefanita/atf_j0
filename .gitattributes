@@ -1,7 +1,6 @@
-# Published POM bytes are part of the verified library pair.
-/lib/*.pom -text whitespace=-blank-at-eof,cr-at-eol
-lib/*.jar -text
-lib/*.pom -text
-lib/*.zip -text
-lib/*-tools-loader.mjs -text
+# Git must preserve the published Maven and Node package bytes.
+/lib/**/*.pom -text whitespace=-blank-at-eof,cr-at-eol
+/lib/**/*.jar -text
+/lib/**/*.zip -text
+/lib/**/*-tools-loader.mjs -text
 release/** -linguist-detectable
