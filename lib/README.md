@@ -8,6 +8,18 @@
 
 J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit: implementation, APIs, tests, packaging and feedback. Source code stays in this project; consumers use verified JAR/POM pairs.
 
+<a id="library-layout"></a>
+## Read the library directory
+
+| What you see | How to read it |
+|---|---|
+| JAR and POM with the same name stem | One Maven package. Its manifest identifies the version selected by the build. |
+| A `-sources.jar` or `-javadoc.jar` | A companion to the runtime pair. |
+| A tools ZIP and its loader | Governance tooling with its own publication identity. |
+| Other versions of a pair | Retained packages remain identifiable in provenance. |
+
+The Maven bootstrap reads adjacent pairs directly from `lib/`. The [library layout check](../.github/workflows/library-layout.yml) compares filenames, Maven coordinates and the POM embedded in each JAR. Its run summary groups the files by role, and its JSON verdict records the hashes.
+
 <a id="usage-guidelines"></a>
 <a id="ghiduri-de-utilizare"></a>
 ## Usage guidelines
