@@ -265,6 +265,7 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationTargetGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
       - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/README.md
 ```
 
 </details>
