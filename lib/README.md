@@ -15,7 +15,7 @@ J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance K
 |---|---|
 | JAR and POM with the same name stem | One Maven package. Its manifest identifies the version selected by the build. |
 | A `-sources.jar` or `-javadoc.jar` | A companion to the runtime pair. |
-| A tools ZIP and its loader | Governance tooling with its own publication identity. |
+| `lib/atf-governance-kit/` | Governance Kit JAR/POM and the optional Node toolkit. The manifest selects each package by path. |
 | [Active provenance](library-provenance.json) | Selects the pairs and toolkit kept in this directory. |
 | [Package history](../release/library-distribution/README.md) | Identifies earlier releases. |
 

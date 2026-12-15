@@ -251,3 +251,20 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Technical control for grouping the producer distribution</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-PACKAGE-FOLDER-EN
+    status: ACTIVE
+    base: c107d9de782c0320bcbe61913ad13f3db3ffcba0
+    expires: 2027-01-05
+    reason: Verify the declared adjacent Governance Kit pair, loaded class origin and documentation links after grouping the producer delivery.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationTargetGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>

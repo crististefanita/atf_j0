@@ -72,7 +72,7 @@ node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs toolki
 node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version $toolsRevision
 ```
 
-Run these commands from the producer module. Choose an unused tools revision and a new output directory. Publication separately seals the canonical toolkit sources and native evidence before distributing the ZIP, loader and descriptor.
+Run these commands from the producer module. Choose an unused tools revision and a new output directory. Set `--install-directory lib/atf-governance-kit` for the J0 layout or `--install-directory config/atf-governance-tools` for a configured toolkit. The default `lib` serves flat consumers. Publication separately seals the canonical toolkit sources and native evidence before distributing the ZIP, loader and descriptor.
 
 </details>
 

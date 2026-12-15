@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { isLibraryAsset, libraryPathAllowed } from './bundle/tools/governance/library-layout-paths.mjs';
 import { inspectLibraryLayout, producerSelectionFindings } from './bundle/tools/governance/library-layout.mjs';
 
 const stem = 'lib/atf-example-1.0.0-x1';
@@ -154,4 +155,53 @@ test('producer layout requires the selected dependency and a valid active descri
     ['SELECTED_ASSET_MISSING', dependency.jar], ['SELECTED_ASSET_MISSING', dependency.pom]
   ]);
   assert.deepEqual(producerSelectionFindings(null, inventory).map(finding => finding.code), ['PRODUCER_SELECTION']);
+});
+
+test('admits a named family and rejects a second copy of the same coordinate or toolkit', t => {
+  const { git, inspect, packageJar, root, write } = fixture(t);
+  const family = 'lib/atf-example/';
+  const grouped = family + path.posix.basename(stem);
+  const kit = 'atf-governance-kit-1.0.0-g2-t5-tools';
+  const toolkit = 'lib/atf-governance-kit/' + kit;
+  packageJar();
+  write(grouped + '.pom', pom);
+  renameSync(path.join(root, stem + '.jar'), path.join(root, grouped + '.jar'));
+  write(toolkit + '.zip', 'published toolkit');
+  write(toolkit + '-loader.mjs', 'published loader');
+  git('add', '--', 'lib');
+  const organized = inspect();
+  assert.deepEqual(organized.findings, []);
+  assert.equal(organized.pairs[0].jar, grouped + '.jar');
+  assert.equal(organized.toolkits[0].archive, toolkit + '.zip');
+
+  copyFileSync(path.join(root, grouped + '.jar'), path.join(root, stem + '.jar'));
+  write(stem + '.pom', pom);
+  write('lib/' + kit + '.zip', 'published toolkit');
+  write('lib/' + kit + '-loader.mjs', 'published loader');
+  git('add', '--', 'lib');
+  const repeated = inspect().findings;
+  assert.equal(repeated.length, 2);
+  assert.ok(repeated.every(finding => finding.code === 'DUPLICATE_PACKAGE'));
+  assert.ok(repeated.some(finding => finding.path.endsWith('.jar')));
+  assert.ok(repeated.some(finding => finding.path.endsWith('.zip')));
+});
+
+test('rejects split pairs and toolkit files in another package family', t => {
+  const { git, inspect, packageJar, write } = fixture(t);
+  packageJar();
+  write('lib/atf-example/' + path.posix.basename(stem) + '.pom', pom);
+  write('lib/atf-core/atf-governance-kit-1.0.0-g2-t5-tools.zip', 'wrong family');
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect().findings.map(finding => finding.code).sort(),
+    ['LIBRARY_PATH', 'MISSING_JAR', 'MISSING_POM']);
+});
+
+test('the configured governance bridge admits and validates only its own Maven family', () => {
+  const directory = 'config/atf-governance-tools/';
+  for (const suffix of ['.jar', '.pom']) {
+    const bridge = directory + 'atf-governance-kit-1.0.0-g19' + suffix;
+    assert.ok(isLibraryAsset(bridge));
+    assert.ok(libraryPathAllowed(bridge));
+  }
+  assert.equal(libraryPathAllowed(directory + 'atf-core-1.0.0-c6.jar'), false);
 });

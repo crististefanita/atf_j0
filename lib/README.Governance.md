@@ -16,16 +16,17 @@ Governance Kit provides one implementation of portable documentation and source 
 - Coordinate: `atf.api:atf-governance-kit:1.0.0-g20`; Java 21, with no JUnit runtime dependency.
 - Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
-- Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
+- Keep the Maven pair together at the path declared by the project. Its bootstrap installs the real POM and dependencies during `validate`.
 
 <a id="dovezile-publicației"></a>
 ## Publication evidence
 
 | Scope | Current evidence |
 |---|---|
-| Selected pair | [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom) |
+| Producer layout | `lib/atf-governance-kit/` groups the Java pair and the Node toolkit. Consumers install the paths declared by their own profile. |
+| Selected pair | [JAR g20](atf-governance-kit/atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit/atf-governance-kit-1.0.0-g20.pom) |
 | Producer native qualification | [Release verification](../release/governance-legend-markup/README.md) |
-| Selected Node toolkit | [Tools g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Loader g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Pinned descriptor](library-provenance.json) |
+| Selected Node toolkit | [Tools g2-t5](atf-governance-kit/atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Loader g2-t5](atf-governance-kit/atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Pinned descriptor](library-provenance.json) |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
 

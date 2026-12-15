@@ -23,8 +23,8 @@ Maven declares the exact module catalog. Missing or extra modules and missing PO
 
 `atf.consumer.profile=foundation` excludes Shop / AutoEx; missing directories do not select the profile and the unreported harness is not accepted.
 
-- Read the physical JAR/POM pair from its declared `lib/` path; a nested copy cannot replace it.
-- `lib/` contains flat pairs, named usage guides and `library-provenance.json`.
+- Verify the physical JAR/POM pair at the path declared by the project. The two files stay adjacent.
+- `lib/` holds usage guides, `library-provenance.json` and packages at their declared paths.
 - Verify hashes, embedded POM, bytecode dependencies and loaded CodeSource identity separately.
 - Producer qualification does not count as consumer test execution.
 

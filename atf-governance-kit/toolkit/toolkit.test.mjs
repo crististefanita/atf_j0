@@ -19,6 +19,7 @@ function fixture(t){
   fs.writeFileSync(path.join(source,'engine.mjs'),"import {toolPolicy} from './runtime/context.mjs';\nexport const identity=()=>toolPolicy().projectRoot;\nexport const selected=()=>toolPolicy().subject;\nexport async function later(){await Promise.resolve();return toolPolicy().subject;}\n");
   const packed=packToolkit({sourceRoot:source,version:'1.0.0-g2'});
   const install=(archive=packed.archive,descriptor=packed.descriptor)=>{
+    for(const file of [descriptor.archive,descriptor.loader])fs.mkdirSync(path.dirname(path.join(project,file)),{recursive:true});
     fs.writeFileSync(path.join(project,descriptor.archive),archive);
     fs.writeFileSync(path.join(project,descriptor.loader),packed.loader);
     return {...descriptor,archiveSha256:hash(archive)};
@@ -224,4 +225,20 @@ test('the evidence inventory rejects linked entries and directory or escaping ex
   fs.symlinkSync(outside, path.join(root, 'linked'), 'junction');
   await assert.rejects(() => inventoryEvidence(root, {excludeFiles: ['linked']}), /expected an ordinary file/);
   await assert.rejects(() => inventoryEvidence(path.join(root, 'linked')), /ordinary evidence directory/);
+});
+
+test('the distribution directory changes the descriptor paths and preserves package bytes', async t => {
+  const f=fixture(t);
+  for(const installDirectory of ['lib/atf-governance-kit','config/atf-governance-tools']){
+    const grouped=packToolkit({sourceRoot:f.source,version:'1.0.0-g2',installDirectory});
+    assert.deepEqual(grouped.archive,f.packed.archive);
+    assert.deepEqual(grouped.loader,f.packed.loader);
+    assert.equal(path.posix.dirname(grouped.descriptor.archive),installDirectory);
+    assert.equal(path.posix.dirname(grouped.descriptor.loader),installDirectory);
+    const descriptor=f.install(grouped.archive,grouped.descriptor);
+    const loaded=await loadToolkit({projectRoot:f.project,descriptor,profile:{}});
+    assert.equal((await loaded.load('engine.mjs')).identity(),fs.realpathSync(f.project));
+  }
+  assert.throws(()=>packToolkit({sourceRoot:f.source,version:'1.0.0-g2',installDirectory:'lib/another-kit'}),
+    /supported toolkit install directory/);
 });

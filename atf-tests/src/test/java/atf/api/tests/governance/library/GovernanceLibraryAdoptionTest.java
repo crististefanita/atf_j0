@@ -151,10 +151,14 @@ public class GovernanceLibraryAdoptionTest {
     private static PublishedLibrary.Descriptor nativeProvenance(Path root, String version) throws Exception {
         var record = new com.fasterxml.jackson.databind.ObjectMapper()
                 .readTree(root.resolve("lib/library-provenance.json").toFile()).path("governanceLibrary");
+        var jar = Path.of(record.path("jar").asText());
+        var pom = Path.of(record.path("pom").asText());
+        String stem = "atf-governance-kit-" + version;
         assertAll(() -> assertEquals(1, record.path("policySchema").asInt()),
                 () -> assertEquals("atf.api:atf-governance-kit:" + version, record.path("coordinate").asText()),
-                () -> assertEquals("lib/atf-governance-kit-" + version + ".jar", record.path("jar").asText()),
-                () -> assertEquals("lib/atf-governance-kit-" + version + ".pom", record.path("pom").asText()));
+                () -> assertEquals(stem + ".jar", jar.getFileName().toString()),
+                () -> assertEquals(stem + ".pom", pom.getFileName().toString()),
+                () -> assertEquals(jar.getParent(), pom.getParent(), "The declared JAR and POM must be adjacent"));
         var inputs = new java.util.ArrayList<PublishedLibrary.SourceInput>();
         for (var input : record.path("producerInputFiles")) {
             inputs.add(new PublishedLibrary.SourceInput(
