@@ -45,4 +45,4 @@ var response = mock.send(ApiRequest.of("GET", "/health"),
 | Diagnostichezi un răspuns de rezervă | [Potrivirea și prioritatea rutelor](../atf-mock/README.md#matching-and-priority-of-routes) |
 | Verifici exact JAR-ul și POM-ul instalate | [Probele ghidurilor executabile](../docs/architecture/ATF_Platform_Libraries.md#executable-guides-on-binary-publication) |
 
-Build-ul consumatorului selectează versiunea. Înregistrează perechea instalată în proveniență și rulează acceptanța în proiectul respectiv.
+Ghidul standalone rezolvă Core din POM-ul Mock publicat. Dacă reactorul consumator aplică o substituție aprobată, verifică perechea instalată și classpath-ul în acel reactor.

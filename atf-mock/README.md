@@ -122,14 +122,18 @@ Pentru POST și PUT, modul implicit `json` cere un document JSON complet și un 
 <a id="json-strict-și-potrivire-numerică-exactă"></a>
 ## JSON strict și numere exacte
 
-Corpul așteptat se compară structural, pe documente JSON complete. Valoarea JSON null poate fi configurată explicit. Valorile zecimale își păstrează precizia. [Probele numerice](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) verifică precizia și răspunsul de rezervă.
+Corpul așteptat se compară structural, pe documente JSON complete. Valoarea JSON null poate fi configurată explicit.
+
+Valorile zecimale își păstrează precizia. [Probele numerice](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) verifică precizia și răspunsul de rezervă.
 
 <a id="vocaular-and-responsibilities"></a>
 <a id="vocabulary-and-responsibilities"></a>
 <a id="vocabular-și-responsabilități"></a>
 ## Vocabular și responsabilități
 
-`MockRoute.key()` este o etichetă de diagnostic. Adaptorul consumatorului preia ruta selectată din schimbul executat. [Probele de identitate](src/test/java/atf/mock/MockRouteIdentityTest.java) acoperă rutele distincte cu etichete asemănătoare. `MockRoutePaths` conține căile catalogului încorporat.
+`MockRoute.key()` este o etichetă de diagnostic. Adaptorul consumatorului preia ruta selectată din schimbul executat.
+
+[Probele de identitate](src/test/java/atf/mock/MockRouteIdentityTest.java) acoperă rutele distincte cu etichete asemănătoare. `MockRoutePaths` conține căile catalogului încorporat.
 
 <a id="use-at-the-application-composition-point"></a>
 <a id="utilizare-în-punctul-de-compunere-al-aplicației"></a>
