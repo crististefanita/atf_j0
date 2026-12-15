@@ -8,7 +8,7 @@ The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the del
 |---|---|
 | **GOV-008** | Accept an indented continuation starting with inline code and a following link. Reject detached prose and report real fences at the delimiter. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
 | **GOV-011** | Qualify the producer-level early admission route and its original native evidence. [Windows and guide cases](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
-| **GOV-EVIDENCE-ADOPTION** | Each remaining consumer reconciles its receipt with the native verdict, relative paths, size and digest. Qualify distinct path profiles in J1 and J8. |
+| **GOV-EVIDENCE-ADOPTION** | Qualify J1 and J8 with their own protected paths and native selectors. For each profile, restore the receipt from its producer run and reconcile the native verdict, relative paths, size and digest. |
 | **GOV-NEGATIVE-CONTROLS** | Extend the accepted, refused and repaired fixture pattern to remaining mandatory consumer profiles. Use the actual CI selector and assert the rule diagnostic. |
 | **GOV-NATIVE-ENROLLMENT** | Enroll the documented consumer wrappers in CI. Bind the exact review base, the native test and the receipt for each local profile. [J0 review workflow](../governance/ATF_Governance_Library.md#git-review-in-ci) |
 | **GOV-BASELINE-REPLAY** | Identify historical controls and recover original receipts for controls still used at their declared base. Requalify a control if its original evidence is unavailable. |

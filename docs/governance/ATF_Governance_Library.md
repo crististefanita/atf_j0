@@ -79,13 +79,15 @@ flowchart LR
 <a id="git-review-in-ci"></a>
 ### Git review in CI
 
-The [J0 review workflow](../../.github/workflows/test-change-review.yml) runs the native test-change gate for the selected revision. Provide the full SHA of its reviewed ancestor in the workflow input.
+The [J0 review workflow](../../.github/workflows/test-change-review.yml) runs the native test-change gate for the selected revision. Provide the full SHA of its reviewed ancestor in `review_base`.
 
 | Input or result | What to use |
 |---|---|
-| Review base | A commit selected during review, strictly before the candidate in Git history. |
-| Existing receipt | The optional run ID with a same-repository artifact named `test-change-receipts`. |
+| Receipt source | `receipt_run_id` identifies the earlier producer run in the same repository. |
+| Producer archive | `test-change-receipts` holds each receipt in its own SHA-256 directory. |
 | Review evidence | The scope, exit codes, diagnostics and original Surefire report retained by the run. |
+
+Keep `receipt.properties`, `scope.properties` and the numbered passing and rejected XML files in each receipt directory. For a `VERIFIED` control, the review run downloads the producer artifact and validates the receipt digest, repository, reviewed changes and candidate history.
 
 Consumer profiles select their own protected paths, runner and evidence store. [Receipt lifecycle](ATF_Test_Changes_Baseline.md#lifecycle)
 
