@@ -22,6 +22,7 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.Route;
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
 import org.jsoup.Jsoup;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -107,10 +108,9 @@ class UiSetupMediaOnlyComponentTest {
     }
 
     private static void inspect(Page page, Path report, boolean fallback, String png, String caption) {
-        page.setDefaultTimeout(5000);
         page.route("http://**/*", Route::abort);
         page.route("https://**/*", Route::abort);
-        page.navigate(report.toUri().toString());
+        page.navigate(report.toUri().toString(), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED));
         VIEWS.tests(page, fallback).click();
         if (fallback) {
             VIEWS.scenario(page, true, SCENARIO).locator("details")
