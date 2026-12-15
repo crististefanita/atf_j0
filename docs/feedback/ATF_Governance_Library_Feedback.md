@@ -11,7 +11,7 @@ The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the del
 | **GOV-EVIDENCE-ADOPTION** | Qualify each remaining consumer profile against its protected paths and native test selection. Download the receipt from its producer run and reconcile the native verdict, relative paths, size and digest. |
 | **GOV-NEGATIVE-CONTROLS** | Extend the accepted, refused and repaired fixture pattern to remaining mandatory consumer profiles. Use the actual CI selector and assert the rule diagnostic. |
 | **GOV-NATIVE-ENROLLMENT** | Enroll the documented consumer wrappers in CI. Bind the exact review base, the native test and the receipt for each local profile. [J0 review workflow](../governance/ATF_Governance_Library.md#git-review-in-ci) |
-| **GOV-TOOLS-IDENTITY** | Qualify a producer archive for the remaining toolkit variants. The same version must identify the same entrypoints and bytes. [Distribution evidence](../../release/library-distribution/README.md) |
+| **GOV-TOOLS-IDENTITY** | Reconcile the remaining ATF_AI selection with the qualified producer archive and run the consumer’s native selectors. [Producer qualification and observed variants](../../release/library-distribution/README.md#tools-identity) |
 
 <details>
 <summary><strong>Local project documentation checks</strong></summary>

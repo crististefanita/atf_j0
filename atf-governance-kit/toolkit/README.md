@@ -41,9 +41,9 @@ flowchart LR
 | manifest.json | Sorted file hashes, entry points and assets | No extra files, links or escaping paths |
 | Local wrapper | Project routes, profiles and native discovery | No copied engine or fallback to producer source |
 
-- **Runtime.** The manifest records the supported Node range and the qualified runtime, 24.22.3.
+- **Runtime.** The manifest records the supported Node range and the runtime used to qualify the archive.
 - **Cache.** The loader extracts into `target/govtools` by version and archive digest. It rejects altered files and directories outside its ownership.
-- **Provenance.** Each tools revision has its own source inventory and native Node tests. The Java release has a separate binary and provenance record.
+- **Provenance.** Rebuild from the sealed source on the qualified runtime and match the ZIP, loader, manifest and entrypoints to the producer evidence. Changes to package identity require a fresh tools revision. [Producer archive qualification](../../release/library-distribution/README.md#tools-identity)
 
 <a id="profiluri-și-verificări-native"></a>
 ## Profiles and native checks
