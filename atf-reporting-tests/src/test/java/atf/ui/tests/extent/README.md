@@ -2,7 +2,7 @@
 <a id="kit-de-testare-ui-pentru-extent"></a>
 # UI test kit for Extent
 
-This `atf-reporting-tests` package tests Extent renderer produced by ATF. It does not test UI application and does not introduce API business tests. API is used here only as a declarative setup when a report needs to be generated that we are read- only inspecting in the browser.
+These probes verify rendered Extent artifacts. A controlled API fixture can generate the report, and browser checks inspect its published content. Application verdicts remain with the consumer.
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>

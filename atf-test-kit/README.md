@@ -1,6 +1,6 @@
 # ATF Test Kit
 
-`atf-test-kit` supplies neutral JUnit classification, lifecycle and comparisons. J0 owns its code and native tests; J1–J7 consume the JAR/POM pair in `lib`.
+`atf-test-kit` supplies neutral JUnit classification, lifecycle and comparisons. J0 owns its code and native tests; Each consumer declares and verifies its selected JAR/POM pair.
 
 Consumers own execution, business oracles and publication. Use Kit in `test` scope; main-scope test support requires justified `compile`, and Console retains `optional compile`. The [library contract](../docs/architecture/ATF_Test_Kit_Library.md) defines distribution and independent acceptance.
 
@@ -447,6 +447,16 @@ mvn -B -pl atf-test-kit -am "-Dtest=ComponentAuditExtensionComponentTest" "-Dsur
 The command selects the sample called and builds the dependencies; does not declare the passage of the entire module. The Renderer, browser and business rule belong to the consumer owners.
 
 </details>
+
+### Native suites
+
+The Jupiter suites use explicit suite scope and run the unit and component tags separately. Unit tests cover configuration, assertions, paths and timing policy. Component tests exercise real Jupiter lifecycle, resource cleanup and failure propagation.
+
+```powershell
+mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
+Intentional failures run through their owning tests. Qualify the installed JAR/POM in each consumer. [Unit suite](src/test/java/atf/testkit/suites/KitUnitSuite.java) · [Component suite](src/test/java/atf/testkit/suites/KitComponentSuite.java)
 
 <a id="audited-numerical-tolerance"></a>
 <a id="toleranță-numerică-auditată"></a>

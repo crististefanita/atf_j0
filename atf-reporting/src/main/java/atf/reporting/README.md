@@ -1,14 +1,14 @@
 <a id="atf-reporting---atlas-of-the-production-code"></a>
 <a id="atf-reporting--atlas-al-codului-de-producție"></a>
-# ATF Reporting - Atlas of the production code
+# ATF Reporting code atlas
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The library receives comments and typed verdicts and publishes them through Extent or Fallback HTML. The atlas link responsibilities to entries, evidence and contracts; reading an area begins with README them, then with the sources of concrete change.
+Reporting publishes typed observations and caller verdicts as Extent or fallback HTML. Find the source entry point for the behavior you are changing, then open its test or contract.
 
-[Adoption and contract of the module](../../../../../README.md) · [Context portable JAR](../../../../../docs/README.md) · [Atlas ATF](../../../../../../docs/architecture/ATF_Context_Atlas.md) · [Active consolidation criteria](../../../../../../docs/feedback/ATF_Reporting_Feedback.md)
+[Module contract](../../../../../README.md) · [Context portable JAR](../../../../../docs/README.md) · [Atlas ATF](../../../../../../docs/architecture/ATF_Context_Atlas.md) · [Active consolidation criteria](../../../../../../docs/feedback/ATF_Reporting_Feedback.md)
 
 | Change to investigate | Local contract | Entry point |
 |---|---|---|

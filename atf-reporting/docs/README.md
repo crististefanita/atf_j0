@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-This is the entry point that can accompany Reporting source outside the ATF reactor. The links here remain in the mode; the complete orientation in the code is in [Atlas of production](../src/main/java/atf/reporting/README.md). Adoption contracts are in [README module](../README.md).
+Use this guide when working with Reporting outside the ATF reactor. The [code atlas](../src/main/java/atf/reporting/README.md) maps the internals. The [module guide](../README.md) defines adoption and supported contracts.
 
 - The library receives facts and verdicts and publishes Extent or Fallback HTML;
   HTTP, the browser and business comparisons are owned by the caller.

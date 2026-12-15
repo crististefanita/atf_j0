@@ -4,7 +4,7 @@
 
 ATF J0 qualifies reusable test libraries. Each consumer verifies its own application contracts and records its acceptance separately.
 
-This document owns J0’s test selection and evidence policy. Start with the [runnable tests](runnable-tests/README.md) or consult the [testing guide](ATF_TestingGuide.md) for the full selection.
+This document defines how J0 selects tests and admits evidence. Use the [testing guide](ATF_TestingGuide.md#test-matrix) to find runnable selections.
 
 ## Select by the contract at risk
 

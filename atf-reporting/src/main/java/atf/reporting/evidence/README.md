@@ -1,13 +1,13 @@
 <a id="atf-reporting-evidence---observed-data-format-and-dislocure"></a>
 <a id="atf-reporting-evidence--date-observate-format-și-disclosure"></a>
 <a id="atf-reporting-evidence---observed-data-format-and-disclosure"></a>
-# ATF Reporting Evidence - observed data, format and disclosure
+# ATF Reporting evidence — safe formatting and disclosure
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The package converts the evidence received in the tables and markup. It holds the display policy and the presentation of existing catches; it does not capture the screen and does not perform the operation to complete a missing row.
+This package formats supplied evidence as tables and HTML. The browser owner supplies captures, and the caller supplies the comparison verdict.
 
 [Atlas](../README.md) · [UI profile](profile/ReportEvidenceProfile.java) · [Display contract](../../../../../../README.md#lizibilitatea-dovezilor-în-panouri-înguste)
 
@@ -24,14 +24,11 @@ The package converts the evidence received in the tables and markup. It holds th
 <a id="the-reading-pipelineum-together"></a>
 <a id="pipeline-ul-de-citit-împreună"></a>
 <a id="the-reading-pipeline-together"></a>
-## The reading pipeline together
+## Formatting pipeline
 
-- The model keeps the facts complete for verdict and association; copy of
-  Display applies redaction, formatting and budget configured.
-- JSON formatter is used by both renderers. A correction only in HTML
-  Extent may leave the fallback or another unaligned projection.
-- Disclosureul holds the interaction; four columns of assertions and six of
-  actions have different roles. A comparison time is not invented during action.
+- The model holds the facts used for association and verdict. The display copy applies redaction, formatting and the configured budget.
+- Both renderers use the same JSON formatter. Changes to shared projection require evidence from Extent and fallback.
+- The disclosure layer presents evidence. Action and assertion tables expose different fields while preserving their source values.
 
 <details>
 <summary><strong>Invariant for catches, status and safety</strong></summary>

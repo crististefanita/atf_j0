@@ -1,14 +1,14 @@
 <a id="atf-reporting-api---transport-and-audit-models-without-executor-http"></a>
 <a id="atf-reporting-api--modele-de-transport-și-audit-fără-executor-http"></a>
-# ATF Reporting API - transport and audit models without executor HTTP
+# ATF Reporting API — HTTP evidence and contract audit
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The package normalizes the facts of demand / response and verifies a API contract from the evidence already provided. Do not send requests, do not authenticate a client or resume operations; those responsibilities remain in the consumer.
+This package turns supplied request and response data into typed report evidence and audits it against a contract. The consumer owns transport, authentication and retries.
 
-[Atlas](../README.md) · [Query'](../../../../../../README.md#fidelitatea-contractului-query)
+[Atlas](../README.md) · [Query fidelity](../../../../../../README.md#fidelitatea-contractului-query)
 
 | Question | Main source | Boundary |
 |---|---|---|
@@ -22,12 +22,9 @@ The package normalizes the facts of demand / response and verifies a API contrac
 <a id="fluxul-datelor"></a>
 ## Data flow
 
-- Typed input is preferred; the legacy adapter reads requested access and
-  refuse malformed values with source type / field.
-- [ReportExecutionEvidence](../model/ReportExecutionEvidence.java)
-  Request, optional response by absence, provenance, attempts and termination.
-- JSON contract and projection consume these facts; HTTP and verdict
-  business are not recovered through a hidden client in Reporting.
+- Prefer typed input. The legacy adapter reports malformed values with the relevant source type and field.
+- [ReportExecutionEvidence](../model/ReportExecutionEvidence.java) keeps the request, response availability, provenance, attempts and termination details.
+- The auditor uses this supplied evidence to check the contract.
 
 <details>
 <summary><strong>Distinctions essential for compatibility</strong></summary>

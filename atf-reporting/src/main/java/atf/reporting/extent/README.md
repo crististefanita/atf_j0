@@ -1,12 +1,12 @@
 <a id="atf-reporting-extent---purposes-and-publication-of-the-final-artifact"></a>
 <a id="atf-reporting-extent--scope-uri-și-publicarea-artifactului-final"></a>
-# ATF Reporting Extent - Purposes and publication of the final artifact
+# ATF Reporting Extent — session and final publication
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The package adapts the reporting ports to the Extent tree and holds the final publication. Lifecycle is separated from the post-processing HTML; none execute the consumer scenario.
+This package maps report scopes to Extent nodes and publishes the final HTML. Consumers execute their scenarios and supply results.
 
 [Atlas](../README.md) · [Publication](../../../../../../README.md#publicare-și-ieșire) · [Renderer fallback](../html/README.md)
 
@@ -23,15 +23,12 @@ The package adapts the reporting ports to the Extent tree and holds the final pu
 <a id="ordinea-care-contează"></a>
 ## Order that matters
 
-- `flush()` writes the vender output in staging. `close()` completes the nodes,
-  Flush and publish the final result through the publication owner.
-- The pipeline inlines the assets Spark, injects the theme / runtime ATF and
-  complete the document before moving to the public path.
-- The publication diagnostic event follows the confirmation of the final file;
-  The scope holds the cleanup of the workspace.
+- `flush()` writes the vendor output to private staging. `close()` completes the session and coordinates final publication.
+- The pipeline inlines Spark assets, applies ATF theme and runtime, and prepares autonomous HTML before moving it to the final path.
+- Publication diagnostics follow confirmation of the output. The session owns cleanup of its temporary workspace.
 
 <details>
-<summary><strong>Lifecycline invariants</strong></summary>
+<summary><strong>Lifecycle invariants</strong></summary>
 
 - Extent session is limited to the thread that created it.
   demonstrate another renderer does not authorise competing access to this session.

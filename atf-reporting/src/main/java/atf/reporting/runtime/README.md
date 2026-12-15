@@ -1,12 +1,12 @@
 <a id="atf-reporting-runtime---interactions-in-html-published"></a>
 <a id="atf-reporting-runtime--interacțiuni-în-html-ul-publicat"></a>
-# ATF Reporting Runtime - interactions in HTML published
+# ATF Reporting runtime — published HTML interactions
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The package consists of JavaScript controllers which run in the published report. `runtime/tests` holds HTML Test tab; it is a production code and does not contain JUnit scenarios or consumer business tests.
+The Java runtime adapters compose the JavaScript controllers embedded in the final HTML. The production package `runtime/tests` implements the Tests tab.
 
 [Atlas](../README.md) · [Assets and vocabulary](../../../../../../README.md#contracte-și-feedback)
 
@@ -23,12 +23,9 @@ The package consists of JavaScript controllers which run in the published report
 <a id="de-la-sursa-nativă-la-artifact"></a>
 ## From native source to artifact
 
-- [ReportAsset](../asset/ReportAsset.java) and the manifest hold the identity,
-  the format, the pathology and order of the validated inventory.
-- [Loaderul](../asset/ReportAssetLoader.java) read the classification;
-  [composer](../asset/ReportAssetComposer.java) solves tokens and produces the copy of publication. Resources remain in [javascript](../../../../resources/atf/reporting/javascript) and [css](../../../../resources/atf/reporting/css).
-- Runtime facades and [tema](../theme/AtfReportTheme.java) maintain order
-  The renderer's pipeline includes the result in autonomous HTML.
+- [ReportAsset](../asset/ReportAsset.java) and the manifest declare asset identity, format, path and order.
+- [ReportAssetLoader](../asset/ReportAssetLoader.java) reads the inventory. [ReportAssetComposer](../asset/ReportAssetComposer.java) expands tokens and composes the published copy from [JavaScript](../../../../resources/atf/reporting/javascript) and [CSS](../../../../resources/atf/reporting/css).
+- Runtime adapters and [AtfReportTheme](../theme/AtfReportTheme.java) maintain composition order. The publication pipeline embeds the result in standalone HTML.
 
 <details>
 <summary><strong>What checks beyond the existence of the script</strong></summary>

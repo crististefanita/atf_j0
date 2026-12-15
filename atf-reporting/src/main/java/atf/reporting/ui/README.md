@@ -14,7 +14,7 @@ The consumer supplies actions, comparisons and captures. Reporting preserves the
 |---|---|
 | Public facade and profile | [UiExtentReportSession](UiExtentReportSession.java), [UiExtentReportOptions](UiExtentReportOptions.java) |
 | Scenario and phase lifecycle | [UiScenarioLifecycle](UiScenarioLifecycle.java), [UiPhaseLifecycle](UiPhaseLifecycle.java) |
-| Proposition, verdicts and eligible captures | [UiUnifiedFlowProjection](UiUnifiedFlowProjection.java) |
+| Flow projection, verdicts and eligible captures | [UiUnifiedFlowProjection](UiUnifiedFlowProjection.java) |
 | Scope protocol and API exchange publication | [UiEvidencePublisher](UiEvidencePublisher.java), [UiApiValidationEvidence](validation/UiApiValidationEvidence.java) |
 | Original cause and failure evidence | [UiFailureEvidencePublisher](failure/UiFailureEvidencePublisher.java) |
 
@@ -40,4 +40,4 @@ An API-only checkpoint has API ownership. A response-free exchange keeps its exp
 
 - [UiPhaseLifecycle](UiPhaseLifecycle.java) validates the status, delegates the phase port and separates the publication from the measured timer.
 - [ReportObservation](../model/ReportObservation.java) keeps facts typed, without demands or assertions invented.
-- The observation body uses the configured body limit; expected / observed ACTION / OBSERVE have separated the preview 240 plus fully redacted cell.
+- Observations use the configured body limit. Expected and observed ACTION/OBSERVE values retain a 240-character preview and a redacted full value in the same cell.

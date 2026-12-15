@@ -2,7 +2,7 @@
 <a id="atf--platformă-modulară-pentru-testare-și-rezultate-verificabile"></a>
 # ATF Java — modular testing and auditable results
 
-ATF Java is a Java 21/Maven framework for API and browser testing with auditable Extent/fallback reports. J0 owns seven reusable libraries, their tests and Shop/AutoEx reference integrations.
+ATF Java is a Java 21/Maven framework for API and browser testing with auditable Extent/fallback reports. J0 maintains seven published libraries, their tests and Shop/AutoEx reference integrations.
 
 `Execute → validate → collect evidence → publish → inspect`
 
@@ -186,36 +186,7 @@ The same report can have unit asset checks, component contracts and browser E2E 
 <a id="model-de-evoluție-și-verificare"></a>
 ## Model of evolution and verification
 
-Strengthen the existing owner and retain a reproducible path from requirement to evidence.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Need[Requirement]
-    Inspect[Live code]
-    Layer[Minimum layer]
-    Change[Change]
-    Verify[Proof]
-    Harden[Contract]
-    Need -->|guides| Inspect
-    Inspect -->|selects| Layer
-    Layer -->|bounds| Change
-    Change -->|produces| Verify
-    Verify -->|reveals gap| Change
-    Verify -->|confirms| Harden
-```
-
-<details>
-<summary><strong>Legend — from live inspection to a stable contract</strong></summary>
-
-- **Live code:** inspect implementation, POMs, tests and documentation before treating a ToDo as active.
-- **Minimum layer and change:** modify the responsible owner; reuse vocabulary, configuration, fixtures and renderer logic.
-- **Proof:** run the smallest sufficient test and inspect HTML/UI when produced. A real gap returns to the owner.
-- **Contract:** promote stable, reproducible behavior after sufficient evidence.
-
-A regression may strengthen a boundary or report projection without adding business functionality; its fixture remains with the owner.
-
-</details>
+Select the smallest test that demonstrates the change. After qualification, record the rule in the guide for the owning module. [Testing strategy](docs/execution/ATF_TestingStrategy.md) · [Change and evidence workflow](#consistency-and-governance-changes)
 
 <a id="api-executive-sequence--report--audit"></a>
 <a id="secvența-executivă-api--raport--audit"></a>

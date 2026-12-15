@@ -1,12 +1,12 @@
 <a id="atf-reporting-html---renderer-fallback-and-semantic-population"></a>
 <a id="atf-reporting-html--rendererul-fallback-și-populația-semantică"></a>
-# ATF Reporting HTML - renderer fallback and semantic population
+# ATF Reporting HTML — fallback rendering and shared semantics
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-Fallback builds views from the same population that are immutable by scenarios and evidence. It is not a browser and does not repair missing observations; semantics are checked against common snapshots, separated from visual differences from Extent.
+Fallback derives views from one immutable execution model. Shared semantic snapshots compare facts and verdicts across renderers, while browser probes check the visible fallback layout.
 
 [Atlas](../README.md) · [Models](../model/README.md) · [Extent](../extent/README.md)
 
@@ -23,28 +23,19 @@ Fallback builds views from the same population that are immutable by scenarios a
 <a id="de-la-stare-la-document"></a>
 ## From status to document
 
-- The mutable document is converted into `ReportExecutionModel` immutable;
-  Semantic recorder keeps in parallel renderer-neutral snapshots.
-- `render()` checks the equality of populations before building views.
-  A semantic difference is not compensated by hiding a HTML line.
-- Views Tests, Categories, Fails and Overview come from the same execution;
-  Diagnosis of a phase does not automatically become a new business assertion.
-- The context of a unified UI flow uses the common neutral discoloration,
-  separate from the obvious responses; its validations have their own `Assertions · n`, initially collapsed. Aggregation per phase is not reclassified as compaction.
-- The titles of scenarios and classes remain integral and are packed in
-  sub or 760 px, navigation precedes the article on a single column; the anchor, status and identity of the script remaining the original.
+- The mutable document builds an immutable `ReportExecutionModel`. The semantic recorder retains a renderer-neutral snapshot.
+- Rendering checks that the population matches before building its views.
+- Tests, Categories, Fails and Overview derive from that execution. Phase diagnostics retain their technical context.
+- Unified UI flows use the shared projection. Each validation has its own initially collapsed assertions disclosure.
+- Scenario and class titles retain their text and identity. The narrow layout stacks navigation above the article.
 
 <details>
 <summary><strong>Differences to be explicitly read</strong></summary>
 
-- In the current implementation, `flush()` writes directly the fallback file;
-  `close()` calls flush and marks closed session.
-- The manufacturer keeps the received pathic; the Extent Thread Guard is not
-  These facts are not a promise of thread-safety.
-- Script navigation is an injectable port; its replacement does not change
-  Semantic lifecycle or the consumer's responsibility for the verdict.
-- Semantic parity does not require copying DOM Spark. Controls and
-  The disclosures shall be checked by the evidence of the renderer concerned.
+- `flush()` writes the fallback file directly. `close()` flushes and then closes the session.
+- The producer uses the supplied output path. Consumers serialize access to a fallback session.
+- Navigation is an injectable port. Replacing it leaves lifecycle and verdict ownership with the same callers.
+- Verify controls and disclosures in the renderer that publishes them.
 
 </details>
 

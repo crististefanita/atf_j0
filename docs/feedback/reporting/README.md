@@ -8,6 +8,6 @@
 | Neutral oracles | [Reporting Tests](ATF_Reporting_Tests_Feedback.md) |
 | Android evidence and adoption | [Android](ATF_Android_UI_Reporting_Feedback.md) |
 
-The [closed Whist label case](Whist_Assertion_Redaction_Feedback.md) links to the verified library contract and consumer acceptance.
+The Whist label case is closed. Review the [label and credential verification](../../../release/reporting-basic-redaction/README.md).
 
 [Feedback registry](../README.md)

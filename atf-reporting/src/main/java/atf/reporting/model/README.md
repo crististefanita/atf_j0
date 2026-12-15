@@ -1,18 +1,18 @@
 <a id="atf-reporting-model---immeasurable-facts-and-common-projections"></a>
 <a id="atf-reporting-model--fapte-imutabile-și-proiecții-comune"></a>
-# ATF Reporting Model - Immeasurable facts and common projections
+# ATF Reporting model — immutable facts and shared views
 
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-The package describes the execution facts and evidence without starting the transport or browser. The immutable models are distinguished from the mutable aggregates that build them in `semantic` and the fallback document.
+This package models execution facts and evidence. The semantic recorder and fallback document collect observations into immutable snapshots for rendering.
 
 [Atlas](../README.md) · [API and adapters](../api/README.md) · [Typed contracts](../contract/AtfReportPorts.java)
 
 | Model or mechanism | Source | Essential context |
 |---|---|---|
-| observed transport | [ReportExecutionEvidence](ReportExecutionEvidence.java) | Answers may be missing; attentions, traces and termination remain distinct |
+| Observed HTTP exchange | [ReportExecutionEvidence](ReportExecutionEvidence.java) | Response availability, timing, diagnostic traces and terminal cause remain distinct. |
 | tree fallback immutable | [ReportExecutionModel](ReportExecutionModel.java) | population from which all views are obtained |
 | secondary projections | [ReportExecutionProjections](projection/ReportExecutionProjections.java) | Overview, Categories and Fails of the same population |
 | joint snapshot | [AtfReportSemanticSnapshot](../semantic/AtfReportSemanticSnapshot.java) | renderer-neutral equality without HTML / CSS |
@@ -23,16 +23,11 @@ The package describes the execution facts and evidence without starting the tran
 <a id="identitate-status-și-disponibilitate"></a>
 ## Identity, status and availability
 
-- `ClassSnapshot.name` identifies class owner; `ScenarioSnapshot` has `id`,
-  `name`, phases and status. The title is consolidated and the preview is do not replace identity.
-- The status of the caller shall be reconciled with the evidence according to contract
-  reporting; a renderer does not reassess the comparison using the text displayed.
-- Absence of response does not turn into status HTTP 200 or a body
-  Invented. API channel empty is different from a terminal snapshot. Without responses, the caller provides a different status from INFO or assessed assertions; the transport metadata does not decide on its own success.
-- Overview counts PASS + WARNING in total pass-like according to contract;
-  WARNING remains distinct in the scenario and does not enter the Fails. The common collector keeps the same population for totals, categories and failures.
-- [ReportExecutionFailure](diagnostic/ReportExecutionFailure.java) designs
-  The cause of the transport, and the collector indexes it only from a quest FAIL. The lack of response does not transform an expected failure PASS into an index failure.
+- Class and scenario IDs tie each result to its owner. Titles and previews are display values.
+- Rendering reconciles the caller status with its evidence according to the Reporting contract. Comparison results are already evaluated.
+- A response-free exchange keeps its response unavailable and uses the caller’s verdict or evaluated assertions. A missing duration remains unavailable.
+- Overview counts PASS and WARNING as pass-like. WARNING stays visible on its own and is excluded from Fails.
+- [ReportExecutionFailure](diagnostic/ReportExecutionFailure.java) represents the transport cause. Failure indexing follows the request verdict.
 
 <details>
 <summary><strong>Types easily confused</strong></summary>
