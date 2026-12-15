@@ -21,7 +21,7 @@ mock:
   fallback: {status: 500, body: '{}'}
 ```
 
-Fragment într-o metodă; transportul rămâne offline:
+Exemplul importă tipurile API și încarcă fișierul cu transportul publicat.
 
 ```java
 import atf.core.http.request.ApiRequest;
@@ -39,20 +39,10 @@ var response = mock.send(ApiRequest.of("GET", "/health"),
 <a id="catalog-și-potrivire"></a>
 ## Catalog și potrivire
 
-| Necesitate | API sau contract |
+| Sarcină | Unde verifici |
 |---|---|
-| Catalog YAML explicit | `AtfMockTransport.fromConfiguration(Path)` |
-| Configurația proiectului | `fromProjectConfiguration()`: `atf.mock.config` > `ATF_MOCK_CONFIG` > `atf-mock.yaml/yml` |
-| Condiții de request | Metodă, cale, profil auth, query, headere cerute și corp așteptat în `MockRoute` |
-| Corp de request | Mod implicit `json`, probă MIME negativă `wrong-content-type`; potrivire numerică fără conversie prin `double` |
-| Query repetat | `ApiQueryParameters`; include valorile cerute, cu multiplicitate |
+| Alegi catalogul | [Ordinea surselor de configurare](../atf-mock/README.md#order-of-sources) |
+| Diagnostichezi un răspuns de rezervă | [Potrivirea și prioritatea rutelor](../atf-mock/README.md#matching-and-priority-of-routes) |
+| Verifici exact JAR-ul și POM-ul instalate | [Probele ghidurilor executabile](../docs/architecture/ATF_Platform_Libraries.md#executable-guides-on-binary-publication) |
 
-- Fără configurație, `fromProjectConfiguration()` folosește fixture-ul `defaults()`; catalogul aplicației rămâne local.
-- Durata din rută este metadată a răspunsului, nu o întârziere reală simulată.
-- O probă mock verifică integrarea; acceptanța serviciului, brokerului sau dispozitivului real rămâne separată.
-
----
-
-Sursele și testele native Mock sunt întreținute în modulul bibliotecii din acest proiect; [mentenanța și feedback-ul](README.md#mentenanță-și-feedback) direcționează constatările comune.
-
-[Ghidurile de integrare ale consumerilor](README.md#consumer-guides).
+Build-ul consumatorului selectează versiunea. Înregistrează perechea instalată în proveniență și rulează acceptanța în proiectul respectiv.
