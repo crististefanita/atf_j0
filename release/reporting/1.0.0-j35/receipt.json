@@ -1,0 +1,60 @@
+{
+  "schema": 2,
+  "version": "1.0.0-j35",
+  "source": {
+    "revision": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+    "moduleTree": "25c2930eec88e3e62047b0a8caf4b9a9dcbe05f5"
+  },
+  "package": {
+    "jarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "pomSha256": "7b93ec0f1cbf3b4422a798a520437dc21863d50f94d723258a0ce68f74488849"
+  },
+  "build": {
+    "javaRelease": 21,
+    "gitAutoCrlf": true,
+    "freshBuilds": 2,
+    "repeatedJarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "sourceArchiveSha256": "e226316cb96e7caf65f631c0d8850c3e02669c04c3a8c4ea37fb7a0828ce6dbf"
+  },
+  "runs": [
+    {
+      "route": "producer",
+      "source": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+      "runId": "8ac6b9ee-68a5-41ef-9ec7-c60b8e741f26",
+      "tests": 134
+    },
+    {
+      "route": "physical",
+      "source": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+      "runId": "c93ceb4a-71be-40db-b1dc-9e00ff6f3673",
+      "tests": 5
+    },
+    {
+      "route": "j1",
+      "source": "a5bab06eb327499b69b84aafe73dae35057cb267",
+      "runId": "459c8868-6547-4562-8f61-9d20b7f8e75a",
+      "tests": 41
+    },
+    {
+      "route": "physical-microsoft",
+      "source": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+      "runId": "0c9bfe35-8a5c-45d6-965a-2f631a827674",
+      "tests": 5
+    }
+  ],
+  "nativeSha256": "2e1ad4bfbcce033d9c9a8eed3480497f9d5480321f72908a334ad799ef123795",
+  "qualificationSha256": "2253863f98c852d0736bf6107018ba3ce876da3e7a93019d9d75499287e5ecc2",
+  "samples": [
+    {
+      "name": "extent.html",
+      "bytes": 2414796,
+      "sha256": "5aeeeac834d55c4c9a852ee57ed39a72577ed7fc397f9c10be0b20bfa5c9bc41"
+    },
+    {
+      "name": "fallback.html",
+      "bytes": 45099,
+      "sha256": "e3738e2cefbed48cb32512414b4e122ba73abffb1803f14ac2886d8568021633"
+    }
+  ],
+  "samplesSha256": "f0bc00f74b21cfa80a6276a92bfd696230f84cc3de3b313e109b6a0b8a469a70"
+}

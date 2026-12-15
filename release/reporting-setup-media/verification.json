@@ -1,0 +1,84 @@
+{
+  "criterion": "REPORT-SETUP-MEDIA-COMPLETENESS",
+  "sourceRevision": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
+  "sourceModuleTree": "25c2930eec88e3e62047b0a8caf4b9a9dcbe05f5",
+  "testSource": "atf-reporting-tests/src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java",
+  "testSourceBlob": "46fcf290496aec2fa3affdf237e467843daa7549",
+  "previousSource": {
+    "diagnostic": "Extent individual setup produced no accessible PNG link",
+    "revision": "58450fe624e06a469bf7ba342535682337eddf1e",
+    "logSha256": "040eec89a0db32a111a7c0eabd2c3d1bb47f24f570dec9dfd86175de338f9ada"
+  },
+  "package": {
+    "jarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "pomSha256": "7b93ec0f1cbf3b4422a798a520437dc21863d50f94d723258a0ce68f74488849",
+    "coordinate": "atf.api:atf-reporting:1.0.0-j35"
+  },
+  "samplesSha256": "876c3e2cce927a22ca309b4f3631391cf7df46abc508243bbf1ab9589075dd72",
+  "runs": [
+    {
+      "route": "source",
+      "nativeSha256": "77be45e5131ddf2e0b3fd5ebb91aee658f74aaf22fe2a780b8ee5560b3e3790d",
+      "cases": [
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[1]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[2]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[3]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[4]"
+      ],
+      "samples": [
+        {
+          "path": "source/setup-media-only-extent-screen-checkpoints.html",
+          "sha256": "3fffdf92543e3720c1665a9b595c820157007b789ccaeb3acefa48f9c7273a9f",
+          "bytes": 2420112
+        },
+        {
+          "path": "source/setup-media-only-extent-unified-flow.html",
+          "sha256": "137be61d07cfd2bb8b9bc40a4cf336e7b88203d037db80fdba0d7cc4781c9096",
+          "bytes": 2421065
+        },
+        {
+          "path": "source/setup-media-only-fallback-screen-checkpoints.html",
+          "sha256": "19c8843996c6d76d76e9a8ca6e787e9504ce36392be9d2be8e68e12c4cee318c",
+          "bytes": 48055
+        },
+        {
+          "path": "source/setup-media-only-fallback-unified-flow.html",
+          "sha256": "5c33ce2bd53440f4fb8fd58b508a6f41f90b3ef25f34284523a3beee9221279e",
+          "bytes": 48733
+        }
+      ]
+    },
+    {
+      "route": "j35",
+      "nativeSha256": "9227c0070f25a09b2050d265d68b79a4c449f450f6e60a08ea69ef417cff489c",
+      "cases": [
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[1]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[2]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[3]",
+        "setupCaptureWithoutActionsOrComparisonsKeepsItsOwner(boolean, ReportEvidenceFlowMode)[4]"
+      ],
+      "samples": [
+        {
+          "path": "j35/setup-media-only-extent-screen-checkpoints.html",
+          "sha256": "bf480b194e605c09ea535f7c854c222cf03dca262a10ce9cf6d0a5ceca0d0cab",
+          "bytes": 2420110
+        },
+        {
+          "path": "j35/setup-media-only-extent-unified-flow.html",
+          "sha256": "b33989c98bd69f45e0286e520ec6309de206c4ef8900c699e24bcd7c28057fcd",
+          "bytes": 2421063
+        },
+        {
+          "path": "j35/setup-media-only-fallback-screen-checkpoints.html",
+          "sha256": "c14afb7bbf3fd5940b42af0b7a539cf559a9c383a54b627f77559c3387a9928f",
+          "bytes": 48043
+        },
+        {
+          "path": "j35/setup-media-only-fallback-unified-flow.html",
+          "sha256": "3e12d461d385a60e2db2a27ff393b027441eb9d027591b032429b0b38a2a3134",
+          "bytes": 48733
+        }
+      ]
+    }
+  ]
+}

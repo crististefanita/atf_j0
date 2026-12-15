@@ -20,3 +20,4 @@
 - [Reporting asset regression contracts](reporting-asset-regression/README.md)
 - [Shared library distribution](library-distribution/README.md)
 - [Mock fault scope](mock-fault-scope/README.md)
+- [PNG-only setup evidence](reporting-setup-media/README.md)

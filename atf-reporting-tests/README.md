@@ -117,6 +117,7 @@ java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha25
 
 The historical publication verdict is displayed separately; only `VERIFIED` returns exit code zero. [Permanent regression](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
+<a id="setup-media-only-probe"></a>
 <a id="reporting-evidence-ownership-probes"></a>
 ### Evidence ownership probes
 
@@ -127,6 +128,7 @@ Follow the published owner, scenario, phase and original evidence. Check each fa
 | [ObservedScreenshotProfileComponentTest](src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Action ordinal, validation owner, caption and PNG bytes. Swapping two valid captures is rejected. |
 | [UiFailureMutationComponentTest](src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Removals and independent changes of original capture, ownership, comparison values and verdict. |
 | [PublishedFailureNavigationEdgeComponentTest](src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Exact source comparison and focus when returning to Fails, including repeated labels. |
+| [PNG-only setup](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) | Exact PNG, caller verdict and keyboard return in both renderers. [Setup capture contract](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only) |
 
 [Observation ownership evidence](../release/reporting-observation-owner/README.md) · [Failure audit evidence](../release/reporting-failure-audit/README.md)
 
@@ -1199,10 +1201,3 @@ Logs, phase markers, thread dumps and HTML remain in owned TMP. Successful worke
 `ConfigurationLayoutIntegrationTest` starts from a nested module directory and checks Core/API/module/Console, Test Kit and Reporting discovery. It verifies values and project-relative output, then publishes configuration assertions through Extent and fallback. Native tests protect legacy precedence, explicit overrides, YAML-relative defaults and path containment.
 
 UI contracts retain their dedicated resource and project-root output through `ReportingTestResources`.
-
-<a id="setup-media-only-probe"></a>
-### PNG-only setup evidence
-
-The producer verifies a PNG supplied as the only evidence for a `SETUP` checkpoint. Both renderers keep the capture with its source checkpoint and restore its focus after the viewer closes.
-
-[Permanent probe](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) · [Setup capture contract](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only)
