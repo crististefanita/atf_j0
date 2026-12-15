@@ -8,6 +8,7 @@ import atf.governance.documentation.DocumentationGovernance;
 import atf.governance.documentation.DocumentationProfile;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.ownership.LegacyImplementationRules;
+import atf.governance.publication.PublishedLibrary;
 import atf.testkit.AtfComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -76,16 +77,18 @@ public class GovernanceLibraryAdoptionTest {
     @Test
     void loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair() throws Exception {
         Path root = AtfGovernanceTestSupport.locateProjectRoot();
+        var pom = GovernanceDeployment.xml(Files.readString(root.resolve("pom.xml")));
+        String version = GovernanceDeployment.text(GovernanceDeployment.child(pom, "properties"), "atf.governancekit.version");
+        var published = nativeProvenance(root, version);
         var loaded = LibraryIdentity.loaded(DocumentationGovernance.class);
         Path producer = root.resolve("atf-governance-kit");
         if (GovernanceDeployment.read(root).sourceModules().contains("atf-governance-kit")) {
             assertFalse(loaded.archive(), "The source reactor must exercise its current producer classes");
             assertEquals(producer.resolve("target/classes").toRealPath(), loaded.location());
+            PublishedLibrary.verify(root, published);
         } else {
             assertFalse(Files.exists(producer), "Binary consumers must not shadow the shared producer");
-            var pom = GovernanceDeployment.xml(Files.readString(root.resolve("pom.xml")));
-            String version = GovernanceDeployment.text(GovernanceDeployment.child(pom, "properties"), "atf.governancekit.version");
-            assertNativeProvenance(root, version, loaded);
+            PublishedLibrary.verify(root, published, loaded);
         }
     }
 
@@ -145,27 +148,25 @@ public class GovernanceLibraryAdoptionTest {
         }
     }
 
-    private static void assertNativeProvenance(Path root, String version, LibraryIdentity loaded) throws Exception {
+    private static PublishedLibrary.Descriptor nativeProvenance(Path root, String version) throws Exception {
         var record = new com.fasterxml.jackson.databind.ObjectMapper()
                 .readTree(root.resolve("lib/library-provenance.json").toFile()).path("governanceLibrary");
         assertAll(() -> assertEquals(1, record.path("policySchema").asInt()),
                 () -> assertEquals("atf.api:atf-governance-kit:" + version, record.path("coordinate").asText()),
                 () -> assertEquals("lib/atf-governance-kit-" + version + ".jar", record.path("jar").asText()),
                 () -> assertEquals("lib/atf-governance-kit-" + version + ".pom", record.path("pom").asText()));
-        var inputs = new java.util.ArrayList<atf.governance.publication.PublishedLibrary.SourceInput>();
+        var inputs = new java.util.ArrayList<PublishedLibrary.SourceInput>();
         for (var input : record.path("producerInputFiles")) {
-            inputs.add(new atf.governance.publication.PublishedLibrary.SourceInput(
+            inputs.add(new PublishedLibrary.SourceInput(
                     input.path("path").asText(), input.path("sha256").asText()));
         }
         var nativeProof = record.path("nativeQualification");
-        var descriptor = new atf.governance.publication.PublishedLibrary.Descriptor(
+        return new PublishedLibrary.Descriptor(
                 record.path("coordinate").asText(), record.path("jar").asText(), record.path("pom").asText(),
                 record.path("jarSha256").asText(), record.path("pomSha256").asText(),
                 record.path("sourceIncluded").asBoolean(true), record.path("producerSourceInputsSha256").asText(),
-                inputs, new atf.governance.publication.PublishedLibrary.Qualification(
+                inputs, new PublishedLibrary.Qualification(
                         nativeProof.path("tests").asInt(-1), nativeProof.path("failures").asInt(-1),
                         nativeProof.path("errors").asInt(-1), nativeProof.path("skipped").asInt(-1)));
-        var identity = atf.governance.publication.PublishedLibrary.verify(root, descriptor, loaded);
-        assertEquals("atf.api:atf-governance-kit:" + version, identity.coordinate());
     }
 }

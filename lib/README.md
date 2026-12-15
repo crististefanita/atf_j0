@@ -79,7 +79,7 @@ flowchart LR
 
 | Control | Contract |
 |---|---|
-| Consumer inventory | The consumer catalog keeps one current pair per selected library and its accompanying guide. |
+| Consumer inventory | The build, physical pair and guide must agree for each role. Record separate roles when a bridge and a test reactor need different versions. |
 | Dependencies | Immutable Console c3 and Mock m3 retain Core c5 in their POMs. Local governance admits only their reviewed c5→c6 substitution; changing a publication still requires a new JAR/POM pair, never editing its POM alone. |
 | Identity | The build pins and active local provenance agree with the physical JAR/POM and the embedded POM. |
 | Loading | CodeSource identifies the physical JAR; parallel library source and the native harness stay outside the consumer. |
@@ -94,7 +94,7 @@ Project entry points are collected in the [workspace map](../docs/execution/ATF_
 
 ## Consumer documentation
 
-Each consumer records the installed pair, its usage and local acceptance in its own catalog.
+Open the consumer guide for selected versions and usage. J0 qualifies the pair. Each consumer verifies the exact installed bytes and runs its native checks.
 
 | Need | Start here |
 |---|---|

@@ -6,3 +6,4 @@ The producer verifies plain and bold summaries in Markdown Mermaid legends and s
 
 - [Verification receipt](verification.json)
 - [Selected JAR/POM and integration](../../lib/README.Governance.md)
+- [Full producer qualification](native-qualification.json)

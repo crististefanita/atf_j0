@@ -18,3 +18,4 @@
 - [Basic label and credential redaction](reporting-basic-redaction/README.md)
 - [Governance Kit legend verification](governance-legend-markup/README.md)
 - [Reporting asset regression contracts](reporting-asset-regression/README.md)
+- [Shared library distribution](library-distribution/README.md)
