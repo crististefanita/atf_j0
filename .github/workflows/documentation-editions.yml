@@ -57,4 +57,17 @@ jobs:
       - name: Bootstrap the pinned Core pair
         run: mvn -B -ntp -N validate
       - name: Verify the Governance Kit publication and required controls
-        run: mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair+commonRuleWrappersRemainInTheNativeWholeSuite -Dsurefire.failIfNoSpecifiedTests=false test
+        id: governance
+        run: |
+          mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest#loadedGovernanceMatchesTheDeclaredSourceOrPublishedPair+commonRuleWrappersRemainInTheNativeWholeSuite -Dsurefire.failIfNoSpecifiedTests=false test
+          test -s atf-governance-kit/target/surefire-reports/TEST-atf.governance.changes.TestChangeGateTest.xml
+          test -s atf-tests/target/surefire-reports/TEST-atf.api.tests.governance.library.GovernanceLibraryAdoptionTest.xml
+      - name: Retain the Governance Kit fixture reports
+        if: ${{ !cancelled() && steps.governance.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: governance-kit-fixtures-${{ github.run_attempt }}
+          path: |
+            atf-governance-kit/target/surefire-reports/TEST-atf.governance.changes.TestChangeGateTest.xml
+            atf-tests/target/surefire-reports/TEST-atf.api.tests.governance.library.GovernanceLibraryAdoptionTest.xml
+          if-no-files-found: error

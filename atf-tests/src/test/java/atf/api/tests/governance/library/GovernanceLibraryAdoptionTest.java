@@ -151,7 +151,8 @@ public class GovernanceLibraryAdoptionTest {
             var omitted = new java.util.HashSet<>(selected); omitted.remove(gate);
             assertTrue(assertThrows(IllegalStateException.class,
                     () -> atf.governance.Admission.requireRules(required, omitted))
-                    .getMessage().contains(gate), "Removing a wrapper must name the missing native gate");
+                    .getMessage().startsWith("GOV-COVERAGE-MISSING: [" + gate + "]"),
+                    "Removing a wrapper must report the exact missing native gate");
         }
     }
 
