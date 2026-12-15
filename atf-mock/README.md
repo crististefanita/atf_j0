@@ -1,377 +1,178 @@
 # ATF Mock Transport
 
-`atf-mock` implements `ApiTransport` for deterministic offline component tests. Configured requests produce reproducible `ApiResponse` values without DNS, TLS, sockets or a local server.
-
 <a id="at-a-glance"></a>
 <a id="pe-scurt"></a>
 ## At a glance
 
-**Quick links:** [Catalog YAML](#configurația-yaml) · [Matching](#potrivirea-și-prioritatea-rutelor) · [Offline test](#verificare-rapidă)
+Mock returns configured HTTP responses for offline tests through the `ApiTransport` port. J0 maintains the catalog and matching rules. The consumer supplies test data and checks the result.
 
-- **Input:** `atf-mock.yaml` or defaults; matching covers method, path, authentication profile, query, headers and body.
-- **Output:** reproducible status, headers, body, duration and URL for evidence.
-- **Owner:** Mock owns fake transport and routes for offline acceptance/component/integration tests, without a production dependency on Reporting.
-- **Live HTTP:** explicitly selects the separate `HttpClientTransport`.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Source["YAML / defaults"] -->|load| Loader["Loader"]
-    Loader -->|create| Catalog["Catalog"]
-    Catalog -->|supplies| Transport["Mock transport"]
-    Transport -->|implement| Port["ApiTransport"]
-    Port -->|produces| Response["ApiResponse"]
-```
-
-<details>
-<summary><strong>Legend - how to produce the fake response</strong></summary>
-
-- YAML or defaults supply test data; the typed loader validates the schema and creates immutable models.
-- The route catalog selects a match or fallback. `AtfMockTransport` implements Core's `ApiTransport` and returns a deterministic `ApiResponse` without traffic.
-- The consumer owns evidence adaptation, auditing and publication.
-
-</details>
+[YAML catalog](#yaml-configuration) · [Route selection](#matching-and-priority-of-routes) · [Native checks](#module-testing)
 
 <a id="choice-and-diagnosis-of-transport"></a>
 <a id="alegerea-și-diagnosticul-transportului"></a>
-## Choice and diagnosis of transport
+## Choose and diagnose the transport
 
-| Observation | Check with the owner | Required result |
-|---|---|---|
-| demand without eligible route | [matching and priority](#potrivirea-și-prioritatea-rutelor) | configured fallback with URL- stored |
-| two routes with similar label | [route identity](src/test/java/atf/mock/MockRouteIdentityTest.java) | the selected source remains distinct from the diagnostic label |
-| duplicate or empty query | [catalog YAML](#configurația-yaml) | pairs are not lost by conversion to map |
-| Fake response right, wrong report | [consumption adapter](../atf-reporting-tests/README.md#fidelitatea-query-ului-și-asocierea-mock) | Same route and same evidence is adapted |
-
-Start with `AtfMockTransport.defaults()` for an offline sample or `fromConfiguration(...)` for explicit catalogue. Choosing a URL in request does not convert the mock transport into live transport.
+| Situation | Where to check |
+|---|---|
+| Reproduce an exchange offline | Load an explicit catalog or use `AtfMockTransport.defaults()`. |
+| Diagnose an unexpected fallback | Read the [matching rules](#matching-and-priority-of-routes). |
+| Verify the real service | Select `HttpClientTransport` and run the consumer acceptance. |
+| Diagnose a report for a correct mock response | Inspect the [consumer adapter](../atf-reporting-tests/README.md#fidelitatea-query-ului-și-asocierea-mock). |
 
 <a id="module-contract"></a>
 <a id="contractul-modulului"></a>
 ## Module contract
 
-| Concern | Contract |
+| Owner | Responsibility |
 |---|---|
-| Replaced port | `ApiTransport` for explicitly injected offline execution |
-| Behavior | Deterministic matching and `ApiResponse` construction |
-| Excluded execution | DNS, TLS, sockets, server, real retry and browser |
-| Owned data | `atf-mock` schema, fake routes, fallback and native fixtures |
-| Runtime dependencies | `atf-core` and Jackson YAML |
+| Core | HTTP port, request and response models. |
+| Mock | Immutable catalog, rule selection and completed response. |
+| Consumer | Transport choice, retries, scenario assertions and report adapters. |
 
-Composition roots inject the transport. Mock imports neither `atf-reporting`, `atf-ui`, JUnit nor application fixtures; consumers adapt exchange evidence for publication.
-
-```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
-flowchart LR
-    Consumer["consumer"] -->|Inject| Mock["mock transport"]
-    Mock -->|implement| Core["Port"]
-    Core -->|produces| Evidence["Exchange"]
-    Evidence -->|Adapt| Adapter["Adaptor"]
-```
-
-<details>
-<summary><strong>Legend - direction of dependency</strong></summary>
-
-- the consumer chooses the consignment and injects it;
-- `atf-mock` depends on the port in `atf-core`, not the other way around;
-- the record is a consequence of the execution, not a hidden integration with reporting;
-- the adapter for `atf-reporting-tests` remains in the test for the consumer's scope;
-- `atf-test-practice-shop` does not use `atf-mock`; the decision is documented in
-  its module feedback. Short labels keep the following meaning:
-
-| In the scheme | Full meaning |
-|---|---|
-| Port | core port |
-| Exchange | request + response |
-| Adapter | consumer adapter |
-
-</details>
+An `ApiResponse` carries the status, headers, body, duration and supplied URL. Duration is response metadata. Script sequence, cancellation and exceptional completion belong to consumer test doubles.
 
 <a id="yaml-configuration"></a>
 <a id="configurația-yaml"></a>
 ## YAML configuration
 
-The mock catalogue is intended to be separated from `atf.yaml`:
-
-- `atf.yaml` - API configuration, validation and reporting;
-- `atf-mock.yaml` / `atf-mock.yml` - routes, replies and offline fallback;
-- mandatory scheme - root `mock` and list `mock.routes`;
-- Sensitive values - never hardcoded in the catalogue.
+Use `fromConfiguration(Path)` to select a catalog explicitly. `fromProjectConfiguration()` searches the sources in the order below.
 
 <a id="order-of-sources"></a>
 <a id="ordinea-surselor"></a>
 ### Order of sources
 
-| Priority | Source | Behavior |
-|---:|---|---|
-| 1 | `-Datf.mock.config=<path>` | override explicit JVM |
-| 2 | `ATF_MOCK_CONFIG` | explicit environmental override |
-| 3 | discovery ascendent | Search `atf-mock.yaml` and `atf-mock.yml` |
-| 4 | default values incorporated | only uses when there is no set-up catalogue |
+| Priority | Source |
+|---:|---|
+| 1 | JVM property `atf.mock.config` |
+| 2 | Environment variable `ATF_MOCK_CONFIG` |
+| 3 | `atf-mock.yaml` or `atf-mock.yml` in the current directory and its parents |
+| 4 | Built-in catalog |
 
-<details>
-<summary><strong>Loading rules and fast-track</strong></summary>
-
-- The explicit path can be relative to the process director's working;
-- explicit non-existing or invalid path stops loading;
-- a generic `atf.yaml` catalogue is not interpreted as a mock catalogue;
-- the loader searches the current directory and then the parents;
-- the configuration is loaded to the composition root and reused as snapshot;
-- the lack of an external file does not activate actual HTTP; uses default;
-- for parallel runs, the consumer may provide an explicit route of its own.
-</details>
+An invalid explicit path stops configuration. The loader requires `mock.routes` and supplies a default HTTP 500 response when `mock.fallback` is absent.
 
 <a id="minimum-form-of-a-catalogue"></a>
 <a id="forma-minimă-a-unui-catalog"></a>
-### Minimum form of a catalogue
+### Minimum catalog
 
 ```yaml
 mock:
   routes:
     - method: GET
-      path: /public/v2/users
+      path: /health
       status: 200
       duration: PT0.012S
       headers:
         Content-Type: application/json
-      body: '[{"id":1,"name":"ATF User"}]'
+      body: '{"status":"ready"}'
   fallback:
     status: 500
-    body: '{"message":"Unexpected mock route"}'
+    body: '{}'
 ```
 
-- `duration` is ISO-8601 Java: `PT0.012S` means 12 ms;
-- `headers` describes the response, not the headers of the request;
-- explicit fallback prevents false-green for forgotten routes;
-- `status` must be within HTTP `100..599`;
-- The body remains the text that will be delivered in `ApiResponse`.
+The status range is `100..599`. Use ISO-8601 for duration, for example `PT0.012S` for 12 ms.
 
 <a id="matching-and-priority-of-routes"></a>
 <a id="potrivirea-și-prioritatea-rutelor"></a>
 ## Matching and priority of routes
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Request["ApiRequest"] -->|exposes| Dimensions["match dimensions"]
-    Dimensions -->|filter| Candidate["matching routes"]
-    Candidate -->|choose| Specific["best route"]
-    Specific -->|produces| Response["response"]
-    Candidate -->|"none"| Fallback["fallback"]
+    Request["Request"] -->|filter| Match["Eligible routes"]
+    Match -->|rank matches| Route["First ranked"]
+    Match -->|"no match"| Fallback["Fallback"]
 ```
 
 <details>
-<summary><strong>Legend - how the route is chosen</strong></summary>
+<summary><strong>Legend — filter, order and respond</strong></summary>
 
-- the method and the paths shall correspond;
-- the pathogen may be exactly or the `/*` wildcard;
-- `auth-profile` may be the exact or `*` wildcard;
-- configured query is a mandatory subset of query of the query;
-- when several routes correspond, win the route with multiple query parameters;
-- the name of the headers of the request shall be compared to the case- sensitive;
-- the values of the headers of the quest shall be compared exactly;
-- the body and `request-body-mode` may further restrict the fit;
-- No match is delivered to the fallback, not a successful status invented.
+- Check all conditions on the `ApiRequest`.
+- Prefer the eligible route with the most query pairs. Catalog order breaks ties.
+- When the eligible set is empty, the fallback supplies the response.
+
 </details>
 
-`MockRoute.key()` is a diagnostic label, not a unique catalogue identifier. The consumer who adapts the route keeps the selected source separately; the Reporting Adapter uses [direct association](../atf-reporting-tests/README.md#fidelitatea-query-ului-și-asocierea-mock), without reassociation by string or change the Mock rules.
-
-| Dimension | Rule | Owner |
-|---|---|---|
-| method | normalized verb uppercase | `HttpMethod` + `MockRoute` |
-| path | slash leading, exact or wildcard | `MockRoutePaths` + `ApiPathTemplate` |
-| auth | Metadata profile, no secret | `MockRoute` |
-| query | simple object or list of duplicates | `ApiQueryParameters` |
-| request headers | insensitive names, exact values | `HttpHeader` + `MockRoute` |
-| request body | JSON valid / non-empty for POST / PUT | `MockRequestBodyMode` + `MockRoute` |
-| fallback | status explicit, implicit 500 | `AtfMockConfiguration` |
+| Condition | Rule |
+|---|---|
+| Method and path | Method is normalized. Path is exact or the global `/*` wildcard. |
+| Authentication profile | Exact profile on the request or wildcard `*`. |
+| Query | The request contains every required pair, including repeated values. |
+| Required headers | Header names ignore case. Values match exactly. |
+| Body | For POST and PUT, the JSON and media-type conditions apply. |
 
 <a id="configurable-yaml-match"></a>
 <a id="potrivire-configurabilă-prin-yaml"></a>
-### Configurable YAML match
+### YAML matching fields
 
-```yaml
-mock:
-  routes:
-    - method: POST
-      path: /public/v2/bulk-import
-      auth-profile: api-key
-      query:
-        mode: validate
-      request-headers:
-        Content-Type: application/json
-        X-Client: atf-java
-      status: 202
-      body: '{"accepted":true}'
-```
+| Field | Use |
+|---|---|
+| `query` | A map or a list of `name`/`value` pairs. Use the list for repeated or empty values. |
+| `request-headers` | Conditions on the incoming request. |
+| `headers` | Headers included in the response. |
+| `auth-profile` | Profile label for matching. Keep credentials outside the catalog. |
+| `request-body` | Expected JSON value for POST and PUT. |
 
-<details>
-<summary><strong>Details for query, heads and bodies</strong></summary>
+<a id="mime-and-payload-validity"></a>
+<a id="mime-și-validitatea-payload-ului"></a>
+## MIME and body validity
 
-- the query may be a map or a list of `name` / `value` pairs;
-- the list form explicitly retains empty and duplicate values;
-- `auth-profile` does not contain any credential; it is only a matching discriminator;
-- `headers` in the responses are distinct from `request-headers`;
-- `POST` and `PUT` are required to be body JSON non-empty and `Content-Type` JSON;
-- a missing body, invalid or with the wrong average type reaches the fallback;
-- the configured contract written response must be valid JSON and
-  non-empty;
-- an expected demand body can be structurally compared, not just textual.
-</details>
+For POST and PUT, the default `json` mode requires a complete JSON document and a JSON media type. `wrong-content-type` requires valid JSON and the absence of a JSON media type. Test both outcomes with [MockMediaTypeContractTest](src/test/java/atf/mock/MockMediaTypeContractTest.java).
+
+<a id="json-strictly-and-exact-numerical-fit"></a>
+<a id="json-strict-și-potrivire-numerică-exactă"></a>
+## Strict JSON and exact numbers
+
+A configured expected body uses structural comparison of complete JSON documents. JSON null can be an explicit expected value. Decimal inputs retain their precision. [Numeric component checks](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) protect the precision and fallback behavior.
 
 <a id="vocaular-and-responsibilities"></a>
+<a id="vocabulary-and-responsibilities"></a>
 <a id="vocabular-și-responsabilități"></a>
-## Vocaular and responsibilities
+## Vocabulary and ownership
 
-Stable values must have a semantic owner. We do not introduce a global bucket of constants and we do not copy endpoints between modules.
-
-- **protocol** - `HttpMethod`, `HttpHeader`, `MediaTypes` of `atf-core`;
-- **query** - `ApiQueryParameters` and `ApiQueryParameter` of `atf-core`;
-- **path template** - `ApiPathTemplate` of `atf-core`;
-- **middle routines** - `MockRoutePaths` in `atf-mock`;
-- **body mode** - the closed `MockRequestBodyMode` enumeration;
-- **single payload test** - `MockTransportTestFixtures` in the scope test;
-- **reporting scenarios** - `atf-reporting-tests` fixtures, not in
-  `atf-mock` production.
-
-`MockRoutePaths` owns the built-in routes of the mock and builds ID-DV dynamic `ApiPathTemplate`. It is not a live endpoints catalogue and should not be moved to `atf-core` or reporting just because it is reused by the tests.
+`MockRoute.key()` is a diagnostic label. The consumer adapter carries the selected route from the exchange. [Route identity checks](src/test/java/atf/mock/MockRouteIdentityTest.java) cover distinct routes with similar labels. `MockRoutePaths` holds the built-in fixture paths.
 
 <a id="use-at-the-application-composition-point"></a>
 <a id="utilizare-în-punctul-de-compunere-al-aplicației"></a>
-## Use at the application composition point
+## Configure the transport at composition
 
-The consumer shall explicitly decide whether to use default or a catalogue of its own:
-
-```java
-var transport = AtfMockTransport.fromConfiguration(mockConfigPath);
-```
-
-The consumer injects the transport into its own composition root and decides how the executor, services and evidence. `atf-mock` does not publish a composition root for the scenarios of another module.
-
-For rapid isolation:
-
-```java
-var transport = AtfMockTransport.defaults();
-```
-
-- The factory is orchestration, not room for assertions;
-- the configuration is loaded once per composition root;
-- transport remains reusable for several scenarios;
-- the consumer decides how to publish the request / answer evidence;
-- the consumer decides whether a ratio is `ACCEPTANCE / MOCK` or `LIVE_HTTP`.
-
-In `atf-reporting-tests`, the integration catalogue is in `src/test/resources/atf-mock.yaml` and is loaded through the resources of the test. This is a choice of scope test; does not convert YAML into a `atf-mock` production resource.
+Load the catalog once where the consumer assembles the HTTP executor. Inject the transport and keep assertions with the scenario. The [consumer guide](../lib/README.Mock.md#minimal-example) has an executable example.
 
 <a id="module-testing"></a>
 <a id="testarea-modulului"></a>
 ## Module testing
 
-`atf-mock` is tested down and quickly. It has no browser and does not add E2E just to check a transport that is already observable through models and responses.
-
-| Layer | Location | Main evidence |
-|---|---|---|
-| component | `src/test/java/atf/mock` | loader YAML, matching, fallback, response |
-| support | `.../mock/fixtures` | reusable payloads, routes and requests |
-| consumer integration | `atf-reporting-tests/src/test` | Adapting data to reporting |
-| browser/E2E | outside `atf-mock` | observable effect in the consumer, if necessary |
-
-The local suite shall explicitly protect:
-
-- status and body for built-in routes;
-- keeping URL- in response;
-- status of the fallback for unknown request;
-- Parsing YAML and duration ISO-8601;
-- simple query, empty query and duplicate query;
-- the headere request case- insensitive and headere response;
-- auth profiles and request body models;
-- rejection of the JSON invalid for writing trails;
-- stable identity of routes with query parameters sorted.
-
-<details>
-<summary><strong>Verification orders</strong></summary>
-
-```text
-mvn -pl atf-mock -am test
-```
-
-The gear must run without network and without requiring an artifact HTML. Tests that check integration with reporting belong to the `atf-reporting-tests` consumer shall not be copied in this module.
-</details>
-
-<a id="whats-left-outside-the-module"></a>
-<a id="ce-rămâne-în-afara-modulului"></a>
-## What's left outside the module
-
-- **`atf-core`** - HTTP ports, neutral models and reusable utilities;
-- **`atf-reporting`** - publisher, HTML / Extent, contracts and static audit;
-- **`atf-reporting-tests`** - adapter, reforming fixture and composition root;
-- **`atf-test-practice-shop`** - application tests without `atf-mock`;
-- **`atf-tests`** - government-entire-reactor, not test double concrete.
-
-This delimitation keeps `atf-mock` compilable and reusable without drawing the renderer, browser or business domain after it.
-
-<a id="related-documents"></a>
-<a id="documente-asociate"></a>
-## Related documents
-
-- [`atf-core`](../atf-core/README.md) - Transport ports consumed;
-- [`atf-reporting`](../atf-reporting/README.md) - Standalone library;
-- [`atf-reporting-tests`](../atf-reporting-tests/README.md) - consumer and
-  composition root for reporting contracts;
-- [`ATF Architecture`](../docs/architecture/ATF_Architecture.md) - reactor boundary;
-- [`Bune practici de cod`](../docs/practices/README_Atf_CodeBestPractices.md) — ownership,
-  test models and stratification.
+| Scope | What it checks |
+|---|---|
+| [Mock tests](src/test/java/atf/mock/) | Catalog loading, matching, exact JSON and fallback. |
+| [Binary guide test](src/test/java/atf/mock/guides/MockLibraryGuideIT.java) | The documented example on the selected JAR/POM. |
+| [Reporting integration](../atf-reporting-tests/README.md#fidelitatea-query-ului-și-asocierea-mock) | The consumer preserves the selected exchange in the report. |
 
 <a id="quick-check"></a>
 <a id="verificare-rapidă"></a>
 ## Quick check
 
-| Decision | Source and limit |
-|---|---|
-| Determinalist response via ApiTransport port | [source of the host](src/main/java/atf/mock/AtfMockTransport.java); sample [AtfMockTransportTest](src/test/java/atf/mock/AtfMockTransportTest.java) |
-| Dependencies and source- sets | [POM](pom.xml); declared scope authority for integration |
-| What this probe does not prove | The evidence does not confirm the availability of a real service. |
-
-<details>
-<summary><strong>Command for local sample</strong></summary>
-
-Run from the root of a [external staging](../docs/execution/ATF_Build_And_Execution_Safety.md), with JDK 21 and Maven.
+Use an [isolated staging checkout](../docs/execution/ATF_Build_And_Execution_Safety.md) with JDK 21. Run the transport test and its reactor dependencies.
 
 ```powershell
-mvn -B -pl atf-mock -am "-Dtest=AtfMockTransportTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+mvn -B -ntp -pl atf-mock -am "-Dtest=AtfMockTransportTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
 ```
 
-The command selects the sample called and builds the dependencies; does not declare the passage of the entire module. The sample does not confirm the availability of a real service.
+<a id="whats-left-outside-the-module"></a>
+<a id="ce-rămâne-în-afara-modulului"></a>
+## Consumer acceptance
 
-</details>
+Run broker, device, browser and live HTTP checks in the consumer that owns them. Mock supplies an offline test transport. The consumer owns evidence for that specific execution.
 
-<a id="mime-and-payload-validity"></a>
-<a id="mime-și-validitatea-payload-ului"></a>
-## MIME and payload validity
-
-Matchings use the Core media classification type, separate from the validity of the body. `text/plain; profile=json` does not satisfy a JSON route; the same valid JSON application can only satisfy the explicit `WRONG_CONTENT_TYPE` mode.
-
-`application/json` and the suffix `+json` keep the parametric and the casino accepted. An invalid payload is refused by both ways; the catalogue configuration does not invent a valid body.
-
-[MockMediaTypeContractTest](src/test/java/atf/mock/MockMediaTypeContractTest.java) checks the opposite decisions and the independent axis of invalid payload.
-
-
-<a id="json-strictly-and-exact-numerical-fit"></a>
-<a id="json-strict-și-potrivire-numerică-exactă"></a>
-## JSON strictly and exact numerical fit
-
-Catalogue and requests are complete documents. Trailing content, multiple roots and duplicates nested are denied; the null scalar is valid JSON. An expected absence in YAML does not equate to text JSON null and objects or arrays YAML are not tacitly converted without constraint.
-
-| Match | Verified contract |
-|---|---|
-| precizie | JSON and YAML numeric scalar use BigDecimal without narrowing via Double |
-| Distinguishing values | Neighbors over 2 ^ 53, long fractions, extreme exponents and underflow reach fallback |
-| nominal | equal decimal forms and zeroes remain eligible; integer / decimal and number / string keep the distinctions |
-| wire | body and configured response are not rewritten |
-
-[Component contracts](src/test/java/atf/mock/json/MockNumericContractComponentTest.java) uses API publicly, independently and freely expected mock transport. They check the fallback, original response and loading YAML without external service.
-
-
+<a id="library-publication"></a>
+<a id="publicarea-bibliotecii"></a>
 ## Library publication
 
-J0 keeps this implementation and its complete native test catalog. J1–J6 use the same published JAR and parentless POM directly in lib, with no shadow source module.
+J0 maintains the source and qualifies the JAR/POM. Each consumer declares its selected version and verifies the installed pair. The [platform publication contract](../docs/architecture/ATF_Platform_Libraries.md) explains bootstrap and binary acceptance.
 
-[Platform library consumption](../docs/architecture/ATF_Platform_Libraries.md) defines Core version pinning, the Console optional Kit bridge, Maven/IntelliJ bootstrap and physical-JAR acceptance. Package evidence stays beside the producer artifact in owned TMP.
+<a id="related-documents"></a>
+<a id="documente-asociate"></a>
+## Related documents
+
+- [Core HTTP port](../atf-core/README.md)
+- [Consumer integration guide](../lib/README.Mock.md)
+- [Mock feedback](../docs/feedback/libraries/ATF_Mock_Feedback.md)

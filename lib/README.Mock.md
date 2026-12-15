@@ -21,7 +21,7 @@ mock:
   fallback: {status: 500, body: '{}'}
 ```
 
-Snippet inside a method; the transport remains offline:
+The example imports the API types and loads the catalog with the published transport.
 
 ```java
 import atf.core.http.request.ApiRequest;
@@ -39,20 +39,10 @@ var response = mock.send(ApiRequest.of("GET", "/health"),
 <a id="catalog-și-potrivire"></a>
 ## Catalog and matching
 
-| Need | API or contract |
+| Task | Where to look |
 |---|---|
-| Explicit YAML catalog | `AtfMockTransport.fromConfiguration(Path)` |
-| Project configuration | `fromProjectConfiguration()`: `atf.mock.config` > `ATF_MOCK_CONFIG` > `atf-mock.yaml/yml` |
-| Request conditions | Method, path, auth profile, query, required headers, and expected body in `MockRoute` |
-| Request body | Default `json` mode, negative MIME probe `wrong-content-type`; numeric matching without conversion through `double` |
-| Repeated query values | `ApiQueryParameters`; includes the required values with multiplicity |
+| Select a catalog | [Configuration order](../atf-mock/README.md#order-of-sources) |
+| Diagnose a fallback | [Route matching and priority](../atf-mock/README.md#matching-and-priority-of-routes) |
+| Verify the exact installed JAR/POM | [Executable guide checks](../docs/architecture/ATF_Platform_Libraries.md#executable-guides-on-binary-publication) |
 
-- Without configuration, `fromProjectConfiguration()` uses the `defaults()` fixture; the application catalog remains local.
-- The duration in a route is response metadata, not a simulated real delay.
-- A mock probe verifies integration; acceptance of the real service, broker, or device remains separate.
-
----
-
-Mock source and native tests are maintained in this project's library module; [maintenance and feedback](README.md#mentenanță-și-feedback) routes shared findings.
-
-[Consumer integration guides](README.md#consumer-guides).
+The consuming build selects the version. Record the installed pair in its provenance and run acceptance in that project.
