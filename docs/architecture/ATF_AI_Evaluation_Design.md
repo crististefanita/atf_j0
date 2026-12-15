@@ -13,7 +13,7 @@ Reactorul păstrează exact cele 12 module existente, inclusiv pentru designul A
 | Tip de informație | Sursă autoritară |
 |---|---|
 | API implementat și probe | [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat) |
-| Gap, scor de readiness și următoarea probă | [Feedback AI](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) |
+| Gap, scor de readiness și următoarea probă | [Feedback AI](../feedback/libraries/README.md#ai-evaluation) |
 | Modele țintă, separări și condiții de adoptare | acest design |
 | Reguli generale deja executabile | [ATF Tests](../../atf-tests/README.md), [ghidul de testare](../execution/ATF_Testing_Guide.md) |
 
@@ -32,7 +32,7 @@ Documentul separă contractul de evaluare AI de guvernanța workflow-ului agenti
 | Surse și modelul ATF | [31–40](#31-starea-workflow-ului-agentic) | referințe, readiness, pattern-uri comparate, designul candidat și deciziile acceptate/amânate/respinse |
 | Limita curentă | [41–42](#41-regula-de-recalibrare) | recalibrare față de codul live și distincția dintre design și implementare |
 
-Pentru comportamentul deja livrat, începe cu [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat); pentru prioritizare și lacune, citește separat [feedback-ul AI](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Pentru comportamentul deja livrat, începe cu [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat); pentru prioritizare și lacune, citește separat [feedback-ul AI](../feedback/libraries/README.md#ai-evaluation).
 
 <a id="1-purpose-and-boundary"></a>
 <a id="1-scop-și-limită"></a>
@@ -750,13 +750,13 @@ Implementarea este acceptată numai când:
 
 Comparator → snapshot și referințe → lifecycle → proiecții → regresii → UI proof.
 
-Fiecare increment păstrează boundary-ul precedent și cere caz nominal și negativ. Starea și criteriile de livrare nu se dublează aici; sunt în [feedback-ul activ](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Fiecare increment păstrează boundary-ul precedent și cere caz nominal și negativ. Starea și criteriile de livrare nu se dublează aici; sunt în [feedback-ul activ](../feedback/libraries/README.md#ai-evaluation).
 
 <a id="20-evaluator-status"></a>
 <a id="20-starea-evaluatorului"></a>
 ## 20. Starea evaluatorului
 
-Cerințele nelivrate și criteriile lor sunt exclusiv în [gap-urile evaluatorului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Cerințele nelivrate și criteriile lor sunt exclusiv în [gap-urile evaluatorului](../feedback/libraries/README.md#ai-evaluation).
 
 <details>
 <summary>Workflow agentic — proposal, handoff, guard-uri și plan de validare propuse</summary>
@@ -1299,7 +1299,7 @@ Doar dacă pilotul produce feedback reparabil și evidence reconstructibil se ex
 <a id="31-starea-workflow-ului-agentic"></a>
 ## 31. Starea workflow-ului agentic
 
-Proposal, handoff, facts și separarea scorurilor sunt urmărite în [gap-urile workflow-ului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-de-design-pentru-workflow-ul-agentic). Acest design nu este autorizație pentru implementarea claselor sau a modulelor propuse.
+Proposal, handoff, facts și separarea scorurilor sunt urmărite în [gap-urile workflow-ului](../feedback/libraries/README.md#ai-evaluation). Acest design nu este autorizație pentru implementarea claselor sau a modulelor propuse.
 
 <a id="32-sources-reviewed-for-this-extension"></a>
 <a id="32-surse-analizate-pentru-această-extindere"></a>
@@ -1349,7 +1349,7 @@ Implementarea vertical slice analizată live:
 <a id="34-readiness-și-dovezi"></a>
 ## 34. Readiness și dovezi
 
-Scorurile, capabilitățile efective și limitele se calibrează numai în [scorecard-ul feedback-ului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#scorecard-executiv). Acest document nu păstrează un al doilea set de scoruri sau rezultate de rulare.
+Scorurile, capabilitățile efective și limitele se calibrează numai în [scorecard-ul feedback-ului](../feedback/libraries/README.md#ai-evaluation). Acest document nu păstrează un al doilea set de scoruri sau rezultate de rulare.
 
 <details>
 <summary>Pattern-uri de referință — .NET, ATF1 și boundary-ul agentic propus</summary>
@@ -1738,7 +1738,7 @@ Aceste limite rămân valabile pentru compoziția agentică și pentru orice pro
 <a id="402-felie-verticală-implementată--comparator-ai-și-dovezi-despre-apel"></a>
 ### 40.2 Felie verticală implementată — comparator AI și dovezi despre apel
 
-Contractul executabil și probele sunt promovate în [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat). Munca rămasă este indexată numai în [gap-urile active](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator), inclusiv clasificarea `AMBIGUOUS`, registrul de dovezi și publicarea.
+Contractul executabil și probele sunt promovate în [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat). Munca rămasă este indexată numai în [gap-urile active](../feedback/libraries/README.md#ai-evaluation), inclusiv clasificarea `AMBIGUOUS`, registrul de dovezi și publicarea.
 
 <a id="explicitly-reject"></a>
 <a id="respingem-explicit"></a>
@@ -1758,7 +1758,7 @@ Contractul executabil și probele sunt promovate în [ATF Validation](../../atf-
 <a id="41-regula-de-recalibrare"></a>
 ## 41. Regula de recalibrare
 
-Codul și probele decid livrarea. Designul se modifică numai când se schimbă un contract sau o decizie arhitecturală; starea, scorurile și gap-urile rămân în [feedback-ul activ](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator).
+Codul și probele decid livrarea. Designul se modifică numai când se schimbă un contract sau o decizie arhitecturală; starea, scorurile și gap-urile rămân în [feedback-ul activ](../feedback/libraries/README.md#ai-evaluation).
 
 <a id="42-implementation-boundary"></a>
 <a id="42-limita-de-implementare"></a>

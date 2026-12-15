@@ -47,7 +47,7 @@ flowchart LR
 | Execuție și spațiu de lucru izolat | [Index de execuție](execution/README.md) · [Harta spațiilor de lucru](execution/ATF_Workspace_Synchronization.md#workspace-map) |
 | Sursa și contractele Reporting | [Index Reporting](reporting/README.md) · [Context portabil al bibliotecii](../atf-reporting/docs/README.md) · [Atlasul codului Reporting](../atf-reporting/src/main/java/atf/reporting/README.md) |
 | Practici și modificarea testelor | [Practici de inginerie](practices/README.md) · [Index de guvernanță](governance/README.md) |
-| Evaluare AI | [Propunerea de design](architecture/ATF_AI_Evaluation_Design.md) · [Comparator implementat](../atf-validation/README.md#ai-comparator--implemented-contract) · [Criterii deschise ale evaluatorului](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) |
+| Evaluare AI | [Propunerea de design](architecture/ATF_AI_Evaluation_Design.md) · [Comparator implementat](../atf-validation/README.md#ai-comparator--implemented-contract) · [Criterii deschise ale evaluatorului](feedback/libraries/README.md#ai-evaluation) |
 
 <a id="change-workflow-for-every-change"></a>
 <a id="regula-de-lucru-pentru-orice-schimbare"></a>

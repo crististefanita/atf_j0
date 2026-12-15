@@ -30,8 +30,8 @@ Protocolul stabilește ordinea aprobărilor și verificarea independentă în fi
 <a id="ai-evaluation"></a>
 ## Evaluare AI
 
-J1 răspunde de criteriile deschise ale evaluatorului și ale fluxului de lucru. J0 documentează contractul de comparare livrat.
+J1 răspunde de criteriile deschise ale evaluatorului și ale fluxului de lucru în propriul `docs/feedback/README_AI_Evaluation.md`. J0 documentează contractul de comparare livrat.
 
-[Feedback pentru evaluator în J1](https://github.com/crististefanita/atf_j1/blob/main_RO/docs/feedback/README_AI_Evaluation.md#gap-uri-rămase-pentru-evaluator) · [ATF Validation](../../../atf-validation/README.md)
+[ATF Validation](../../../atf-validation/README.md)
 
 [Registrul de feedback](../README.md) · [Standardul de feedback](../../practices/README_Atf_DocumentationBestPractices.md#feedback-without-noise)
