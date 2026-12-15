@@ -6,3 +6,4 @@ The inventory compares both published editions where available. It verifies the 
 
 - [Inventory verdict](verification.json)
 - [Library and consumer responsibilities](../../lib/README.md#consumer-guides)
+- [Toolkits and source archives](supplementary.json)

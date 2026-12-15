@@ -9,6 +9,7 @@ The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the del
 | **GOV-008** | Accept an indented continuation starting with inline code and a following link. Reject detached prose and report real fences at the delimiter. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
 | **GOV-011** | Qualify the producer-level early admission route and its original native evidence. [Windows and guide cases](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Each remaining consumer reconciles its receipt with the native verdict, relative paths, size and digest. Qualify distinct path profiles in J1 and J8. |
+| **GOV-TOOLS-IDENTITY** | Qualify a producer archive for the remaining toolkit variants. The same version must identify the same entrypoints and bytes. [Distribution evidence](../../release/library-distribution/README.md) |
 
 <details>
 <summary><strong>Local project documentation checks</strong></summary>
