@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {libraryDirectory, toolkitDirectoryAllowed} from './bundle/tools/governance/library-layout-paths.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -19,7 +20,8 @@ export function storedZip(files){
   return Buffer.concat([...locals,list,end]);
 }
 
-export function packToolkit({sourceRoot=path.join(root,'bundle'),version,nodeRequirement='>=24.22.3 <25',qualifiedRuntime=process.version}={}){
+export function packToolkit({sourceRoot=path.join(root,'bundle'),version,nodeRequirement='>=24.22.3 <25',qualifiedRuntime=process.version,installDirectory=libraryDirectory}={}){
+  if(!toolkitDirectoryAllowed(installDirectory))throw new Error('GOV-TOOLS-PACK: use a supported toolkit install directory');
   if(!/^\d+\.\d+\.\d+-g\d+(?:-t[1-9]\d*)?$/.test(version||''))throw new Error('GOV-TOOLS-PACK: explicit immutable version required');
   if(qualifiedRuntime!==process.version)throw new Error('GOV-TOOLS-PACK: record the actual qualification runtime');
   const files=new Map();
@@ -40,14 +42,20 @@ export function packToolkit({sourceRoot=path.join(root,'bundle'),version,nodeReq
     files:entries.map(name=>({path:name,sha256:hash(files.get(name)),bytes:files.get(name).length}))};
   const manifestBytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');files.set('manifest.json',manifestBytes);
   const archive=storedZip(files),loader=fs.readFileSync(path.join(root,'tools-loader.mjs'));
-  return {archive,loader,manifest,descriptor:{api:1,version,classifier:'tools',archive:'lib/atf-governance-kit-'+version+'-tools.zip',archiveSha256:hash(archive),
-    loader:'lib/atf-governance-kit-'+version+'-tools-loader.mjs',loaderSha256:hash(loader),manifestSha256:hash(manifestBytes),nodeRequirement,qualifiedRuntime}};
+  const stem=installDirectory+'/atf-governance-kit-'+version+'-tools';
+  const descriptor={
+    api:1,version,classifier:'tools',
+    archive:stem+'.zip',archiveSha256:hash(archive),
+    loader:stem+'-loader.mjs',loaderSha256:hash(loader),
+    manifestSha256:hash(manifestBytes),nodeRequirement,qualifiedRuntime
+  };
+  return {archive,loader,manifest,descriptor};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const flags=Object.fromEntries(process.argv.slice(2).reduce((pairs,value,index,args)=>index%2?pairs:[...pairs,[value,args[index+1]]],[]));
-  if(!flags['--out']||!flags['--version'])throw new Error('GOV-TOOLS-PACK: use --out <new-directory> --version <immutable-version>');
-  const result=packToolkit({version:flags['--version']});fs.mkdirSync(flags['--out'],{recursive:false});
+  if(!flags['--out']||!flags['--version'])throw new Error('GOV-TOOLS-PACK: use --out <new-directory> --version <immutable-version> [--install-directory <project-directory>]');
+  const result=packToolkit({version:flags['--version'],installDirectory:flags['--install-directory']});fs.mkdirSync(flags['--out'],{recursive:false});
   for(const [key,bytes]of [['archive',result.archive],['loader',result.loader]])fs.writeFileSync(path.join(flags['--out'],path.basename(result.descriptor[key])),bytes,{flag:'wx'});
   fs.writeFileSync(path.join(flags['--out'],'tools-descriptor.json'),JSON.stringify(result.descriptor,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(result.descriptor));

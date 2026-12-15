@@ -16,16 +16,17 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 - Coordonată: `atf.api:atf-governance-kit:1.0.0-g20`; Java 21, fără dependență runtime de JUnit.
 - Dependența neutră `atf.api:atf-core:1.0.0-c6` furnizează analiza lexicală existentă. Ea este distinctă de orice modul Core definit de consumator.
 - Declarați biblioteca în scope `test`. Scope `compile` este justificat doar pentru adaptoare din `src/main` ale unui modul de suport pentru teste; nu o distribuiți cu aplicația.
-- Păstrați perechea JAR/POM în `lib/`. Faza Maven `validate` instalează POM-ul real, cu dependențele sale; nu generați un POM gol.
+- Păstrați perechea Maven alăturată, la calea declarată de proiect. Bootstrap-ul instalează POM-ul real și dependențele în faza `validate`.
 
 <a id="publication-evidence"></a>
 ## Dovezile publicației
 
 | Domeniu | Dovadă actuală |
 |---|---|
-| Pereche selectată | [JAR g20](atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit-1.0.0-g20.pom) |
+| Structura producătorului | `lib/atf-governance-kit/` grupează perechea Java și toolkitul Node. Consumatorii instalează căile declarate în propriul profil. |
+| Pereche selectată | [JAR g20](atf-governance-kit/atf-governance-kit-1.0.0-g20.jar) · [POM g20](atf-governance-kit/atf-governance-kit-1.0.0-g20.pom) |
 | Calificare nativă a producătorului | [Verificarea de release](../release/governance-legend-markup/README.md) |
-| Toolkit Node selectat | [Instrumente g2-t5](atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Încărcător g2-t5](atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
+| Toolkit Node selectat | [Instrumente g2-t5](atf-governance-kit/atf-governance-kit-1.0.0-g2-t5-tools.zip) · [Încărcător g2-t5](atf-governance-kit/atf-governance-kit-1.0.0-g2-t5-tools-loader.mjs) · [Descriptor fixat](library-provenance.json) |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
 

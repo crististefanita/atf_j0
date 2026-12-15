@@ -15,7 +15,7 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și G
 |---|---|
 | JAR și POM cu același nume de bază | Un pachet Maven. Manifestul arată versiunea selectată de build. |
 | Un `-sources.jar` sau `-javadoc.jar` | Un fișier care însoțește perechea folosită la execuție. |
-| Un ZIP de unelte și loaderul său | Unelte de guvernanță cu identitate proprie de publicare. |
+| `lib/atf-governance-kit/` | Perechea JAR/POM Governance Kit și toolkitul Node opțional. Manifestul selectează fiecare pachet prin cale. |
 | [Proveniența activă](library-provenance.json) | Selectează perechile și toolkitul păstrate în acest director. |
 | [Istoricul pachetelor](../release/library-distribution/README.md) | Identifică edițiile anterioare. |
 

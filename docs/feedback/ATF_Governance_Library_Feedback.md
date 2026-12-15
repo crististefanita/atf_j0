@@ -251,3 +251,20 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Control tehnic pentru gruparea distribuției la producător</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-PACKAGE-FOLDER-RO
+    status: ACTIVE
+    base: 0d6d6712caf2909631ca9e98b1834e58f7c9734d
+    expires: 2027-01-05
+    reason: Verify the declared adjacent Governance Kit pair, loaded class origin and documentation links after grouping the producer delivery.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationTargetGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>

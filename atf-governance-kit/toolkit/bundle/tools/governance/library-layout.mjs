@@ -4,14 +4,12 @@ import { appendFileSync, lstatSync, readFileSync, realpathSync, writeFileSync } 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { governanceToolsDirectory, isLibraryAsset, libraryDirectory, libraryPathAllowed, mavenIdentity } from './library-layout-paths.mjs';
+
 const catalog = 'lib/README.md';
-const toolDirectory = 'config/atf-governance-tools';
-const binary = /\.(?:jar|pom)$/i;
-const portable = /^[a-z0-9][a-z0-9._/-]*$/;
-const mavenStem = /^(atf-[a-z][a-z0-9-]*?)-(\d[a-z0-9._-]*)$/;
 
 function trackedFiles(root) {
-  return execFileSync('git', ['-C', root, 'ls-files', '--cached', '-z', '--', 'lib', toolDirectory], {
+  return execFileSync('git', ['-C', root, 'ls-files', '--cached', '-z', '--', libraryDirectory, governanceToolsDirectory], {
     encoding: 'utf8', windowsHide: true
   }).split('\0').filter(Boolean).sort();
 }
@@ -55,13 +53,12 @@ function sha256(bytes) {
 }
 
 function inspectPair(root, jar, pom, findings, archiveCache) {
-  const name = path.posix.basename(jar, '.jar');
-  const match = mavenStem.exec(name);
-  if (!match) {
+  const identity = mavenIdentity(jar);
+  if (!identity) {
     findings.push({ code: 'MAVEN_NAME', path: jar, detail: 'Expected the published ATF artifact and version' });
     return;
   }
-  const [, artifact, version] = match;
+  const { artifact, version } = identity;
   const coordinate = `atf.api:${artifact}:${version}`;
   const jarPath = path.join(root, jar);
   const jarSha256 = sha256(readFileSync(jarPath));
@@ -136,14 +133,10 @@ export function inspectLibraryLayout(projectRoot, archiveCache = new Map(), { pr
     findings.push({ code: 'LIBRARY_CATALOG', path: catalog, detail: 'Keep a nonempty tracked library guide' });
   }
 
-  const assets = files.filter(file => (file.startsWith('lib/') && binary.test(file))
-    || /-tools(?:-loader\.mjs|\.zip)$/i.test(file));
   const admitted = new Set();
-  for (const file of assets) {
-    const directory = path.posix.dirname(file);
-    const allowed = binary.test(file) ? directory === 'lib' : directory === 'lib' || directory === toolDirectory;
-    if (!allowed || !portable.test(file)) {
-      findings.push({ code: 'LIBRARY_PATH', path: file, detail: 'Use the declared flat storage and portable filenames' });
+  for (const file of files.filter(isLibraryAsset)) {
+    if (!libraryPathAllowed(file)) {
+      findings.push({ code: 'LIBRARY_PATH', path: file, detail: 'Keep packages in the library root or their declared package directory' });
     } else if (!ordinaryFile(root, file)) {
       findings.push({ code: 'LIBRARY_FILE', path: file, detail: 'Expected an ordinary tracked file' });
     } else {
@@ -184,6 +177,18 @@ export function inspectLibraryLayout(projectRoot, archiveCache = new Map(), { pr
       } else if (file === archive) {
         toolkits.push({ archive, loader });
       }
+    }
+  }
+  const installed = new Map();
+  const physicalPackages = [
+    ...pairs.map(pair => [pair.coordinate, pair.jar]),
+    ...toolkits.map(toolkit => [path.posix.basename(toolkit.archive), toolkit.archive])
+  ];
+  for (const [identity, file] of physicalPackages) {
+    if (installed.has(identity)) {
+      findings.push({ code: 'DUPLICATE_PACKAGE', path: file, detail: 'Already present at ' + installed.get(identity) });
+    } else {
+      installed.set(identity, file);
     }
   }
   if (!pairs.length && !findings.length) {

@@ -23,8 +23,8 @@ Catalogul este declarat prin Maven; un modul ori POM lipsă rămâne refuzat.
 
 `atf.consumer.profile=foundation` exclude Shop/AutoEx; absența directoarelor nu selectează profilul, iar harness-ul nedeclarat nu este acceptat.
 
-- Citiți perechea fizică JAR/POM din calea declarată în `lib/`; o copie imbricată nu o poate înlocui.
-- `lib/` conține perechile plate, ghidurile nominale și `library-provenance.json`.
+- Verificați perechea fizică JAR/POM la calea declarată de proiect. Fișierele perechii rămân alăturate.
+- `lib/` conține ghidurile, `library-provenance.json` și pachetele la căile declarate.
 - Verificați separat hash-urile, POM-ul inclus, dependențele bytecode și identitatea CodeSource încărcată.
 - Calificarea producătorului nu reprezintă execuția testelor consumatorului.
 

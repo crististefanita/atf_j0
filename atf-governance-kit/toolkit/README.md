@@ -72,7 +72,7 @@ node --test toolkit/toolkit.test.mjs toolkit/native-test-reports.test.mjs toolki
 node toolkit/pack-toolkit.mjs --out ../target/governance/tools-candidate --version $toolsRevision
 ```
 
-Rulează comenzile din modulul producătorului. Alege o revizie nefolosită și un director de ieșire nou. Publicarea sigilează separat sursele canonice și dovezile native înaintea distribuirii arhivei, loader-ului și descriptorului.
+Rulează comenzile din modulul producătorului. Alege o revizie nefolosită și un director de ieșire nou. Folosește `--install-directory lib/atf-governance-kit` pentru J0 sau `--install-directory config/atf-governance-tools` pentru toolkitul selectat prin configurație. Valoarea implicită `lib` deservește consumatorii cu pachete plate. Publicarea sigilează separat sursele canonice și dovezile native înaintea distribuirii arhivei, loader-ului și descriptorului.
 
 </details>
 
