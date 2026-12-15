@@ -117,6 +117,7 @@ java $verifier $receiptPath $expectedRunId $expectedCoordinate $expectedJarSha25
 
 Verdictul istoric al publicării este afișat separat; numai `VERIFIED` întoarce codul de ieșire zero. [Regresie permanentă](src/test/java/atf/reporting/distribution/ReportEvidenceReceiptTest.java)
 
+<a id="setup-media-only-probe"></a>
 <a id="reporting-evidence-ownership-probes"></a>
 ### Probe pentru responsabilitatea dovezilor
 
@@ -127,6 +128,7 @@ Urmărește responsabilul publicat, scenariul, faza și dovada originală. Verif
 | [ObservedScreenshotProfileComponentTest](src/test/java/atf/ui/tests/extent/component/inspection/profile/ObservedScreenshotProfileComponentTest.java) | Ordinalul acțiunii, responsabilul validării, eticheta și octeții PNG. Interschimbarea a două capturi valide este respinsă. |
 | [UiFailureMutationComponentTest](src/test/java/atf/reporting/ui/contract/UiFailureMutationComponentTest.java) | Eliminările și modificările independente ale capturii originale, responsabilului, valorilor comparate și verdictului. |
 | [PublishedFailureNavigationEdgeComponentTest](src/test/java/atf/ui/tests/extent/component/failurecontext/PublishedFailureNavigationEdgeComponentTest.java) | Comparația sursă și focusul la revenirea în Fails, inclusiv pentru etichete repetate. |
+| [Captură PNG ca singură dovadă de setup](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) | Octeții PNG, verdictul apelantului și revenirea din tastatură în ambele renderere. [Contractul capturii](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only) |
 
 [Dovezi pentru asocierea observațiilor](../release/reporting-observation-owner/README.md) · [Dovezi pentru auditul eșecului](../release/reporting-failure-audit/README.md)
 
@@ -1254,10 +1256,3 @@ Logurile, markerii de fază, stack-urile și HTML-urile rămân în TMP. Preview
 `ConfigurationLayoutIntegrationTest` pornește dintr-un director de modul imbricat și verifică descoperirea Core/API/module/Console, Test Kit și Reporting. Verifică valorile și output-ul relativ la proiect, apoi publică aserțiuni despre configurație prin Extent și fallback. Testele native protejează precedența existentă, override-urile explicite, căile relative la YAML și containment-ul.
 
 Contractele UI păstrează resursa dedicată și output-ul la rădăcina proiectului prin `ReportingTestResources`.
-
-<a id="setup-media-only-probe"></a>
-### Captură PNG ca singură dovadă de setup
-
-Producătorul verifică cazul în care PNG-ul este singura dovadă a unui punct de control `SETUP`. Ambele renderere păstrează captura la punctul de control de origine și îi redau focusul după închiderea vizualizatorului.
-
-[Proba permanentă](src/test/java/atf/ui/tests/extent/component/lifecycle/UiSetupMediaOnlyComponentTest.java) · [Contractul capturii de setup](../docs/reporting/ATF_Inline_Audit_Contract.md#setup-media-only)

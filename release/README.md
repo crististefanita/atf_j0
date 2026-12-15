@@ -20,3 +20,4 @@
 - [Contractele de regresie pentru resursele Reporting](reporting-asset-regression/README.md)
 - [Distribuția bibliotecilor comune](library-distribution/README.md)
 - [Scopul Mock la simularea eșecurilor](mock-fault-scope/README.md)
+- [Captură PNG ca singură dovadă de setup](reporting-setup-media/README.md)

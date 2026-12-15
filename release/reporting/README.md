@@ -2,7 +2,8 @@
 
 ## Pe scurt
 
-- [Dosarul Reporting curent](1.0.0-j34/README.md)
+- [Dosarul Reporting curent](1.0.0-j35/README.md)
+- [Reporting 1.0.0-j34](1.0.0-j34/README.md)
 - [Reporting 1.0.0-j33](1.0.0-j33/README.md)
 - [Reporting 1.0.0-j32](1.0.0-j32/README.md)
 - [Calificarea J0 anterioară](../reporting-failure-audit/README.md)
