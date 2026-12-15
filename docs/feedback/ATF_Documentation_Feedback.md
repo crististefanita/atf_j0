@@ -126,7 +126,7 @@ testChanges:
 </details>
 
 <details>
-<summary><strong>Test Kit guide consolidation</strong></summary>
+<summary><strong>README editorial controls</strong></summary>
 
 ```yaml
 testChanges:
@@ -148,6 +148,14 @@ testChanges:
     allowDelete: true
     paths:
       - atf-test-kit/src/test/README.md
+  - id: DOC-REPORTING-FIXTURE-ORIENTATION-EN
+    status: ACTIVE
+    base: cbc079aea99625c4b06581686c04a2f92aa38ef6
+    expires: 2027-01-15
+    reason: Clarify the role of fixture preparation and artifact inspection in the English Reporting Tests guide.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=DocumentationTargetGovernanceTest,TestChangeGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md
 ```
 
 </details>
