@@ -3599,3 +3599,37 @@ testChanges:
 ```
 
 </details>
+
+<a id="essential-governance-proof-admission"></a>
+## Admiterea probelor esențiale de guvernanță
+
+[Ce demonstrează testele esențiale](ATF_Governance_Library.md#essential-rule-proofs)
+
+<details>
+<summary><strong>Admiterea probelor esențiale de guvernanță</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-RULE-PROOFS-EN
+    status: VERIFIED
+    evidenceSha256: 6c0e04919f365d5cee59486081cbfab92c94d4df86f154ded5cfd8a40abb3ce9
+    base: b95615ddf733660987c62ee0b1a3f51570d469db
+    expires: 2027-01-05
+    reason: Prove immutable receipt ancestry and required native wrapper selection.
+    proof: 'mvn -B -ntp -pl atf-governance-kit,atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDiagramGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+  - id: GOV-RULE-PROOFS-RO
+    status: VERIFIED
+    evidenceSha256: 122854404d71aa2a2245ecc3803a9ed2773c89f9b323f3347467347ff3b9af52
+    base: 7cc94272ca74401bf4fae43cc0fbb769a7212d55
+    expires: 2027-01-05
+    reason: Prove immutable receipt ancestry and required native wrapper selection.
+    proof: 'mvn -B -ntp -pl atf-governance-kit,atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDiagramGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>
