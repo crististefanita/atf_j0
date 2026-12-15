@@ -47,6 +47,35 @@ flowchart LR
 
 </details>
 
+<a id="essential-rule-proofs"></a>
+## What essential tests prove
+
+```mermaid
+%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+flowchart LR
+    Valid["Valid fixture"] -->|passes| Rule["Shared rule"]
+    Change["Controlled edit"] -->|exercises| Rule
+    Rule -->|reports| Refusal["Expected diagnostic"]
+    Profile["Local profile"] -->|selects| Wrapper["Native test"]
+    Rule -->|runs in| Wrapper
+    Wrapper -->|records| Report["Original result"]
+```
+
+<details>
+<summary><strong>Legend — rule proof and local acceptance</strong></summary>
+
+- The producer starts from a valid fixture, introduces one violation, checks its diagnostic and restores acceptance.
+- The consumer selects the applicable rules and verifies the native report against its own profile.
+- The [review lifecycle](ATF_Test_Changes_Baseline.md#lifecycle) assigns `ACTIVE` to an exact proposed change and `VERIFIED` to its admitted native receipt. CI declares its own test selection.
+
+</details>
+
+| Rule | Controlled change | Expected proof |
+|---|---|---|
+| Documentation editions | Change a shared source file in one edition | [The publishing command](../../atf-tests/tools/documentation-editions.test.mjs) exits with a refusal and names the path. |
+| Architecture selection | Omit a required wrapper from the full suite | [The selection check](../../atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java) reports its exact class. |
+| Review evidence | Reuse a receipt for the same tree on another history or repository | [The Git gate](../../atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java) reports a source mismatch. |
+
 ## Boundaries and customization
 
 The `atf-governance-kit` module is the producer: shared code in `src/main`, native tests and negative fixtures in `src/test`. Its POM does not inherit the reactor; the Core c6 dependency pins the delivered lexical engine separately from reactor Core sources.

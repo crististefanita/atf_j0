@@ -133,7 +133,14 @@ public class GovernanceLibraryAdoptionTest {
                 atf.api.tests.governance.documentation.DocumentationDiagramGovernanceTest.class.getName(),
                 atf.api.tests.governance.documentation.DocumentationAnchorGovernanceTest.class.getName(),
                 atf.api.tests.governance.documentation.links.DocumentationLinkGovernanceTest.class.getName(),
-                atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest.class.getName());
+                atf.api.tests.governance.documentation.DocumentationReadmeStructureGovernanceTest.class.getName(),
+                atf.api.tests.governance.documentation.DocumentationTargetGovernanceTest.class.getName(),
+                atf.api.tests.governance.ArchitectureModuleBoundaryTest.class.getName(),
+                atf.api.tests.governance.ArchitectureOwnershipBoundaryTest.class.getName(),
+                atf.api.tests.governance.AtfPackageCohesionGovernanceTest.class.getName(),
+                atf.api.tests.governance.source.ProjectSourceScopeGovernanceTest.class.getName(),
+                atf.api.tests.governance.layers.AtfTestLayerArchitectureTest.class.getName(),
+                atf.api.tests.governance.changes.TestChangeGovernanceTest.class.getName());
         var selection = atf.api.tests.governance.WholeAtfGovernanceSuiteTest.class
                 .getAnnotation(org.junit.platform.suite.api.SelectClasses.class);
         assertNotNull(selection, "GOV-COVERAGE: the native whole suite must declare its checks");

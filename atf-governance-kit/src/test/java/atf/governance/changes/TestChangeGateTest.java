@@ -20,6 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 class TestChangeGateTest {
     private static final LocalDate TODAY = LocalDate.of(2026, 12, 4);
+    private static final String REPOSITORY = "https://example.test/producer.git";
     private static final String ORIGINAL = "suite/src/test/Original.java";
     private static final String ADDED = "suite/src/test/Additional.java";
     private static final String FEEDBACK = "docs/feedback/Owner.md";
@@ -38,7 +39,7 @@ class TestChangeGateTest {
     void reserveLocalGitFixture() throws IOException {
         root = Files.createDirectory(temp.resolve("checkout"));
         git("init", "--initial-branch=main");
-        git("remote", "add", "origin", "https://example.test/producer.git");
+        git("remote", "add", "origin", REPOSITORY);
         git("config", "user.email", "fixture@example.test");
         git("config", "user.name", "Governance Fixture");
         write(ORIGINAL, "original\n");
@@ -159,6 +160,41 @@ class TestChangeGateTest {
         write(ORIGINAL, "candidate\n");
         Files.writeString(archive.resolve(digest).resolve("passing-0001.xml"), "changed native report");
         assertIssue(evaluate(archive), "TEST-PROOF-REPORT", "passing-0001.xml");
+    }
+
+    @Test
+    void verifiedReceiptRequiresTheReviewedHistoryAndRepository() throws IOException {
+        write(ORIGINAL, "candidate\n");
+        git("add", ORIGINAL);
+        git("commit", "-m", "Review the fixture candidate");
+        write(FEEDBACK, active(false, ORIGINAL));
+        Path archive = temp.resolve("archive"), scope = temp.resolve("scope.properties");
+        var admitted = evaluate(null);
+        var control = admitted.controls().getFirst();
+        String stamp = TestChangeReceipts.prepare(root, admitted, control, scope);
+        Path positive = Files.writeString(temp.resolve("pass.xml"), surefire(stamp, OWNER, "gate", ""));
+        Path rejected = Files.writeString(temp.resolve("reject.xml"), surefire(stamp, OWNER, "gate",
+                "TEST-CHANGE-REQUIRED M " + ORIGINAL + ": register this path for base " + base));
+        String digest = TestChangeReceipts.record(root, admitted, control, scope, archive, positive, rejected);
+        write(FEEDBACK, "# Closed feedback\n");
+        write(BASELINE, row(CONTROL_ID, "VERIFIED", base, "2026-12-08", PROOF, false, digest, ORIGINAL));
+        git("add", "--all");
+        git("commit", "-m", "Promote the reviewed receipt");
+        String promoted = git("rev-parse", "HEAD");
+        String promotedTree = git("rev-parse", "HEAD^{tree}");
+        assertTrue(evaluate(archive).accepted());
+
+        String sibling = git("commit-tree", promotedTree, "-p", base, "-m", "Replay the same tree outside the review");
+        git("checkout", "--detach", sibling);
+        assertEquals(promotedTree, git("rev-parse", "HEAD^{tree}"));
+        assertIssue(evaluate(archive), "TEST-PROOF-SOURCE", "archived head is not in this checkout's reviewed history");
+        git("checkout", "--detach", promoted);
+        assertTrue(evaluate(archive).accepted());
+
+        git("remote", "set-url", "origin", "https://example.test/another-producer.git");
+        assertIssue(evaluate(archive), "TEST-PROOF-SOURCE", CONTROL_ID);
+        git("remote", "set-url", "origin", REPOSITORY);
+        assertTrue(evaluate(archive).accepted());
     }
 
     private TestChangeGate.Result evaluate(Path archive) throws IOException {

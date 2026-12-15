@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import os from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
 
 import {
   compareDocumentationEditions,
@@ -118,22 +119,42 @@ test('the published pair requires a shared review, committed source and language
   write(reviewPath, JSON.stringify(review));
   const pinnedRomanian = commit('Pin Romanian review');
 
+  const runPublishedCheck = () => {
+    const script = fileURLToPath(new URL('./documentation-editions.mjs', import.meta.url));
+    const result = spawnSync(process.execPath, [script, 'verify-current', root, 'main', 'main_RO'],
+      {encoding: 'utf8', windowsHide: true});
+    assert.ifError(result.error);
+    assert.equal(result.signal, null, result.stderr);
+    return {exitCode: result.status, verdict: JSON.parse(result.stdout)};
+  };
+
   const accepted = verifyCurrentDocumentation(root, 'main', 'main_RO');
   assert.deepEqual(accepted.problems, []);
   assert.equal(accepted.englishCommit, pinnedEnglish);
   assert.equal(accepted.romanianCommit, pinnedRomanian);
+  assert.deepEqual(runPublishedCheck(), {exitCode: 0, verdict: accepted});
 
   write(reviewPath, JSON.stringify({...review, documents: 10}));
   write(policyPath, '{"schemaVersion":1,"documentationLanguage":"ro","checkLinks":false}\n');
   write('src/Contract.java', 'class Contract { int drift; }\n');
   write('Extra.MD', '# Ediție suplimentară\n');
   const changedRomanian = commit('Change the Romanian review, policy and shared code');
-  const {problems} = verifyCurrentDocumentation(root, 'main', 'main_RO');
+  const refused = verifyCurrentDocumentation(root, 'main', 'main_RO');
+  const {problems} = refused;
   assert.ok(problems.includes('Both published editions must contain the same review record.'));
   assert.ok(problems.includes('Governance policy differs beyond documentationLanguage.'));
   assert.ok(problems.includes('Shared committed file differs: src/Contract.java'));
   assert.ok(problems.includes('Missing Markdown counterpart: Extra.MD'));
   assert.equal(git('rev-parse', 'main_RO'), changedRomanian);
+  assert.deepEqual(runPublishedCheck(), {exitCode: 2, verdict: refused});
+
+  git('-c', 'user.name=Documentation Test', '-c', 'user.email=docs@example.invalid',
+    '-c', 'commit.gpgSign=false', 'revert', '--no-edit', changedRomanian);
+  const repaired = runPublishedCheck();
+  assert.equal(repaired.exitCode, 0);
+  assert.deepEqual(repaired.verdict.problems, []);
+  assert.equal(repaired.verdict.englishCommit, pinnedEnglish);
+  assert.equal(repaired.verdict.romanianCommit, git('rev-parse', 'main_RO'));
 });
 
 test('ignores trailing blank lines while preserving internal Markdown structure', t => {

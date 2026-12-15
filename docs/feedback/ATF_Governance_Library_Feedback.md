@@ -9,6 +9,9 @@ The [Governance Kit guide](../governance/ATF_Governance_Library.md) owns the del
 | **GOV-008** | Accept an indented continuation starting with inline code and a following link. Reject detached prose and report real fences at the delimiter. [Parser](../../atf-governance-kit/src/main/java/atf/governance/documentation/diagram/LegendBodyRules.java) |
 | **GOV-011** | Qualify the producer-level early admission route and its original native evidence. [Windows and guide cases](ATF_Documentation_Feedback.md#doc-testing-guide-native-admission) |
 | **GOV-EVIDENCE-ADOPTION** | Each remaining consumer reconciles its receipt with the native verdict, relative paths, size and digest. Qualify distinct path profiles in J1 and J8. |
+| **GOV-NEGATIVE-CONTROLS** | Extend the accepted, refused and repaired fixture pattern to remaining mandatory consumer profiles. Use the actual CI selector and assert the rule diagnostic. |
+| **GOV-NATIVE-ENROLLMENT** | Admit the protected diff at an immutable review base in consumer CI. Record the selected test, original report and receipt; start with documented wrappers outside the live selection. |
+| **GOV-BASELINE-REPLAY** | Identify historical controls and recover original receipts for controls still used at their declared base. Requalify a control if its original evidence is unavailable. |
 | **GOV-TOOLS-IDENTITY** | Qualify a producer archive for the remaining toolkit variants. The same version must identify the same entrypoints and bytes. [Distribution evidence](../../release/library-distribution/README.md) |
 
 <details>
@@ -247,6 +250,24 @@ testChanges:
     reason: Prevent producer source mode from skipping verification of its selected binary distribution.
     proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=GovernanceLibraryAdoptionTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
+```
+
+</details>
+
+<details>
+<summary><strong>Technical control for essential governance proofs</strong></summary>
+
+```yaml
+testChanges:
+  - id: GOV-RULE-PROOFS-EN
+    status: ACTIVE
+    base: b95615ddf733660987c62ee0b1a3f51570d469db
+    expires: 2027-01-05
+    reason: Prove immutable receipt ancestry and required native wrapper selection.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=TestChangeGateTest,GovernanceLibraryAdoptionTest,TestChangeGovernanceTest,DocumentationLinkGovernanceTest,DocumentationDiagramGovernanceTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance-kit/src/test/java/atf/governance/changes/TestChangeGateTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java
 ```
 
