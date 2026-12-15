@@ -1,0 +1,13 @@
+name: Check ATF library layout
+description: Verify tracked Maven pairs and classify library artifacts.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/../../../atf-governance-kit/toolkit/bundle/tools/governance/library-layout.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/library-layout.json"
+    - uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: library-layout
+        path: ${{ runner.temp }}/library-layout.json
+        if-no-files-found: warn

@@ -8,6 +8,18 @@
 
 J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit: cod, API, teste, împachetare și feedback. Codul rămâne în modulele sursă ale acestui proiect; consumerii ATF reutilizează perechile JAR/POM verificate.
 
+<a id="library-layout"></a>
+## Cum citești directorul bibliotecilor
+
+| Ce vezi | Cum îl citești |
+|---|---|
+| JAR și POM cu același nume de bază | Un pachet Maven. Manifestul arată versiunea selectată de build. |
+| Un `-sources.jar` sau `-javadoc.jar` | Un fișier care însoțește perechea folosită la execuție. |
+| Un ZIP de unelte și loaderul său | Unelte de guvernanță cu identitate proprie de publicare. |
+| Alte versiuni ale unei perechi | Pachetele păstrate sunt identificabile în proveniență. |
+
+Bootstrap-ul Maven citește direct perechile din `lib/`. [Verificarea structurii bibliotecilor](../.github/workflows/library-layout.yml) compară numele, coordonatele Maven și POM-ul inclus în fiecare JAR. Rezumatul rulării grupează fișierele după rol, iar verdictul JSON înregistrează amprentele.
+
 <a id="usage-guidelines"></a>
 <a id="ghiduri-de-utilizare"></a>
 ## Ghiduri de utilizare

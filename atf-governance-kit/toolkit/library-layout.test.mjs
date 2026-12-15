@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { inspectLibraryLayout } from './bundle/tools/governance/library-layout.mjs';
+
+const stem = 'lib/atf-example-1.0.0-x1';
+const coordinate = 'atf.api:atf-example:1.0.0-x1';
+const pom = '<project><groupId>atf.api</groupId><artifactId>atf-example</artifactId><version>1.0.0-x1</version></project>';
+const properties = 'groupId=atf.api\nartifactId=atf-example\nversion=1.0.0-x1\n';
+
+function fixture(t) {
+  const parent = realpathSync(tmpdir());
+  const root = mkdtempSync(path.join(parent, 'atf-lib-layout-'));
+  t.after(() => {
+    assert.equal(path.dirname(realpathSync(root)), parent);
+    rmSync(root, { force: true, recursive: true });
+  });
+  const git = (...args) => execFileSync('git', args, { cwd: root, windowsHide: true, stdio: 'pipe' });
+  git('init', '--quiet');
+  const write = (name, value) => {
+    const file = path.join(root, name);
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, value);
+  };
+  write('lib/README.md', '# Library catalog\n');
+  git('add', '--', 'lib');
+  const inspect = archiveCache => inspectLibraryLayout(root, archiveCache);
+  function packageJar(embeddedPom = pom, embeddedProperties = properties) {
+    const archiveRoot = path.join(root, 'fixture');
+    const archive = path.join(root, stem + '.jar');
+    const descriptor = 'fixture/META-INF/maven/atf.api/atf-example';
+    write(descriptor + '/pom.xml', embeddedPom);
+    write(descriptor + '/pom.properties', embeddedProperties);
+    if (process.platform === 'win32') {
+      execFileSync('tar.exe', ['-a', '-cf', archive.replace(/\.jar$/, '.zip'), '-C', archiveRoot, 'META-INF']);
+      renameSync(archive.replace(/\.jar$/, '.zip'), archive);
+    } else {
+      execFileSync('zip', ['-q', '-r', archive, 'META-INF'], { cwd: archiveRoot });
+    }
+  }
+  return { git, inspect, packageJar, root, write };
+}
+
+test('verifies runtime bytes and distinguishes classifier and toolkit artifacts', t => {
+  const { git, inspect, packageJar, write } = fixture(t);
+  packageJar();
+  write(stem + '.pom', pom);
+  write(stem + '-sources.jar', 'source classifier');
+  write('config/atf-governance-tools/governance-tools.zip', 'distribution archive');
+  write('config/atf-governance-tools/governance-tools-loader.mjs', 'distribution loader');
+  write('lib/ignored.jar', 'a local file is not distribution');
+  git('add', '--', stem + '.jar', stem + '.pom', stem + '-sources.jar', 'config');
+  const verdict = inspect();
+  assert.deepEqual(verdict.findings, []);
+  assert.equal(verdict.pairs[0].coordinate, coordinate);
+  assert.match(verdict.pairs[0].jarSha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(verdict.classifiers, [{ path: stem + '-sources.jar', kind: 'sources', runtimeJar: stem + '.jar' }]);
+  assert.deepEqual(verdict.toolkits, [{ archive: 'config/atf-governance-tools/governance-tools.zip',
+    loader: 'config/atf-governance-tools/governance-tools-loader.mjs' }]);
+});
+
+test('rejects a missing pair member independently of the other files', t => {
+  const { git, inspect, write } = fixture(t);
+  write(stem + '.pom', pom);
+  write('lib/atf-other-1.0.0-x2.jar', 'no POM');
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect().findings.map(({ path, code }) => [path, code]), [
+    [stem + '.pom', 'MISSING_JAR'], ['lib/atf-other-1.0.0-x2.jar', 'MISSING_POM']
+  ]);
+});
+
+test('rejects a substituted adjacent POM with the correct filename', t => {
+  const { git, inspect, packageJar, write } = fixture(t);
+  const archiveCache = new Map();
+  packageJar();
+  write(stem + '.pom', pom);
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect(archiveCache).findings, []);
+  write(stem + '.pom', pom + '\n<!-- different file -->');
+  assert.deepEqual(inspect(archiveCache).findings.map(finding => finding.code), ['EMBEDDED_POM']);
+});
+
+test('rejects a matching POM when the embedded coordinates use another version', t => {
+  const { git, inspect, packageJar, write } = fixture(t);
+  packageJar(pom, properties.replace('version=1.0.0-x1', 'version=1.0.0-x2'));
+  write(stem + '.pom', pom);
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['EMBEDDED_COORDINATE']);
+});
+
+test('rejects nested pairs even when they have valid matching names', t => {
+  const { git, inspect, write } = fixture(t);
+  write('lib/core/atf-example-1.0.0-x1.pom', pom);
+  write('lib/core/atf-example-1.0.0-x1.jar', 'nested JAR');
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['LIBRARY_PATH', 'LIBRARY_PATH']);
+});
+
+test('rejects an orphan sources archive and a toolkit with no loader', t => {
+  const { git, inspect, write } = fixture(t);
+  write(stem + '-sources.jar', 'no runtime pair');
+  write('lib/atf-governance-tools.zip', 'no loader');
+  git('add', '--', 'lib');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['ORPHAN_CLASSIFIER', 'TOOLKIT_PAIR']);
+});
+
+test('rejects an untracked or empty owner guide', t => {
+  const { git, inspect, write } = fixture(t);
+  git('rm', '--cached', '--', 'lib/README.md');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['LIBRARY_CATALOG']);
+  write('lib/README.md', '');
+  git('add', '--', 'lib/README.md');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['LIBRARY_CATALOG']);
+});
+
+test('rejects linked or missing checkout entries', t => {
+  const { git, inspect, root, write } = fixture(t);
+  write(stem + '.jar', 'required physical file');
+  write(stem + '.pom', pom);
+  git('add', '--', 'lib');
+  rmSync(path.join(root, stem + '.jar'));
+  mkdirSync(path.join(root, 'other'));
+  symlinkSync(path.join(root, 'other'), path.join(root, stem + '.jar'), 'junction');
+  assert.deepEqual(inspect().findings.map(finding => finding.code), ['LIBRARY_FILE', 'MISSING_JAR']);
+});
