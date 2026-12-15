@@ -17,3 +17,10 @@
 | Consumatorul binar declară suita ca externă | Admis în distribuția declarată |
 
 [Ghidul responsabilului](../../atf-tests/src/test/java/atf/api/tests/governance/library/README.md) explică politica. [Registrul schimbărilor de teste](../../docs/governance/ATF_Test_Changes_Baseline.md#source-admission-control) identifică selecțiile native și leagă probele admise și refuzate pentru fiecare ediție.
+
+<a id="cross-run-receipt-admission"></a>
+## Admiterea recipisei între rulări
+
+Rularea producătorului înregistrează o recipisă Surefire din rapoartele originale de acceptare și refuz. O rulare independentă descarcă artefactul după ID-ul rulării producătorului și admite modificarea revizuită.
+
+[Înregistrarea verificării](verification.json) · [Rularea producătorului](https://github.com/crististefanita/atf_j0/actions/runs/49635280928) · [Rularea de revizie](https://github.com/crististefanita/atf_j0/actions/runs/49635679503)

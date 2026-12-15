@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "controlId": "GOV-CROSS-RUN-RECEIPT-QUALIFICATION",
+  "reviewBase": "a2d9708261bdf23b86a8a1fe9e87a7f90977ffb9",
+  "protectedPaths": [
+    "atf-tests/src/test/java/atf/api/tests/governance/changes/TestChangeGovernanceTest.java"
+  ],
+  "receiptSha256": "617f545841860475c2785a6b5793055ab913714b302860b48f5a6a6aa6683eda",
+  "producer": {
+    "candidate": "f51056afe085259d022e1daffe1fc0a5f16335e5",
+    "workflowCommit": "02b572d6d511298fd54cf6f4ede95da292881822",
+    "runId": 49635280928,
+    "artifactId": 16923368927,
+    "artifactName": "test-change-receipts",
+    "artifactSha256": "d9b96005c3d2e989f391a8f04cf04f700f7988d8215fa32b096889d3ec92105a"
+  },
+  "review": {
+    "candidate": "e84235d6de77b17a82b63e81c3c243930bf5d90b",
+    "workflowCommit": "88f060a748c79818b80446cab82643735b465699",
+    "runId": 49635679503,
+    "artifactId": 16924527685,
+    "artifactName": "test-change-review-1",
+    "artifactSha256": "dec18e50deed8ca40cd606f2e68d466ade4673e8d8b1cd46f63c13a652565a47",
+    "receiptSourceRunId": 49635280928,
+    "verdict": "accepted"
+  }
+}

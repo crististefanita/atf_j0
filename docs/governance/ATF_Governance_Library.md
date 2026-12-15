@@ -79,7 +79,7 @@ flowchart LR
 <a id="git-review-in-ci"></a>
 ### Revizia Git în CI
 
-[Fluxul de revizie J0](../../.github/workflows/test-change-review.yml) rulează testul nativ pentru revizia selectată. Indică SHA-ul complet al strămoșului ales la revizie în `review_base`.
+[Fluxul de revizie J0](../../.github/workflows/test-change-review.yml) rulează testul nativ pentru revizia selectată. În `review_base`, indică SHA-ul complet al commitului revizuit, anterior candidatului în istoricul Git.
 
 | Intrare sau rezultat | Ce folosești |
 |---|---|
@@ -89,7 +89,7 @@ flowchart LR
 
 Păstrează `receipt.properties`, `scope.properties` și fișierele XML numerotate pentru acceptare și refuz în fiecare director de recipisă. Pentru un control `VERIFIED`, rularea de revizie descarcă artefactul producătorului și validează amprenta recipisei, proiectul Git, modificările revizuite și istoricul candidatului.
 
-Consumatorii își aleg căile protejate, executorul și arhiva. [Ciclul recipisei](ATF_Test_Changes_Baseline.md#lifecycle)
+Consumatorii își aleg căile protejate, executorul și arhiva. [Ciclul recipisei](ATF_Test_Changes_Baseline.md#lifecycle) · [Rulări de calificare](../../release/source-admission/README.md#cross-run-receipt-admission)
 
 ## Granițe și personalizare
 
