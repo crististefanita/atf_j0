@@ -499,7 +499,7 @@ TestCase
 | Rule | Contract |
 |---|---|
 | direct API ownership | Response contract validation is a child of the request that owns the exchange, and its assertion table belongs to that validation. Extent collapses the validation node; fallback wraps a nonempty table in the standard `Assertions · n` disclosure, initially closed. Click, Enter/Space and Fails backlinks preserve ownership, rows and PASS/FAIL/WARNING; empty validation creates neither a table nor a disclosure. |
-| setup evidence | the `CHECK / EXPECTED / ACTUAL / RESULT` table summarizes the precondition; actual exchanges remain distinct `API validation` evidence under the same `SETUP` checkpoint |
+| setup evidence | the `CHECK / EXPECTED / ACTUAL / RESULT` table summarizes the precondition; actual exchanges remain distinct `API validation` evidence under the same `SETUP` checkpoint. An explicit PNG can be published by itself at that checkpoint. |
 | body format | request/response retain their captured format (JSON, form or text); the consumer validator requires a JSON contract explicitly, rather than inferring it from the HTTP method |
 | absent body | Request/Response details remain present; `ABSENT` and `NOT_CAPTURED` have distinct explanations without fabricated payloads. A captured JSON literal `null` remains a JSON document. |
 | phase without child evidence | a phase with no published content is a leaf: no `＋/−`, no focus target and no invented steps from JUnit assertions; actual published child content retains interactive disclosure |

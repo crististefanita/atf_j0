@@ -4,7 +4,8 @@
 
 The inventory compares both published editions where available. It verifies the adjacent POM against the POM embedded in each binary and groups observations by immutable Maven coordinate. It covers the library directories and the dedicated governance-tool location used by Speech.
 
-- [Inventory verdict](verification.json)
+- [Inventory snapshot](verification.json)
+- [Qualified Reporting publications](../reporting/README.md)
 - [Library and consumer responsibilities](../../lib/README.md#consumer-guides)
 - [Toolkits and source archives](supplementary.json)
 - [Governance Kit provenance history](governance-provenance-history.json)

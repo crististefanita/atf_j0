@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit: implementation, APIs, tests, packaging and feedback. Source code stays in this project; consumers use verified JAR/POM pairs.
+J0 maintains Core, Reporting, Console, Mock, Test Kit, Debug UI and Governance Kit: implementation, APIs, tests, packaging and feedback. Consumers use verified Maven pairs or the optional Governance Tools package.
 
 <a id="library-layout"></a>
 ## Read the library directory
@@ -58,7 +58,7 @@ The [library feedback index](../docs/feedback/README.md#biblioteci-comune) route
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Owner["J0 <br/>code · tests · feedback"] -->|pack| Pair["Controlled candidate <br/> JAR + POM"]
+    Owner["J0 <br/>code · tests · feedback"] -->|pack| Pair["Qualified candidate<br/>Package and evidence"]
     Pair -->|synchronize| Consumer["ATF <br/>adaptors + acceptance"]
     Consumer -.->|library feedback| Owner
 ```
@@ -107,11 +107,13 @@ Project entry points are collected in the [workspace map](../docs/execution/ATF_
 
 ## Consumer documentation
 
-Open the consumer guide for selected versions and usage. J0 qualifies the pair. Each consumer verifies the exact installed bytes and runs its native checks.
+Open the consumer guide for selected versions and usage. J0 qualifies each package. Each consumer verifies the exact installed bytes and runs its native checks.
 
 | Need | Start here |
 |---|---|
 | J0 bootstrap packages | [Local provenance](library-provenance.json) for Core and Governance Kit |
 | A qualified Reporting pair | [Producer distribution and receipt](../release/reporting/README.md) |
 | Governance toolkit assets | [Toolkit commands and storage contract](../atf-governance-kit/toolkit/README.md) |
+| A qualified Governance Tools ZIP and loader | [Producer identity and executable entry points](../release/library-distribution/README.md#tools-identity) |
+| Direct JVM consumers, Shop bridges and labs | [Atlas project map](https://github.com/crististefanita/atlas#architecture) |
 | A consumer’s selected libraries | [Workspace map](../docs/execution/ATF_Workspace_Synchronization.md#workspace-map) and the consumer’s catalog |

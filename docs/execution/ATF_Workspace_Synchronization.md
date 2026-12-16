@@ -27,7 +27,7 @@ Each consumer owns its settings, evidence and pending changes. Reconciliation ch
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Source["J0<br/>Shared libraries"] -->|verifies| Candidate["Candidate<br/>JAR + POM + proof"]
+    Source["J0<br/>Shared libraries"] -->|verifies| Candidate["Candidate<br/>Package and evidence"]
     Candidate -->|deliver| Adoption["Consumer<br/>Local provenance + acceptance"]
 ```
 
@@ -35,9 +35,9 @@ flowchart LR
 <summary><strong>Legend - candidate, distinct acceptances</strong></summary>
 
 - The source includes implementation, assets, native samples and regressions with mock / browser.
-- Build the candidate once from the verified snapshot; offer the same
-  JAR/POM pair to each destination without a separate rebuild under the same version.
-- Each consumer verifies the exact installed pair and runs its own acceptance.
+- Build the candidate from the verified source and deliver the same bytes to each adopting consumer.
+- A Maven publication ships as JAR and POM. Governance Tools ships as ZIP and loader with a pinned descriptor.
+- Each consumer verifies its installed package and runs native acceptance for its direct or bridge integration.
 - The edges are deliveries and samples, not Maven dependencies or additional modules.
 
 </details>
@@ -62,11 +62,12 @@ flowchart LR
 | Core source, API or POM | New JAR/POM version with provenance | Native tests, physical JAR and acceptance by each affected consumer |
 | Reporting regression | J0 keeps the test harness and checks the affected version | Reproducer and acceptance on the affected binary |
 | Test Kit, Console or Mock | Adopting consumers receive the pair. J0 keeps source and native tests. | Native tests, JAR contract checks and consumer acceptance |
+| Governance Tools | Verified ZIP, loader and descriptor for the selected profile | Package identity, entry points and local probes |
 | Debug UI | J0 owns source, native tests and shared feedback. Consumers verify the standalone pair. | Producer tests, package provenance, scope and consumer documentation |
 | Validation, UI, Shop or AutoEx adapters | Select source and fixtures that apply to the consumer. | Reconcile local changes and run the responsible module's tests. |
 | Documentation or moved reference | Update the affected contracts and links. | Run documentation governance. |
 
-- Each selected library has one JAR/POM pair under `lib`. The [provenance manifest](../../lib/library-provenance.json) records the package identities and hashes.
+- Keep one selected Maven pair per role and pin the Node toolkit in its own descriptor. The [J0 provenance manifest](../../lib/library-provenance.json) shows both forms.
 - Keep reactor POMs, `.git`, `testChanges` bases, local configuration,
   caches, outputs and reports with their own checkout.
 - J0 owns shared library feedback. Consumer feedback covers local integration and product acceptance.
