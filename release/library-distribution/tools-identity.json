@@ -208,5 +208,41 @@
       "manifestSha256": "f6b0910d2633bb3904c863ca58fb0550e6f78f76721fa3c62fbb1fcbf27fead0",
       "identity": "divergent-t6"
     }
+  ],
+  "consumerQualifications": [
+    {
+      "repo": "ATF_AI",
+      "version": "1.0.0-g2-t6",
+      "descriptorPath": "config/atf-documentation-tools.json",
+      "archive": "lib/atf-governance-kit-1.0.0-g2-t6-tools.zip",
+      "archiveSha256": "bd82c902bc0c1a6d799a0000b8bb2ba9e75b94690e22473c3310702ad5696906",
+      "loaderSha256": "be773e7eda72432cfd7e127bd28e5df915c623fc33a4130884006ee6e932b5ec",
+      "manifestSha256": "9907105ac9b799961aca7b15698339b6c19ad2eff53b8d793bf4a45ecc949578",
+      "editions": [
+        {
+          "branch": "main",
+          "ref": "c040095772fe47b0598687ffc05ef9aa4593d5fb",
+          "nativeCases": 394
+        },
+        {
+          "branch": "main_RO",
+          "ref": "b96b94167a1dbb7d777ead26b0bedc32451e64ea",
+          "nativeCases": 394
+        }
+      ],
+      "nativeQualification": {
+        "runId": 49735347493,
+        "jobId": 153211015399,
+        "artifactId": 16970860250,
+        "artifactName": "atf-ai-editions-1",
+        "artifactSha256": "sha256:9e264f460416aa9a291216f49ca386cd6ba6c130f35c28a6463c742102a5e9b7",
+        "qualificationSha256": "3560dd137a56a595eaee3817fb9cd41b29b3baf8fc0f363b37b02d0e7c23381e",
+        "reportFormats": [
+          "TestNG",
+          "Surefire"
+        ],
+        "verdict": "VERIFIED"
+      }
+    }
   ]
 }
