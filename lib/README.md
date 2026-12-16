@@ -6,7 +6,7 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit: cod, API, teste, împachetare și feedback. Codul rămâne în modulele sursă ale acestui proiect; consumerii ATF reutilizează perechile JAR/POM verificate.
+J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și Governance Kit: cod, API, teste, împachetare și feedback. Consumatorii folosesc perechi Maven verificate sau pachetul opțional Governance Tools.
 
 <a id="library-layout"></a>
 ## Cum citești directorul bibliotecilor
@@ -58,7 +58,7 @@ J0 deține bibliotecile Core, Reporting, Console, Mock, Test Kit, Debug UI și G
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Owner["J0<br/>cod · teste · feedback"] -->|împachetează| Pair["Candidat verificat<br/>JAR + POM"]
+    Owner["J0<br/>cod · teste · feedback"] -->|împachetează| Pair["Candidat calificat<br/>Pachet și dovadă"]
     Pair -->|sincronizează| Consumer["Consumatori ATF<br/>adaptoare + acceptanță"]
     Consumer -.->|feedback bibliotecă| Owner
 ```
@@ -107,11 +107,13 @@ Punctele de intrare ale proiectelor sunt reunite în [harta workspace-urilor](..
 
 ## Documentația consumatorilor
 
-Consultă ghidul consumatorului pentru versiunile selectate și utilizare. J0 califică perechea. Fiecare consumator verifică octeții instalați și rulează probele native.
+Consultă ghidul consumatorului pentru versiunile selectate și utilizare. J0 califică fiecare pachet. Fiecare consumator verifică octeții instalați și rulează probele native.
 
 | Nevoie | Punct de intrare |
 |---|---|
 | Pachetele de inițializare J0 | [Proveniența locală](library-provenance.json) pentru Core și Governance Kit |
 | Perechea Reporting calificată | [Distribuția și recipisa producătorului](../release/reporting/README.md) |
 | Pachetul toolkit Governance | [Comenzile și contractul de stocare](../atf-governance-kit/toolkit/README.md) |
+| Un ZIP Governance Tools și loaderul calificat | [Identitatea producătorului și punctele de intrare](../release/library-distribution/README.md#tools-identity) |
+| Consumatori JVM direcți, punți Shop și laboratoare | [Harta proiectelor din Atlas](https://github.com/crististefanita/atlas#architecture) |
 | Bibliotecile selectate de un consumator | [Harta workspace-urilor](../docs/execution/ATF_Workspace_Synchronization.md#workspace-map) și catalogul consumatorului |

@@ -27,7 +27,7 @@ Fiecare consumator răspunde de setările, dovezile și schimbările sale în lu
 ```mermaid
 %%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":40,"padding":10,"diagramPadding":16}}}%%
 flowchart LR
-    Source["J0<br/>Biblioteci comune"] -->|verifică| Candidate["Candidat unic<br/>JAR + POM + dovadă"]
+    Source["J0<br/>Biblioteci comune"] -->|verifică| Candidate["Candidat<br/>Pachet și dovadă"]
     Candidate -->|livrează| Adoption["Consumator<br/>Proveniență și acceptanță locală"]
 ```
 
@@ -35,9 +35,9 @@ flowchart LR
 <summary><strong>Legendă — un candidat, acceptanțe distincte</strong></summary>
 
 - Sursa include implementarea, assets, probele native și regresiile cu mock/browser.
-- Candidatul este construit o dată din snapshot-ul verificat; aceeași pereche
-  JAR/POM este oferită destinațiilor, fără rebuild separat sub aceeași versiune.
-- Fiecare consumator verifică perechea instalată și își rulează propriile teste de acceptanță.
+- Construiește candidatul din sursa verificată și livrează aceiași octeți fiecărui consumator care îl adoptă.
+- Publicația Maven se livrează ca JAR și POM. Governance Tools se livrează ca ZIP și loader cu descriptor fixat.
+- Fiecare consumator verifică pachetul instalat și rulează probe native pentru integrarea directă sau prin punte.
 - Muchiile sunt livrări și probe, nu dependențe Maven ori module suplimentare.
 
 </details>
@@ -62,11 +62,12 @@ flowchart LR
 | Sursă, API sau POM Core | Versiune JAR/POM nouă, cu proveniență | Teste native, JAR fizic și acceptanță la fiecare consumator afectat |
 | Regresie Reporting | J0 păstrează infrastructura de test și verifică versiunea afectată. | Reproducerea și acceptanța pe binarul afectat |
 | Test Kit, Console sau Mock | Consumatorii care adoptă primesc perechea. J0 păstrează sursa și testele native. | Teste native, contractul JAR-ului și acceptanța consumatorului |
+| Governance Tools | ZIP verificat, loader și descriptor pentru profilul selectat | Identitatea pachetului, puncte de intrare și probe locale |
 | Debug UI | J0 deține sursa, testele native și feedbackul comun. Consumatorii verifică perechea autonomă. | Testele producătorului, proveniența pachetului, domeniul și documentația consumatorului |
 | Adaptoare Validation, UI, Shop sau AutoEx | Selectează sursele și datele de probă aplicabile consumatorului. | Reconciliază schimbările locale și rulează testele modulului responsabil. |
 | Documentație sau referință mutată | Actualizează contractele și legăturile afectate. | Rulează guvernanța documentației. |
 
-- Fiecare bibliotecă selectată are o pereche JAR/POM în `lib`. [Manifestul de proveniență](../../lib/library-provenance.json) înregistrează identitățile și amprentele pachetelor.
+- Păstrează o pereche Maven selectată pe rol și fixează toolkitul Node în descriptorul său. [Manifestul de proveniență J0](../../lib/library-provenance.json) arată ambele forme.
 - Păstrează POM-urile reactorului, `.git`, bazele `testChanges`, configurația locală,
   cache-urile, rezultatele de build și rapoartele în copia lor de lucru.
 - J0 gestionează feedbackul bibliotecilor comune. Feedbackul consumatorului acoperă integrarea locală și acceptanța produsului.
