@@ -308,23 +308,21 @@ testChanges:
     status: ACTIVE
     base: 9da0a8940396d70f32f8c31325bda618ad674cd4
     expires: 2027-01-12
-    reason: Register native Reporting contract witnesses, keep the compatibility result as evidence, and run the projection under the unit gate.
+    reason: Register native Reporting contract witnesses, keep the compatibility result as evidence, and select the projection test in its native Reporting package.
     proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ReportingPublicApiContractTest,ReportingAdapterCapabilitiesTest,UiUnifiedFlowProjectionTest,WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting/pom.xml
       - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
-      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
   - id: REPORTING-GOVERNANCE-OWNERSHIP-RO
     status: ACTIVE
     base: 54a61368a67fa171179293bb815355079c8d0151
     expires: 2027-01-12
-    reason: Register native Reporting contract witnesses, keep the compatibility result as evidence, and run the projection under the unit gate.
+    reason: Register native Reporting contract witnesses, keep the compatibility result as evidence, and select the projection test in its native Reporting package.
     proof: 'mvn -B -ntp -pl atf-reporting-tests,atf-tests -am -Dtest=ReportingPublicApiContractTest,ReportingAdapterCapabilitiesTest,UiUnifiedFlowProjectionTest,WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false test'
     paths:
-      - atf-reporting-tests/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
+      - atf-reporting/pom.xml
       - atf-reporting/src/test/java/atf/reporting/standalone/contract/ReportingPublicApiContractTest.java
-      - atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java
       - atf-tests/src/test/java/atf/api/tests/governance/layers/AtfTestLayerArchitectureTest.java
 ```
 
