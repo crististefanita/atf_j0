@@ -76,6 +76,7 @@ public class AtfTestLayerArchitectureTest {
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
             "ReportingPublicApiContractTest.java", "ReportingAdapterCapabilitiesTest.java",
+            "UiUnifiedFlowProjectionTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
             "ReportingStandaloneEnvironmentSnapshotTest.java",
             "ReportingStandaloneInspectionResultTest.java",
@@ -172,6 +173,8 @@ public class AtfTestLayerArchitectureTest {
                         "standalone reporting must not inherit the whole reactor"),
                 () -> assertFalse(pom.matches("(?s).*<artifactId>atf-(core|mock|execution|validation|console|ui|debug-ui|test-kit)</artifactId>.*"),
                         "standalone reporting must not depend on an ATF module"),
+                () -> assertTrue(pom.contains("<include>atf/reporting/ui/UiUnifiedFlowProjectionTest.java</include>"),
+                        "the native projection test must be selected by the library POM"),
                 () -> assertEquals(STANDALONE_REPORTING_TEST_NAMES,
                         surface.source() ? standaloneTests.stream().map(path -> path.getFileName().toString())
                                 .collect(java.util.stream.Collectors.toSet()) : surface.nativeTestManifest(),
@@ -362,7 +365,8 @@ public class AtfTestLayerArchitectureTest {
 
     private static boolean isStandaloneReportingTest(Path file, Path projectRoot) {
         String relative = projectRoot.relativize(file).toString().replace('\\', '/');
-        return relative.startsWith("atf-reporting/src/test/java/atf/reporting/standalone/");
+        return relative.startsWith("atf-reporting/src/test/java/atf/reporting/standalone/")
+                || relative.equals("atf-reporting/src/test/java/atf/reporting/ui/UiUnifiedFlowProjectionTest.java");
     }
 
     private static boolean isStandaloneGovernanceTest(Path file, Path projectRoot) {

@@ -71,11 +71,12 @@
                         native test discovery scoped to the standalone test
                         package so a stale target/test-classes directory from
                         a consumer can never become part of this gate.
-                        Adding another native test package requires an explicit
-                        change here and in the standalone boundary test.
+                        The UI projection test is a named peer of the library
+                        implementation. Keep the same path in the boundary test.
                     -->
                     <includes>
                         <include>atf/reporting/standalone/**/*Test.java</include>
+                        <include>atf/reporting/ui/UiUnifiedFlowProjectionTest.java</include>
                     </includes>
                 </configuration>
             </plugin>
