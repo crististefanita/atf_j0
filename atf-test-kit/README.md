@@ -458,6 +458,14 @@ mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsure
 
 Fixture-urile cu eșec intenționat se rulează prin testele care le dețin. Califică perechea JAR/POM instalată în fiecare proiect consumator. [Suita unitară](src/test/java/atf/testkit/suites/KitUnitSuite.java) · [Suita de componentă](src/test/java/atf/testkit/suites/KitComponentSuite.java)
 
+Testul de [integrare a selecției](src/test/java/atf/testkit/standalone/KitSuiteSelectionIntegrationTest.java) lansează întâi clasa de audit direct și apoi ambele suite native în aceeași JVM. El verifică dacă suita de componentă execută din nou oracolul de publicare a eșecului și dacă starea fixture-ului rămâne izolată.
+
+Rulează regresia direct → suită din rădăcina proiectului.
+
+```powershell
+mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
 <a id="audited-numerical-tolerance"></a>
 <a id="toleranță-numerică-auditată"></a>
 ### Toleranță numerică auditată
