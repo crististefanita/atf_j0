@@ -293,10 +293,9 @@ analysis.json, source-index.json, original documents and evidence remain beside 
 `ATLAS-CALIBRATION-001: Audit the actual rendered artifact against live source and project documentation; distinguish expected behavior from recorded verdicts, expose partial review, test native navigation, and retain source-bound architecture and behavior diagrams with adjacent legends.`
 
 The Atlas explains business purpose, project architecture and meaningful behavior.
-The architecture view projects actual source-owner relationships using reader
-capability names. It preserves edge direction and disconnected owners. Behavior
-maps remain closed inside their journeys; cases and confidence retain actual
-positive, negative, partial and unknown boundaries.
+
+- The architecture view uses reader capability names for actual source-owner relationships. It preserves edge direction and disconnected owners.
+- Behavior maps stay within their journeys. Cases and confidence retain actual positive, negative, partial and unknown boundaries.
 
 | Audit question | Actual comparison | Repair route |
 |---|---|---|
