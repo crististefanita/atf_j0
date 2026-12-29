@@ -8,13 +8,11 @@
 <a id="pe-scurt"></a>
 ## At a glance
 
-J0 qualifies reusable test libraries and maintains the shared harness. Consumers qualify the published JAR in an isolated checkout, then verify and record their own application acceptance. The module matrix records the levels declared in source.
+J0 qualifies reusable test libraries and maintains the shared harness. Consumers qualify the published JAR in an isolated checkout, then verify and record their own application acceptance.
 
-J0 adds a [permanent regression](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) for Reporting defects found by consumers. Start with the smallest check that can reproduce the defect. Use a real browser when the failure depends on rendering or interaction.
-
-Choose by [boundary](#choosing-the-level), find a [runnable selection](#test-matrix) or consult the [module matrix](#detailed-module--test-level-matrix). Use [execution and evidence](#execution-and-rendered-proof) to run the selection and assess its result.
-
-**Quick links** · [Test level](#alegerea-nivelului) · [Consumer component audit](#auditul-componentelor-consumerilor) · [Business acceptance](#acceptanța-business-individual-și-prin-suită) · [Expandable sections in the browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Execution and rendered evidence](#rulare-și-dovada-randată)
+- **Reporting regressions.** J0 adds a [permanent regression](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) for Reporting defects found by consumers. Start with the smallest check that can reproduce the defect. Use a real browser when the failure depends on rendering or interaction.
+- **Test selection.** Choose by [boundary](#choosing-the-level), find a [runnable selection](#test-matrix) or consult the [module matrix](#detailed-module--test-level-matrix). The matrix records the levels declared in source.
+- **Evidence.** [Consumer component audit](#auditul-componentelor-consumerilor) · [Business acceptance](#acceptanța-business-individual-și-prin-suită) · [Expandable sections in the browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Execution and rendered evidence](#rulare-și-dovada-randată)
 
 <a id="canonical-verification-path"></a>
 <a id="traseul-canonic-al-unei-verificări"></a>
@@ -76,9 +74,8 @@ The short labels shall be kept as follows:
 
 The `UI`/`API`/`UI_API` channel is separate from the level and JUnit tags. The implemented API for channels, output, setup, and documentation is described in [Test Infrastructure Annotations](../practices/ATF_Test_Infrastructure_Annotations.md).
 
-Use an independent expectation for deterministic rules. For integration, reconcile what a consumer loads and produces. For E2E, exercise a published report in the browser or a selected application journey.
-
-Select the smallest check that can distinguish the failure. Add a negative control for the affected contract and add real transport or platform checks where the claim depends on them.
+- Use an independent expectation for deterministic rules. For integration, reconcile what a consumer loads and produces. For E2E, exercise a published report in the browser or a selected application journey.
+- Select the smallest check that can distinguish the failure. Add a negative control for the affected contract and add real transport or platform checks where the claim depends on them.
 
 <a id="consumer-component-audit"></a>
 <a id="auditul-componentelor-consumerilor"></a>
