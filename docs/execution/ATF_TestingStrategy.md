@@ -8,13 +8,11 @@
 <a id="pe-scurt"></a>
 ## Pe scurt
 
-J0 califică bibliotecile reutilizabile și întreține pachetul de teste comune. Consumatorii califică JAR-ul publicat într-un checkout izolat, apoi verifică și consemnează propria acceptare. Matricea modulelor consemnează nivelurile declarate în sursă.
+J0 califică bibliotecile reutilizabile și întreține pachetul de teste comune. Consumatorii califică JAR-ul publicat într-un checkout izolat, apoi verifică și consemnează propria acceptare.
 
-J0 adaugă o [regresie permanentă](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) pentru defectele Reporting găsite de consumatori. Începe cu cea mai mică probă care reproduce defectul. Folosește un browser real când problema depinde de randare sau interacțiune.
-
-Alege [după granița verificată](#choosing-the-level), caută o [selecție de rulat](#test-matrix) sau consultă [matricea modulelor](#detailed-module--test-level-matrix). Pentru rulare și evaluarea rezultatului, urmează [execuția și dovezile](#execution-and-rendered-proof).
-
-**Legături rapide** · [Nivelul de test](#alegerea-nivelului) · [Auditul componentelor consumatorilor](#auditul-componentelor-consumerilor) · [Acceptanța regulilor de business](#acceptanța-business-individual-și-prin-suită) · [Secțiuni expandabile în browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Rulare și dovezi din randare](#rulare-și-dovada-randată)
+- **Regresii Reporting.** J0 adaugă o [regresie permanentă](../../atf-reporting-tests/README.md#regresia-permanentă-a-fiecărui-defect-reporting) pentru defectele Reporting găsite de consumatori. Începe cu cea mai mică probă care reproduce defectul. Folosește un browser real când problema depinde de randare sau interacțiune.
+- **Selecția testelor.** Alege [după granița verificată](#choosing-the-level), caută o [selecție de rulat](#test-matrix) sau consultă [matricea modulelor](#detailed-module--test-level-matrix). Matricea consemnează nivelurile declarate în sursă.
+- **Dovezi.** [Auditul componentelor consumatorilor](#auditul-componentelor-consumerilor) · [Acceptanța regulilor de business](#acceptanța-business-individual-și-prin-suită) · [Secțiuni expandabile în browser](#stabilitatea-secțiunilor-expandabile--verificare-în-browser) · [Rulare și dovezi din randare](#rulare-și-dovada-randată)
 
 <a id="canonical-verification-path"></a>
 <a id="traseul-canonic-al-unei-verificări"></a>
@@ -76,9 +74,8 @@ Etichetele scurte păstrează următorul sens:
 
 Canalul `UI`/`API`/`UI_API` este separat de nivel și de tag-urile JUnit. API-ul implementat pentru canale, output, setup și documentație este în [Adnotări de infrastructură pentru teste](../practices/ATF_Test_Infrastructure_Annotations.md).
 
-Pentru reguli deterministe, pornește de la o așteptare independentă. La integrare, confruntă ce încarcă și ce produce consumatorul. La E2E, verifică în browser raportul publicat sau rulează un scenariu selectat al aplicației.
-
-Alege cea mai mică probă care poate distinge defectul. Include un control negativ pentru contractul afectat. Adaugă transportul real sau proba pe platformă când afirmația depinde de acestea.
+- Pentru reguli deterministe, pornește de la o așteptare independentă. La integrare, confruntă ce încarcă și ce produce consumatorul. La E2E, verifică în browser raportul publicat sau rulează un scenariu selectat al aplicației.
+- Alege cea mai mică probă care poate distinge defectul. Include un control negativ pentru contractul afectat. Adaugă transportul real sau proba pe platformă când afirmația depinde de acestea.
 
 <a id="consumer-component-audit"></a>
 <a id="auditul-componentelor-consumerilor"></a>
