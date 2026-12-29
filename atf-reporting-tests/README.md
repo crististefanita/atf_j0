@@ -814,7 +814,7 @@ Ancorele de output sunt:
 <summary><strong>Contractele detaliate și probele ownerilor — Limitele de responsabilitate ale aplicațiilor consumatoare</strong></summary>
 
 
-Se aplică [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură): acest README descrie boundary-ul Reporting, fără să mute testele consumerilor.
+Se aplică [regula comună de ownership](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură): acest README descrie boundary-ul Reporting, fără să mute testele consumerilor.
 
 `atf-reporting-tests` deține probe reutilizabile ale bibliotecii, nu adaptoare de aplicație:
 
@@ -877,7 +877,7 @@ atf-test-practice-shop/src/test/atf/shop/tests/
 - Înlocuiți verificările locale de markup cu rezultate typed/snapshot numai
   dacă rămâne probată invocarea efectivă a adaptorului și politica sa de date.
 - Reducerea suplimentară a rulărilor live pentru profile de evidence are
-  [criterii separate](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); aceste probe neutre nu justifică singure schimbarea selecției E2E.
+  [criterii separate](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită); aceste probe neutre nu justifică singure schimbarea selecției E2E.
 
 </details>
 - Hook-urile JUnit generice sunt testate în modulul owner (`atf-test-kit`);

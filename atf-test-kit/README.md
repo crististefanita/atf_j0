@@ -360,7 +360,7 @@ Nu se creează un modul UI nou și nu se mută harness-urile consumerilor ca ata
 | Configurație, captură și mapping specifice aplicației fără JUnit/Kit | runtime-ul `src/main` al consumerului; browserul generic rămâne în UI, rendererul în Reporting |
 | Lifecycle-ul sau extensia JUnit UI | rămân locale până când ambele consumatoare demonstrează același contract; `atf-ui` consumă deja Test Kit în test scope, deci dependența inversă ar crea ciclu |
 | Scope-ul Shop pentru Test Kit | importurile și dependența Maven sunt în `test` scope; verificat de `ConsumerModuleArchitectureGovernanceTest` din `atf-tests` |
-| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/practices/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md). |
+| Clasificare, evidence și instalare | `@AtfE2eTest` și `@AtfTestChannel` clasifică testul; `@AtfUiEvidence` declară forma dovezii; extensia și resursele rămân la consumer. Contractul adnotărilor este în [documentația infrastructurii de test](../docs/practices/ATF_Test_Infrastructure_Annotations.md), iar alegerea layer-ului în [ghidul de testare](../docs/execution/ATF_TestingStrategy.md). |
 | Activare E2E | `AtfE2eActivationPolicy` rezolvă semnalele deja colectate de extensia consumerului; nu citește YAML sau proprietăți de sistem și nu pornește browserul |
 
 <a id="re-use-without-a-new-support-module"></a>
@@ -380,7 +380,7 @@ Nu se creează un modul UI nou și nu se mută harness-urile consumerilor ca ata
 - `@AtfUiEvidence` declară intenția, nu garantează că adaptorul citește o cheie
   YAML pentru fiecare axă; starea efectivă este documentată de consumer.
 
-Deciziile despre primitivele existente și ownership sunt în [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [acceptanța business a consumerilor](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) descrie probele business și limitele interpretării lor.
+Deciziile despre primitivele existente și ownership sunt în [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [acceptanța business a consumerilor](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită) descrie probele business și limitele interpretării lor.
 
 <a id="dependencies"></a>
 <a id="dependențe"></a>
@@ -400,7 +400,7 @@ Modulele rămân ownerii semantic ai testelor lor. Kit-ul doar normalizează voc
 <a id="regula-de-promovare-a-testelor-reutilizabile"></a>
 ### Regula de promovare a testelor reutilizabile
 
-Se aplică [regula comună de ownership a testelor](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură); această secțiune delimitează API-urile și probele specifice Test Kit.
+Se aplică [regula comună de ownership a testelor](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură); această secțiune delimitează API-urile și probele specifice Test Kit.
 
 | Contractul testat | Responsabil | Rămâne în afara ownerului |
 |---|---|---|

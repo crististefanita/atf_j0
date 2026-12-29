@@ -62,7 +62,7 @@ flowchart LR
 | cum verific failure → succes? | [acceptanță business](#acceptanța-failure-urilor-business) | negative explicite și vecin în profil opus |
 
 Comenzile pornesc dintr-un [staging extern](../docs/execution/ATF_Build_And_Execution_Safety.md),
-cu JDK 21 și Maven. [Ghidul comun](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+cu JDK 21 și Maven. [Ghidul comun](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită)
 definește acceptanța; README-ul de aici păstrează numai politica aplicației.
 
 <a id="module-ownership"></a>
@@ -1403,7 +1403,7 @@ Reporting, separat de succesul HTTP și de mapping-ul Shop.
 <a id="limita-dintre-testele-shop-și-biblioteca-reporting"></a>
 ### Limita dintre testele Shop și biblioteca Reporting
 
-Aplicăm [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
+Aplicăm [regula comună de ownership](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură);
 secțiunea de mai jos fixează numai exemplele și limitele specifice Shop. Owner-ul
 se stabilește după invariantul afirmat, nu după faptul că testul publică un raport.
 
@@ -1463,7 +1463,7 @@ mvn -pl atf-test-practice-shop -am "-Dtest=ShopE2eSuite" "-Dsurefire.failIfNoSpe
   grupare a evidence-ului; nu reprezintă un caz business nou.
 - Suita păstrează deocamdată această variantă; criteriile pentru reducerea
   rulării sale live sunt în
-  [Contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
+  [Contractul acceptanței business](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită).
 
 E2E autentificat cu cont existent necesită fixture-ul local descris mai sus.
 `ShopNewAccountPurchaseE2eTest` și `ShopE2eSuite` pot crea conturi în demo-ul
@@ -1524,7 +1524,7 @@ copiate aici ca reguli paralele.
 ## Documentație owner
 
 - [Arhitectura ATF](../docs/architecture/ATF_Architecture.md) — limite între module și ownership;
-- [Ghidul de testare ATF](../docs/execution/ATF_Testing_Guide.md) — niveluri de verificare și traseul canonic;
+- [Ghidul de testare ATF](../docs/execution/ATF_TestingStrategy.md) — niveluri de verificare și traseul canonic;
 - [Contractul adnotărilor](../docs/practices/ATF_Test_Infrastructure_Annotations.md) — declarațiile de nivel, canal, fixture și output;
 - [Contractul de captură](../docs/reporting/ATF_Evidence_Capture_Contract.md) — axele generice pentru flow, acțiuni și screenshot;
 - [`atf-core`](../docs/architecture/ATF_Core_Consumer.md) — contracte neutre și transport;
@@ -1598,7 +1598,7 @@ Izolarea UI/UI_API are [probă prin harness-ul E2E real](src/test/atf/shop/tests
 cu HTTP loopback 500/200 și browser real. Failure-ul individual și failure-ul
 urmat de succes în profil opus păstrează cauza, captura și un HTML per lansare.
 Markerii verdictului se verifică în markup, fără scripturi/stiluri, conform
-[regulii comune a probelor](../docs/execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+[regulii comune a probelor](../docs/execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor).
 
 | Axă | Contract verificat |
 |---|---|
@@ -1650,12 +1650,12 @@ main. Source-set-urile din tabelul de mai sus descriu implementarea curentă.
 - Cele trei gate-uri rămân complete până la probele de echivalență; politica
   capturilor nu justifică o a doua poveste business.
 
-[Contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+[Contractul acceptanței business](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită)
 descrie dovada cerută și review-ul separat înaintea reducerii selecției.
 
 Etapele catalog/checkout din `ShopPurchaseFlow` sunt implementate; separarea
 business → flow UI → acțiuni compuse → Playwright este încă țintă de design.
-[Ghidul de testare](../docs/execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor)
+[Ghidul de testare](../docs/execution/ATF_TestingStrategy.md#separarea-flow-urilor-business-ui-și-a-validărilor)
 definește boundary-urile și proba de componentă pentru primul increment.
 
 <a id="report-directory-root"></a>

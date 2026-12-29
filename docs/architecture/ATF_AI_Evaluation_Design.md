@@ -15,7 +15,7 @@ Reactorul păstrează exact cele 12 module existente, inclusiv pentru designul A
 | API implementat și probe | [ATF Validation](../../atf-validation/README.md#comparatorul-ai--contract-implementat) |
 | Gap, scor de readiness și următoarea probă | [Feedback AI](../feedback/libraries/README.md#ai-evaluation) |
 | Modele țintă, separări și condiții de adoptare | acest design |
-| Reguli generale deja executabile | [ATF Tests](../../atf-tests/README.md), [ghidul de testare](../execution/ATF_Testing_Guide.md) |
+| Reguli generale deja executabile | [ATF Tests](../../atf-tests/README.md), [ghidul de testare](../execution/ATF_TestingStrategy.md) |
 
 Se preiau contracte observabile și pattern-uri, nu business, scoruri sau orchestrarea codebase-urilor de referință. Designul nu autorizează generare de cod, conectarea unui provider ori relaxarea testelor de guvernanță.
 
@@ -1333,7 +1333,7 @@ Principiul de utilizare a acestor surse: extragem pressure, proof, handoff, anti
 - [`ATF_Architecture.md`](ATF_Architecture.md)
 - [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
 - [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
-- [`ATF_Testing_Guide.md`](../execution/ATF_Testing_Guide.md)
+- [`ATF_TestingStrategy.md`](../execution/ATF_TestingStrategy.md)
 - [`atf-ui/README.md`](../../atf-ui/README.md)
 
 Implementarea vertical slice analizată live:

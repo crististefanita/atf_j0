@@ -25,7 +25,7 @@ public class DocumentedBuildContractTest {
         assertEquals(List.of(), architectureReaderRoutes(source),
                 "DOC-ARCH-READER: Repair hint: link module ownership, execution, testing and distribution in the opening reader map.");
 
-        String target = "../execution/ATF_Testing_Guide.md";
+        String target = "../execution/ATF_TestingStrategy.md#choosing-the-level";
         String changed = source.replaceFirst("(?m)^\\|[^\\n]*\\Q" + target + "\\E[^\\n]*$", "");
         assertNotEquals(source, changed, "The mutation must remove the route from the reader map.");
         assertEquals(List.of(target), architectureReaderRoutes(changed),
@@ -35,7 +35,7 @@ public class DocumentedBuildContractTest {
     private static List<String> architectureReaderRoutes(String source) {
         String front = source.split(java.util.regex.Pattern.quote("<a id=\"plugin-map-platform-and-consumers\"></a>"), 2)[0];
         var readerMap = MarkdownSource.parse(front);
-        return List.of("#liabilities", "#flow-of-an-application", "../execution/ATF_Testing_Guide.md",
+        return List.of("#liabilities", "#flow-of-an-application", "../execution/ATF_TestingStrategy.md#choosing-the-level",
                         "ATF_Platform_Libraries.md").stream()
                 .filter(target -> !TechnologyOverviewRules.routes(readerMap, List.of(new TechnologyOverviewRules.Route(
                         target, null, "DOC-ARCH-READER", target,

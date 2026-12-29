@@ -413,7 +413,7 @@ pentru a-l provoca.
   live cere proba locală a adnotării până la publicare.
 - Clasa este folosită de `AutoExEvidenceProfileComponentTest`, iar selecția
   suitei este protejată de guvernanță; criteriile sunt în
-  [contractul acceptanței business](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită).
+  [contractul acceptanței business](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită).
 
 Aceste trei selecții folosesc aceeași implementare `AutoExPurchaseJourney`;
 variantele de purchase pentru combinații de captură sau layout nu ar demonstra
@@ -433,7 +433,7 @@ Clasele concrete rămân selecția pentru un singur flow, fără suite suprapuse
 
 `AutoExComponentSuite` verifică local fără a deschide site-ul public:
 
-Aplică [regula comună de ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură);
+Aplică [regula comună de ownership](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură);
 punctele următoare descriu numai ce afirmă testele specifice Automation Exercise.
 
 - selectează testele componente din `atf.autoex.tests.component`;
@@ -462,7 +462,7 @@ punctele următoare descriu numai ce afirmă testele specifice Automation Exerci
   AutoEx păstrează alegerea browserului, crearea scenariului și marcarea FAIL.
   Guvernanța verifică folosirea primitivei comune și absența copiei locale;
 - ownership-ul cross-consumer este definit în [arhitectura ATF](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection)
-  și în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md);
+  și în [ghidul de testare](../docs/execution/ATF_TestingStrategy.md);
 - limita de opt clase per pachet este definită în
   [bunele practici de cod](../docs/practices/README_Atf_CodeBestPractices.md#coeziunea-pachetelor--pragul-de-opt-clase).
 Contractele generice pentru browser și renderer sunt descrise în
@@ -1478,7 +1478,7 @@ Un GET loopback răspunde 500 pentru failure și 200 pentru scenariul următor;
 extensia E2E reală păstrează cauza, captura și un HTML per lansare.
 
 Markerii verdictului se verifică în markup, fără scripturi/stiluri, conform
-[regulii comune a probelor](../docs/execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor).
+[regulii comune a probelor](../docs/execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor).
 Prezența selectorului FAIL în runtime nu substituie dovada publicată.
 
 | Probă | Contract și limită |
@@ -1982,7 +1982,7 @@ aceasta nu este o execuție a site-ului remote.
 
   repetate pentru evidence cere întâi probe de adaptor pe succes și failure.
 
-Restul migrării urmează [ghidul de testare](../docs/execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor),
+Restul migrării urmează [ghidul de testare](../docs/execution/ATF_TestingStrategy.md#separarea-flow-urilor-business-ui-și-a-validărilor),
 păstrând confirmarea comenzii, factura și cleanup-ul contului.
 
 <a id="readiness-before-checkout"></a>

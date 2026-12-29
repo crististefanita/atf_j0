@@ -120,7 +120,7 @@ Un raport comun nu înseamnă browser, cont sau stare business comune. Urmăreș
 |---|---|---|
 | E2E Shop | [ShopE2eTestSupport](../../atf-test-practice-shop/src/test/atf/shop/tests/support/ShopE2eTestSupport.java) → [ShopE2eContext](../../atf-test-practice-shop/src/test/atf/shop/tests/support/lifecycle/ShopE2eContext.java) → [ShopBrowserRuntime](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopBrowserRuntime.java) | harness JUnit în test, achiziție în main, browser per invocare și raport propriu/comun |
 | E2E AutoEx | [AutoExRunFactory](../../atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java) → [runtime](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) | Store/finalizare JUnit în test; browser, observații și port lifecycle în main |
-| componente auditate | [ghidul auditului](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor) → extensia consumerului → [Kit](../../atf-test-kit/README.md#comparații-junit-cu-dovadă-neutră) | comparația JUnit se evaluează o dată; biblioteca Reporting primește dovada neutră |
+| componente auditate | [ghidul auditului](../execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor) → extensia consumerului → [Kit](../../atf-test-kit/README.md#comparații-junit-cu-dovadă-neutră) | comparația JUnit se evaluează o dată; biblioteca Reporting primește dovada neutră |
 | browser și acțiuni | [PlaywrightUiSession](../../atf-ui/src/main/java/atf/ui/playwright/PlaywrightUiSession.java) → [operații UI](../../atf-ui/src/main/java/atf/ui/playwright/README.md) | sesiunea deține browser/context/page; secvența nouă are propriul jurnal de acțiuni |
 
 Suportul reutilizabil aparține main-ului ownerului; fixture-urile controlate și wiring-ul JUnit rămân în test. Cele două POM-uri consumer păstrează Kit în `test` scope; [matricea arhitecturii](ATF_Architecture.md) și POM-ul fixează dependențele.
@@ -216,7 +216,7 @@ Compară cele două utilizări reale înaintea unei extracții. Compoziția INFO
 | compactare confundată cu no-replay | [proba neutră UI](../../atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java) → [read-back Shop](../../atf-test-practice-shop/src/test/atf/shop/tests/api/network/ShopUiNetworkSettlementComponentTest.java) → [activarea reală](../../atf-test-practice-shop/src/test/atf/shop/tests/component/cart/ShopCartAcknowledgementComponentTest.java); observațiile furnizate nu numără comenzi executate |
 | failure la achiziția runtime | [ShopBrowserRuntime](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopBrowserRuntime.java) → callerul din harness → [proba achiziției parțiale](../../atf-test-practice-shop/src/test/atf/shop/runtime/ShopBrowserAcquisitionComponentTest.java); urmărește close-ul contextului nativ, cauza originală și ownership-ul transferat |
 | failure după setup AutoEx | `AccountPage.registerFromStore` → lifecycle owned → `AutoExAccountCleanupRecoveryComponentTest`; signup/create o dată, identitate străină fără delete, cauză și captură inițiale; documentele locale nu certifică integrarea remote |
-| oracol HTML fals pozitiv | markerul din markup → comparația publicată → control fără marker, cu JavaScript păstrat; [regula probelor](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor) separă artifactul de selectorul runtime |
+| oracol HTML fals pozitiv | markerul din markup → comparația publicată → control fără marker, cu JavaScript păstrat; [regula probelor](../execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor) separă artifactul de selectorul runtime |
 | raport individual vs raport unic prin suită | extensia și Store-ul consumerului → resursa proprie/comună → publisher; proba descoperă numai clasele selectate înainte de execuție |
 | pointer iframe sau captură la 70% | `UiViewportScale` → `PlaywrightUiSession` → proba HTTP neutră UI → configurația și metadata Shop/AutoEx; un click DOM nu dovedește pointer trusted |
 | timeout în gate-ul nativ de geometrie | fixture `openReady` → trace al pregătirii și al clickului → contorul real; cele 5 s se consumă o dată, iar pointerul păstrează 850 ms, fără retry |
@@ -235,7 +235,7 @@ Păstrați adaptarea aplicației în main și glue-ul JUnit în test. Kit-ul ofe
 | Decizie | Owner de pornire |
 |---|---|
 | module și direcția dependențelor | [ATF_Architecture](ATF_Architecture.md) |
-| ce rămâne în main și ce aparține testului | [ATF_Testing_Guide](../execution/ATF_Testing_Guide.md) |
+| ce rămâne în main și ce aparține testului | [ATF_TestingStrategy](../execution/ATF_TestingStrategy.md) |
 | primitive JUnit și assertion-uri auditabile | [contractele Test Kit](../../atf-test-kit/README.md) |
 | reguli OOP și limite de responsabilitate | [README_Atf_CodeBestPractices](../practices/README_Atf_CodeBestPractices.md) |
 | build în TMP și promovare selectivă | [ATF_Build_And_Execution_Safety](../execution/ATF_Build_And_Execution_Safety.md) |
@@ -254,8 +254,8 @@ La investigarea tranziției AutoEx, separă documentul GET, observația DOM și 
 
 | Dovadă disponibilă | Limita de interpretare | Ownerul criteriului |
 |---|---|---|
-| componentă cu fixture/proxy/loopback | verifică boundary-ul și refuzurile locale; serviciul extern și izolarea suitei complete cer execuții distincte | [niveluri de testare](../execution/ATF_Testing_Guide.md) |
-| suită filtrată și raport unic | verifică selecția efectivă; nu certifică toate profilele UI/UI+API, conturile sau combinațiile de clase | [profile consumer](../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) |
+| componentă cu fixture/proxy/loopback | verifică boundary-ul și refuzurile locale; serviciul extern și izolarea suitei complete cer execuții distincte | [niveluri de testare](../execution/ATF_TestingStrategy.md) |
+| suită filtrată și raport unic | verifică selecția efectivă; nu certifică toate profilele UI/UI+API, conturile sau combinațiile de clase | [profile consumer](../execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită) |
 | jurnal cu `201` urmat de `500` | prezentarea poate compacta; selecția business citește observațiile eligibile și nu moștenește PASS-ul vechi | [comanda curentă Shop](../../atf-test-practice-shop/README.md#dovada-comenzii-curente) |
 | guard documentar verde | confirmă regulile implementate de guard; sensul afirmației se confruntă cu POM/sursă, independent de text | [fidelitate factuală](../../atf-tests/README.md#documente-și-responsabilități) |
 

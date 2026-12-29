@@ -102,7 +102,7 @@ public record GovernanceDeployment(Path root, List<String> sourceModules, boolea
             return List.of("docs/ATF_Reporting_Consumer.md", "docs/execution/ATF_Workspace_Synchronization.md");
         if (!sourceModules.contains(AtfModuleIds.REPORTING_TESTS)
                 && List.of("atf-reporting-tests/README.md", "atf-reporting-tests/src/test/java/atf/ui/tests/extent/README.md").contains(configured))
-            return List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/execution/ATF_Testing_Guide.md");
+            return List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/execution/ATF_TestingStrategy.md");
         return !reportingSource && configured.equals("atf-reporting/README.md")
                 ? List.of("docs/ATF_Reporting_Library_Atlas.md", "docs/ATF_Reporting_Consumer.md") : List.of(configured);
     }

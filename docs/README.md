@@ -11,7 +11,7 @@ J0 întreține bibliotecile comune, contractele și testele lor. Alege ruta dup�
 | Dacă vrei să… | Începe aici |
 |---|---|
 | Găsești responsabilul unui modul sau comportament | [Harta reactorului](architecture/ATF_Architecture.md) · [Atlasul de context](architecture/ATF_Context_Atlas.md) |
-| Scrii sau rulezi un test | [Strategia de testare](execution/ATF_TestingStrategy.md) · [Selecții de rulat](execution/ATF_TestingGuide.md) · [Proiectarea testelor API](practices/ATF_Api_Test_Guide.md) |
+| Scrii sau rulezi un test | [Strategia de testare](execution/ATF_TestingStrategy.md) · [Selecții de rulat](execution/ATF_TestingStrategy.md#test-matrix) · [Proiectarea testelor API](practices/ATF_Api_Test_Guide.md) |
 | Înțelegi un raport sau o captură | [Semantica raportului](reporting/ATF_Reporting_Contract.md) · [Contractul de afișare](reporting/ATF_Reporting_Display_Contract.md) · [Capturarea dovezilor](reporting/ATF_Evidence_Capture_Contract.md) |
 | Integrezi o bibliotecă publicată | [Catalogul bibliotecilor](../lib/README.md) · [Contractul de distribuție](architecture/ATF_Platform_Libraries.md) |
 | Verifici o regulă sau semnalezi o lacună | [Standarde de inginerie](practices/README_Atf_BestPractices.md) · [Governance Kit](governance/ATF_Governance_Library.md) · [Registrul de feedback](feedback/README.md) |
@@ -78,7 +78,7 @@ Standardul stabilește forma documentelor, a diagramelor și a feedback-ului. Gu
 
 Verifică în browser modificările de DOM, aranjare, expandare și afișare a dovezilor. Contractul semantic explică cine răspunde de scenariu, fază, validare și dovezi.
 
-[Semantica raportului](reporting/ATF_Reporting_Contract.md) · [Testul în browser](execution/ATF_TestingGuide.md#run-a-selection)
+[Semantica raportului](reporting/ATF_Reporting_Contract.md) · [Testul în browser](execution/ATF_TestingStrategy.md#run-a-selection)
 
 <a id="core-as-library---owner-and-deployment"></a>
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>

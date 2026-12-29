@@ -12,7 +12,7 @@ J0 deține platforma Java reutilizabilă. Shop și AutoEx o folosesc prin contra
 | --- | --- | --- |
 | Unde este implementată o responsabilitate? | [Responsabilitățile modulelor](#liabilities) | Identifică modulul sursă și consumatorii lui. |
 | Cum ajunge un scenariu la verdict? | [Execuție și dovezi](#flow-of-an-application) | Urmărește configurarea, observarea, validarea și raportarea. |
-| Ce rulez după o modificare? | [Ghidul de testare](../execution/ATF_Testing_Guide.md) | Alege verificarea care poate observa modificarea. |
+| Ce rulez după o modificare? | [Strategia de testare](../execution/ATF_TestingStrategy.md#choosing-the-level) | Alege verificarea care poate observa modificarea. |
 | Cum adopt o bibliotecă? | [Bibliotecile platformei](ATF_Platform_Libraries.md) | Verifică proprietarul sursei, distribuția și acceptanța în proiectul consumator. |
 
 <a id="plugin-map-platform-and-consumers"></a>
@@ -173,4 +173,4 @@ flowchart LR
 | Paritate între renderere sau interacțiune în raport | [Verificările semantice](../../atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfReportSemanticSnapshotTest.java), apoi inspecția artefactului produs pentru o schimbare de interacțiune. |
 | Comportamentul produsului | [Shop](../../atf-test-practice-shop/README.md) sau [AutoEx](../../atf-test-auto-ex/README.md), prin suita declarată. |
 
-Folosește [ghidul de testare](../execution/ATF_Testing_Guide.md#inventarul-executabil-după-mutări-și-reclasificare) pentru selecțiile exacte. Când modificarea traversează o graniță verificată, actualizează contractul responsabil și demonstrează punctual respingerea și remedierea. Consultă [practicile de cod](../practices/README_Atf_CodeBestPractices.md) și [procedura de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md).
+Folosește [ghidul de testare](../execution/ATF_TestingStrategy.md#inventarul-executabil-după-mutări-și-reclasificare) pentru selecțiile exacte. Când modificarea traversează o graniță verificată, actualizează contractul responsabil și demonstrează punctual respingerea și remedierea. Consultă [practicile de cod](../practices/README_Atf_CodeBestPractices.md) și [procedura de modificare a testelor](../governance/ATF_Test_Changes_Baseline.md).

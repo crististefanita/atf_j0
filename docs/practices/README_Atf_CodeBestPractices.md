@@ -147,10 +147,10 @@ Matricea de ownership a runtime-ului livrat explică ce poate fi refactorizat f�
 
 Acești owneri sunt contracte existente. O extracție nouă cere cele două utilizări reale și probele negative ale gate-ului de mai sus; o mutare de clase nu dovedește singură achiziția parțială, izolarea scope-ului sau păstrarea cauzei.
 
-Flow-ul business, flow-ul UI, acțiunile compuse și operația Playwright atomică au contracte diferite; validarea produce rezultate tipizate înaintea proiecției în raport. Boundary-urile și probele țintă sunt în [ghidul de testare](../execution/ATF_Testing_Guide.md#separarea-flow-urilor-business-ui-și-a-validărilor).
+Flow-ul business, flow-ul UI, acțiunile compuse și operația Playwright atomică au contracte diferite; validarea produce rezultate tipizate înaintea proiecției în raport. Boundary-urile și probele țintă sunt în [ghidul de testare](../execution/ATF_TestingStrategy.md#separarea-flow-urilor-business-ui-și-a-validărilor).
 
 - Deciziile de reutilizare sunt în [atlas](../architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației).
-- [Acceptanța business a consumerilor](../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită)
+- [Acceptanța business a consumerilor](../execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită)
   descrie dovada cerută înaintea reducerii selecției.
 
 <a id="protected-contracts-and-controlled-changes"></a>
@@ -313,7 +313,7 @@ Etichetele scurte păstrează următorul sens:
 <a id="structura-testelor"></a>
 ## Structura testelor
 
-`support` este zonă auxiliară, nu al cincilea nivel de test. Strategia de selecție, matricea module × layer și proof-ul potrivit fiecărui boundary sunt deținute de [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md); această secțiune păstrează convențiile de structură și lizibilitate a codului de test.
+`support` este zonă auxiliară, nu al cincilea nivel de test. Strategia de selecție, matricea module × layer și proof-ul potrivit fiecărui boundary sunt deținute de [ATF_TestingStrategy.md](../execution/ATF_TestingStrategy.md); această secțiune păstrează convențiile de structură și lizibilitate a codului de test.
 
 ```text
 src/test/java/<owner>/

@@ -449,7 +449,7 @@ Proba `UiPublicationFailureComponentTest` injectează erori prin fațada public�
 
 `UiFailurePublicationComponentTest` probează independent publisherul de failure, direct și prin fațadă: porturi fără cleanup în cascadă, achiziție parțială, body/complete/close și aceeași instanță `RuntimeException`/`Error`. Cauza business raportată rămâne separată de eroarea de publicare; comparațiile nu se reevaluează.
 
-Regula comună de verificare este în [ghidul de testare](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
+Regula comună de verificare este în [ghidul de testare](../docs/execution/ATF_TestingStrategy.md#proba-fiecărui-owner-de-resurse).
 
 <a id="unified-flow-projection"></a>
 ### Proiecția fluxului unificat
