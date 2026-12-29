@@ -15,7 +15,7 @@ The reactor keeps exactly the 12 existing modules, including for AI design. The 
 | Implemented API and proofs | [ATF Validation](../../atf-validation/README.md#ai-comparator--implemented-contract) |
 | Gap, readiness score, and next proof | [AI feedback](../feedback/libraries/README.md#ai-evaluation) |
 | Target models, separations, and adoption conditions | this design |
-| General rules already executable | [ATF Tests](../../atf-tests/README.md), [testing guide](../execution/ATF_Testing_Guide.md) |
+| General rules already executable | [ATF Tests](../../atf-tests/README.md), [testing guide](../execution/ATF_TestingStrategy.md) |
 
 Adopt observable contracts and patterns, not business behavior, scores, or orchestration from reference codebases. This design does not authorize code generation, provider connections, or relaxed governance tests.
 
@@ -1333,7 +1333,7 @@ Use these sources to extract pressure, proof, handoff, anti-copy, and cold basel
 - [`ATF_Architecture.md`](ATF_Architecture.md)
 - [`ATF_Evidence_Capture_Contract.md`](../reporting/ATF_Evidence_Capture_Contract.md)
 - [`ATF_Reporting_Contract.md`](../reporting/ATF_Reporting_Contract.md)
-- [`ATF_Testing_Guide.md`](../execution/ATF_Testing_Guide.md)
+- [`ATF_TestingStrategy.md`](../execution/ATF_TestingStrategy.md)
 - [`atf-ui/README.md`](../../atf-ui/README.md)
 
 Live implementation of the analyzed vertical slice:

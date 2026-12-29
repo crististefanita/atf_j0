@@ -17,7 +17,7 @@ The rules have three owners: code and architecture, documentation, and dynamic f
 | Question | Owning document | Contents |
 |---|---|---|
 | How should I design modules, classes, and tests? | [README_Atf_CodeBestPractices.md](README_Atf_CodeBestPractices.md) | OOP, boundaries, models, constants, CSS/JavaScript, test layers |
-| How should I choose a layer and prove a change? | [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md) | module × layer matrix, UI/API proof, and test selection |
+| How should I choose a layer and prove a change? | [ATF_TestingStrategy.md](../execution/ATF_TestingStrategy.md) | module × layer matrix, UI/API proof, and test selection |
 | How should I write and maintain documentation? | [README_Atf_DocumentationBestPractices.md](README_Atf_DocumentationBestPractices.md) | structure, diagrams, tables, naming, feedback, and links |
 | Which gaps are still active? | [feedback/README.md](../feedback/README.md) | ToDos, owners, and closure criteria |
 | What is the module architecture? | [ATF_Architecture.md](../architecture/ATF_Architecture.md) | modules, dependencies, and boundary direction |

@@ -25,7 +25,36 @@ J0 owns documentation for its source libraries and Reporting regressions. Shared
 - Exercise empty staged diff, NUL-delimited paths, binary diff and bounded staging in a private Git index. Verify that exit status and protected paths survive each case.
 - Close with original acceptance and refusal results for the same scope and a valid pair of documentation editions.
 
-[Testing guide](../execution/ATF_TestingGuide.md) · [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md)
+[Testing guide](../execution/ATF_TestingStrategy.md) · [Test-change baseline](../governance/ATF_Test_Changes_Baseline.md)
+
+<details>
+<summary><strong>Protected documentation target changes</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-TESTING-STRATEGY-EN
+    status: ACTIVE
+    base: be8223a8812012b5c1bbae8b281e3272af3c1447
+    expires: 2027-01-15
+    reason: Retarget the documentation checks to the strategy that owns the moved contracts. Keep the reader-map mutation and the deployment fallback.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.governance.testChanges.baseRef=be8223a8812012b5c1bbae8b281e3272af3c1447 test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+  - id: DOC-TESTING-STRATEGY-RO
+    status: ACTIVE
+    base: f7f136ba256de3fa335af74375e81d960dd4382b
+    expires: 2027-01-15
+    reason: Retarget the documentation checks to the strategy that owns the moved contracts. Keep the reader-map mutation and the deployment fallback.
+    proof: 'mvn -B -ntp -pl atf-tests -am -Dtest=WholeAtfGovernanceSuiteTest -Dsurefire.failIfNoSpecifiedTests=false -Datf.governance.testChanges.baseRef=f7f136ba256de3fa335af74375e81d960dd4382b test'
+    paths:
+      - atf-tests/src/test/java/atf/api/tests/governance/distribution/GovernanceDeployment.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/DocumentationTargetGovernanceTest.java
+      - atf-tests/src/test/java/atf/api/tests/governance/documentation/factual/DocumentedBuildContractTest.java
+```
+
+</details>
 
 ## DOC-MODULE-README — document every maintained module
 

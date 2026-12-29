@@ -12,7 +12,7 @@ J0 owns the reusable Java platform. Shop and AutoEx exercise it through separate
 | --- | --- | --- |
 | Where does a responsibility live? | [Module ownership](#liabilities) | Find the source module and its consumers. |
 | How does a scenario reach a verdict? | [Execution and evidence](#flow-of-an-application) | Follow configuration, observation, validation and reporting. |
-| What should I run after a change? | [Testing guide](../execution/ATF_Testing_Guide.md) | Select the verification lane that can observe the change. |
+| What should I run after a change? | [Testing strategy](../execution/ATF_TestingStrategy.md#choosing-the-level) | Select the verification lane that can observe the change. |
 | How do I adopt a library? | [Platform libraries](ATF_Platform_Libraries.md) | Check source ownership, distribution and consumer acceptance. |
 
 <a id="plugin-map-platform-and-consumers"></a>
@@ -173,4 +173,4 @@ flowchart LR
 | Renderer parity or report interaction | [Semantic snapshots](../../atf-reporting-tests/src/test/java/atf/reporting/semantic/AtfReportSemanticSnapshotTest.java), then inspect the produced artifact for an interaction change. |
 | Product behaviour | [Shop](../../atf-test-practice-shop/README.md) or [AutoEx](../../atf-test-auto-ex/README.md), through its declared suite. |
 
-Use the [testing guide](../execution/ATF_Testing_Guide.md#inventarul-executabil-după-mutări-și-reclasificare) for exact selectors. If a change crosses a verified boundary, update the owner contract and show a focused failure and repair. Keep [code practices](../practices/README_Atf_CodeBestPractices.md) and the [change baseline](../governance/ATF_Test_Changes_Baseline.md) with their owners.
+Use the [testing guide](../execution/ATF_TestingStrategy.md#inventarul-executabil-după-mutări-și-reclasificare) for exact selectors. If a change crosses a verified boundary, update the owner contract and show a focused failure and repair. Keep [code practices](../practices/README_Atf_CodeBestPractices.md) and the [change baseline](../governance/ATF_Test_Changes_Baseline.md) with their owners.

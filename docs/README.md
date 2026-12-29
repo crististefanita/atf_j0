@@ -11,7 +11,7 @@ J0 maintains shared libraries, their contracts and producer tests. Choose a rout
 | If you need to… | Start here |
 |---|---|
 | Find the owner of a module or behavior | [Reactor map](architecture/ATF_Architecture.md) · [Context atlas](architecture/ATF_Context_Atlas.md) |
-| Write or run a test | [Testing strategy](execution/ATF_TestingStrategy.md) · [Runnable selections](execution/ATF_TestingGuide.md) · [API test design](practices/ATF_Api_Test_Guide.md) |
+| Write or run a test | [Testing strategy](execution/ATF_TestingStrategy.md) · [Runnable selections](execution/ATF_TestingStrategy.md#test-matrix) · [API test design](practices/ATF_Api_Test_Guide.md) |
 | Understand a report or capture | [Reporting semantics](reporting/ATF_Reporting_Contract.md) · [Display contract](reporting/ATF_Reporting_Display_Contract.md) · [Evidence capture](reporting/ATF_Evidence_Capture_Contract.md) |
 | Adopt a published library | [Library catalog](../lib/README.md) · [Distribution contract](architecture/ATF_Platform_Libraries.md) |
 | Check a rule or report a gap | [Engineering standards](practices/README_Atf_BestPractices.md) · [Governance Kit](governance/ATF_Governance_Library.md) · [Feedback registry](feedback/README.md) |
@@ -78,7 +78,7 @@ The documentation standard defines naming, layout, diagrams and feedback ownersh
 
 Use a real browser to verify changes to DOM, layout, disclosures and visible evidence. Read the semantic contract for scenario, phase, validation and evidence ownership.
 
-[Reporting semantics](reporting/ATF_Reporting_Contract.md) · [Browser fixture](execution/ATF_TestingGuide.md#run-a-selection)
+[Reporting semantics](reporting/ATF_Reporting_Contract.md) · [Browser fixture](execution/ATF_TestingStrategy.md#run-a-selection)
 
 <a id="core-as-library---owner-and-deployment"></a>
 <a id="core-ca-bibliotecă--owner-și-deployment"></a>

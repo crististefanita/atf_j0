@@ -57,7 +57,7 @@ README Uniformity is obtained by Semantic Markdown, not CSS or fonts injected in
 
 Stable documentation and feedback have different cadences. The owner's README describes the validated contract; feedback changes dynamically as evidence appears, TODOs close, or the remaining boundary changes.
 
-Each ATF project links its `ATF_TestingStrategy.md` and `ATF_TestingGuide.md` from an owner index. The strategy defines scope, test selection and admissible evidence. The guide provides prerequisites, a test matrix, runnable selections and evidence destinations. J0 illustrates the two contracts in its [strategy](../execution/ATF_TestingStrategy.md) and [guide](../execution/ATF_TestingGuide.md).
+Link `ATF_TestingStrategy.md` from an owner index. Keep scope, test selection, prerequisites, runnable commands and admissible evidence in that strategy. Give the reader a direct route to the test matrix and to the evidence at its owner. J0 illustrates this in its [testing strategy](../execution/ATF_TestingStrategy.md).
 
 <a id="approved-baseline-takes-precedence"></a>
 <a id="precedența-baseline-ului-aprobat"></a>

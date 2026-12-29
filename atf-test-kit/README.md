@@ -360,7 +360,7 @@ No new UI module is created and no consumption harnesses are moved as such.
 | Application specific configuration, catch and mapping without JUnit / Kit | `src/main` consumer runtime; generic browser remains in UI, renderer in Reporting |
 | Lifecycle or JUnit UI extension | continue to be local until both consumers demonstrate the same contract; `atf-ui` already consumes Test Kit in the scope test, so reverse dependence would create cycle |
 | Shop scope for Test Kit | Maven imports and dependence are in `test` scopes; verified by `ConsumerModuleArchitectureGovernanceTest` of `atf-tests` |
-| Classification, record and installation | `@AtfE2eTest` and `@AtfTestChannel` classify the test; `@AtfUiEvidence` declares the form of proof; extension and resources remain in the consumer. The contract of annotations is in [documentation of the test infrastructure](../docs/practices/ATF_Test_Infrastructure_Annotations.md) and the choice of layer in [test guide](../docs/execution/ATF_Testing_Guide.md). |
+| Classification, record and installation | `@AtfE2eTest` and `@AtfTestChannel` classify the test; `@AtfUiEvidence` declares the form of proof; extension and resources remain in the consumer. The contract of annotations is in [documentation of the test infrastructure](../docs/practices/ATF_Test_Infrastructure_Annotations.md) and the choice of layer in [test guide](../docs/execution/ATF_TestingStrategy.md). |
 | E2E activation | `AtfE2eActivationPolicy` solves signals already collected by the consumer extension; does not read YAML or system properties and does not start the browser |
 
 <a id="re-use-without-a-new-support-module"></a>
@@ -380,7 +380,7 @@ The target is to remove the infrastructure duplicated from the consumers, not to
 - `@AtfUiEvidence` declares intent, does not guarantee that the adapter reads a key
   YAML per axle; actual status is documented by the consumer.
 
-The decisions about existing primitives and ownership are in [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [business acceptance of consumers](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) describes business evidence and the limits of their interpretation.
+The decisions about existing primitives and ownership are in [atlas](../docs/architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației); [business acceptance of consumers](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită) describes business evidence and the limits of their interpretation.
 
 <a id="dependencies"></a>
 <a id="dependențe"></a>
@@ -400,7 +400,7 @@ Modules remain the semantic owners of their tests. The Kitten only normalizes vo
 <a id="regula-de-promovare-a-testelor-reutilizabile"></a>
 ### Rule for promoting reusable tests
 
-[Common rule of ownership of tests](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies; this section delimits API and specific samples Test Kit.
+[Common rule of ownership of tests](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies; this section delimits API and specific samples Test Kit.
 
 | Test contract | Owner | Stays outside the host |
 |---|---|---|

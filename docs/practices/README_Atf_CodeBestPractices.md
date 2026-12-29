@@ -131,10 +131,10 @@ The ownership matrix for the delivered runtime explains what can be refactored w
 
 These owners are existing contracts. A new extraction requires both real uses and the negative probes in the gate above; moving classes alone does not prove partial acquisition, scope isolation, or cause preservation.
 
-Business flow, UI flow, composed actions, and atomic Playwright operations have different contracts; validation produces typed results before report projection. Target boundaries and probes are in the [testing guide](../execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations).
+Business flow, UI flow, composed actions, and atomic Playwright operations have different contracts; validation produces typed results before report projection. Target boundaries and probes are in the [testing guide](../execution/ATF_TestingStrategy.md#separating-business-flows-ui-flows-and-validations).
 
 - Decisions for re-use are in [atlas](../architecture/ATF_Context_Atlas.md#reutilizare-fără-mutarea-politicii-aplicației).
-- [Consumer business acceptance](../execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance)
+- [Consumer business acceptance](../execution/ATF_TestingStrategy.md#individual-and-suite-business-acceptance)
   describes the proof required before reducing a selection.
 
 <a id="protected-contracts-and-controlled-changes"></a>
@@ -292,7 +292,7 @@ The short labels have the following meanings:
 <a id="structura-testelor"></a>
 ## Test structure
 
-`support` is an auxiliary area, not a fifth test level. Selection strategy, the module × layer matrix, and suitable proof for each boundary are owned by [ATF_Testing_Guide.md](../execution/ATF_Testing_Guide.md); this section keeps conventions for test structure and readability.
+`support` is an auxiliary area, not a fifth test level. Selection strategy, the module × layer matrix, and suitable proof for each boundary are owned by [ATF_TestingStrategy.md](../execution/ATF_TestingStrategy.md); this section keeps conventions for test structure and readability.
 
 ```text
 src/test/java/<owner>/

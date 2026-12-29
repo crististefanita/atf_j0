@@ -441,7 +441,7 @@ flowchart LR
 
 `UiFailurePublicationComponentTest` independently probes the failure publisher directly and through the facade: ports without cascading cleanup, partial acquisition, body/complete/close and identical `RuntimeException`/`Error` instances. The reported business cause remains separate from publication failure; comparisons are not reevaluated.
 
-The common rule of verification is in [test guide](../docs/execution/ATF_Testing_Guide.md#proba-fiecărui-owner-de-resurse).
+The common rule of verification is in [test guide](../docs/execution/ATF_TestingStrategy.md#proba-fiecărui-owner-de-resurse).
 
 <a id="unified-flow-projection"></a>
 ### Unified flow projection

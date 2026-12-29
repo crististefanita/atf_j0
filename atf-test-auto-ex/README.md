@@ -413,7 +413,7 @@ one, or delay the flow to provoke it.
   requires a local proof of the annotation through publication.
 - The class is used by `AutoExEvidenceProfileComponentTest`, and suite selection
   is protected by governance; criteria are in the
-  [business acceptance contract](../docs/execution/ATF_Testing_Guide.md#individual-and-suite-business-acceptance).
+  [business acceptance contract](../docs/execution/ATF_TestingStrategy.md#individual-and-suite-business-acceptance).
 
 These three selections use the same `AutoExPurchaseJourney`; adding purchase
 variants for capture or layout combinations would not demonstrate more business.
@@ -433,7 +433,7 @@ single-flow selections, without overlapping suites.
 
 `AutoExComponentSuite` verifies locally without opening the public site:
 
-Apply the [shared ownership rule](../docs/execution/ATF_Testing_Guide.md#test-owner-business-adapter-or-infrastructure);
+Apply the [shared ownership rule](../docs/execution/ATF_TestingStrategy.md#test-owner-business-adapter-or-infrastructure);
 the points below describe only what Automation Exercise-specific tests assert.
 
 - selects component tests from `atf.autoex.tests.component`;
@@ -462,7 +462,7 @@ the points below describe only what Automation Exercise-specific tests assert.
   AutoEx retains browser selection, scenario creation, and FAIL marking.
   Governance checks use of the shared primitive and absence of a local copy;
 - cross-consumer ownership is defined in [ATF architecture](../docs/architecture/ATF_Architecture.md#ui-traffic-capture-and-selection)
-  and the [testing guide](../docs/execution/ATF_Testing_Guide.md);
+  and the [testing guide](../docs/execution/ATF_TestingStrategy.md);
 - the limit of eight classes per package is defined in
   [code best practices](../docs/practices/README_Atf_CodeBestPractices.md#package-cohesion--eight-class-threshold).
 Generic browser and renderer contracts are described in the
@@ -1486,7 +1486,7 @@ A loopback GET returns 500 for failure and 200 for the next scenario; the real
 E2E extension preserves the cause, capture, and one HTML report per launch.
 
 Verdict markers are checked in markup, without scripts/styles, according to the
-[shared testing rule](../docs/execution/ATF_Testing_Guide.md#consumer-component-audit).
+[shared testing rule](../docs/execution/ATF_TestingStrategy.md#consumer-component-audit).
 The presence of the FAIL selector at runtime does not replace published evidence.
 
 | Evidence | Contract and limit |
@@ -2000,7 +2000,7 @@ actions, and a real capture; this is not execution of the remote site.
 
   for evidence first requires adapter tests for success and failure.
 
-The rest of the migration follows the [testing guide](../docs/execution/ATF_Testing_Guide.md#separating-business-flows-ui-flows-and-validations),
+The rest of the migration follows the [testing guide](../docs/execution/ATF_TestingStrategy.md#separating-business-flows-ui-flows-and-validations),
 preserving order confirmation, invoice, and account cleanup.
 
 <a id="readiness-before-checkout"></a>

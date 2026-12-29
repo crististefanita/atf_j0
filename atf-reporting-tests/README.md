@@ -772,7 +772,7 @@ The output anchors are:
 <summary><strong>Detailed owner contracts — consumer application responsibilities</strong></summary>
 
 
-[common rule of ownership](../docs/execution/ATF_Testing_Guide.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies: this README describes the Reporting boundary without moving the consumer tests.
+[common rule of ownership](../docs/execution/ATF_TestingStrategy.md#owner-ul-testului-business-adaptor-sau-infrastructură) applies: this README describes the Reporting boundary without moving the consumer tests.
 
 `atf-reporting-tests` owns reusable library probes rather than application adapters:
 
@@ -828,7 +828,7 @@ atf-test-practice-shop/src/test/atf/shop/tests/
 - Before deleting a probe, compare input, public path, verdict and negative cases; fill neutral gaps here without Shop/AutoEx imports.
 - Replace local markup checks with typed results/snapshots only when actual adapter invocation and data policy remain verified.
 - Additional reduction of live runs for evidence profiles
-  [separate criteria](../docs/execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită); these neutral samples do not justify changing the E2E selection on their own.
+  [separate criteria](../docs/execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită); these neutral samples do not justify changing the E2E selection on their own.
 
 </details>
 - Generic JUnit hooks are tested in their owner (`atf-test-kit`); Reporting session/publication tests belong to `atf-reporting-tests`.

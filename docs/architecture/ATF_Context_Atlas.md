@@ -120,7 +120,7 @@ A joint report does not mean browser, account or business status. Follow the res
 |---|---|---|
 | E2E Shop | [ShopE2eTestSupport](../../atf-test-practice-shop/src/test/atf/shop/tests/support/ShopE2eTestSupport.java) → [ShopE2eContext](../../atf-test-practice-shop/src/test/atf/shop/tests/support/lifecycle/ShopE2eContext.java) → [ShopBrowserRuntime](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopBrowserRuntime.java) | Height JUnit in test, purchase in main, browser per invoicing and own / common ratio |
 | E2E AutoEx | [AutoExRunFactory](../../atf-test-auto-ex/src/test/java/atf/autoex/tests/extension/AutoExRunFactory.java) → [runtime](../../atf-test-auto-ex/src/main/java/atf/autoex/runtime/README.md) | Store / finalization JUnit in test; browser, observations and port lifecycle in main |
-| audited components | [audit guide](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor) → Consumerous extension → [Kit](../../atf-test-kit/README.md#comparații-junit-cu-dovadă-neutră) | JUnit comparison is evaluated once; Reporting library receives neutral proof |
+| audited components | [audit guide](../execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor) → Consumerous extension → [Kit](../../atf-test-kit/README.md#comparații-junit-cu-dovadă-neutră) | JUnit comparison is evaluated once; Reporting library receives neutral proof |
 | browser and actions | [PlaywrightUiSession](../../atf-ui/src/main/java/atf/ui/playwright/PlaywrightUiSession.java) → [UI operations](../../atf-ui/src/main/java/atf/ui/playwright/README.md) | session holds browser / context / page; new sequence has its own action log |
 
 The successful support belongs to the owner's hand; the controlled fixtures and the JUnit wiring.The two POM consumer keeps Kit in `test` scope; [architecture matrix](ATF_Architecture.md) and POM fixed the dependencies.
@@ -216,7 +216,7 @@ Compare the two real uses before an extraction. The composition INFO has owner U
 | Compact confused with no-replay | [neutral sample UI](../../atf-ui/src/test/java/atf/ui/network/UiNetworkPresentationStreamComponentTest.java) → [read-back Shop](../../atf-test-practice-shop/src/test/atf/shop/tests/api/network/ShopUiNetworkSettlementComponentTest.java) → [actual activation](../../atf-test-practice-shop/src/test/atf/shop/tests/component/cart/ShopCartAcknowledgementComponentTest.java); the comments provided do not count executed orders |
 | faulty on purchase runtime | [ShopBrowserRuntime](../../atf-test-practice-shop/src/main/atf/shop/runtime/ShopBrowserRuntime.java) → Harness call → [partial acquisition evidence](../../atf-test-practice-shop/src/test/atf/shop/runtime/ShopBrowserAcquisitionComponentTest.java); follows the native context closeup, original cause and transferred ownership |
 | AutoEx setup failure | `AccountPage.registerFromStore` → lifecycle owned → `AutoExAccountCleanupRecoveryComponentTest`; logo / created once, foreign identity without deletes, cause and initial catch; local documents do not certify remote integration |
-| false positive HTML oracle | Marker → the published comparison → control without marker, with JavaScript kept; [evidence rule](../execution/ATF_Testing_Guide.md#auditul-componentelor-consumerilor) separates the artifact from the runtime selector |
+| false positive HTML oracle | Marker → the published comparison → control without marker, with JavaScript kept; [evidence rule](../execution/ATF_TestingStrategy.md#auditul-componentelor-consumerilor) separates the artifact from the runtime selector |
 | individual vs single report by suite | The extension and Storeul of the consumer → own / common resource → publisher; the large only discovers the selected classes prior to execution |
 | pointer iframe or catch at 70% | `UiViewportScale` → `PlaywrightUiSession` → HTTP neutral UI → configuration and metadata Shop / AutoEx; a DOM click does not prove pointer trusted |
 | timeout in the native geometry gate | `openReady` → Traces of preparation and click → actual meter; 5 s are consumed once and the pointer retains 850 ms without retry |
@@ -235,7 +235,7 @@ Keep the application in the main and the JUnit glue in the test. The kite offers
 | Decision | Owner starting |
 |---|---|
 | modules and direction of dependence | [ATF_Architecture](ATF_Architecture.md) |
-| What remains in the main and what belongs to the test | [ATF_Testing_Guide](../execution/ATF_Testing_Guide.md) |
+| What remains in the main and what belongs to the test | [ATF_TestingStrategy](../execution/ATF_TestingStrategy.md) |
 | Primitives JUnit and auditable assertions | [Test Kit contracts](../../atf-test-kit/README.md) |
 | OOP rules and liability limits | [README_Atf_CodeBestPractices](../practices/README_Atf_CodeBestPractices.md) |
 | build in TMP and selective promotion | [ATF_Build_And_Execution_Safety](../execution/ATF_Build_And_Execution_Safety.md) |
@@ -254,8 +254,8 @@ When investigating AutoEx, distinguish the GET document, DOM observation and pro
 
 | Available evidence | Interpretation limit | Owner of criterion |
 |---|---|---|
-| fixture / proxy / loop back component | check the boundary and local refusals; external service and isolation of the complete suite require separate executions | [Test levels](../execution/ATF_Testing_Guide.md) |
-| Filtered suite and single report | verify actual selection; do not certify all UI / UI + API profiles, accounts or combinations of classes | [profile consumer](../execution/ATF_Testing_Guide.md#acceptanța-business-individual-și-prin-suită) |
+| fixture / proxy / loop back component | check the boundary and local refusals; external service and isolation of the complete suite require separate executions | [Test levels](../execution/ATF_TestingStrategy.md) |
+| Filtered suite and single report | verify actual selection; do not certify all UI / UI + API profiles, accounts or combinations of classes | [profile consumer](../execution/ATF_TestingStrategy.md#acceptanța-business-individual-și-prin-suită) |
 | `201` log followed by `500` | presentation can compact; business selection reads eligible observations and does not inherit old PASS-ul | [Shop current command](../../atf-test-practice-shop/README.md#dovada-comenzii-curente) |
 | Green documentary guard | confirms the rules implemented by the guard; the meaning of the claim is faced with POM / source, independent of text | [factual fidelity](../../atf-tests/README.md#documente-și-responsabilități) |
 

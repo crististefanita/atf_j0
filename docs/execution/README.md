@@ -8,7 +8,7 @@ Choose a test level, configure the run and keep generated evidence in isolated s
 - [Build and execution safety](ATF_Build_And_Execution_Safety.md)
 - [Test annotations](../practices/ATF_Test_Infrastructure_Annotations.md)
 - [Testing strategy](ATF_TestingStrategy.md)
-- [Testing guide](ATF_TestingGuide.md)
+- [Execution and evidence](ATF_TestingStrategy.md#execution-and-rendered-proof)
 - [Workspace rules](ATF_Workspace_Rules.md)
 - [Selective synchronization](ATF_Workspace_Synchronization.md)
 
