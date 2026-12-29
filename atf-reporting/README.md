@@ -1241,9 +1241,11 @@ Internal grouping digests are not human evidence; public HTML shows only bounded
 - protects the publication path, lock and concurrency;
 - can use internal identity/hashes for ownership and deduplication without showing them in HTML as a substitute for human evidence;
 - applies bounded retries after the atomic attempt on filesystems that may temporarily retain an open file;
-- permits nonatomic fallback only for `AtomicMoveNotSupportedException`;
+- uses the same move rule for final reports, Extent decoration and inline UI evidence. Only `AtomicMoveNotSupportedException` permits a nonatomic replacement;
 - propagates persistent failure after the last attempt;
 - keeps retries in the production publication boundary, not in Test Kit or the browser.
+
+A denied atomic move surfaces the original refusal and leaves the previous report at its destination. A failed fallback retains the unsupported-atomic diagnostic, and a failed temporary-file cleanup stays attached to the publication error. [Publication witnesses](../atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java)
 
 <a id="verification-for-contributions"></a>
 <a id="verificare-pentru-contribuții"></a>
@@ -1659,6 +1661,14 @@ flowchart LR
 </details>
 
 </details>
+
+<a id="identical-previews-with-fail"></a>
+<a id="previzualizări-identice-cu-fail"></a>
+### Identical previews with a failed verdict
+
+For a Test Kit assertion, [RecordedAssertions](../atf-test-kit/src/main/java/atf/testkit/assertions/RecordedAssertions.java) evaluates the original operands before [AssertionValueDisplay](../atf-test-kit/src/main/java/atf/testkit/assertions/AssertionValueDisplay.java) prepares safe text. A difference beyond the preview can leave the Expected and Actual previews identical while Extent and fallback retain FAIL.
+
+[ReportingSettings](src/main/java/atf/reporting/configuration/ReportingSettings.java) supplies the session's assertion preview budget. The [assertion value contract](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget) defines which values can be expanded and how redaction applies. [Reporting Tests](../atf-reporting-tests/README.md#identical-preview-fail-proof) owns the focused source selection and evidence limits.
 
 <a id="quick-check"></a>
 <a id="verificare-rapidă"></a>

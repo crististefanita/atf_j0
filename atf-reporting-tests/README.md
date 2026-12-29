@@ -1061,6 +1061,24 @@ Same neutral fixture runs on physical JAR. Do not use Android, ASR or invented H
 - [CoreRedactionPublicationComponentTest](src/test/java/atf/reporting/security/CoreRedactionPublicationComponentTest.java) keeps the original FAIL- when the masked previews become identical.
 - HTTP cancellation and adaptor natives belong to Core; Reporting harness does not take over the transport ownerships.
 
+<a id="identical-preview-fail-proof"></a>
+<a id="proba-preview-identic-cu-fail"></a>
+## Identical preview and retained FAIL
+
+Follow the [verdict and preview contract](../atf-reporting/README.md#identical-previews-with-fail) for ownership and settings. The component probes check distinct observations in Extent and fallback.
+
+| Observation | Existing component probe |
+|---|---|
+| The original comparison throws and the renderers retain FAIL even when the safe previews match. | [CoreRedactionPublicationComponentTest](src/test/java/atf/reporting/security/CoreRedactionPublicationComponentTest.java) |
+| The full sanitized operands expose different final values. Losing a final value fails the oracle even when the displayed previews and FAIL still match. | [UiFullValueComponentTest](src/test/java/atf/reporting/ui/values/UiFullValueComponentTest.java) |
+| The session publishes the configured assertion preview budget and refuses invalid or contradictory settings. | [ReportingPreviewConfigurationComponentTest](src/test/java/atf/reporting/ui/preview/ReportingPreviewConfigurationComponentTest.java) |
+
+~~~powershell
+mvn -B -ntp -pl atf-reporting-tests -am '-Dtest=CoreRedactionPublicationComponentTest,UiFullValueComponentTest,ReportingPreviewConfigurationComponentTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
+~~~
+
+This selection verifies the reactor source and its generated reports. [Browser interaction](src/test/java/atf/ui/tests/extent/component/values/UiFullValueBrowserComponentTest.java) and the [physical JAR gate](#gate-ul-bibliotecii-distribuite) have their own selections.
+
 <a id="volume-regression-and-complete-cells"></a>
 <a id="regresii-de-volum-și-celule-complete"></a>
 ## Volume regression and complete cells

@@ -148,6 +148,15 @@ For architecture reviews, keep a short trace for each claim that could change a 
 claim → live source → README owner → test/guard → executed verification
 ```
 
+<details>
+<summary><strong>Example — evidence for a requested invocation</strong></summary>
+
+Take the expected selection and run identity from the request or saved plan. Compare the receipt against that expectation. Reject a receipt from a different invocation even when the JAR matches.
+
+For a question about a retained FAIL, cite the verdict witness in the Reporting matrix. Keep the complete-value and preview-budget witnesses for their own checks. [Reporting proof matrix](../../atf-reporting-tests/README.md#identical-preview-fail-proof)
+
+</details>
+
 Use the live source that owns each fact:
 
 - `pom.xml` for dependencies, scope, and `optional` propagation;

@@ -273,3 +273,28 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Report replacement and preserved failure evidence</strong></summary>
+
+```yaml
+testChanges:
+  - id: REPORT-FILE-REPLACEMENT-EN
+    status: ACTIVE
+    base: 9da0a8940396d70f32f8c31325bda618ad674cd4
+    expires: 2027-01-12
+    reason: Exercise atomic support, access refusal, previous report identity and secondary publication diagnostics.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=ReportPublicationCoordinatorTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java
+  - id: REPORT-FILE-REPLACEMENT-RO
+    status: ACTIVE
+    base: 54a61368a67fa171179293bb815355079c8d0151
+    expires: 2027-01-12
+    reason: Exercise atomic support, access refusal, previous report identity and secondary publication diagnostics.
+    proof: 'mvn -B -ntp -pl atf-reporting-tests -am -Dtest=ReportPublicationCoordinatorTest -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java
+```
+
+</details>
