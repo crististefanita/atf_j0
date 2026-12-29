@@ -458,6 +458,14 @@ mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitUnitSuite,KitComponentSuite" "-Dsure
 
 Intentional failures run through their owning tests. Qualify the installed JAR/POM in each consumer. [Unit suite](src/test/java/atf/testkit/suites/KitUnitSuite.java) · [Component suite](src/test/java/atf/testkit/suites/KitComponentSuite.java)
 
+The [selection integration test](src/test/java/atf/testkit/standalone/KitSuiteSelectionIntegrationTest.java) launches the scoped audit class directly and then both native suites in the same JVM. It checks that the failure-publication oracle runs again through the component suite and that its fixture state remains isolated.
+
+Run the direct-to-suite regression from the repository root.
+
+```powershell
+mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
+```
+
 <a id="audited-numerical-tolerance"></a>
 <a id="toleranță-numerică-auditată"></a>
 ### Audited numerical tolerance

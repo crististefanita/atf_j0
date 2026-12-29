@@ -6,6 +6,8 @@ import atf.testkit.AtfComponentTest;
 import atf.testkit.scope.TestRunScope;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.ParameterContext;
 
 import org.junit.platform.launcher.core.*;
 import org.junit.platform.launcher.listeners.*;
@@ -33,9 +35,12 @@ class ScopedComponentAuditExtensionComponentTest {
         final boolean failClose;
         CyclicBarrier arrivals;
         boolean failPublication;
+        ParallelFailures parallelFailures;
         TestExecutionSummary summary;
         Probe(boolean failClose) { this.failClose = failClose; }
     }
+
+    private record ParallelFailures(IllegalStateException setup, AssertionError body) { }
 
     @Test void suiteSharesOneResourceButKeepsIndependentAudits() {
         var probe = launch("suite", false, FirstFixture.class, SecondFixture.class);
@@ -81,13 +86,16 @@ class ScopedComponentAuditExtensionComponentTest {
     @Test void parallelSetupAndBodyFailuresKeepTheirOwnCauseWhenPublicationFails() {
         var input = new Probe(false);
         input.failPublication = true;
+        var failures = new ParallelFailures(new IllegalStateException("parallel setup failed"),
+                new AssertionError("parallel body failed"));
+        input.parallelFailures = failures;
         var probe = launch("suite", input, true, ParallelSetupFailure.class, ParallelBodyFailure.class);
         AuditedAssertions.assertEquals(1, probe.summary.getContainersFailedCount());
         AuditedAssertions.assertEquals(1, probe.summary.getTestsFailedCount());
         AuditedAssertions.assertEquals(1, probe.opened.get());
         AuditedAssertions.assertEquals(1, probe.closed.get());
         AuditedAssertions.assertEquals(2, probe.results.size());
-        for (Throwable original : List.of(ParallelSetupFailure.ERROR, ParallelBodyFailure.ERROR)) {
+        for (Throwable original : List.of(failures.setup(), failures.body())) {
             AuditedAssertions.assertTrue(probe.summary.getFailures().stream().anyMatch(failure -> failure.getException() == original));
             AuditedAssertions.assertTrue(probe.results.stream().anyMatch(result -> result.failure() == original));
             AuditedAssertions.assertEquals(1, original.getSuppressed().length);
@@ -168,7 +176,7 @@ class ScopedComponentAuditExtensionComponentTest {
     public static final class Adapter implements ComponentAuditAdapter {
         private final ComponentAuditExtension audit = ComponentAuditExtension.scoped(Adapter.class, Owner.class,
                 context -> {
-                    Probe probe = RUNS.get(context.getConfigurationParameter(PROBE).orElseThrow());
+                    Probe probe = probeFor(context);
                     probe.opened.incrementAndGet(); return new Owner(probe);
                 }, (owner, context) -> {
                     if (owner.probe.arrivals != null) owner.probe.arrivals.await(15, TimeUnit.SECONDS);
@@ -182,6 +190,20 @@ class ScopedComponentAuditExtensionComponentTest {
                     };
                 });
         public ComponentAuditExtension auditExtension() { return audit; }
+
+        @Override public boolean supportsParameter(ParameterContext parameter, ExtensionContext context) {
+            return parameter.getParameter().getType() == ParallelFailures.class
+                    || ComponentAuditAdapter.super.supportsParameter(parameter, context);
+        }
+
+        @Override public Object resolveParameter(ParameterContext parameter, ExtensionContext context) {
+            if (parameter.getParameter().getType() == ParallelFailures.class) return probeFor(context).parallelFailures;
+            return ComponentAuditAdapter.super.resolveParameter(parameter, context);
+        }
+
+        private static Probe probeFor(ExtensionContext context) {
+            return RUNS.get(context.getConfigurationParameter(PROBE).orElseThrow());
+        }
     }
 
     @ExtendWith(Adapter.class) static class FirstFixture {
@@ -205,13 +227,11 @@ class ScopedComponentAuditExtensionComponentTest {
     }
 
     @ExtendWith(Adapter.class) static class ParallelSetupFailure {
-        static final IllegalStateException ERROR = new IllegalStateException("parallel setup failed");
-        @BeforeAll static void setup() { throw ERROR; }
+        @BeforeAll static void setup(ParallelFailures failures) { throw failures.setup(); }
         @Test void unreachable() { fail("setup must stop execution"); }
     }
 
     @ExtendWith(Adapter.class) static class ParallelBodyFailure {
-        static final AssertionError ERROR = new AssertionError("parallel body failed");
-        @Test void body() { throw ERROR; }
+        @Test void body(ParallelFailures failures) { throw failures.body(); }
     }
 }

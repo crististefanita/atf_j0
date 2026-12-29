@@ -23,6 +23,47 @@ J0 owns transport execution and cancellation, shared redaction and file publicat
 
 J0 owns the neutral assertion, scope and lifecycle primitives. Each consumer qualifies the published pair and owns its runner adapter. [Test Kit contract](../../../atf-test-kit/README.md) · [Scoped acceptance](../../../atf-test-kit/README.md#scoped-launch-of-acceptance)
 
+<details>
+<summary><strong>Staging test-change control for Test Kit</strong></summary>
+
+```yaml
+testChanges:
+  - id: KIT-J0-02-FIXTURE-ISOLATION-EN
+    status: ACTIVE
+    base: ba190ce868684f91ce690ad0ffb39b95727df452
+    expires: 2027-01-15
+    reason: Allocate setup and body failures per launch while preserving their identities and the exact suppressed publication error.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
+  - id: KIT-J0-02-FIXTURE-ISOLATION-RO
+    status: ACTIVE
+    base: 3a9a401318ae166eef59ce22b408ba5a50b7209c
+    expires: 2027-01-15
+    reason: Alocă erorile de pregătire și execuție pentru fiecare lansare. Păstrează identitatea cauzelor și eroarea de publicare suprimată.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/assertions/ScopedComponentAuditExtensionComponentTest.java
+  - id: KIT-NATIVE-DIRECT-SUITE-EN
+    status: ACTIVE
+    base: ba190ce868684f91ce690ad0ffb39b95727df452
+    expires: 2027-01-15
+    reason: Execute the scoped audit directly and through real native suites in the same JVM.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/standalone/KitSuiteSelectionIntegrationTest.java
+  - id: KIT-NATIVE-DIRECT-SUITE-RO
+    status: ACTIVE
+    base: 3a9a401318ae166eef59ce22b408ba5a50b7209c
+    expires: 2027-01-15
+    reason: Execute the scoped audit directly and through real native suites in the same JVM.
+    proof: 'mvn -B -ntp -pl atf-test-kit -am "-Dtest=KitSuiteSelectionIntegrationTest" "-Dsurefire.failIfNoSpecifiedTests=false" test'
+    paths:
+      - atf-test-kit/src/test/java/atf/testkit/standalone/KitSuiteSelectionIntegrationTest.java
+```
+
+</details>
+
 <a id="console"></a>
 ## Console
 
