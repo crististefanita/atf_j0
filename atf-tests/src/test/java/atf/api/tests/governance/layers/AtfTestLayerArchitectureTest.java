@@ -75,6 +75,7 @@ public class AtfTestLayerArchitectureTest {
     private static final String STANDALONE_LIBRARY_LAYER = "standalone-independent";
     private static final Set<String> STANDALONE_REPORTING_TEST_NAMES = Set.of(
             "ReportingStandaloneContractTest.java", "ReportingStandaloneDependencyTest.java",
+            "ReportingPublicApiContractTest.java", "ReportingAdapterCapabilitiesTest.java",
             "ReportingStandaloneEvidenceLayoutTest.java",
             "ReportingStandaloneEnvironmentSnapshotTest.java",
             "ReportingStandaloneInspectionResultTest.java",

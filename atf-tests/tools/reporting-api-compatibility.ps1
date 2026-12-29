@@ -59,8 +59,9 @@ function Read-Artifact([string] $Name, [string] $Jar, [string] $Pom) {
 
 $previous = Read-Artifact previous $PreviousJar $PreviousPom
 $candidate = Read-Artifact candidate $CandidateJar $CandidatePom
-& java -cp $guardClasspath $contract $previous.Jar $candidate.Jar |
-    Tee-Object -FilePath (Join-Path $evidence 'surface.log')
+$surface = Join-Path $evidence 'surface.log'
+& java -cp $guardClasspath $contract $previous.Jar $candidate.Jar $surface
+Get-Content -LiteralPath $surface
 
 $source = Join-Path $evidence 'PublicApiClient.java'
 Copy-Item -LiteralPath $fixture -Destination $source

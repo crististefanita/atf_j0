@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "artifact": "Reporting 1.0.0-j35",
+      "runs": [
+        {
+          "consumer": "Speech",
+          "repository": "crististefanita/atf_j3",
+          "runId": 49749952851
+        },
+        {
+          "consumer": "ATF J8",
+          "repository": "crististefanita/atf_j8",
+          "runId": 49746266900
+        },
+        {
+          "consumer": "Rentz",
+          "repository": "crististefanita/rentz",
+          "runId": 49745123445
+        }
+      ]
+    },
+    {
+      "artifact": "Reporting 1.0.0-j35",
+      "runs": [
+        {
+          "consumer": "C#",
+          "repository": "crististefanita/atf_CS",
+          "runId": 49744762278
+        },
+        {
+          "consumer": "TypeScript",
+          "repository": "crististefanita/atf_ts",
+          "runId": 49745164444
+        },
+        {
+          "consumer": "Python",
+          "repository": "crististefanita/atf_py",
+          "runId": 49745617486
+        }
+      ]
+    },
+    {
+      "artifact": "Governance Kit 1.0.0-g20",
+      "runs": [
+        {
+          "consumer": "ATF J2",
+          "repository": "crististefanita/atf_j2",
+          "runId": 49746495700
+        },
+        {
+          "consumer": "Chess",
+          "repository": "crististefanita/chess",
+          "runId": 49741222612
+        }
+      ]
+    }
+  ]
+}

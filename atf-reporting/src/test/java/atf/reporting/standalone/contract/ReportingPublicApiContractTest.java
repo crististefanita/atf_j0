@@ -10,7 +10,9 @@ import java.lang.invoke.MethodType;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -34,7 +36,9 @@ final class ReportingPublicApiContractTest {
 
     /** Standalone guard used on the released pair, the candidate and the controlled JAR changes. */
     public static void main(String[] args) throws Exception {
-        if (args.length != 2) throw new IllegalArgumentException("Expected the previous and candidate JARs");
+        if (args.length != 3) {
+            throw new IllegalArgumentException("Expected the previous JAR, candidate JAR and witness file");
+        }
         var expected = readContract();
         try (var previous = artifactLoader(args[0]); var candidate = artifactLoader(args[1]);
              var previousManifest = previous.getResourceAsStream(MANIFEST.substring(1));
@@ -47,8 +51,9 @@ final class ReportingPublicApiContractTest {
             if (candidateManifest == null || !parseContract(candidateManifest).equals(expected)) {
                 throw new IllegalStateException("REPORTING_API_MANIFEST_MISMATCH");
             }
-            System.out.printf("REPORTING_API_OK previous=%d retained=%d candidate=%d%n",
-                    baselineCount, retainedCount, candidateCount);
+            String witness = "REPORTING_API_OK previous=%d retained=%d candidate=%d%n"
+                    .formatted(baselineCount, retainedCount, candidateCount);
+            Files.writeString(Path.of(args[2]), witness, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW);
         }
     }
 
