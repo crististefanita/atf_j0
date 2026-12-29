@@ -1,6 +1,6 @@
 package atf.shop.tests.e2e.failures;
 
-import atf.testkit.AtfComponentTest;
+import atf.shop.tests.support.ShopComponentTest;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -10,11 +10,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static atf.testkit.assertions.AuditedAssertions.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
-@AtfComponentTest
-class ShopAcceptanceDiagnosticsTest {
+@ShopComponentTest
+public class ShopAcceptanceDiagnosticsTest {
     @Test
     void reportsEmptySelectionAndFailedContainerWithoutInferringProgress(@TempDir Path directory) throws Throwable {
         var empty = selectClass(EmptyFixture.class);
@@ -61,7 +61,7 @@ class ShopAcceptanceDiagnosticsTest {
     static class FailedContainer {
         static final IllegalStateException ERROR = new IllegalStateException("container setup failed");
         @BeforeAll static void setup() { throw ERROR; }
-        @Test void unreachable() { fail("the container must stop before starting this test"); }
+        @Test void unreachable() { throw new AssertionError("the container must stop before starting this test"); }
     }
 
     static class ExpectedAssertion {

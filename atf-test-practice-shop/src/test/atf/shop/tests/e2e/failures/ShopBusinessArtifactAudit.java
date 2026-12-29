@@ -6,7 +6,7 @@ import javax.imageio.ImageIO;
 import java.io.ByteArrayInputStream;
 import java.nio.file.Path;
 import java.util.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static atf.testkit.assertions.AuditedAssertions.*;
 
 /** Test-only association of this consumer journey with its delivered artifact. */
 final class ShopBusinessArtifactAudit {

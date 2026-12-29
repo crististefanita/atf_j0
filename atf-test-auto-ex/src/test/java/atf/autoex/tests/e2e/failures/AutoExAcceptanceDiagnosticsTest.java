@@ -1,6 +1,6 @@
 package atf.autoex.tests.e2e.failures;
 
-import atf.testkit.AtfComponentTest;
+import atf.autoex.tests.extension.AutoExComponentTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -8,17 +8,17 @@ import java.io.IOException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static atf.testkit.assertions.AuditedAssertions.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
-@AtfComponentTest
-class AutoExAcceptanceDiagnosticsTest {
+@AutoExComponentTest
+public class AutoExAcceptanceDiagnosticsTest {
     @Test
     void collectionFailureKeepsTheUnexpectedErrorAndRestoresConfiguration(@TempDir Path directory) {
         String previous = System.getProperty("atf.autoex.config");
         var observed = assertThrows(AssertionError.class, () -> AutoExBusinessFailureAcceptance.runAcceptance(
                 selectClass(UnexpectedError.class), directory.resolve("local.yaml"), directory.resolve("missing"),
-                (selected, run) -> fail("collection must fail before publication")));
+                (selected, run) -> { throw new AssertionError("collection must fail before publication"); }));
         assertSame(UnexpectedError.ERROR, observed);
         assertEquals(1, observed.getSuppressed().length);
         assertInstanceOf(NoSuchFileException.class, observed.getSuppressed()[0]);

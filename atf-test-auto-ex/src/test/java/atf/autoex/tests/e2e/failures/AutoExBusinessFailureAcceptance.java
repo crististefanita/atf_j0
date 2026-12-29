@@ -29,7 +29,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
 
-import static org.junit.jupiter.api.Assertions.*;
+import static atf.testkit.assertions.AuditedAssertions.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.*;
 
 /** Explicit live acceptance probe. Nested negative E2E fixtures are deliberately red; this probe verifies their exact cause and artifacts. */
