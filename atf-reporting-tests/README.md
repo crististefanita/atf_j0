@@ -1115,6 +1115,24 @@ Fixture-ul `support/inspection/ArtifactProfileFixture` furnizează independent n
 - [CoreRedactionPublicationComponentTest](src/test/java/atf/reporting/security/CoreRedactionPublicationComponentTest.java) păstrează FAIL-ul original când preview-urile mascate devin identice.
 - Anularea HTTP și nativele adaptorului aparțin Core; harness-ul Reporting nu preia ownership-ul transportului.
 
+<a id="identical-preview-fail-proof"></a>
+<a id="proba-preview-identic-cu-fail"></a>
+## Previzualizare identică și verdict FAIL păstrat
+
+Consultă [contractul verdictului și al previzualizării](../atf-reporting/README.md#identical-previews-with-fail) pentru responsabilitate și setări. Probele de componentă verifică observații distincte în Extent și fallback.
+
+| Observație | Probă de componentă existentă |
+|---|---|
+| Comparația originală aruncă o excepție, iar rendererii păstrează FAIL chiar când previzualizările sigure coincid. | [CoreRedactionPublicationComponentTest](src/test/java/atf/reporting/security/CoreRedactionPublicationComponentTest.java) |
+| Operanzii compleți redactați arată valori finale diferite. Pierderea unei valori finale declanșează eșecul oracolului, chiar când previzualizările și FAIL coincid în continuare. | [UiFullValueComponentTest](src/test/java/atf/reporting/ui/values/UiFullValueComponentTest.java) |
+| Sesiunea publică bugetul configurat pentru previzualizarea aserțiunilor și refuză setările nevalide sau contradictorii. | [ReportingPreviewConfigurationComponentTest](src/test/java/atf/reporting/ui/preview/ReportingPreviewConfigurationComponentTest.java) |
+
+~~~powershell
+mvn -B -ntp -pl atf-reporting-tests -am '-Dtest=CoreRedactionPublicationComponentTest,UiFullValueComponentTest,ReportingPreviewConfigurationComponentTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
+~~~
+
+Selecția verifică sursa reactorului și rapoartele generate. [Interacțiunea în browser](src/test/java/atf/ui/tests/extent/component/values/UiFullValueBrowserComponentTest.java) și [gate-ul JAR-ului fizic](#gate-ul-bibliotecii-distribuite) au selecții proprii.
+
 <a id="volume-regression-and-complete-cells"></a>
 <a id="regresii-de-volum-și-celule-complete"></a>
 ## Regresii de volum și celule complete

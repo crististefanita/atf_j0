@@ -163,6 +163,15 @@ La revizuirile arhitecturale, păstrează o trasabilitate scurtă pentru fiecare
 afirmație → sursă live → README owner → test/guard → verificare executată
 ```
 
+<details>
+<summary><strong>Exemplu — dovada invocării cerute</strong></summary>
+
+Preia selecția și identitatea rulării așteptate din cerere sau din planul salvat. Compară recipisa cu acea așteptare. Respinge recipisa altei invocări chiar dacă JAR-ul coincide.
+
+Pentru o întrebare despre păstrarea verdictului FAIL, citează martorul verdictului din matricea Reporting. Păstrează martorii valorilor complete și ai bugetului de previzualizare pentru verificările lor. [Matricea probelor Reporting](../../atf-reporting-tests/README.md#identical-preview-fail-proof)
+
+</details>
+
 Sursa live trebuie să fie cea care deține faptul:
 
 - `pom.xml` pentru dependențe, scope și propagarea `optional`;

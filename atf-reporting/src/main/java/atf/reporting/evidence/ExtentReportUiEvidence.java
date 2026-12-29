@@ -1,13 +1,13 @@
 package atf.reporting.evidence;
 import atf.reporting.markup.ExtentReportAssets;
 import atf.reporting.markup.vocabulary.AtfReportHtmlVocabulary;
+import atf.reporting.publication.ReportPublicationCoordinator;
 import atf.reporting.theme.evidence.AtfUiEvidenceCss;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -108,16 +108,6 @@ public final class ExtentReportUiEvidence {
 
     private static void writeAtomically(Path report, String html) throws IOException {
         Path absolute = report.toAbsolutePath().normalize();
-        Path temporary = Files.createTempFile(absolute.getParent(), absolute.getFileName().toString(), ".tmp");
-        try {
-            Files.writeString(temporary, html, StandardCharsets.UTF_8);
-            try {
-                Files.move(temporary, absolute, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException ignored) {
-                Files.move(temporary, absolute, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
+        ReportPublicationCoordinator.rewrite(absolute, staged -> Files.writeString(staged, html, StandardCharsets.UTF_8));
     }
 }

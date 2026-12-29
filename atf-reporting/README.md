@@ -1345,11 +1345,12 @@ Digesturile folosite intern pentru grouping nu devin evidence umană: HTML-ul pu
   să-l afișeze în HTML ca înlocuitor pentru evidence-ul uman;
 - aplică retry bounded după tentativa atomică pe filesystem-uri care pot păstra
   temporar fișierul deschis;
-- permite fallback non-atomic numai pentru
-  `AtomicMoveNotSupportedException`;
+- aplică aceeași regulă pentru raportul final, decorarea Extent și dovezile UI inline. Numai `AtomicMoveNotSupportedException` permite o înlocuire neatomică;
 - propagă eroarea persistentă după ultima încercare;
 - păstrează retry-ul în production publication boundary, nu în test-kit și nu în
   browser.
+
+Un refuz al mutării atomice propagă eroarea originală și lasă raportul anterior la destinație. Eșecul mutării de rezervă păstrează diagnosticul lipsei suportului atomic, iar eșecul curățării temporarului rămâne atașat erorii de publicare. [Martorii publicării](../atf-reporting-tests/src/test/java/atf/reporting/publication/ReportPublicationCoordinatorTest.java)
 
 <a id="verification-for-contributions"></a>
 <a id="verificare-pentru-contribuții"></a>
@@ -1813,6 +1814,14 @@ flowchart LR
 </details>
 
 </details>
+
+<a id="identical-previews-with-fail"></a>
+<a id="previzualizări-identice-cu-fail"></a>
+### Previzualizări identice cu verdict FAIL
+
+Pentru o aserțiune Test Kit, [RecordedAssertions](../atf-test-kit/src/main/java/atf/testkit/assertions/RecordedAssertions.java) evaluează operanzii originali înainte ca [AssertionValueDisplay](../atf-test-kit/src/main/java/atf/testkit/assertions/AssertionValueDisplay.java) să pregătească textul sigur. O diferență dincolo de previzualizare poate lăsa previzualizările Expected și Actual identice, iar Extent și fallback păstrează FAIL.
+
+[ReportingSettings](src/main/java/atf/reporting/configuration/ReportingSettings.java) furnizează bugetul de previzualizare al aserțiunilor pentru sesiune. [Contractul valorilor aserțiunilor](../docs/reporting/ATF_Reporting_Contract.md#assertion-value-budget) definește ce valori pot fi extinse și cum se aplică redactarea. [Reporting Tests](../atf-reporting-tests/README.md#identical-preview-fail-proof) deține selecția focalizată pe sursă și limitele dovezii.
 
 <a id="quick-check"></a>
 <a id="verificare-rapidă"></a>

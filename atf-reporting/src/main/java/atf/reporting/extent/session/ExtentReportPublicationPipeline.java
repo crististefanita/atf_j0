@@ -6,6 +6,7 @@ import atf.reporting.markup.ExtentReportCategoryMarkup;
 import atf.reporting.markup.ExtentReportNavigationView;
 import atf.reporting.markup.ExtentReportOverviewMarkup;
 import atf.reporting.markup.vocabulary.AtfReportHtmlVocabulary;
+import atf.reporting.publication.ReportPublicationCoordinator;
 import atf.reporting.runtime.core.ExtentReportRuntimeBehaviour;
 import atf.reporting.theme.AtfReportTheme;
 
@@ -13,7 +14,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 
 /**
@@ -147,18 +147,11 @@ public final class ExtentReportPublicationPipeline {
     }
 
     private static void writeAtomically(Path reportPath, String html, InlinePngPayloadStore payloads) throws IOException {
-        Path parent = reportPath.toAbsolutePath().normalize().getParent();
-        Path temp = Files.createTempFile(parent, reportPath.getFileName().toString(), ".tmp");
-        try {
-            try (var writer = Files.newBufferedWriter(temp, StandardCharsets.UTF_8)) { payloads.writeRestored(html, writer); }
-            try {
-                Files.move(temp, reportPath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (IOException ignored) {
-                Files.move(temp, reportPath, StandardCopyOption.REPLACE_EXISTING);
+        ReportPublicationCoordinator.rewrite(reportPath, staged -> {
+            try (var writer = Files.newBufferedWriter(staged, StandardCharsets.UTF_8)) {
+                payloads.writeRestored(html, writer);
             }
-        } finally {
-            Files.deleteIfExists(temp);
-        }
+        });
     }
 
 }

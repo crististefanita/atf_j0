@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.CopyOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -38,6 +39,43 @@ public final class ReportPublicationCoordinator {
 
     private ReportPublicationCoordinator() { }
 
+    @FunctionalInterface
+    public interface StagedReportWriter {
+        void write(Path staged) throws IOException;
+    }
+
+    /** Rewrites a report through a sibling temporary file with one publication attempt. */
+    public static void rewrite(Path report, StagedReportWriter writer) throws IOException {
+        rewrite(report, writer, Files::move, Files::deleteIfExists);
+    }
+
+    static void rewrite(Path report, StagedReportWriter writer, FileMove move, TemporaryCleanup cleanup)
+            throws IOException {
+        Path parent = report.toAbsolutePath().normalize().getParent();
+        Path staged = Files.createTempFile(parent, report.getFileName().toString(), ".tmp");
+        try (var temporary = new TemporaryReport(staged, cleanup)) {
+            writer.write(temporary.path());
+            new MovePolicy(move).replace(temporary.path(), report);
+        }
+    }
+
+    @FunctionalInterface
+    interface FileMove {
+        void move(Path staged, Path destination, CopyOption... options) throws IOException;
+    }
+
+    @FunctionalInterface
+    interface TemporaryCleanup {
+        void delete(Path staged) throws IOException;
+    }
+
+    private record TemporaryReport(Path path, TemporaryCleanup cleanup) implements AutoCloseable {
+        @Override
+        public void close() throws IOException {
+            cleanup.delete(path);
+        }
+    }
+
     public static void publishAtomic(Path stagedReport, Path finalReport) throws IOException {
         Path staged = Objects.requireNonNull(stagedReport, "stagedReport").toAbsolutePath().normalize();
         Path destination = Objects.requireNonNull(finalReport, "finalReport").toAbsolutePath().normalize();
@@ -68,30 +106,42 @@ public final class ReportPublicationCoordinator {
      * permission or ownership error is still surfaced after the final attempt.
      */
     private static void moveWithRetry(Path staged, Path destination) throws IOException {
-        IOException lastFailure = null;
-        boolean atomicMoveAvailable = true;
-        for (int attempt = 1; attempt <= MAX_MOVE_ATTEMPTS; attempt++) {
+        var move = new MovePolicy(Files::move);
+        for (int attempt = 1; ; attempt++) {
             try {
-                if (atomicMoveAvailable) {
-                    try {
-                        Files.move(staged, destination,
-                                StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-                        return;
-                    } catch (AtomicMoveNotSupportedException unsupported) {
-                        atomicMoveAvailable = false;
-                    }
-                }
-                Files.move(staged, destination, StandardCopyOption.REPLACE_EXISTING);
+                move.replace(staged, destination);
                 return;
             } catch (IOException failure) {
-                lastFailure = failure;
                 if (attempt == MAX_MOVE_ATTEMPTS) throw failure;
                 pauseBeforeRetry();
             }
         }
-        throw lastFailure == null
-                ? new IOException("Report publication did not attempt a move")
-                : lastFailure;
+    }
+
+    private static final class MovePolicy {
+        private final FileMove operation;
+        private AtomicMoveNotSupportedException unsupported;
+
+        private MovePolicy(FileMove operation) {
+            this.operation = operation;
+        }
+
+        private void replace(Path staged, Path destination) throws IOException {
+            if (unsupported == null) {
+                try {
+                    operation.move(staged, destination, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                    return;
+                } catch (AtomicMoveNotSupportedException failure) {
+                    unsupported = failure;
+                }
+            }
+            try {
+                operation.move(staged, destination, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException failure) {
+                if (failure != unsupported) failure.addSuppressed(unsupported);
+                throw failure;
+            }
+        }
     }
 
     private static void pauseBeforeRetry() throws IOException {
