@@ -309,9 +309,33 @@ positive, negative, partial and unknown boundaries.
 The [calibration component](../tools/atlas/calibration/atlas-calibration.mjs) binds observations to
 the actual HTML, source revision and source-index identity. It requires both
 1440 and 900 CSS px, native keyboard/navigation observations and reasoned
-comparisons for all six reader sections. Its [controls](../tools/atlas/calibration/atlas-calibration.test.mjs)
-retain specific failures and actual repairs; the [graph controls](../tools/atlas/reader/atlas-reader-graphs.test.mjs)
-protect finite horizontal layout, cycles and original relationships.
+comparisons for all six reader sections.
+
+### Diagram source and native geometry
+
+```mermaid
+flowchart LR
+    Owner["Selected source owners"] -->|define| Projection["Expected diagrams"]
+    Reader["Rendered reader"] -->|provides| Native["Native observations"]
+    Projection -->|expects| Calibration["Diagram calibration"]
+    Native -->|supplies| Calibration
+    Calibration -->|identifies| Source["Source difference"]
+    Calibration -->|reports| Geometry["Geometry difference"]
+```
+
+<details>
+<summary><strong>Legend — two independent observations</strong></summary>
+
+- The expected projection fixes diagram order, labels and endpoints. The fitted presentation also binds its declared legend rows and source references.
+- Native observations supply both the rendered projection and the measured geometry at the requested width.
+- A source difference names the diagram, its position and the affected field when available. Geometry reports measurable problems such as overlap, clipping and absent arrows.
+
+</details>
+
+The [shared diagram calibration](governance/diagrams/diagram-calibration.mjs)
+returns `DIAGRAM_SOURCE` and `DIAGRAM_GEOMETRY`. The caller retains the captured
+width, report identity and original evidence. The [layout rules](governance/diagrams/diagram-layout.mjs)
+preserve finite horizontal layout, cycles and original relationships.
 
 <details>
 <summary>Technical audit sequence and proof limits</summary>

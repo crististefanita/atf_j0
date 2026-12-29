@@ -53,7 +53,7 @@ flowchart LR
 | Documentation rendering | Source, asset and measured-view consistency | Modules, languages, desktop widths and owner links |
 | Native report audit | XML/HTML parsing, source identity and method ownership | Existing subjects, validation owners and setup phases |
 | Native test results | Parse TAP and Surefire, then reconcile the reports with their observed outcomes | Selected runners, report locations and proof verdicts |
-| Project understanding | Source/evidence binding, retrieval, diagrams and reader rendering | Reviewed project facts, case inventories and explicit unknowns |
+| [Project understanding and diagram calibration](bundle/atf-atlas/Report_Contract.md#artifact-audit-and-calibration) | Source/evidence binding, retrieval, diagrams and reader rendering | Reviewed project facts, case inventories and explicit unknowns |
 | Artifact collection | Canonical paths and publication structure | Selected output roots and retained application evidence |
 
 The [native test readers](bundle/tools/evidence/native-test-reports.mjs) export `readNodeTap` and `readSurefireXml`. They reject contradictory plans or counters and retain each Surefire invocation, including repeated TestNG method names. Consumers bind the parsed facts to their own test selection and evidence policy.
