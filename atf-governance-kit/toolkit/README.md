@@ -53,7 +53,7 @@ flowchart LR
 | Randarea documentației | Consistența surselor, resurselor și măsurătorilor | Module, limbi, lățimi desktop și responsabili |
 | Auditul raportului nativ | Parsare XML/HTML, identitatea sursei și responsabilitatea metodelor | Subiecți existenți, responsabilii validărilor și fazele pregătirii |
 | Rezultate native ale testelor | Parsează TAP și Surefire, apoi reconciliază rapoartele cu rezultatele observate | Runnere selectate, căile rapoartelor și verdictele bazate pe dovezi |
-| Înțelegerea proiectului | Legarea surselor și dovezilor, regăsire, diagrame și randare | Fapte revizuite, inventare de cazuri și necunoscute explicite |
+| [Înțelegerea proiectului și calibrarea diagramelor](bundle/atf-atlas/Report_Contract.md#artifact-audit-and-calibration) | Legarea surselor și dovezilor, regăsire, diagrame și randare | Fapte revizuite, inventare de cazuri și necunoscute explicite |
 | Colectarea artefactelor | Căi canonice și structura publicației | Ieșiri selectate și dovezi păstrate ale aplicației |
 
 [Cititoarele rezultatelor native](bundle/tools/evidence/native-test-reports.mjs) exportă `readNodeTap` și `readSurefireXml`. Resping planurile ori contoarele contradictorii și păstrează fiecare invocare Surefire, inclusiv numele repetate ale metodelor TestNG. Consumatorii leagă faptele interpretate de propria selecție de teste și de politica lor de dovezi.

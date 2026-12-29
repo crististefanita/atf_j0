@@ -1,6 +1,7 @@
 import {toolPolicy,optionalToolPolicy} from '../../../runtime/context.mjs';
 import {reviewDiagramDensity} from '../../../atf-atlas/governance/diagrams/diagram-density.mjs';
 import {reviewDiagramStyle} from '../../../atf-atlas/governance/diagrams/diagram-style.mjs';
+import {reviewSourceBoundDiagrams} from '../../../atf-atlas/governance/diagrams/diagram-calibration.mjs';
 import {createHash} from 'node:crypto';
 import {validateSemanticFacets,facetProofProjection} from '../analysis/atlas-semantics.mjs';
 import {readerDiagramProjection,validateReaderDiagramProfile,readerGraphSet} from '../reader/atlas-reader-graphs.mjs';
@@ -125,11 +126,9 @@ export function reviewAtlasCalibration({analysis,sourceIndex,html,auditSha256,ca
       if(!Array.isArray(record.scoreNavigation)||record.scoreNavigation.length!==expectedCards.length||record.scoreNavigation.some((row,i)=>row.target!==expectedCards[i].target||row.opened!==true))add(width,'REFERENCE_NAVIGATION','Every score card must open its actual scoped rationale through native local navigation');
     }
     if(['SOURCE_GRAPH_V1','SOURCE_GRAPH_V2'].includes(analysis.reader.diagramProfile)){
-      const actual=structure.diagramDetails,expected=readerDiagramProjection(analysis);
-      const projected=Array.isArray(actual)?actual.map(({quality,issues,spacing,band,labelSurface,labelRoutes,appearance,density,...projection})=>projection):null;
-      if(!same(projected,expected)){const ordinal=expected.findIndex((g,i)=>!same(g,projected?.[i]));add(width,'DIAGRAM_SOURCE','Compare actual labels, endpoints, local legend and reference rows in '+(expected[ordinal]?.id||'unexpected graph')+'; expected '+JSON.stringify(expected[ordinal])+'; observed '+JSON.stringify(projected?.[ordinal]));}
-      const invalid=Array.isArray(actual)?actual.filter(g=>!object(g.quality)||!same(Object.keys(g.quality).sort(),['nodeOverlaps','labelOverlaps','labelNodeOverlaps','routeHits','clipped','missingArrows','missingBoundaryCues','missingActionCues',...(analysis.reader.presentationProfile==='BUSINESS_REFERENCE_V2'?['horizontalOverflow','smallText']:[])].sort())||Object.values(g.quality).some(value=>value!==0)):null;
-      if(!invalid||invalid.length)add(width,'DIAGRAM_GEOMETRY','Repair observed graph geometry and visible cues: '+(invalid?invalid.map(g=>g.id+' '+(g.issues?.length?g.issues.join('; '):JSON.stringify(g.quality))).join(' | '):'missing native graph observations'));
+      const fitted=analysis.reader.presentationProfile==='BUSINESS_REFERENCE_V2';
+      const findings=reviewSourceBoundDiagrams(readerDiagramProjection(analysis),structure.diagramDetails,{fitted});
+      for(const finding of findings)add(width,finding.code,finding.observation);
     }
     need(record.metrics.viewport===width&&structure.touch===0&&structure.ratio===1,'Native viewport and device observations differ from the declared desktop run');
     for(const key of ['cases','breadth','smallText','graphClipping','invisibleLabels','graphs'])need(Array.isArray(structure[key]),'Missing native observation: '+key);

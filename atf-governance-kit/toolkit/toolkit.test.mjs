@@ -7,6 +7,42 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {packToolkit,storedZip} from './pack-toolkit.mjs';
 import {loadToolkit,readToolkitArchive} from './tools-loader.mjs';
+import {reviewSourceBoundDiagrams} from './bundle/atf-atlas/governance/diagrams/diagram-calibration.mjs';
+
+const diagram = {id: 'request-outcome', kind: 'BEHAVIOR', title: 'Request decision', fit: true,
+  reading: [['Decision', 'The service returns its decision.']], references: [], nodes: [], edges: []};
+const measurements = {nodeOverlaps: 0, labelOverlaps: 0, labelNodeOverlaps: 0, routeHits: 0, clipped: 0,
+  missingArrows: 0, missingBoundaryCues: 0, missingActionCues: 0};
+const fittedMeasurements = {...measurements, horizontalOverflow: 0, smallText: 0};
+
+test('diagram source calibration locates a foreign, missing or changed diagram', () => {
+  const expected = [diagram];
+  const observed = {...diagram, quality: fittedMeasurements};
+  assert.deepEqual(reviewSourceBoundDiagrams(expected, [observed], {fitted: true}), []);
+  const controls = [
+    [[observed, {...observed, id: 'foreign-graph'}], /Unexpected diagram "foreign-graph" at position 2/],
+    [[], /Missing diagram "request-outcome" at position 1/],
+    [[{...observed, id: 'different-source'}], /Expected diagram "request-outcome".*observed "different-source"/],
+    [[{...observed, reading: [['Decision', 'A different source relation']]}], /position 1 differs from its source projection in reading/],
+    [[{...observed, references: ['another source']}], /position 1 differs from its source projection in references/],
+  ];
+  for (const [capture, expectedMessage] of controls) {
+    const findings = reviewSourceBoundDiagrams(expected, capture, {fitted: true});
+    assert.deepEqual(findings.map(({code}) => code), ['DIAGRAM_SOURCE']);
+    assert.match(findings[0].observation, expectedMessage);
+  }
+});
+
+test('matching source still needs native geometry for the selected presentation', () => {
+  const expected = [diagram];
+  const fitted = {...diagram, quality: fittedMeasurements};
+  assert.deepEqual(reviewSourceBoundDiagrams(expected, [fitted], {fitted: true}), []);
+  const geometry = reviewSourceBoundDiagrams(expected, [{...diagram, quality: measurements}], {fitted: true});
+  assert.deepEqual(geometry.map(({code}) => code), ['DIAGRAM_GEOMETRY']);
+  const absent = reviewSourceBoundDiagrams(expected, [null]);
+  assert.deepEqual(absent.map(({code}) => code), ['DIAGRAM_SOURCE', 'DIAGRAM_GEOMETRY']);
+  assert.match(absent[1].observation, /diagram at position 1 missing geometry measurements/);
+});
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
