@@ -1,5 +1,6 @@
 package atf.shop.tests.e2e.failures;
 
+import atf.shop.tests.support.acceptance.ShopAcceptanceRun;
 import atf.shop.tests.support.business.ShopBusinessFault;
 import atf.shop.tests.support.business.ShopBusinessFault.Point;
 import atf.testkit.AtfE2eTest;
@@ -7,7 +8,6 @@ import atf.testkit.channel.AtfTestChannel;
 import atf.testkit.channel.TestChannel;
 import atf.testkit.evidence.*;
 import atf.testkit.scope.TestRunScope;
-import atf.testkit.lifecycle.FailureAwareCleanup;
 import atf.testkit.lifecycle.ScopedAcceptanceRun;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -18,8 +18,6 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.platform.engine.DiscoverySelector;
 import org.junit.platform.engine.discovery.ClassSelector;
 import org.junit.platform.engine.discovery.MethodSelector;
-import org.junit.platform.launcher.core.*;
-import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
 import org.junit.platform.suite.api.*;
 import java.nio.file.*;
@@ -76,32 +74,8 @@ public abstract class ShopBusinessFailureAcceptance {
         ((ObjectNode) consumer.path("reports")).put("api", directory.resolve("reports").toString());
         Path configuration = directory.resolve("consumer.yaml"); yaml.writeValue(configuration.toFile(), document);
         OBSERVATIONS.clear();
-        runAcceptance(selector, configuration, directory,
+        ShopAcceptanceRun.run(selector, configuration, directory,
                 (selection, execution) -> verifyLaunch(label, root, directory, failures, successes, selection, execution));
-    }
-
-    @FunctionalInterface
-    interface Diagnostics {
-        void publish(DiscoverySelector selection, ScopedAcceptanceRun.Result<TestExecutionSummary> execution) throws Exception;
-    }
-
-    static void runAcceptance(DiscoverySelector selector, Path configuration, Path directory, Diagnostics diagnostics) throws Throwable {
-        var listener = new SummaryGeneratingListener();
-        try {
-            var execution = ScopedAcceptanceRun.execute("atf.practice.config", configuration.toString(), directory, () -> {
-                LauncherFactory.create().execute(LauncherDiscoveryRequestBuilder.request().selectors(selector)
-                        .configurationParameter("junit.jupiter.execution.parallel.enabled", "false").build(), listener);
-                return listener.getSummary();
-            }, path -> !Files.isSymbolicLink(path) && path.toString().endsWith(".html")
-                    && !path.toString().contains(".atf-extent-session-"));
-            diagnostics.publish(selector, execution);
-        } catch (Exception | Error failure) {
-            var summary = listener.getSummary();
-            if (summary == null) throw failure;
-            var recorded = summary.getFailures();
-            if (recorded.isEmpty() || recorded.stream().anyMatch(result -> result.getException() == failure)) throw failure;
-            throw FailureAwareCleanup.combine(recorded.getFirst().getException(), failure);
-        }
     }
 
     private static void verifyLaunch(String label, Path root, Path directory, long failures, long successes,

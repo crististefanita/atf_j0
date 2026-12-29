@@ -1,6 +1,7 @@
-package atf.shop.tests.e2e.failures;
+package atf.shop.tests.component.acceptance;
 
 import atf.shop.tests.support.ShopComponentTest;
+import atf.shop.tests.support.acceptance.ShopAcceptanceRun;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -14,17 +15,17 @@ import static atf.testkit.assertions.AuditedAssertions.*;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
 
 @ShopComponentTest
-public class ShopAcceptanceDiagnosticsTest {
+class ShopAcceptanceDiagnosticsTest {
     @Test
     void reportsEmptySelectionAndFailedContainerWithoutInferringProgress(@TempDir Path directory) throws Throwable {
         var empty = selectClass(EmptyFixture.class);
-        ShopBusinessFailureAcceptance.runAcceptance(empty, directory.resolve("local.yaml"), directory, (selector, run) -> {
+        ShopAcceptanceRun.run(empty, directory.resolve("local.yaml"), directory, (selector, run) -> {
             assertSame(empty, selector);
             assertEquals(0, run.outcome().getTestsFoundCount());
             assertTrue(run.outcome().getFailures().isEmpty());
         });
         var failed = selectClass(FailedContainer.class);
-        ShopBusinessFailureAcceptance.runAcceptance(failed, directory.resolve("local.yaml"), directory, (selector, run) -> {
+        ShopAcceptanceRun.run(failed, directory.resolve("local.yaml"), directory, (selector, run) -> {
             assertSame(failed, selector);
             assertEquals(1, run.outcome().getTestsFoundCount());
             assertEquals(0, run.outcome().getTestsStartedCount());
@@ -42,7 +43,7 @@ public class ShopAcceptanceDiagnosticsTest {
         Files.writeString(directory.resolve("trace.txt"), "diagnostic");
         var sink = new IOException("publication failed");
         var selected = selectClass(ExpectedAssertion.class);
-        var observed = assertThrows(AssertionError.class, () -> ShopBusinessFailureAcceptance.runAcceptance(
+        var observed = assertThrows(AssertionError.class, () -> ShopAcceptanceRun.run(
                 selected, directory.resolve("local.yaml"), directory, (selector, run) -> {
                     assertSame(selected, selector);
                     assertEquals(0, run.outcome().getContainersFailedCount());
